@@ -14,6 +14,7 @@ Codex Cloud ではサブディレクトリ単位の環境が作れないため�
 ## ディレクトリ構成
 
 - `講演_岩見沢広域協定/` — 岩見沢広域協定の講演資料。作業ルールは `講演_岩見沢広域協定/AGENTS.md` を参照
+- `RegionEnvPlan/` — 講義「農村環境と資源の循環利用」関連の資料。目的・構成は `RegionEnvPlan/README.md` を参照
 - `MakePaddy/` — 目的・進め方は `MakePaddy/README.md`、作業ルールは `MakePaddy/AGENTS.md` を参照
 - `Surveying/README.md` — 目的・構成・進め方
 - `Surveying/notes/` — 背景メモ、作業ログ、決定事項
