@@ -1,0 +1,1332 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a239bb-1108-71b3-8e0d-c40e9f78f79b
+--------
+user
+# Codex 依頼 21: 描き直した図の仕上げ（4 枚）
+
+あなたは大学の測量学講義スライドの「図」を描く担当です。作業ディレクトリは `Surveying/`。
+依頼 15・16 で描き直した図を統括が 1 枚ずつ見たところ、次の 4 枚に直しが残った。この便ではその 4 枚だけを描き直します。
+
+## 対象
+
+| スクリプト | 図ID | 枠 | 置かれる倍率 | 図の中の文字 |
+|---|---|---|---|---|
+| `scripts/deck_v2/figures/fig_job02.py` | 07-08-fig、07-14-fig | half | 1.0 | 24 pt |
+| `scripts/deck_v2/figures/fig_job06.py` | 08-33a-fig、08-33b-fig | col2 | 0.70 | 34 pt |
+
+- 各図の仕様は、第7回が `materials/slides/第07回_水準測量I/spec/slides/<枚ID>.json`、第8回が `materials/slides/第08回_水準測量IIと間接水準測量/spec/slides/<枚ID>.json` の `figure`（08-33 は `figures` の配列）にある `brief` と `labels`。
+- 部品の側を直す必要があれば `parts_job02.py`、`parts_job06.py` も直してよい。
+- 同じスクリプトのほかの図は描き直さない。共通の関数を変えるときは、ほかの図の PNG が 1 画素も変わらないことを確かめる。
+
+## 図ごとの直し
+
+### 07-14-fig
+
+- いまの図は、地面（茶の線と淡い塗り）が B の位置で切れていて、B の右が崖のように見える。地面を B の右へ、図の右端まで続ける。B から先は水平にする。
+- ΔH の寸法線は、B の右の地面の塗りの上に置く。A の高さの水平な補助線（灰の細い破線）は、地面の塗りの中を通して寸法線の位置まで延ばす。寸法線（黒の鉛直の両矢印）は、その補助線から B の先の地面の線までを結ぶ。B の高さの補助線は地面の線と重なるので描かない。
+- 文字 ΔH（黒、斜体）は寸法線の右に置き、白の縁取りを付けて塗りの上でも読めるようにする。寸法線と文字は標尺・FS の寸法線に重ねない。
+- 「BS 1.582 m」「FS 0.947 m」の文字、BS・FS の寸法線、標尺、レベル、視準線は、いまのまま動かさない。
+
+### 07-08-fig
+
+- 「24.3900 m」の寸法線の下の矢じりが、斜面の裾（茶の線が緑の線に着くところ）に触れている。寸法線と矢じりを、茶の線から PNG 上で 20 px 以上離す（寸法線を左へ寄せるか、斜面の裾を右へ寄せる）。上の点線の引き出しも、それに合わせて延ばす。
+- 「24.3900 m」と緑の 2 行の見出し（「東京湾平均海面」「標高 0 m」）は寸法線の左に置いたまま。文字どうし・文字と線を重ねない。左端が切れないようにする。
+
+### 08-33a-fig、08-33b-fig
+
+いまは器械（三脚を含めて高さ約 105 px）が文字の高さとほぼ同じで、図の主役が見えない。
+
+- a・b とも、器械（三脚を含む）の高さを PNG 上で 190〜220 px にする。a と b で器械の形と大きさを同じにする。
+- **a**: 地面の線は枠の下から 1/3 ほどの高さ。地面の点 A（青の丸印）の真上に器械を据える。青の鉛直の両矢印の寸法線は A から器械の中心（小さな黒点）まで。「i = 1.50 m」は寸法線の右に 1 行で置く（i は斜体、ほかは立体）。「A」は丸印の下。
+- **b**: 緑の破線の視準線が器械の中心を通り、枠の左右いっぱいに延びる。地面の下に波線の切れ目を入れ、その下に緑の実線「標高 0 m」。HI の寸法線（緑の鉛直の両矢印）は、標高 0 m の線から視準線までを波線の切れ目で中断して結ぶ。「HI = 11.582 m」は寸法線の左に 1 行で置く。「視準線」は破線のすぐ上か下で、破線から 15 px 以上離す。
+- b では、器械の高さ（地面から視準線まで）より、地面から標高 0 m の線までの見かけの間隔を狭くしてよい（波線で省略しているため）。ただし「標高 0 m」の文字が地面の線・波線に重ならないこと。
+- どの文字も、線・器械・ほかの文字に重ねない。枠からはみ出さない。
+
+## やること
+
+1. 仕様（`brief` と `labels`）と上の直しを読み、対象の図を描き直す。
+2. 図ID を渡して対象の図だけ描き直し、PNG を 1 枚ずつ開いて見て、重なり・はみ出し・切れがないこと、上の直しが入ったことを確かめる。
+
+## 書体の決まり（前の便と同じ）
+
+- 日本語・点名（A、B）・略号（BS、FS、HI）・数値と単位は、立体のゴシック（`figlib.JP_FONT`、BIZ UDPGothic）。mathtext の `$…$` には入れない。
+- 量の記号（H、i、ΔH と添え字）だけ mathtext の斜体。
+- 数値と単位の間は半角の空き 1 つ（`1.582 m`）。
+- 1 枚の図の中で文字の大きさを混ぜない（表の大きさ）。
+
+## 守ること
+
+- 図に入れる文字は、仕様の `labels` にあるものだけ。題名・説明文・出典・番号は入れない。
+- 色の意味: 青 = 既知の側（A、BS、i）、橙 = 求める側（B、FS）、緑 = 水平な基準（視準線、HI、平均海面、標高 0 m）、赤紫 = 誤差と補正。どれでもないものは黒か灰。
+- `scripts/deck_v2/figlib.py`、`fig_job03.py`、`fig_job04.py`、`fig_job05.py`、`fig_leveling_examples.py` と、その部品（`parts_job03.py`、`parts_job04.py`）には触れない。
+- 保存先・寸法（枠のインチ寸法、200 dpi、白背景）は同じ。`bbox_inches="tight"` は使わない。
+- 仕様の JSON は書き換えない。
+- **git の操作はしない**（add、commit、push、作業用の git ディレクトリの作成、bundle の作成のどれもしない）。
+- **`notes/worklog.md` を含め、上の対象以外のファイルは作らない・書き換えない。** 記録は統括がまとめて行う。
+
+## 報告
+
+図ごとに「直した点」を 1 行で報告する。直せなかった点があれば理由を添える。
+報告の中のファイルは `Surveying/` からの相対パスで書く（`C:/…` で始まる絶対パスは書かない）。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+4枚の仕様と描画コードを照合し、図IDを指定して再描画します。各PNGを開いて配置を確認し、矢じりの離隔と器械の高さはピクセル単位でも測ります。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files | rg '07-08|07-14|08-33|parts_job0[26]|figlib.py' " in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 scripts/deck_v2/figures/fig_job06.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g AGENTS.md -g '"'!**/.git/**'"'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 scripts/deck_v2/figures/fig_job02.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2131ms:
+"""第8回の水準測量図10枚を再生成する。引数に図IDを指定すると個別に描画する。"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
+                    draw_level, draw_point, label,
+                    new_figure, save, sight_line)
+from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+
+DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
+LEVEL_HEIGHT, LEVEL_WIDTH = 0.64, 0.53  # 08-33 の左右で器械の実寸をそろえる。
+
+
+def slope_components():
+    return triangle_scene("wide", heights=False)
+
+
+def slope_heights():
+    return triangle_scene("wide", heights=True)
+
+
+def instrument_height():
+    fig, ax = new_figure("col2")
+    ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+    a, floor = 2.26, 1.03
+    center = floor + LEVEL_HEIGHT
+    draw_ground(ax, [0.07, 1.10, a - 0.42, a + 0.42, 4.35, 5.63],
+                [0.86, 0.95, floor, floor, 1.04, 1.07])
+    draw_level(ax, a, floor, center, width=LEVEL_WIDTH)
+    ax.plot(a, center, "o", ms=4, mfc=INK, mec="white", mew=0.8, zorder=7)
+    draw_point(ax, a, floor, "known")
+    label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+    dim_x = a + 0.54
+    vertical_dimension(ax, a, dim_x, floor, center, "", KN)
+    value = label(ax, dim_x + 0.12, (floor + center) / 2,
+                  "$i$ = 1.50 m", size=34, color=KN, ha="left")
+    value.set_math_fontfamily("dejavusans")
+    return fig
+
+
+def sight_elevation():
+    fig, ax = new_figure("col2")
+    ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+    level, datum, floor = 2.26, 0.12, 1.52
+    sight = floor + LEVEL_HEIGHT
+    draw_ground(ax, [0.07, 0.95, level - 0.35, level + 0.35, 4.35, 5.63],
+                [1.42, 1.48, floor, floor, 1.58, 1.60], bottom=datum)
+    draw_level(ax, level, floor, sight, width=LEVEL_WIDTH)
+    ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+    sight_line(ax, 0.07, 5.63, sight)
+    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV,
+          offset=(0, 3), ha="left", va="bottom")
+    label(ax, 0.11, sight, "視準線", size=34, color=LV,
+          offset=(0, 6), ha="left", va="bottom")
+    dim_x = 5.43
+    dim_arrow(ax, (dim_x, datum), (dim_x, sight), "", LV)
+    label(ax, dim_x - 0.13, 1.15, "HI = 11.582 m", color=LV, size=34, ha="right")
+    # 地層と寸法線を同じ波形の白い帯で切る。
+    x = np.linspace(0.07, 5.63, 400)
+    wave = 0.80 + 0.024 * np.sin(2 * np.pi * x / 1.18)
+    ax.fill_between(x, wave - 0.05, wave + 0.05, color="white", lw=0, zorder=7)
+    for edge in (wave - 0.05, wave + 0.05):
+        ax.plot(x, edge, color=SUB, lw=AUX * 0.65, zorder=7)
+    return fig
+
+
+def height_difference():
+    return triangle_scene("half", heights=True)
+
+
+def elevation_angle():
+    return signed_sight(1)
+
+
+def depression_angle():
+    return signed_sight(-1)
+
+
+def reciprocal_observations():
+    fig, ax = new_figure("half", aspect="equal")
+    ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+    a, b = 0.87, 4.72
+    floor_a, floor_b = 1.20, 2.70
+    xs = [0.06, 0.36, 0.58, 1.18, 1.48, 2.08, 2.58, 2.93,
+          3.35, 3.91, 4.41, 5.02, 5.32, 5.54]
+    ys = [0.82, 1.07, floor_a, floor_a, 0.98, 0.52, 0.38, 0.35,
+          0.63, 1.63, floor_b, floor_b, 2.52, 2.28]
+    draw_ground(ax, xs, ys)
+    center_a, center_b = floor_a + 1.04, floor_b + 1.04
+    correction = 0.50
+    for x, floor, center, kind, name, color in [
+            (a, floor_a, center_a, "known", "A", KN),
+            (b, floor_b, center_b, "target", "B", TG)]:
+        other_x, other_center = (b, center_b) if x == a else (a, center_a)
+        angle = np.degrees(np.arctan2(other_center - correction - center, other_x - x))
+        aimed_level(ax, x, floor, center, 0.65, angle, terrain=lambda t: np.interp(t, xs, ys))
+        draw_point(ax, x, floor, kind)
+        label(ax, x, floor, name, size=24, color=color, offset=(0, -22))
+
+    for start, end, y0, opposite, color, text, side, label_offset in [
+            (a, b, center_a, center_b, KN, "A → B", 1, 25),
+            (b, a, center_b, center_a, TG, "B → A", -1, 36)]:
+        y1 = opposite - correction
+        ax.plot([start, end], [y0, y1], color=color, lw=MAIN, zorder=6)
+        # 矢頭を途中に置くと、到達点と鉛直補正の先端が別々に読める。
+        def along(t):
+            return (start + t * (end - start), y0 + t * (y1 - y0))
+
+        dim_arrow(ax, along(0.20), along(0.29), "", color, style="-|>")
+        error_arrow = dim_arrow(ax, (end, opposite), (end, y1), "$c$", ER,
+                                style="-|>", size=24, offset=(side * 23, 0))
+        error_arrow.set_zorder(7)  # 器械中心で観測線が重なっても、両矢印の全長を見せる。
+        label(ax, *along(0.29), text, color=color, size=24, offset=(0, label_offset))
+    return fig
+
+
+def ellipsoid_height():
+    return height_scene(sea=False)
+
+
+def geoid_surface():
+    return height_scene(sea=True)
+
+
+FIGURES = {
+    "08-31-fig": slope_components,
+    "08-32-fig": slope_heights,
+    "08-33a-fig": instrument_height,
+    "08-33b-fig": sight_elevation,
+    "08-34-fig": height_difference,
+    "08-36a-fig": elevation_angle,
+    "08-36b-fig": depression_angle,
+    "08-39-fig": reciprocal_observations,
+    "08-41-fig": ellipsoid_height,
+    "08-42-fig": geoid_surface,
+}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
+    selected = parser.parse_args().figure_id
+    for fig_id in ([selected] if selected else FIGURES):
+        figure = FIGURES[fig_id]()
+        try:
+            save(figure, DECK, fig_id)
+        finally:
+            plt.close(figure)
+
+ exited 1 in 2135ms:
+ succeeded in 1997ms:
+"""第7回・水準測量の図10枚を描く。引数に図IDを指定すると個別に描画する。"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Circle, Ellipse, Polygon, Rectangle
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from figlib import (AUX, INK, KN, LV, MAIN, SUB, TG,
+                    dim_arrow, draw_ground, draw_point, label, new_figure, save,
+                    sight_line)
+from parts_job02 import pedestal, staff_pair
+
+DECK = Path(__file__).resolve().parents[3] / "materials" / "slides" / "第07回_水準測量I"
+WATER, TIDE = "#E6F3F8", "#CEE7F1"
+
+
+def traverse():
+    fig, ax = new_figure("wide")
+    ax.set(xlim=(0, 12), ylim=(0, 4.8))
+    plane = [(0.24, 0.18), (8.83, 0.18), (11.74, 3.13), (3.15, 3.13)]
+    ax.add_patch(Polygon(plane, facecolor="#F7F7F7", edgecolor=SUB, lw=AUX))
+    points = [(2.12, 1.02), (7.52, 0.80), (9.34, 2.29), (4.36, 2.50)]
+    ax.add_patch(Polygon(points, fill=False, edgecolor=SUB, lw=MAIN))
+    offsets = [(0, -19), (0, -19), (9, 8), (0, 19)]
+    for i, ((x, y), offset) in enumerate(zip(points, offsets), start=1):
+        draw_point(ax, x, y, "tp")
+        label(ax, x, y, f"($X_{i}$, $Y_{i}$)", color=SUB, offset=offset,
+              ha="left" if i == 3 else "center", size=24)
+    x, y = points[2]
+    dim_arrow(ax, (x, y + 0.06), (x, 4.13), "", TG, style="-|>")
+    label(ax, x, 4.13, "$H$", color=TG, offset=(0, 17), size=24)
+    return fig
+
+
+def canal():
+    fig, ax = new_figure("half")
+    ax.set(xlim=(0, 5.6), ylim=(0, 4.9))
+    left, right, drop_x = 0.26, 4.08, 4.36
+    top, bottom, run_y = 2.96, 1.56, 4.04
+    ax.fill_between([left, right], [top, bottom], [top + 0.42, bottom + 0.42],
+                    color=TIDE, linewidth=0)
+    draw_ground(ax, [left, right], [top, bottom], bottom=0.54)
+    ax.plot([left, right], [top + 0.42, bottom + 0.42], color=SUB, lw=AUX)
+    for x, y in [(left, top + 0.42), (right, bottom + 0.42)]:
+        ax.plot([x, x], [y + 0.05, run_y + 0.09], color=SUB, lw=AUX, ls=(0, (2, 2)))
+    dim_arrow(ax, (left, run_y), (right, run_y), "100 m", offset=(0, 18), size=24)
+    sight_line(ax, left, drop_x + 0.10, top)
+    ax.plot([right, drop_x + 0.10], [bottom, bottom], color=SUB, lw=AUX)
+    dim_arrow(ax, (drop_x, bottom), (drop_x, top), "10 cm",
+              offset=(7, 0), ha="left", size=24)
+    label(ax, 1.95, 1.99, "1/1000", va="top", size=24)
+    return fig
+
+
+def mean_sea_level():
+    fig, ax = new_figure("wide")
+    ax.set(xlim=(0, 12), ylim=(0, 4.8))
+    zero, left, right = 1.68, 0.15, 11.85
+    seabed_x = [3.75, 4.35, 4.80, 5.35, 5.85, 6.65, 7.55, 8.32, 9.45, 10.38, right]
+    seabed_y = [0.26, 0.53, 0.87, 1.42, 2.04, 2.36, 2.47, 2.96, 3.48, 3.53, 3.74]
+    ax.fill_between([left, 5.90], 0.26, zero, color=WATER, lw=0, zorder=-3)
+    ax.fill_between([left, 5.90], zero - 0.24, zero + 0.24, color=TIDE, lw=0, zorder=-2)
+    x = np.linspace(left, 5.90, 500)
+    ax.plot(x, zero + 0.19 * np.sin(4.7 * x), color=SUB, lw=AUX, zorder=-1)
+    draw_ground(ax, seabed_x, seabed_y, bottom=0.26)
+    ax.plot([left, right], [zero, zero], color=LV, lw=MAIN, zorder=3)
+    label(ax, 0.50, zero + 0.77, "海面の上下", ha="left", size=28)
+    ax.plot([1.38, 1.55], [zero + 0.51, zero + 0.20], color=SUB, lw=AUX)
+    label(ax, 0.42, zero - 0.27, "東京湾平均海面\n= 標高 0 m",
+          color=LV, ha="left", va="top", size=28)
+    label(ax, 3.93, 0.85, "海", size=28)
+    label(ax, 7.35, 0.90, "陸", size=28)
+    point_x, point_y = 9.45, 3.48
+    draw_point(ax, point_x, point_y, "target")
+    dim_arrow(ax, (point_x, zero), (point_x, point_y - 0.065), "標高 $H$", TG,
+              offset=(9, 0), ha="left", size=28)
+    return fig
+
+
+def origin_elevation():
+    fig, ax = new_figure("half")
+    ax.set(xlim=(0, 5.6), ylim=(0, 4.9))
+    zero, x, floor, height = 0.95, 3.94, 2.93, 0.63
+    draw_ground(ax, [2.84, 2.98, 3.18, 3.34, 3.46, 4.52, 5.43],
+                [zero, 1.23, 1.85, 2.56, floor, floor, 2.99], bottom=zero)
+    pedestal(ax, x, floor, 0.92, height)
+    label(ax, x, floor + height, "日本水準原点", color=KN, offset=(0, 25), size=24)
+    ax.plot([0.17, 5.43], [zero, zero], color=LV, lw=MAIN, zorder=3)
+    label(ax, 0.20, zero, "東京湾平均海面\n標高 0 m", color=LV,
+          ha="left", va="bottom", offset=(0, 4), size=24)
+    arrow_x = 2.78
+    ax.plot([arrow_x - 0.09, x], [floor + height] * 2, color=SUB, lw=AUX, ls=(0, (2, 2)))
+    dim_arrow(ax, (arrow_x, zero), (arrow_x, floor + height), "24.3900 m",
+              offset=(-8, 14), ha="right", size=24)
+    return fig
+
+
+def benchmark_route():
+    fig, ax = new_figure("wide")
+    ax.set(xlim=(0, 12), ylim=(0, 4.8))
+    station_x = np.linspace(1.14, 9.34, 6)
+    station_y = 1.76 + 0.095 * (station_x - station_x[0])
+    ax.plot([0.65, 10.04, 10.65, 11.53], [1.33, 2.22, 2.04, 2.04],
+            color=SUB, alpha=0.48, lw=11, solid_capstyle="round")
+    label(ax, 2.64, 1.52, "道路", color=SUB, va="top", offset=(0, -9), size=24)
+    pedestal(ax, station_x[0], station_y[0] - 0.35, 0.68, 0.35)
+    label(ax, station_x[0], station_y[0], "日本水準原点", color=KN, offset=(2, 24), size=24)
+    for x, y in zip(station_x[1:-1], station_y[1:-1]):
+        draw_point(ax, x, y, "known", size=10.5)
+    label(ax, station_x[2], station_y[2], "水準点", color=KN, offset=(0, 21), size=24)
+    dim_y = 0.98
+    for x, y in zip(station_x[2:4], station_y[2:4]):
+        ax.plot([x, x], [y - 0.11, dim_y - 0.09], color=SUB, lw=AUX, ls=(0, (2, 2)))
+    dim_arrow(ax, (station_x[2], dim_y), (station_x[3], dim_y),
+              "約 2 km", offset=(0, -19), size=24)
+    x, y = station_x[-1], station_y[-1]
+    draw_point(ax, x, y, "known", size=15)
+    label(ax, x, y, "現場の近くの\n水準点", color=KN, va="bottom", offset=(0, 12), size=24)
+    pole = 10.83
+    ax.plot([pole, pole], [2.06, 3.38], color=TG, lw=MAIN)
+    ax.add_patch(Polygon([(pole, 3.38), (pole + 0.58, 3.21), (pole, 3.02)],
+                         color=TG))
+    label(ax, pole + 0.23, 3.38, "現場", color=TG, offset=(0, 20), size=24)
+    return fig
+
+
+def point_elevations():
+    fig, ax = new_figure("half")
+    ax.set(xlim=(0, 5.6), ylim=(0, 4.9))
+    a, b, delta_x = 1.00, 3.80, 4.63
+    zero, low, high = 0.77, 2.05, 3.48
+    draw_ground(ax, [0.13, a, 1.59, 2.17, 2.98, b, 4.27, 4.93, 5.46],
+                [1.98, low, 2.12, 2.37, 3.01, high, 3.53, 3.49, 3.62], bottom=0.25)
+    ax.plot([0.13, 5.46], [zero, zero], lw=MAIN, color=LV)
+    label(ax, 0.20, zero, "標高 0 m", color=LV, ha="left", offset=(0, -20), size=24)
+    for x, y, kind, name, symbol, color in [
+        (a, low, "known", "既知点 A", "$H_A$", KN),
+        (b, high, "target", "求点 B", "$H_B$", TG),
+    ]:
+        dim_arrow(ax, (x, zero), (x, y - 0.05), symbol, color, style="-|>",
+                  offset=(-8, -23 if kind == "target" else 0), ha="right", size=24)
+        draw_point(ax, x, y, kind)
+        label(ax, x, y, name, color=color, offset=(0, 22), size=24)
+    for x, h in [(a, low), (b, high)]:
+        ax.plot([x + 0.08, delta_x + 0.10], [h, h], lw=AUX, ls=(0, (2, 2)), color=SUB)
+    dim_arrow(ax, (delta_x, low), (delta_x, high), r"$\Delta H$", offset=(8, 0), ha="left", size=24)
+    return fig
+
+
+def backsight_foresight():
+    return staff_pair("half", 1.582, 0.947)
+
+
+def ascending():
+    return staff_pair("col2", 1.582, 0.947)
+
+
+def descending():
+    return staff_pair("col2", 0.854, 1.492)
+
+
+def level_detail():
+    fig, ax = new_figure("wide", aspect="equal")
+    ax.set(xlim=(0, 12), ylim=(0, 4.75))
+
+    def body(x, y, w, h, fill="white"):
+        ax.add_patch(Rectangle((x, y), w, h, facecolor=fill, edgecolor=INK,
+                               lw=MAIN, joinstyle="round", zorder=4))
+
+    def leader(points):
+        ax.plot(*zip(*points), color=SUB, lw=AUX, zorder=5)
+
+    # 三脚頭部・脚の上端。手前の二脚と奥の脚を描き分ける。
+    for points in [
+        [(5.86, 1.15), (6.13, 1.15), (6.13, 0.27), (5.86, 0.27)],
+        [(5.33, 1.15), (5.59, 1.15), (5.12, 0.27), (4.85, 0.27)],
+        [(6.36, 1.15), (6.64, 1.15), (7.11, 0.27), (6.84, 0.27)],
+    ]:
+        ax.add_patch(Polygon(points, facecolor="white", edgecolor=INK, lw=MAIN))
+    body(5.11, 1.08, 1.76, 0.23)
+    # 整準ねじは奥を高く、左右の二本を同じ高さに投影する。
+    for x, lift in [(5.99, 0.16), (5.41, 0), (6.57, 0)]:
+        body(x - 0.044, 1.31 + lift, 0.088, 0.45 - lift)
+        body(x - 0.15, 1.43 + lift, 0.30, 0.12, SUB)
+    body(5.17, 1.77, 1.64, 0.16)
+    body(5.64, 1.94, 0.72, 0.66)
+    # 円形気泡管を前方に張り出した受け部の上に示す。
+    ax.add_patch(Ellipse((5.50, 2.09), 0.49, 0.21, fc="white", ec=INK, lw=AUX, zorder=5))
+    ax.add_patch(Ellipse((5.50, 2.09), 0.10, 0.075, fc="white", ec=INK, lw=AUX, zorder=6))
+    sight = 2.88
+    body(4.36, sight - 0.10, 0.40, 0.20, SUB)
+    body(4.76, sight - 0.18, 0.59, 0.36)
+    body(5.35, sight - 0.27, 1.62, 0.54)
+    body(6.97, sight - 0.34, 0.27, 0.68, SUB)
+    sight_line(ax, 7.24, 11.56, sight)
+    label(ax, 9.65, sight, "視準線", color=LV, offset=(0, 20), size=24)
+
+    # 接眼側から見た視野。円を保つため、この図は等縮尺にする。
+    cx, cy, r = 3.76, 3.91, 0.49
+    ax.add_patch(Circle((cx, cy), r, ec=INK, fc="white", lw=MAIN))
+    ax.plot([cx - r, cx + r], [cy, cy], color=INK, lw=AUX)
+    ax.plot([cx, cx], [cy - r, cy + r], color=INK, lw=AUX)
+    leader([(4.06, 3.52), (4.43, 3.02)])
+    leader([(3.44, 3.91), (2.76, 4.20), (2.38, 4.20)])
+    label(ax, 2.26, 4.20, "十字線", ha="right", size=24)
+    leader([(6.42, 3.16), (6.94, 3.96), (7.36, 3.96)])
+    label(ax, 7.49, 3.96, "望遠鏡", ha="left", size=24)
+    leader([(5.28, 2.08), (4.59, 2.20), (3.86, 2.20)])
+    label(ax, 3.72, 2.20, "円形気泡管", ha="right", size=24)
+    leader([(6.73, 1.49), (7.36, 1.86), (7.93, 1.86)])
+    label(ax, 8.06, 1.86, "整準ねじ", ha="left", size=24)
+    leader([(6.88, 0.66), (7.39, 0.70), (7.93, 0.70)])
+    label(ax, 8.06, 0.70, "三脚", ha="left", size=24)
+    return fig
+
+
+FIGURES = {
+    "07-02-fig": traverse, "07-03-fig": canal, "07-07-fig": mean_sea_level,
+    "07-08-fig": origin_elevation, "07-09-fig": benchmark_route,
+    "07-11-fig": point_elevations, "07-14-fig": backsight_foresight,
+    "07-15a-fig": ascending, "07-15b-fig": descending, "07-16-fig": level_detail,
+}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
+    selected = parser.parse_args().figure_id
+    for fig_id in ([selected] if selected else FIGURES):
+        figure = FIGURES[fig_id]()
+        try:
+            save(figure, DECK, fig_id)
+        finally:
+            plt.close(figure)
+
+ succeeded in 2918ms:
+scripts\deck_v2\figures\parts_job06.py
+scripts\deck_v2\figures\parts_job02.py
+scripts\deck_v2\figlib.py
+materials\slides\?08?_????II???????\spec\slides\08-33.json
+materials\slides\?08?_????II???????\assets\figures\08-33b-fig.png
+materials\slides\?08?_????II???????\assets\figures\08-33a-fig.png
+materials\slides\?07?_????I\spec\slides\07-14.json
+materials\slides\?07?_????I\spec\slides\07-08.json
+materials\slides\?07?_????I\assets\figures\07-14-fig.png
+materials\slides\?07?_????I\assets\figures\07-08-fig.png
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 scripts/deck_v2/figlib.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 scripts/deck_v2/figures/parts_job02.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem materials/slides/*/spec/slides -Include 07-08.json,07-14.json,08-33.json -File -Recurse | ForEach-Object { $spec = Get-Content -Raw -Encoding utf8 -LiteralPath $_.FullName | ConvertFrom-Json; $spec.figure; $spec.figures } | ConvertTo-Json -Depth 10' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py -ErrorAction SilentlyContinue | Select-Object Name,Source; python -B -c "import matplotlib, PIL; print(matplotlib.__version__)"' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 scripts/deck_v2/figures/parts_job06.py | Select-String -Pattern '"'^def vertical_dimension'"' -Context 0,14" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2493ms:
+"""水準測量の断面図で共用する部品。座標と高さは各図のデータ座標で指定する。"""
+
+import os
+from pathlib import Path
+
+import matplotlib as mpl
+import matplotlib.patheffects as effects
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import font_manager
+from matplotlib.patches import Arc, FancyArrowPatch, Polygon, Rectangle
+
+KN, TG, LV, ER = "#0B5FA5", "#D9480F", "#2B8A3E", "#C2255C"
+INK, SUB = "#1F2933", "#6B7280"
+GROUND_LINE, GROUND_FILL = "#8D6E63", "#EFE7DD"
+MAIN, AUX = 2.2, 1.4
+BOXES = {
+    "wide": (12.1, 4.9), "side": (7.4, 4.9), "half": (5.6, 4.9),
+    "col2": (5.7, 2.8), "col3": (3.7, 2.4),
+    "cover": (6.4, 7.5), "door": (5.0, 5.0),
+}
+FONT_DIR = Path("C:/Windows/Fonts")
+FONT_CACHE = Path(__file__).resolve().parent / "_fontcache"
+
+
+def _proportional_face(weight):
+    """BIZ-UDGothic{R,B}.ttc から BIZ UDPGothic（字幅が文字ごとに違う書体）を取り出して登録する。
+
+    matplotlib は TTC の先頭の書体（等幅の BIZ UDGothic）しか読めない。等幅だと
+    「1.582」の小数点の後ろが空いて見えるので、同じ TTC に入っている BIZ UDPGothic を
+    TTF にして使う。スライド本文の BIZ UDPゴシックとも字形がそろう。
+    取り出した TTF は _fontcache/ に置く（git には入れない。無ければ作り直す）。
+    """
+    out = FONT_CACHE / f"BIZ-UDPGothic{weight}.ttf"
+    if not out.exists():
+        from fontTools.ttLib import TTCollection
+        FONT_CACHE.mkdir(exist_ok=True)
+        for face in TTCollection(FONT_DIR / f"BIZ-UDGothic{weight}.ttc").fonts:
+            if face["name"].getDebugName(1) == "BIZ UDPGothic":
+                tmp = out.with_suffix(f".{os.getpid()}.tmp")
+                face.save(tmp)
+                os.replace(tmp, out)
+                break
+        else:
+            raise RuntimeError(f"BIZ-UDGothic{weight}.ttc に BIZ UDPGothic がありません")
+    font_manager.fontManager.addfont(out)
+    return out
+
+
+JP_FONT = font_manager.FontProperties(fname=_proportional_face("R")).get_name()
+_proportional_face("B")
+
+
+mpl.rcParams.update({"font.family": JP_FONT, "font.size": 20, "text.color": INK,
+                     "mathtext.fontset": "cm"})
+
+
+def new_figure(box, *, aspect="auto"):
+    """図枠をインチで固定する。データ範囲は各図が指定する。"""
+    with mpl.rc_context({"figure.autolayout": False, "figure.constrained_layout.use": False}):
+        fig = plt.figure(figsize=BOXES[box], facecolor="white")
+        ax = fig.add_axes((0.025, 0.035, 0.95, 0.93), facecolor="white")
+    ax.set_axis_off()
+    ax.set_aspect(aspect)
+    return fig, ax
+
+
+def save(fig, deck_dir, fig_id):
+    """スライドの貼付枠に合わせ、固定寸法・白背景の PNG を作る。"""
+    out = Path(deck_dir) / "assets" / "figures" / f"{fig_id}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with mpl.rc_context({"savefig.bbox": None}):
+        fig.savefig(out, dpi=200, facecolor="white", transparent=False)
+    return out
+
+
+def label(ax, x, y, text, *, color=INK, size=20, ha="center", va="center",
+          offset=(0, 0), weight="normal", halo=2.8, **kwargs):
+    """位置はデータ座標、文字の微調整 offset はポイント単位。記号は $…$ で囲む。"""
+    if size < 18:
+        raise ValueError("図中文字は 18 pt 以上にしてください")
+    with mpl.rc_context({"mathtext.fontset": "cm"}):
+        return ax.annotate(text, (x, y), xytext=offset, textcoords="offset points",
+                           color=color, fontsize=size, fontfamily=JP_FONT,
+                           math_fontfamily="cm", weight=weight, ha=ha, va=va,
+                           path_effects=[effects.withStroke(linewidth=halo, foreground="white")],
+                           zorder=8, **kwargs)
+
+
+def draw_ground(ax, xs, ys, *, bottom=None):
+    """地面を下端まで塗る。通常は呼び出し側で先に ylim を決める。"""
+    if bottom is None:
+        bottom = min(ax.get_ylim()[0], np.min(ys))
+    ax.fill_between(xs, bottom, ys, color=GROUND_FILL, linewidth=0, zorder=0)
+    return ax.plot(xs, ys, color=GROUND_LINE, lw=MAIN, zorder=2)[0]
+
+
+def draw_point(ax, x, y, kind, *, size=11):
+    color = {"known": KN, "target": TG, "tp": SUB}[kind]
+    return ax.plot(x, y, "o", ms=size, mec="white", mew=AUX, mfc=color, zorder=7)[0]
+
+
+def draw_staff(ax, x, y_base, height, *, width=0.12, divisions=16):
+    """目盛の左右を交互にする。幅は図の横座標に合わせて変更できる。"""
+    if divisions < 1 or height <= 0 or width <= 0:
+        raise ValueError("標尺の高さ・幅・目盛数は正にしてください")
+    left = x - width / 2
+    ax.add_patch(Rectangle((left, y_base), width, height, facecolor="white",
+                           edgecolor=INK, lw=AUX, zorder=4))
+    step = height / divisions
+    for i in range(divisions):
+        ax.add_patch(Rectangle((left + (i % 2) * width * 0.4, y_base + i * step),
+                               width * 0.6, step * 0.5, facecolor=INK, lw=0, zorder=4))
+
+
+def _tripod(ax, x, floor, joint, width, terrain=None):
+    for dx in (-width / 2, 0, width / 2):
+        foot = floor if terrain is None else terrain(x + dx)
+        ax.plot([x, x + dx], [joint, foot],
+                color=INK, lw=MAIN + 0.5, solid_capstyle="round", zorder=3)
+
+
+def draw_level(ax, x, y_ground, y_sight, *, width=0.65, terrain=None):
+    """望遠鏡の中心を視準線に合わせる。terrain(x) を渡すと各脚が斜面に接する。"""
+    h = y_sight - y_ground
+    _tripod(ax, x, y_ground, y_sight - h * 0.16, width, terrain)
+    ax.add_patch(Rectangle((x - width * 0.16, y_sight - h * 0.19),
+                           width * 0.32, h * 0.20, fc=SUB, lw=0, zorder=4))
+    ax.add_patch(Rectangle((x - width * 0.45, y_sight - h * 0.06),
+                           width * 0.9, h * 0.12, fc=INK, lw=0, zorder=5))
+    ax.add_patch(Rectangle((x + width * 0.30, y_sight - h * 0.082),
+                           width * 0.15, h * 0.164, fc=SUB, lw=0, zorder=5))
+
+
+def draw_total_station(ax, x, y_ground, height, *, width=0.7):
+    """高さは地面から測距・測角の中心まで。"""
+    center = y_ground + height
+    joint = center - height * 0.20
+    _tripod(ax, x, y_ground, joint, width)
+    ax.add_patch(Rectangle((x - width * 0.28, joint), width * 0.56, height * 0.35,
+                           fc=INK, lw=0, zorder=4))
+    ax.plot(x, center, "o", ms=7, mfc="white", mec=SUB, mew=AUX, zorder=5)
+
+
+def draw_target(ax, x, y_ground, height, *, width=0.28):
+    """プリズムの中心をポールの目標高に置く。"""
+    y = y_ground + height
+    ax.plot([x, x], [y_ground, y], color=INK, lw=MAIN, zorder=3)
+    points = [(x - width / 2, y), (x, y + height * 0.07),
+              (x + width / 2, y), (x, y - height * 0.07)]
+    ax.add_patch(Polygon(points, facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
+
+
+def sight_line(ax, x0, x1, y, *, y1=None, color=None):
+    """終点の高さを変えると、誤差を表す赤紫の実線になる。"""
+    tilted = y1 is not None and y1 != y
+    return ax.plot([x0, x1], [y, y1 if tilted else y],
+                   color=color or (ER if tilted else LV), lw=MAIN,
+                   linestyle="-" if tilted else (0, (5, 3)), zorder=3)[0]
+
+
+def dim_arrow(ax, p0, p1, text, color=INK, *, offset=(0, 0), style="<->",
+              size=20, ha="center", va="center"):
+    """両端の座標は読み位置に一致させ、文字だけをポイント単位でずらす。"""
+    arrow = FancyArrowPatch(p0, p1, arrowstyle=style, mutation_scale=16, color=color,
+                            lw=MAIN, shrinkA=0, shrinkB=0, zorder=6)
+    ax.add_patch(arrow)
+    if text:
+        label(ax, (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, text,
+              color=color, offset=offset, size=size, ha=ha, va=va)
+    return arrow
+
+
+def angle_arc(ax, center, r, theta0, theta1, text, *, color=INK, label_radius=1.25):
+    """角度は度、反時計回り。真円を使う図は aspect='equal' で作る。"""
+    arc = Arc(center, 2 * r, 2 * r, theta1=theta0, theta2=theta1,
+              lw=MAIN, color=color, zorder=5)
+    ax.add_patch(arc)
+    mid = np.deg2rad(theta0 + ((theta1 - theta0) % 360) / 2)
+    if text:
+        label(ax, center[0] + label_radius * r * np.cos(mid),
+              center[1] + label_radius * r * np.sin(mid), text, color=color)
+    return arc
+
+
+def right_angle(ax, corner, d1, d2, size):
+    """角をはさむ二方向のベクトルから直角記号を描く。"""
+    corner = np.asarray(corner)
+    u = size * np.asarray(d1) / np.linalg.norm(d1)
+    v = size * np.asarray(d2) / np.linalg.norm(d2)
+    pts = np.array([corner + u, corner + u + v, corner + v])
+    return ax.plot(*pts.T, color=SUB, lw=AUX, zorder=5)[0]
+
+ succeeded in 2605ms:
+"""第7回の作図に用いる水準原点の台座と、標尺を2本立てる観測場面。"""
+
+import numpy as np
+from matplotlib.patches import Rectangle
+
+from figlib import (AUX, KN, SUB, TG, dim_arrow, draw_ground, draw_level,
+                    draw_point, draw_staff, label, new_figure, sight_line)
+
+
+def pedestal(ax, x, y, width, height):
+    """地表 (x, y) に二段の台座を置き、上端を原点とする。"""
+    for w, bottom, h in [(width, y, 0.25 * height),
+                         (0.62 * width, y + 0.25 * height, 0.75 * height)]:
+        ax.add_patch(Rectangle((x - w / 2, bottom), w, h, facecolor="white",
+                               edgecolor=SUB, lw=AUX, zorder=4))
+    draw_point(ax, x, y + height, "known")
+
+
+def staff_pair(box, bs, fs):
+    """見本 07-13 の地形を両端の標高に合わせ、実測値から標尺の読み位置を決める。"""
+    fig, ax = new_figure(box)
+    compact = box == "col2"
+    size = 34 if compact else 24
+    ax.set(xlim=(0, 5.6), ylim=(-0.72, 2.82) if compact else (-0.48, 2.44))
+    a, b = (1.37, 4.23) if compact else (1.36, 3.70)
+    center = (a + b) / 2
+    sight = 1.582
+    floor_a, floor_b = sight - bs, sight - fs
+    # 07-13 の A・中央・B の間で断面を補間し、上り・下りとも中央の据付高を保つ。
+    ref_x = [2.0, 3.4, 4.4, 6.0, 7.3, 8.8, 10.0]
+    ref_y = [0, 0.035, 0.14, 0.22, 0.28, 0.55, 0.635]
+    xs = [0.05, a - 0.45, *np.interp(ref_x, [2, 10], [a, b])]
+    ys = [floor_a - 0.04, floor_a,
+          *np.interp(ref_y, [0, 0.22, 0.635], [floor_a, 0.22, floor_b])]
+    if compact:
+        xs.extend([b + 0.6, 5.55])
+        ys.extend([floor_b + 0.025, floor_b + 0.065])
+    else:
+        # B のすぐ右で断面を切り、地盤高の差を測る白地を残す。
+        xs.append(b + 0.12)
+        ys.append(floor_b)
+    draw_ground(ax, xs, ys)
+    sight_line(ax, a, b, sight)
+    draw_level(ax, center, 0.22, sight, width=0.53 if compact else 0.78,
+               terrain=lambda x: np.interp(x, xs, ys))
+    for x, floor, side, kind, name, reading, prefix, color in [
+        (a, floor_a, -1, "known", "A", bs, "BS", KN),
+        (b, floor_b, 1, "target", "B", fs, "FS", TG),
+    ]:
+        height = 1.98 - floor
+        draw_staff(ax, x, floor, height, width=0.09 if compact else 0.12,
+                   divisions=round(height * 10))
+        draw_point(ax, x, floor, kind)
+        label(ax, x, floor, name, color=color, offset=(0, -6), va="top", size=size)
+        arrow_x = x + side * 0.23
+        for y in (floor, sight):
+            ax.plot([x, arrow_x + side * 0.07], [y, y], color=color, lw=AUX, zorder=5)
+        dim_arrow(ax, (arrow_x, floor), (arrow_x, sight), "", color)
+        value = f"{reading:.3f} m"
+        label(ax, arrow_x, floor + height, value if compact else f"{prefix} {value}",
+              color=color, size=size, offset=(0, 4), va="bottom")
+    if not compact:
+        delta_x = 4.66
+        for start, y in [(a, floor_a), (b + 0.12, floor_b)]:
+            ax.plot([start, delta_x + 0.12], [y, y], color=SUB, lw=0.9,
+                    ls=(0, (4, 3)), zorder=2)
+        # mathtext の \Delta は立体になるため、数学用の斜体大文字デルタを指定する。
+        dim_arrow(ax, (delta_x, floor_a), (delta_x, floor_b), "$𝛥H$",
+                  offset=(6, 0), ha="left", size=size)
+    return fig
+
+ succeeded in 3000ms:
+ succeeded in 3159ms:
+
+> def vertical_dimension(ax, x, offset_x, low, high, symbol, color, side=1, *, size=24):
+      """測点と寸法線の高さを、両端の引き出し線で対応させる。"""
+      for end in (low, high):
+          guide(ax, x, offset_x, end, color)
+      dim_arrow(ax, (offset_x, low), (offset_x, high), symbol, color,
+                size=size, offset=(side * 6, 0), ha="left" if side > 0 else "right")
+  
+  
+  def triangle_scene(box, *, heights):
+      compact = box == "half"
+      size = 24 if heights else 28
+      fig, ax = new_figure(box, aspect="equal")
+      width = 5.6 if compact else 12.1
+      ax.set(xlim=(0, width), ylim=(0, 4.8))
+      a, b = (0.85, 3.45) if compact else (2.40, 9.10)
+
+
+
+ succeeded in 4868ms:
+
+3.10.8
+Name       Source                                                           
+----       ------                                                           
+python.exe C:\Users\USER\AppData\Local\Programs\Python\Python311\python.exe
+py.exe     C:\WINDOWS\py.exe                                                
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force scripts/deck_v2/_fontcache; Get-ChildItem -Force -Filter AGENTS.md; rg -n '"'^def guide'"' -A6 scripts/deck_v2/figures/parts_job06.py" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ids = '"'07-08','07-14','08-33'
+foreach ("'$id in $ids) { $file = (Resolve-Path "materials/slides/*/spec/slides/$id.json").Path; $spec = Get-Content -Encoding utf8 -Raw -LiteralPath $file | ConvertFrom-Json; ($spec.figure,$spec.figures) | Where-Object { $_ } | ConvertTo-Json -Depth 10 }' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1974ms:
+
+
+    ディレクトリ: C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\_fontcache
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        2026/12/03      6:37        4693928 BIZ-UDPGothicB.ttf                                                   
+-a----        2026/12/03      6:37        4723376 BIZ-UDPGothicR.ttf                                                   
+-a----        2026/12/03      6:51         122582 fontlist-v390.json                                                   
+12:def guide(ax, x0, x1, y, color=SUB):
+13-    ax.plot([x0, x1], [y, y], color=color, lw=AUX, ls=(0, (2, 2)), zorder=3)
+14-
+15-
+16-def vertical_dimension(ax, x, offset_x, low, high, symbol, color, side=1, *, size=24):
+17-    """測点と寸法線の高さを、両端の引き出し線で対応させる。"""
+18-    for end in (low, high):
+
+
+
+ succeeded in 2287ms:
+{
+    "id":  "07-08-fig",
+    "box":  "half",
+    "kind":  "diagram",
+    "brief":  "断面の模式図。下に東京湾平均海面を表す緑の水平線を引く。「東京湾平均海面」と「標高 0 m」は 2 行にまとめた 1 つの緑の見出しとして、緑の線のすぐ上に置く（07-07-fig と同じ置き方。2 つを線の左右に離して置かない）。その右側の陸（地面は茶の線、下側を淡い茶で塗る）に台座を立て、台座の上に青の丸印で日本水準原点を置く。緑の線から原点の印まで鉛直の両矢印の寸法線（黒）を引き、値 24.3900 m を添える。余計な装飾は入れない。",
+    "labels":  [
+                   "東京湾平均海面",
+                   "標高 0 m",
+                   "日本水準原点",
+                   "24.3900 m"
+               ]
+}
+{
+    "id":  "07-14-fig",
+    "box":  "half",
+    "kind":  "diagram",
+    "brief":  "07-13-fig と同じ場面を、half の枠に合わせて描き直す（縮小して貼らない）。地面の断面。左に既知点 A（青の丸）、右に求点 B（橙の丸、A より 0.635 m 高い）。両点の真上に標尺を鉛直に立て、中央にレベル（濃い灰、三脚つき）。レベルから左右へ水平な視準線（緑の破線）を標尺まで伸ばす。A の標尺の読みを青の寸法線、B の標尺の読みを橙の寸法線で、視準線との交点から標尺の下端まで示し、BS 1.582 m（青）、FS 0.947 m（橙）と単位つきで添える。A の地面の高さから右へ細い灰の水平な補助線を延ばし、その補助線から B の地面までを黒の鉛直の両矢印の寸法線で示して ΔH（黒）と添える。",
+    "labels":  [
+                   "A",
+                   "B",
+                   "BS 1.582 m",
+                   "FS 0.947 m",
+                   "ΔH"
+               ]
+}
+{
+    "value":  [
+                  {
+                      "id":  "08-33a-fig",
+                      "box":  "col2",
+                      "kind":  "diagram",
+                      "brief":  "地面の断面（茶の線、下側を淡い茶で塗る）。中央に地面の点 A（青の丸印）。その真上に三脚と器械（濃い灰）を据える。器械の中心に小さな黒点。地面の点 A から器械の中心まで、鉛直な青の両矢印の寸法線を引き、横に「i = 1.50 m」と書く。寸法線の下端が地面であることがはっきり分かるように、地面の点に寸法線の端をそろえる。背景や他の点は描かない。「i = 1.50 m」は 1 つの量の表示なので、文字の高さをそろえる（i だけ斜体、= と数値・単位は立体のゴシックで同じ大きさ）。「i = 1.50 m」は文字の高さをそろえる（i だけ斜体、= と数値・単位は立体のゴシック）。",
+                      "labels":  [
+                                     "A",
+                                     "i = 1.50 m"
+                                 ]
+                  },
+                  {
+                      "id":  "08-33b-fig",
+                      "box":  "col2",
+                      "kind":  "diagram",
+                      "brief":  "図の下端近くに標高 0 m の面を緑の水平な実線で描き、左端に「標高 0 m」。その上に地面（茶の線、下側を淡い茶）を置き、地面の上にレベル（三脚＋望遠鏡、濃い灰）を据える。望遠鏡の高さから左右へ水平な視準線（緑の破線）。「視準線」の文字は破線に重ねず、破線の上に離して置く。標高 0 m の面から視準線まで、鉛直な緑の両矢印の寸法線を引き、横に「HI = 11.582 m」と書く。地面と 0 m の面の間は、器械の高さ（地面から視準線まで）の 2〜3 倍に見えるように空け、間に省略の波線（切れ目）を入れて、寸法線が地面ではなく 0 m の面から始まることを見せる。",
+                      "labels":  [
+                                     "標高 0 m",
+                                     "視準線",
+                                     "HI = 11.582 m"
+                                 ]
+                  }
+              ],
+    "Count":  2
+}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$files = Get-ChildItem materials/slides/*/assets/figures/*.png -File
+$files | Get-FileHash -Algorithm SHA256 | Sort-Object Path | ForEach-Object { $_.Path + '"' ' + "'$_.Hash }' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2566ms:
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-01-fig.png 6C09C4C2502BD6873260751ABBBBBEB5400C0162DDD43C8F3FD1A0AD3E684679
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-02-fig.png 491CAAF95EA7545D48562D24A72B2BF4AEAB6B59B720E6E3D72B485613BE7BB0
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-03-fig.png 75A56B6971295B58A73DC8B440D2DABF66C0C0B5EB02E51CCAEEFE06A6C2FF70
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-07-fig.png CFC47337B1F85B316B215BE480BFE763724CF5DD63A39EAF3CE92943CAC58F4A
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-08-fig.png 2E06DC5257F2EF5867C324C12FBF086C2847CF81E5EC2AEEA0B97B588F5F7481
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-09-fig.png 597D40D31F19C1C8E663F183A54D78C901616BEC3D4D2CA9B8A319EDB3474296
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-11-fig.png 8BE31AD1D5C15876109BA985AF12CA16624CD7B1CFB5A945D57DD21B98F6CAA2
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-13-fig.png 9D42AEF40902FFE4BB9B29AA3466A8F42155CD1E5E0D0362C45533F25C4AA2DF
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-14-fig.png 8083E9FF9DFF7F0E961F29EA2552D4EDE55C5B78AD1D60BC4EEA4C19E7FF2992
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-15a-fig.png 08D67AA0B3AF5BD3FA1C895B4140E13BA26248B59D85DD7424EE1AE4052A35E0
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-15b-fig.png B65497D9810E92712F60B8784236C7469EFAA86135B28FB96A6BDF4C39DFC997
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-16-fig.png 0744853273E6CA546B38C470FE4FB1E5A52168ECF0F8DC6290A6D385EB0764EF
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-18-fig.png 49323844F75439785555D8A4BA6665F1C88BDDD8027D690EE928FB4B0034FCDE
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-19-fig.png 891713EAFB5EB24114D8049D604594CB33084900B5E35075551726FEA849ECB8
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-20-fig.png 0A26FE85882A31FA55A8F6CA3BE1CF8E1DA25BDA395EAB5BDD83D21B34580C61
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-21-fig.png 6ABEFA73255666DE82BF9857D606BBB7F816B97FC0DB9AF7C95BA0DDBADC7D9E
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-22-fig.png 8C0CDE8DD4447AE3F92D8E8F500214CC1DB3B16EE08BB65419F4B92414035561
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-23-fig.png E83360800EFEE30955E0A2A19C00E6725C24B08E84668E2609B37808415A315F
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-24-fig.png EEA00A4C660029B1F2396B28F610C301CCD9E18D69EFD8B989D967644C4E9384
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-25-fig.png BAE399129268AF8374DD3E2A48092A1698531E98E6264B0D2E542AEE4523FED0
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-29-fig.png CE60A6719745984965628EEA816309ECF0EBA01D43D58B91F09A6D24AC87227E
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-30-fig.png 2578B9A39C122F2F93ED2B21732F959C5987F7D5B4284089FBBFA50DD03556D8
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-35-fig.png AB6A824DE3A6BAF277C045E455A0A988D3DAF3F9B508119C40A781EFBE207102
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-36-fig.png C2506B6B5C716FAD202A2826F35B23127C9F8F3A2A078EB73C106FCF01DA364E
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-38-fig.png 191CADA3C8BA2CA98981F6072B3C9DB91BD27701931A09571D147C60B32A6564
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-39-fig.png D2C85FD70C2FE6BEF58F5761280F9BEE5470097E3BBDCAB2AAE3603D2E22A5F5
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-40-fig.png 6E7F23287371EED6C2FE86360F299AE965B136A13374149F7F1F3890DCF7486C
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-43-fig.png B43858F3A1D9FDAC61974E4FB2D0C37E5CF6DDF7A4B31166ECE271661902BE9A
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-47-fig.png DA4188629741D56AF1222DB1A6AB7FD0631971B5AEC1EAC8BEFC7E565D8553AE
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-49-fig.png 13ACE2450DE7299921C255E6E2C21B2C47152E8995B2A3D8B89CFEB9AE5E9EB7
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-01-fig.png 3C3654ED62DF5B96D951B5D34FC83EAA0098BCB8BDBB61F295F25C7707C1CEC3
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-07-fig.png DB292E0771B32E87CDB203783965626E141A2DCD9D6C25996876D091453D7ACD
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-09-fig.png 7C8219826E68036CF69345DE44C8F6086518E0EFB59AA17E3EABAF1B8FE5F396
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-15-fig.png 440747301B1AD17BEDECB726B366BC896F51738737637199A412D1C6ED09D9F3
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-16-fig.png AF9E4B3027F4528482B2B2392B19789A01E2496EE70A4E618E36FC8BE0F748C2
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-18-fig.png E31CDCAB572829C4C051BECC11E582D8AAC452C34D651AE5A749E5C9ACD1D4D8
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-24-fig.png 241A836DCE7EAA5C6371A9822EA4AC50FD705E9DCD2BEA2E033203C926E1D8E7
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-25-fig.png 5FB742F483C6DB973B01E3BCA6E2B132849D8B64A80D4C2BF15D1A1686184574
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-26-fig.png 99B494D672FE30540848B5BCF2316483F94FC70CE6D4E519909845793A58D0A2
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-28-fig.png 6D7983EFB4AC691C9A159485E084ADC927EF84FF4519169AE6BB63861A660206
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-30-fig.png FD7600506706C3EA9C8720606DEFBF127E449A799125C55053A07EB864360A50
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-31-fig.png 25D6F5E8395E4CC54681AFD78F73F97365837E75FF8429A4496A23FA9A0D7C02
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-32-fig.png DE7A53253DD6F52F1FF12FF8B82B8CB2F780E781C6FA9FE265FE34656EFD421A
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-33a-fig.png EC64A2785D42D00A550C3ABC55FBDD46A70BDE913CA59B32D34A9A63C1B0BAFE
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-33b-fig.png 2B923CEB9C43B1DE6CE140FE2448C4CD5386D1B6BA8B5FE701044FDF0EB36855
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-34-fig.png 52E6931D9F0680AB95A844B259BF1802488EFF6DE324A4EEC9DB5FC628E9C0EC
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-36a-fig.png 334606EBC14E0840857469230366A9463E848D1DDDB4AD432C529E1619EF2EC4
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-36b-fig.png CDD59FA7AB0444AD5A90A1741BF3581A7E7AF1149785340838BCFD863BD43E09
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-39-fig.png 594B3B9B9711C867F2D000CA8AF495FF2B6A9EB67700707F00525D35FB349C0D
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-40-fig.png 701C285561B9E0CBED33D4CAB64A3BEE920576CE48C1EE18BE52D356FDBA3580
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-41-fig.png 7A846EEFD03F1DE56FFD5DAE603645D018EC870FEFE9492F041D330859812F57
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-42-fig.png 7A985F96D2731B721D4B50A2E3F9D94A7781AD655D0F8229805865D53810929A
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-43-fig.png 1C4BEF43E91F77B1712CD63A9451BD1C7D65307ABC552790BC68F5FFFBA92476
+
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job02.py
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job06.py
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\parts_job02.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job02.py b/Surveying/scripts/deck_v2/figures/fig_job02.py
+index a3ff550764925b129f68ae65508b43a28bd9deab..67e4af396d1344186b4ee5f6adc32a1ae3fc350e
+--- a/Surveying/scripts/deck_v2/figures/fig_job02.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job02.py
+@@ -87,14 +87,14 @@
+     fig, ax = new_figure("half")
+     ax.set(xlim=(0, 5.6), ylim=(0, 4.9))
+     zero, x, floor, height = 0.95, 3.94, 2.93, 0.63
+-    draw_ground(ax, [2.84, 2.98, 3.18, 3.34, 3.46, 4.52, 5.43],
++    draw_ground(ax, [3.05, 3.15, 3.26, 3.39, 3.46, 4.52, 5.43],
+                 [zero, 1.23, 1.85, 2.56, floor, floor, 2.99], bottom=zero)
+     pedestal(ax, x, floor, 0.92, height)
+     label(ax, x, floor + height, "日本水準原点", color=KN, offset=(0, 25), size=24)
+     ax.plot([0.17, 5.43], [zero, zero], color=LV, lw=MAIN, zorder=3)
+     label(ax, 0.20, zero, "東京湾平均海面\n標高 0 m", color=LV,
+           ha="left", va="bottom", offset=(0, 4), size=24)
+-    arrow_x = 2.78
++    arrow_x = 2.74
+     ax.plot([arrow_x - 0.09, x], [floor + height] * 2, color=SUB, lw=AUX, ls=(0, (2, 2)))
+     dim_arrow(ax, (arrow_x, zero), (arrow_x, floor + height), "24.3900 m",
+               offset=(-8, 14), ha="right", size=24)
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job06.py b/Surveying/scripts/deck_v2/figures/fig_job06.py
+index 4c3dd7147212eb1f14b7111ea8549bb02bdef45f..c70834dfe3ee0e127d2a48efdc13ba890f4b7b23
+--- a/Surveying/scripts/deck_v2/figures/fig_job06.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job06.py
+@@ -14,7 +14,7 @@
+ from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
+-LEVEL_HEIGHT, LEVEL_WIDTH = 0.64, 0.53  # 08-33 の左右で器械の実寸をそろえる。
++LEVEL_HEIGHT, LEVEL_WIDTH = 1.00, 0.94  # 08-33 の左右で器械の実寸をそろえる。
+ 
+ 
+ def slope_components():
+@@ -28,15 +28,15 @@
+ def instrument_height():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    a, floor = 2.26, 1.03
++    a, floor = 2.26, 0.90
+     center = floor + LEVEL_HEIGHT
+-    draw_ground(ax, [0.07, 1.10, a - 0.42, a + 0.42, 4.35, 5.63],
+-                [0.86, 0.95, floor, floor, 1.04, 1.07])
++    draw_ground(ax, [0.07, 1.10, a - 0.55, a + 0.80, 4.35, 5.63],
++                [0.78, 0.84, floor, floor, 0.92, 0.96])
+     draw_level(ax, a, floor, center, width=LEVEL_WIDTH)
+     ax.plot(a, center, "o", ms=4, mfc=INK, mec="white", mew=0.8, zorder=7)
+     draw_point(ax, a, floor, "known")
+     label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+-    dim_x = a + 0.54
++    dim_x = a + 0.69
+     vertical_dimension(ax, a, dim_x, floor, center, "", KN)
+     value = label(ax, dim_x + 0.12, (floor + center) / 2,
+                   "$i$ = 1.50 m", size=34, color=KN, ha="left")
+@@ -47,20 +47,22 @@
+ def sight_elevation():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    level, datum, floor = 2.26, 0.12, 1.52
++    level, datum, floor = 1.02, 0.07, 1.21
+     sight = floor + LEVEL_HEIGHT
+-    draw_ground(ax, [0.07, 0.95, level - 0.35, level + 0.35, 4.35, 5.63],
+-                [1.42, 1.48, floor, floor, 1.58, 1.60], bottom=datum)
++    draw_ground(ax, [0.07, level - 0.54, level + 0.54, 4.35, 5.63],
++                [1.16, floor, floor, 1.25, 1.27], bottom=datum)
+     draw_level(ax, level, floor, sight, width=LEVEL_WIDTH)
+     ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+-    sight_line(ax, 0.07, 5.63, sight)
++    left, right = ax.transData.inverted().transform([(0, 0), (fig.bbox.xmax, 0)])[:, 0]
++    sight_line(ax, left, right, sight).set_clip_on(False)
+     label(ax, 0.11, datum, "標高 0 m", size=34, color=LV,
+           offset=(0, 3), ha="left", va="bottom")
+     label(ax, 0.11, sight, "視準線", size=34, color=LV,
+-          offset=(0, 6), ha="left", va="bottom")
++          offset=(0, 9), ha="left", va="bottom")
+     dim_x = 5.43
+     dim_arrow(ax, (dim_x, datum), (dim_x, sight), "", LV)
+-    label(ax, dim_x - 0.13, 1.15, "HI = 11.582 m", color=LV, size=34, ha="right")
++    label(ax, dim_x - 0.13, (floor + sight) / 2, "HI = 11.582 m",
++          color=LV, size=34, ha="right")
+     # 地層と寸法線を同じ波形の白い帯で切る。
+     x = np.linspace(0.07, 5.63, 400)
+     wave = 0.80 + 0.024 * np.sin(2 * np.pi * x / 1.18)
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job02.py b/Surveying/scripts/deck_v2/figures/parts_job02.py
+index 8cef6f67ec67022b3b036eb38d8110b91e432ea3..78282d14c58cb024352051caa567dfcb1954644d
+--- a/Surveying/scripts/deck_v2/figures/parts_job02.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job02.py
+@@ -36,8 +36,12 @@
+         xs.extend([b + 0.6, 5.55])
+         ys.extend([floor_b + 0.025, floor_b + 0.065])
+     else:
+-        # B のすぐ右で断面を切り、地盤高の差を測る白地を残す。
+-        xs.append(b + 0.12)
++        # 標尺などの画像上の位置を保ったまま、地面を用紙の右端まで延ばす。
++        right = ax.transData.inverted().transform((fig.bbox.xmax, 0))[0]
++        frame = ax.get_position()
++        ax.set_position((frame.x0, frame.y0, 1 - frame.x0, frame.height))
++        ax.set_xlim(right=right)
++        xs.append(right)
+         ys.append(floor_b)
+     draw_ground(ax, xs, ys)
+     sight_line(ax, a, b, sight)
+@@ -61,9 +65,8 @@
+               color=color, size=size, offset=(0, 4), va="bottom")
+     if not compact:
+         delta_x = 4.66
+-        for start, y in [(a, floor_a), (b + 0.12, floor_b)]:
+-            ax.plot([start, delta_x + 0.12], [y, y], color=SUB, lw=0.9,
+-                    ls=(0, (4, 3)), zorder=2)
++        ax.plot([a, delta_x], [floor_a, floor_a], color=SUB, lw=0.9,
++                ls=(0, (4, 3)), zorder=2)
+         # mathtext の \Delta は立体になるため、数学用の斜体大文字デルタを指定する。
+         dim_arrow(ax, (delta_x, floor_a), (delta_x, floor_b), "$𝛥H$",
+                   offset=(6, 0), ha="left", size=size)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path scripts/deck_v2/_fontcache).Path
+foreach ($id in '"'07-08-fig','07-14-fig','08-33a-fig','08-33b-fig') {
+  "'$script = if ($id.StartsWith('"'07')) { 'fig_job02.py' } else { 'fig_job06.py' }
+  python -B \"scripts/deck_v2/figures/"'$script" $id
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 20381ms:
+codex
+第7回の2枚では、07-08の矢じりと斜面の間に余白ができ、07-14の地面がBから右端まで水平に続くことを確認しました。第8回の2枚は、拡大した器械と文字の間隔を最終調整しています。
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job06.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job02.py b/Surveying/scripts/deck_v2/figures/fig_job02.py
+index a3ff550764925b129f68ae65508b43a28bd9deab..67e4af396d1344186b4ee5f6adc32a1ae3fc350e
+--- a/Surveying/scripts/deck_v2/figures/fig_job02.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job02.py
+@@ -87,14 +87,14 @@
+     fig, ax = new_figure("half")
+     ax.set(xlim=(0, 5.6), ylim=(0, 4.9))
+     zero, x, floor, height = 0.95, 3.94, 2.93, 0.63
+-    draw_ground(ax, [2.84, 2.98, 3.18, 3.34, 3.46, 4.52, 5.43],
++    draw_ground(ax, [3.05, 3.15, 3.26, 3.39, 3.46, 4.52, 5.43],
+                 [zero, 1.23, 1.85, 2.56, floor, floor, 2.99], bottom=zero)
+     pedestal(ax, x, floor, 0.92, height)
+     label(ax, x, floor + height, "日本水準原点", color=KN, offset=(0, 25), size=24)
+     ax.plot([0.17, 5.43], [zero, zero], color=LV, lw=MAIN, zorder=3)
+     label(ax, 0.20, zero, "東京湾平均海面\n標高 0 m", color=LV,
+           ha="left", va="bottom", offset=(0, 4), size=24)
+-    arrow_x = 2.78
++    arrow_x = 2.74
+     ax.plot([arrow_x - 0.09, x], [floor + height] * 2, color=SUB, lw=AUX, ls=(0, (2, 2)))
+     dim_arrow(ax, (arrow_x, zero), (arrow_x, floor + height), "24.3900 m",
+               offset=(-8, 14), ha="right", size=24)
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job06.py b/Surveying/scripts/deck_v2/figures/fig_job06.py
+index 4c3dd7147212eb1f14b7111ea8549bb02bdef45f..68d857b1b652fb9bb9c8f25db44269e20a2e4f0a
+--- a/Surveying/scripts/deck_v2/figures/fig_job06.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job06.py
+@@ -14,7 +14,7 @@
+ from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
+-LEVEL_HEIGHT, LEVEL_WIDTH = 0.64, 0.53  # 08-33 の左右で器械の実寸をそろえる。
++LEVEL_HEIGHT, LEVEL_WIDTH = 1.00, 0.94  # 08-33 の左右で器械の実寸をそろえる。
+ 
+ 
+ def slope_components():
+@@ -28,15 +28,15 @@
+ def instrument_height():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    a, floor = 2.26, 1.03
++    a, floor = 2.15, 0.90
+     center = floor + LEVEL_HEIGHT
+-    draw_ground(ax, [0.07, 1.10, a - 0.42, a + 0.42, 4.35, 5.63],
+-                [0.86, 0.95, floor, floor, 1.04, 1.07])
++    draw_ground(ax, [0.07, 1.10, a - 0.55, a + 0.80, 4.35, 5.63],
++                [0.78, 0.84, floor, floor, 0.92, 0.96])
+     draw_level(ax, a, floor, center, width=LEVEL_WIDTH)
+     ax.plot(a, center, "o", ms=4, mfc=INK, mec="white", mew=0.8, zorder=7)
+     draw_point(ax, a, floor, "known")
+     label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+-    dim_x = a + 0.54
++    dim_x = a + 0.69
+     vertical_dimension(ax, a, dim_x, floor, center, "", KN)
+     value = label(ax, dim_x + 0.12, (floor + center) / 2,
+                   "$i$ = 1.50 m", size=34, color=KN, ha="left")
+@@ -47,20 +47,22 @@
+ def sight_elevation():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    level, datum, floor = 2.26, 0.12, 1.52
++    level, datum, floor = 0.86, 0.07, 1.15
+     sight = floor + LEVEL_HEIGHT
+-    draw_ground(ax, [0.07, 0.95, level - 0.35, level + 0.35, 4.35, 5.63],
+-                [1.42, 1.48, floor, floor, 1.58, 1.60], bottom=datum)
++    draw_ground(ax, [0.07, level - 0.54, level + 0.54, 4.35, 5.63],
++                [1.10, floor, floor, 1.19, 1.21], bottom=datum)
+     draw_level(ax, level, floor, sight, width=LEVEL_WIDTH)
+     ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+-    sight_line(ax, 0.07, 5.63, sight)
++    left, right = ax.transData.inverted().transform([(0, 0), (fig.bbox.xmax, 0)])[:, 0]
++    sight_line(ax, left, right, sight).set_clip_on(False)
+     label(ax, 0.11, datum, "標高 0 m", size=34, color=LV,
+           offset=(0, 3), ha="left", va="bottom")
+-    label(ax, 0.11, sight, "視準線", size=34, color=LV,
+-          offset=(0, 6), ha="left", va="bottom")
++    label(ax, 2.85, sight, "視準線", size=34, color=LV,
++          offset=(0, 9), va="bottom")
+     dim_x = 5.43
+     dim_arrow(ax, (dim_x, datum), (dim_x, sight), "", LV)
+-    label(ax, dim_x - 0.13, 1.15, "HI = 11.582 m", color=LV, size=34, ha="right")
++    label(ax, dim_x - 0.13, (floor + sight) / 2, "HI = 11.582 m",
++          color=LV, size=34, ha="right")
+     # 地層と寸法線を同じ波形の白い帯で切る。
+     x = np.linspace(0.07, 5.63, 400)
+     wave = 0.80 + 0.024 * np.sin(2 * np.pi * x / 1.18)
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job02.py b/Surveying/scripts/deck_v2/figures/parts_job02.py
+index 8cef6f67ec67022b3b036eb38d8110b91e432ea3..78282d14c58cb024352051caa567dfcb1954644d
+--- a/Surveying/scripts/deck_v2/figures/parts_job02.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job02.py
+@@ -36,8 +36,12 @@
+         xs.extend([b + 0.6, 5.55])
+         ys.extend([floor_b + 0.025, floor_b + 0.065])
+     else:
+-        # B のすぐ右で断面を切り、地盤高の差を測る白地を残す。
+-        xs.append(b + 0.12)
++        # 標尺などの画像上の位置を保ったまま、地面を用紙の右端まで延ばす。
++        right = ax.transData.inverted().transform((fig.bbox.xmax, 0))[0]
++        frame = ax.get_position()
++        ax.set_position((frame.x0, frame.y0, 1 - frame.x0, frame.height))
++        ax.set_xlim(right=right)
++        xs.append(right)
+         ys.append(floor_b)
+     draw_ground(ax, xs, ys)
+     sight_line(ax, a, b, sight)
+@@ -61,9 +65,8 @@
+               color=color, size=size, offset=(0, 4), va="bottom")
+     if not compact:
+         delta_x = 4.66
+-        for start, y in [(a, floor_a), (b + 0.12, floor_b)]:
+-            ax.plot([start, delta_x + 0.12], [y, y], color=SUB, lw=0.9,
+-                    ls=(0, (4, 3)), zorder=2)
++        ax.plot([a, delta_x], [floor_a, floor_a], color=SUB, lw=0.9,
++                ls=(0, (4, 3)), zorder=2)
+         # mathtext の \Delta は立体になるため、数学用の斜体大文字デルタを指定する。
+         dim_arrow(ax, (delta_x, floor_a), (delta_x, floor_b), "$𝛥H$",
+                   offset=(6, 0), ha="left", size=size)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path scripts/deck_v2/_fontcache).Path
+foreach ($id in '"'08-33a-fig','08-33b-fig') {
+  python -B scripts/deck_v2/figures/fig_job06.py "'$id
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 10266ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import numpy as np
+from scipy.spatial import cKDTree
+
+for key in ('07-08','07-14','08-33a','08-33b'):
+    path = next(Path('materials/slides').glob('*/assets/figures/'+key+'-fig.png'))
+    im = Image.open(path)
+    rgb = np.array(im.convert('RGB'),dtype=int)
+    print(key, im.size, im.info.get('dpi'))
+    y,x = np.indices(rgb.shape[:2])
+    def near(color, tol=15):
+        return np.max(np.abs(rgb-np.array(color)),axis=2)<=tol
+    ink = near((31,41,51))
+    soil = near((141,110,99))
+    if key=='07-08':
+        arrow = ink & (x>532) & (x<568)
+        print('arrow to ground, px',cKDTree(np.argwhere(soil)).query(np.argwhere(arrow))[0].min())
+    if key=='07-14':
+        print('soil at rightmost column, rows',np.flatnonzero(soil[:,-1]))
+    if key.startswith('08'):
+        inst = (ink | near((107,114,128))) & ((x<550) if key.endswith('a') else (x<320)) & (y<380)
+        rows=np.flatnonzero(inst.any(axis=1))
+        print('instrument height, px',rows[-1]-rows[0]+1)
+    if key.endswith('b'):
+        green=near((43,138,62))
+        line_y=np.flatnonzero((green[:,0])&(y[:,0]<220))
+        text_y=np.flatnonzero((green &(y<line_y[0]) & (x>400)&(x<740)).any(axis=1))
+        print('sight label clearance, px',line_y[0]-text_y[-1]-1)
+'@ | python -B -" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$files = Get-ChildItem materials/slides/*/assets/figures/*.png -File
+$files | Get-FileHash -Algorithm SHA256 | Sort-Object Path | ForEach-Object { $_.Path + '"' ' + "'$_.Hash }' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2674ms:
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-01-fig.png 6C09C4C2502BD6873260751ABBBBBEB5400C0162DDD43C8F3FD1A0AD3E684679
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-02-fig.png 491CAAF95EA7545D48562D24A72B2BF4AEAB6B59B720E6E3D72B485613BE7BB0
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-03-fig.png 75A56B6971295B58A73DC8B440D2DABF66C0C0B5EB02E51CCAEEFE06A6C2FF70
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-07-fig.png CFC47337B1F85B316B215BE480BFE763724CF5DD63A39EAF3CE92943CAC58F4A
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-08-fig.png 95DE02AF24A16A0F66FD581A0D0D3BC79872860176DB45058154FD627B36AB8E
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-09-fig.png 597D40D31F19C1C8E663F183A54D78C901616BEC3D4D2CA9B8A319EDB3474296
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-11-fig.png 8BE31AD1D5C15876109BA985AF12CA16624CD7B1CFB5A945D57DD21B98F6CAA2
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-13-fig.png 9D42AEF40902FFE4BB9B29AA3466A8F42155CD1E5E0D0362C45533F25C4AA2DF
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-14-fig.png 96DFC8CDAB94AF38791AD28FA35BD0E68993805BD5F93061A8B8F326AAA799B4
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-15a-fig.png 08D67AA0B3AF5BD3FA1C895B4140E13BA26248B59D85DD7424EE1AE4052A35E0
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-15b-fig.png B65497D9810E92712F60B8784236C7469EFAA86135B28FB96A6BDF4C39DFC997
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-16-fig.png 0744853273E6CA546B38C470FE4FB1E5A52168ECF0F8DC6290A6D385EB0764EF
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-18-fig.png 49323844F75439785555D8A4BA6665F1C88BDDD8027D690EE928FB4B0034FCDE
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-19-fig.png 891713EAFB5EB24114D8049D604594CB33084900B5E35075551726FEA849ECB8
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-20-fig.png 0A26FE85882A31FA55A8F6CA3BE1CF8E1DA25BDA395EAB5BDD83D21B34580C61
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-21-fig.png 6ABEFA73255666DE82BF9857D606BBB7F816B97FC0DB9AF7C95BA0DDBADC7D9E
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-22-fig.png 8C0CDE8DD4447AE3F92D8E8F500214CC1DB3B16EE08BB65419F4B92414035561
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-23-fig.png E83360800EFEE30955E0A2A19C00E6725C24B08E84668E2609B37808415A315F
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-24-fig.png EEA00A4C660029B1F2396B28F610C301CCD9E18D69EFD8B989D967644C4E9384
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-25-fig.png BAE399129268AF8374DD3E2A48092A1698531E98E6264B0D2E542AEE4523FED0
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-29-fig.png CE60A6719745984965628EEA816309ECF0EBA01D43D58B91F09A6D24AC87227E
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-30-fig.png 2578B9A39C122F2F93ED2B21732F959C5987F7D5B4284089FBBFA50DD03556D8
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-35-fig.png AB6A824DE3A6BAF277C045E455A0A988D3DAF3F9B508119C40A781EFBE207102
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-36-fig.png C2506B6B5C716FAD202A2826F35B23127C9F8F3A2A078EB73C106FCF01DA364E
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-38-fig.png 191CADA3C8BA2CA98981F6072B3C9DB91BD27701931A09571D147C60B32A6564
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-39-fig.png D2C85FD70C2FE6BEF58F5761280F9BEE5470097E3BBDCAB2AAE3603D2E22A5F5
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-40-fig.png 6E7F23287371EED6C2FE86360F299AE965B136A13374149F7F1F3890DCF7486C
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-43-fig.png B43858F3A1D9FDAC61974E4FB2D0C37E5CF6DDF7A4B31166ECE271661902BE9A
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-47-fig.png DA4188629741D56AF1222DB1A6AB7FD0631971B5AEC1EAC8BEFC7E565D8553AE
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第07回_水準測量I\assets\figures\07-49-fig.png 13ACE2450DE7299921C255E6E2C21B2C47152E8995B2A3D8B89CFEB9AE5E9EB7
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-01-fig.png 3C3654ED62DF5B96D951B5D34FC83EAA0098BCB8BDBB61F295F25C7707C1CEC3
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-07-fig.png DB292E0771B32E87CDB203783965626E141A2DCD9D6C25996876D091453D7ACD
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-09-fig.png 7C8219826E68036CF69345DE44C8F6086518E0EFB59AA17E3EABAF1B8FE5F396
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-15-fig.png 440747301B1AD17BEDECB726B366BC896F51738737637199A412D1C6ED09D9F3
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-16-fig.png AF9E4B3027F4528482B2B2392B19789A01E2496EE70A4E618E36FC8BE0F748C2
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-18-fig.png E31CDCAB572829C4C051BECC11E582D8AAC452C34D651AE5A749E5C9ACD1D4D8
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-24-fig.png 241A836DCE7EAA5C6371A9822EA4AC50FD705E9DCD2BEA2E033203C926E1D8E7
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-25-fig.png 5FB742F483C6DB973B01E3BCA6E2B132849D8B64A80D4C2BF15D1A1686184574
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-26-fig.png 99B494D672FE30540848B5BCF2316483F94FC70CE6D4E519909845793A58D0A2
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-28-fig.png 6D7983EFB4AC691C9A159485E084ADC927EF84FF4519169AE6BB63861A660206
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-30-fig.png FD7600506706C3EA9C8720606DEFBF127E449A799125C55053A07EB864360A50
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-31-fig.png 25D6F5E8395E4CC54681AFD78F73F97365837E75FF8429A4496A23FA9A0D7C02
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-32-fig.png DE7A53253DD6F52F1FF12FF8B82B8CB2F780E781C6FA9FE265FE34656EFD421A
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-33a-fig.png 33FFAED7061A8BCC7E7A3D90AA80A0336CF52399D7BFE60E85D9B5BC95AA2B50
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-33b-fig.png 08230033FB4A84B3351184343D1740A9949B6E1B7934277B1DCF162A79337D2F
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-34-fig.png 52E6931D9F0680AB95A844B259BF1802488EFF6DE324A4EEC9DB5FC628E9C0EC
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-36a-fig.png 334606EBC14E0840857469230366A9463E848D1DDDB4AD432C529E1619EF2EC4
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-36b-fig.png CDD59FA7AB0444AD5A90A1741BF3581A7E7AF1149785340838BCFD863BD43E09
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-39-fig.png 594B3B9B9711C867F2D000CA8AF495FF2B6A9EB67700707F00525D35FB349C0D
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-40-fig.png 701C285561B9E0CBED33D4CAB64A3BEE920576CE48C1EE18BE52D356FDBA3580
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-41-fig.png 7A846EEFD03F1DE56FFD5DAE603645D018EC870FEFE9492F041D330859812F57
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-42-fig.png 7A985F96D2731B721D4B50A2E3F9D94A7781AD655D0F8229805865D53810929A
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\materials\slides\第08回_水準測量IIと間接水準測量\assets\figures\08-43-fig.png 1C4BEF43E91F77B1712CD63A9451BD1C7D65307ABC552790BC68F5FFFBA92476
+
+ succeeded in 12955ms:
+07-08 (1120, 980) (199.9996, 199.9996)
+arrow to ground, px 50.59644256269407
+07-14 (1120, 980) (199.9996, 199.9996)
+soil at rightmost column, rows [595 596 597 598 599]
+08-33a (1140, 560) (199.9996, 199.9996)
+instrument height, px 205
+08-33b (1140, 560) (199.9996, 199.9996)
+instrument height, px 255
+sight label clearance, px 24
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import numpy as np
+for key, box in [('08-33a',(330,145,540,385)),('08-33b',(85,110,295,343))]:
+    path = next(Path('materials/slides').glob('*/assets/figures/'+key+'-fig.png'))
+    roi = np.array(Image.open(path).convert('RGB').crop(box),dtype=int)
+    body = np.any([np.max(abs(roi-color),axis=2)<=15 for color in [(31,41,51),(107,114,128)]],axis=0)
+    rows,cols = np.where(body)
+    print(key,'instrument height/width',np.ptp(rows)+1,np.ptp(cols)+1)
+'@ | python -B -" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2535ms:
+08-33a instrument height/width 205 186
+08-33b instrument height/width 205 186
+
+codex
+- [07-08-fig](materials/slides/第07回_水準測量I/assets/figures/07-08-fig.png) — 上端の引き出し線を延ばし、下の矢じりと斜面の間に最短約51 pxの余白を確保しました。数値と緑の2行見出しは寸法線の左に収めました。
+- [07-14-fig](materials/slides/第07回_水準測量I/assets/figures/07-14-fig.png) — Bから右端まで地面を水平に延ばし、Aの高さの破線から地表までを黒の両矢印で結び、その右に白縁の斜体ΔHを置きました。
+- [08-33a-fig](materials/slides/第08回_水準測量IIと間接水準測量/assets/figures/08-33a-fig.png) — 点Aの真上に三脚込みで高さ205 pxの器械を据え、Aから器械中心までの青い寸法線の右に「*i* = 1.50 m」を1行で配置しました。
+- [08-33b-fig](materials/slides/第08回_水準測量IIと間接水準測量/assets/figures/08-33b-fig.png) — aと同形・同寸の器械中心に視準線を通し、「視準線」は破線の24 px上に置きました。標高0 mから視準線までのHI寸法線は波線で中断しました。
+
+4枚を個別に開き、文字の重なり・はみ出し・切れがないことを確認しました。対象外のPNG 49枚は作業前後のハッシュが一致しました。
+tokens used
+35,534

@@ -1,0 +1,46 @@
+﻿job02 start 06:16:07
+job05 start 06:16:11
+job02 end   06:24:40 exit 0
+job03 start 06:24:40
+job05 end   06:27:09 exit 0
+job06 start 06:27:09
+job03 end   06:33:37 exit 0
+job04 start 06:33:37
+job06 end   06:34:42 exit 0
+job07 start 06:34:42
+job07 end   06:41:27 exit 0
+lane after pid 6992 : jobs 09  06:41:28
+job09 start 06:41:28
+job04 end   06:47:50 exit 0
+lane after pid 23124 : jobs 08,10  06:47:55
+job08 start 06:47:55
+job09 end   06:51:09 exit 0
+job08 end   06:54:43 exit 0
+job10 start 06:54:43
+job11 start 06:55:00
+job11 end   06:57:26 exit 0
+job10 end   07:02:01 exit 0
+job12 start 07:02:18
+job14 start 07:02:22
+job14 end   07:08:26 exit 0
+job12 end   07:10:39 exit 0
+job13 start 07:10:39
+job13 end   07:15:52 exit 0
+job15 start 10:36:20
+job15 end   10:49:29 exit 1
+lane after pid 37708 : jobs 16,17,18,19,20  10:49:33
+job16 start 10:49:33
+job15 start 10:56:48
+job15 end   11:04:35 exit 0
+job16 start 11:04:35
+job16 end   11:09:51 exit 0
+job17 start 11:09:51
+job17 end   11:14:08 exit 0
+job18 start 11:14:08
+job18 end   11:19:25 exit 0
+job19 start 11:19:25
+job19 end   11:24:00 exit 0
+job20 start 11:24:00
+job20 end   11:26:30 exit 0
+job21 start 11:28:08
+job21 end   11:31:53 exit 0

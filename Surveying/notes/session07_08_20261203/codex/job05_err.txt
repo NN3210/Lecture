@@ -1,0 +1,236 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2389d-7339-7833-8e90-821c70fe2e04
+--------
+user
+# Codex 依頼 5: 図 9 枚（第7回・第8回 水準測量スライド）
+
+
+あなたは大学の測量学講義スライドの「図」を描く担当です。作業ディレクトリは `Surveying/`。
+前の便で作った作図ライブラリ `scripts/deck_v2/figlib.py` と、見本 3 図のスクリプト `scripts/deck_v2/figures/fig_leveling_examples.py`、
+その出力（`07-13-fig.png`、`07-23-fig.png`、`08-43-fig.png`）を最初に見てください。今回の図は、この見本と同じ部品・同じ色・同じ線の太さ・同じ書体で描きます。
+色と図の決まりは `materials/slides/_guidelines/slide_guidelines_v2.md` の 4 章と 5 章（必ず読む）。
+
+
+## 描くもの（9 枚）
+
+### `08-07-fig` — 枠 wide（12.1×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-07`（figure）「小さな誤差が、据付のたびに入る」
+- 描く内容: 上段: 左から右へ水平に伸びる地面（茶の線、下側を淡い茶で塗る）の上に、レベル（三脚＋望遠鏡の簡単な形、濃い灰）を小さく 8 台、等間隔に並べる。左端の下に「据付 1」、右端の下に「据付 8」。下段: 灰の細い水平の基準線を引き、各レベルの真下から赤紫の短い縦の棒を上か下へ伸ばす。向きは上 4 本・下 4 本を不規則に混ぜ、長さもまちまちにする。棒の 1 本の横に「誤差」。右端に少し間を空け、8 本を足し合わせた 1 本の赤紫の太い棒（個々の棒より長いが、8 本の長さの合計よりずっと短い）を置き、その上に「合計」。
+- 図に入れる文字（labels）: 据付 1 ／ 据付 8 ／ 誤差 ／ 合計
+
+### `08-09-fig` — 枠 half（5.6×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-09`（formula）「許容範囲は √S に比例する」
+- 描く内容: 曲線のグラフ。横軸は片道の観測距離 S（0〜4 km、1 km ごとに目盛）、縦軸は許容範囲（mm、0〜20 程度）。曲線 10√S を赤紫の実線で原点から右上がりに、しだいに傾きがゆるやかになる形で描く。曲線上の点 (1, 10) と (4, 20) に赤紫の丸印を置き、それぞれから横軸・縦軸へ灰の細い破線を下ろして値を添える。距離が 4 倍になっても許容範囲は 2 倍にしかならないことが目で読めるようにする。
+- 図に入れる文字（labels）: S (km) ／ 許容範囲 (mm) ／ 10√S ／ (1, 10) ／ (4, 20)
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 式: `\sigma\sqrt{n} \;\propto\; \sqrt{S}`
+  - 凡例: `S` … 片道の観測距離（km）
+  - 凡例: `m\sqrt{S}` … 許容範囲の形。m は等級の係数
+
+### `08-15-fig` — 枠 half（5.6×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-15`（formula）「閉合差は 観測の合計 − あるべき値」
+- 描く内容: 結合路線の断面図。地面は茶の線で左下から右上へ上り、下側を淡い茶で塗る。左端に既知点 A（青の丸）、途中に点 1・点 2（橙の丸）、右端に既知点 B（青の丸）。A から観測した高低差を順に積み上げた高さを細い黒の階段状の線で描き、段が点 1、点 2 の真上でわずかずつ地面より高くなっていき、B の真上の到達点（白抜きの丸）が B の既知の高さより少し上に来るようにする。B の高さを示す青の短い水平線と到達点の間に、赤紫の両矢印の寸法線 w を引く。数値は入れない。
+- 図に入れる文字（labels）: 既知点 A ／ 点 1 ／ 点 2 ／ 既知点 B ／ 観測の到達点 ／ w
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 式: `\er{w} = \sum\Delta H - (H_B - H_A)`
+  - 凡例: `\er{w}` … 閉合差
+  - 凡例: `\sum\Delta H` … 観測した高低差の合計
+  - 凡例: `H_B - H_A` … 既知の標高差
+
+### `08-16-fig` — 枠 half（5.6×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-16`（formula）「環では、合計が 0 からずれた分が閉合差」
+- 描く内容: 上から見た平面図（地面の断面ではない）。左下に水準点 BM（青の丸印）、時計回りに右下・右上・左上に点 1、点 2、点 3（橙の丸印）を置き、BM→1→2→3→BM の順に矢印つきの辺で結んだ四角形の環。各辺の中央に ΔH₁、ΔH₂、ΔH₃、ΔH₄ を添える。BM の横に、一周の合計が本来は 0 であることを示す「0」の文字、そのすぐ外側に、一周して戻った到達点が BM から少しずれた様子を赤紫の短い寸法線で示し w を添える。点 1〜3 には文字を付けず、矢印の向きで順を示す。
+- 図に入れる文字（labels）: BM ／ ΔH₁ ／ ΔH₂ ／ ΔH₃ ／ ΔH₄ ／ 0 ／ w
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 式: `\er{w} = \sum\Delta H`
+  - 凡例: `\er{w}` … 環閉合差
+  - 凡例: `\sum\Delta H` … 環を一周した高低差の合計
+
+### `08-18-fig` — 枠 side（7.4×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-18`（figure_side）「長い区間ほど据付が多く、誤差も多く入る」
+- 描く内容: 横一列の水準路線。左端に既知点 A（青の丸）、区間の境に点 1・点 2（橙の丸）、右端に既知点 B（青の丸）を置き、3 区間の長さを 0.6 km、0.8 km、0.6 km の比（3:4:3）で描く。各区間の上に、据付を表す小さなレベルの印（濃い灰の三脚形）を等間隔に 6 個、8 個、6 個並べる。各区間の下に、補正量を表す下向きの棒（赤紫）を置き、長さを −3 mm、−4 mm、−3 mm に比例させ、棒の先に値を書く。区間の距離は路線の上側に寸法線で示す。
+- 図に入れる文字（labels）: A ／ 1 ／ 2 ／ B ／ 0.6 km ／ 0.8 km ／ −3 mm ／ −4 mm
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 箇条: 据付回数は距離に比例
+  - 箇条: 第6回 コンパス法則と同じ考え方
+
+### `08-24-fig` — 枠 wide（12.1×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-24`（figure）「水平な視線は、丸い地球から離れていく」
+- 描く内容: 丸みを誇張した地表を茶の曲線で描き、下側を淡い茶で塗る。左にレベル（濃い灰の三脚と望遠鏡）。レベルの高さを通る水準面を地表と同じ丸みの緑の曲線で示す。レベルから右へまっすぐ伸びる水平な視準線を緑の破線で描く。右の遠くに標尺を地表から鉛直に立てる。その標尺の位置で、視準線と水準面の差を赤紫の寸法線（球差）で示す。
+- 図に入れる文字（labels）: レベル ／ 水準面 ／ 水平な視準線 ／ 標尺 ／ 球差
+
+### `08-25-fig` — 枠 half（5.6×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-25`（formula）「球差は d² / 2R」
+- 描く内容: 地球の断面の幾何図。下寄りに地球の中心 O（黒の点）。O を中心とする半径 R の円弧（緑の曲線、水準面）を上部に描く。円弧の頂点にレベル（濃い灰の簡単な形）を置き、そこから右へ円弧に接する水平な視準線（緑の破線）を長さ d だけ伸ばす。O からレベルへの半径 R と視準線は直角で、直角の記号を付ける。視準線の右端と O を結ぶ斜辺を R + x とし、そのうち円弧の外に出た部分 x を赤紫の太線と寸法線で示す。丸みは誇張してよい。
+- 図に入れる文字（labels）: O ／ R ／ d ／ R + x ／ x ／ レベル
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 式: `(R + \er{x})^2 = R^2 + d^2`
+  - 式: `\er{x} \approx \dfrac{d^2}{2R}`
+  - 凡例: `\er{x}` … 視準線と水準面の離れ（球差）
+  - 凡例: `d` … 水平距離
+  - 凡例: `R` … 地球の半径 6370 km
+
+### `08-26-fig` — 枠 half（5.6×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-26`（formula）「光は下へ曲がり、球差の一部を打ち消す」
+- 描く内容: 08-24-fig と同じ構図を小さく描く。丸みを誇張した地表（茶の線、下側を淡い茶で塗る）。左にレベル（濃い灰）、右の遠くに標尺を鉛直に立てる。レベルの高さを通る水準面を緑の曲線（地表と同じ丸み）で描く。レベルから右へまっすぐ伸びる水平な視準線（光がまっすぐ進んだ場合）を緑の破線、下向きに少し曲がった実際の視線を黒の実線で描く。標尺の位置で、緑の破線と黒の実線の差（緑の破線が上）を赤紫の寸法線（気差）、黒の実線と水準面の残りの差を赤紫の寸法線（両差）で示す。気差は両差より短く描く。
+- 図に入れる文字（labels）: レベル ／ 標尺 ／ 水準面 ／ 水平な視準線 ／ 実際の視線 ／ 気差 ／ 両差
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 式: `k\,\dfrac{d^2}{2R}`
+  - 凡例: `k` … 屈折係数（標準 0.13）
+  - 凡例: `\dfrac{d^2}{2R}` … 球差
+
+### `08-28-fig` — 枠 side（7.4×4.9 インチ）
+- デッキ: `materials/slides/第08回_水準測量IIと間接水準測量`　スライド `08-28`（figure_side）「両差は 100 m で 0.7 mm、1 km で 68 mm」
+- 描く内容: 両差と距離の関係を示すグラフ。横軸は距離 d（km）で 0〜2 km、縦軸は両差 c（mm）で 0〜300 mm。c = (1 − 0.13) d² / (2 × 6370 km) の 2 次曲線を赤紫 #C2255C の実線で描く。曲線上の 4 点 (0.1 km, 0.7 mm)、(0.5 km, 17 mm)、(1 km, 68 mm)、(2 km, 273 mm) に赤紫の丸印を打ち、各点の右上に値を添える。0.1 km の点は 0 付近に埋もれるので、細い引き出し線で値を離して書く。目盛と格子は補助色の灰 #6B7280。
+- 図に入れる文字（labels）: d (km) ／ c (mm) ／ 0.7 mm ／ 17 mm ／ 68 mm ／ 273 mm
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 箇条: 距離が 2 倍で 4 倍
+  - 箇条: 50 m では 0.17 mm
+
+## 描きかたの決まり
+
+- 図 1 枚 = 関数 1 つ。この便の図は `scripts/deck_v2/figures/fig_job05.py` 1 本にまとめ、`python scripts/deck_v2/figures/fig_job05.py` で全部描き直せるようにする（引数に図 ID を渡すとその図だけ描く）。
+- 保存先は `<デッキ>/assets/figures/<図ID>.png`。寸法は枠（box）のインチそのまま、200 dpi、白背景（`figlib.new_figure` と `figlib.save` を使う。`bbox_inches="tight"` は使わない）。
+- 図の中の文字は 18 pt 以上（基本 20 pt）。書体は BIZ UDGothic。記号（H_A、ΔH、α など）は mathtext の斜体で、添え字は下付きにする。数値と単位の間は細い空き。
+- 図に入れる文字は、仕様の `labels` にあるものだけ。題名・説明文・出典・番号は図に入れない（スライドの側に書いてある）。
+- 色の意味を守る: 青 = 既知の側（既知点・後視・器械高 i）、橙 = 求める側（求点・前視・目標高 t）、緑 = 水平な基準（視準線は緑の破線、器高、標高 0 m の面）、赤紫 = 誤差と補正（傾いた視準線は赤紫の実線）、どちらでもない寸法と線は黒、補助線は灰、地面は茶の線＋淡い茶の塗り。
+  大気で曲がった実際の視線は黒の実線。第8回 5 節（08-41 以降）だけは 楕円体と h = 青、ジオイドと N = 橙、標高 H = 緑、地表の点 P = 黒の丸、海 = 淡い水色。
+- 同じ場面の図（仕様の brief に「○○-fig と同じ場面」とあるもの、同じ節の続きの図）は、点の位置・縦の誇張・部品の大きさを変えない。違いはその枚で足す要素だけにする。
+- 文字と線、文字と文字が重ならないこと。寸法線の数値は線のすぐ横に置き、どの寸法の数値か迷わないこと。枠の外にはみ出さないこと。
+- `figlib.py` は書き換えない（別の担当が同時に使っている）。部品が足りなければ、この便の `scripts/deck_v2/figures/parts_job05.py` に関数を書いて使う。`scripts/deck_v2/figures/` に前の便の `parts_job*.py` があり、同じ部品があれば、それを import して使う（同じ部品を二重に作らない）。
+- 描いた PNG を 1 枚ずつ自分で開いて見て、重なり・はみ出し・小さすぎる文字・色の取り違えを直してから次へ進む。
+
+## 守ること
+
+- 変更・作成してよいのは `scripts/deck_v2/figures/` の中のこの便のファイル（`fig_job05.py`、`parts_job05.py`）と、この便の図の PNG だけ。ほかの便のスクリプトと PNG は読むだけ。仕様 JSON（spec/）、指針、構成案、`assets/formulas/` は読むだけで変えない。
+- このリポジトリは公開です。個人名・ユーザー名・ホームディレクトリの絶対経路を、スクリプトや出力に書かない。
+- git の commit / push はしない。PowerPoint は操作しない。
+- メモリが少ない機械です（空き 2 GB 前後）。重い処理を同時に走らせない。一時ファイルは最後に消す。
+
+## 報告
+
+最後に、描いた図の ID の一覧、自分で見て直した点、仕様どおりに描けなかった点（あれば理由）を、日本語で簡潔に報告してください。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+見本3枚と作図ライブラリ、指針の第4・5章を確認します。作図には共通部品を使い、できたPNGを1枚ずつ開いて、文字の重なりや寸法線の読みやすさを確かめます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ exited -1 in 0ms:
+Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem scripts/deck_v2/figures -Name; rg --files | rg '(07-13-fig.png|07-23-fig.png|08-43-fig.png|slide_guidelines_v2.md|figlib.py)"'$'"'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ exited -1 in 0ms:
+Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g AGENTS.md -g '"'!**/.git/**'"'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ exited -1 in 0ms:
+Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content scripts/deck_v2/figlib.py -Encoding utf8; Get-Content scripts/deck_v2/figures/fig_leveling_examples.py -Encoding utf8' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ exited -1 in 0ms:
+Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content materials/slides/_guidelines/slide_guidelines_v2.md -Encoding utf8' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+2026-12-02T21:16:48.319085Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)\")" }
+2026-12-02T21:16:48.320650Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)\")" }
+2026-12-02T21:16:48.321051Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)\")" }
+ exited -1 in 0ms:
+Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)
+2026-12-02T21:16:48.321473Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)\")" }
+2026-12-02T21:16:48.322632Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: orchestrator_helper_exit_nonzero: setup helper exited with status Some(1)\")" }
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (failed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (failed)
+mcp: node_repl/js started
+mcp: node_repl/js (failed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (failed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+codex
+見本の配色・線幅・書体を確認しました。08-24と08-26は同じ断面を共用し、球差が気差と両差に分かれる位置を見比べられるようにします。08-16は「時計回り」と指定された点配置が両立しないため、左下のBMから右下、右上、左上へ進む指定順を採用します。
+mcp: node_repl/js started
+mcp: node_repl/js (failed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+codex
+9枚を個別に確認し、08-15では閉合差の矢印下端をBの既知標高にそろえました。08-26では実際の視線に引き出し線を付け、08-28では数値を曲線から離しました。最後に一括再生成し、PNGの寸法と解像度を検査します。
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+mcp: node_repl/js started
+mcp: node_repl/js (completed)
+codex
+第8回の図9枚を作成しました。全PNGを1枚ずつ目視し、指定の枠寸法・200 dpi・白背景であることと、一括生成・個別生成の結果が一致することを確認しました。
+
+**図ID**　`08-07-fig`、`08-09-fig`、`08-15-fig`、`08-16-fig`、`08-18-fig`、`08-24-fig`、`08-25-fig`、`08-26-fig`、`08-28-fig`。[PNGの保存先](<C:/Users/USER/Documents/Workplace/MISC/Lecture/Surveying/materials/slides/第08回_水準測量IIと間接水準測量/assets/figures>)
+
+目視後、08-15では閉合差 *w* の矢印下端をBの既知標高にそろえました。08-26では「実際の視線」に引き出し線を付け、08-28では原点付近の「0.7 mm」と「17 mm」を別の高さに置きました。
+
+**仕様上の判断**　08-16は指定の点配置と「時計回り」が両立しないため、点配置と観測順を優先しました。矢印は左下のBMから右下、右上、左上、BMへと反時計回りに進みます。
+
+再生成には、Matplotlibが動作する既設のPython仮想環境 `ondemand-tts` を使用しました。図IDを1つ渡すと、その図だけを再生成できます。[作図スクリプト](<C:/Users/USER/Documents/Workplace/MISC/Lecture/Surveying/scripts/deck_v2/figures/fig_job05.py>)
+tokens used
+52,864

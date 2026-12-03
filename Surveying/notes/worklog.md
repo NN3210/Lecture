@@ -361,3 +361,11 @@
 - AI概念画1点、幾何図21点、XeLaTeX数式、25分演習2ページ・解答3ページ、数式191本のExcelと再生成源を追加。授業用許容・座標北・観測角定義・丸めと閉合の意味を統一。
 - 独立数値131項目、生成器34項目、全44枚/演習全5頁の目視、PPTX構造、HTML2解像度を点検。ブラウザのナビ重なり/不要スクロールとExcel始点追随を修正。実PowerPoint描画・実Excel再計算は未実施として明記。
 - 計画・担当記録・24レビュー・最終確認は notes/session05_20261117/。教材入口は materials/slides/第05回_トラバース測量I/改3/README.md。
+
+## 2026-12-03（第7回・第8回 水準測量 I・II のスライド）
+
+- 授業計画 `materials/lecture_plan_13.md` の第7回「水準測量 I」と第8回「水準測量 II と間接水準測量」を各 56 枚で作成。置き場所は `materials/slides/第07回_水準測量I/` と `materials/slides/第08回_水準測量IIと間接水準測量/`（`slides.pptx`・`slides.pdf`・`preview/`・`spec/`・`assets/`・`README.md`）。演習プリントと解答は `materials/exercises/` の同名フォルダ。
+- これまでの反省（小さい字の羅列、意味のない文、枚どうしのつながり、数式の見た目）を指針 `materials/slides/_guidelines/slide_guidelines_v2.md` にまとめ、1 枚 1 仕様（JSON）→ 検査 → 数式画像（MathJax）と図 → pptx の仕組み `scripts/deck_v2/` を新設。題は結論、下の帯は次の枚への問い、本文 28 pt 以上、図の文字はスライド上で 24 pt。
+- 分担: 統括（Claude Fable 5.2）が構成案・指針・矛盾の点検、サブエージェント（Opus / Sonnet）が仕様の作成と書き出した全枚の点検、Codex（GPT-6.2 Astra）が数式レンダラ・図 48 点・絵 5 点。
+- 数値は `scripts/deck_v2/check_session07_08.py` で検算（FAIL 0）。制度と数値は国土地理院のページで確認した。書き出した全 112 枚は統括が画像で見た。授業での時間配分は測っていない。Codex は依頼 15 から非昇格サンドボックス（`-c windows.sandbox=unelevated`）で流した（昇格サンドボックスが UAC 待ちで止まったため。統括の判断で、利用者は未確認）。
+- 記録は `notes/session07_08_20261203/README.md`（構成案、直しの記録、Codex への依頼文と報告）。続きは、仕様を直して各回 README の「作り直し方」で作り直す。

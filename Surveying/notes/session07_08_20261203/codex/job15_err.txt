@@ -1,0 +1,1613 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2399e-5eb8-7e02-800b-d545b2bf15d9
+--------
+user
+# Codex 依頼 15: 通し点検の指摘を図に反映する（第8回 4・5 節の図 6 枚）
+
+あなたは大学の測量学講義スライドの「図」を描く担当です。作業ディレクトリは `Surveying/`。
+組み立てたスライド全 112 枚を通して点検したところ、図の中に「式と向きが合わない」「文字が線に重なる」「寸法の比が誤解を生む」ものが見つかった。この便では `fig_job06.py` の図 6 枚を描き直します。**最優先は 08-39-fig**（式と図の向きが逆になっている）。
+
+## 対象
+
+| スクリプト | 図ID | 枠 | 置かれる倍率 | 図の中の文字 |
+|---|---|---|---|---|
+| `scripts/deck_v2/figures/fig_job06.py` | 08-39-fig | half | 1.0 | 24 pt |
+| 同上 | 08-33a-fig、08-33b-fig、08-36a-fig、08-36b-fig | col2 | 0.70 | 34 pt |
+| 同上 | 08-42-fig | wide | 1.0 | 24 pt |
+
+- 各図の仕様は `materials/slides/第08回_水準測量IIと間接水準測量/spec/slides/<枚ID>.json` の `figure`（08-33 と 08-36 は `figures` の配列）にある `brief` と `labels`。**仕様は統括が書き直してある。まず仕様を読み、そのとおりに描く。**
+- 部品の側を直す必要があれば `scripts/deck_v2/figures/parts_job06.py` も直してよい。
+- `fig_job06.py` のほかの図（08-31、08-32、08-34、08-41）は描き直さない。08-42-fig は 08-41-fig と同じ構図なので、共通の関数を変えるときは 08-41-fig の見え方が変わらないことを確かめる。
+
+## 図ごとの直し
+
+### 08-39-fig（最優先）
+
+この枚の式は次のとおり。図はこの式と同じ向きでなければならない。
+
+- A から B を見た観測: ΔH_AB = ΔH − c（B が c だけ低く出る）
+- B から A を見た観測: ΔH_BA = −ΔH − c（A が c だけ低く出る）
+
+いまの図は、線の終点と c の矢印の向きが式と合っていない。次のように描き直す。
+
+1. B の頂上を A の頂上よりはっきり高くする（図の高さの 2 割以上の差）。
+2. 青の実線（A → B）は A の器械から出て右上がりに進み、**B の器械より c だけ下**の点で終わる。
+3. 橙の実線（B → A）は B の器械から出て左下がりに進み、**A の器械より c だけ下**の点で終わる。
+4. 各線の終点に、相手の器械の位置から線の終点へ**鉛直に下向き**の赤紫の片矢印を描き、c を付ける。2 本の c は同じ長さ・同じ向き。c は見やすいよう誇張する（図の高さの 1 割前後）。
+5. 「A → B」「B → A」の文字はそれぞれの線の近くの白地に置き、線・器械・c と重ねない。2 本の線は谷の上で交わってよい。
+
+### 08-33a-fig
+
+- 「i = 1.50 m」の文字の高さをそろえる（いまは i だけ大きく見える）。i だけ mathtext の斜体、「= 1.50 m」は立体のゴシックで、見た目の高さが同じになるように大きさを合わせる。
+
+### 08-33b-fig
+
+- 「視準線」の文字を破線から離す（破線の上に 0.05 in 以上）。
+- 地面と標高 0 m の面の間を、器械の高さ（地面から視準線まで）の 2〜3 倍に見えるように空け、間に省略の波線（切れ目）を入れる。緑の寸法線（HI = 11.582 m）は 0 m の面から視準線まで引き、波線の所で寸法線も切る。
+- 08-33a-fig と並べて置かれるので、器械の大きさは 08-33a-fig とそろえる。
+
+### 08-36a-fig、08-36b-fig
+
+- α のラベル（「α（+）」「α（−）」）を角の円弧のすぐ外側に置き、水平線（緑の破線）からも視準線（黒の実線）からも 12 px 以上離す。いまは線に近すぎる。
+- 2 枚は同じ縮尺・同じ配置のまま。
+
+### 08-42-fig
+
+- ジオイド（橙の曲線）を、海の下でも陸の下でも一続きのゆるやかな波として描く。いまは海の部分が水平な直線に見える。海面（淡い水色の上端）はジオイドの波に沿わせる。
+- 「標高 0 m の面」の文字はジオイドの線の近くに置き、線に重ねない。
+
+## やること
+
+1. 仕様（`brief` と `labels`）と上の直しを読み、対象の図を描き直す。
+2. 図ID を渡して対象の図だけ描き直し、PNG を 1 枚ずつ開いて見て、重なり・はみ出し・切れがないこと、上の直しが入ったことを確かめる。
+3. 08-39-fig は、描いたあとに「青の線の終点は B の器械より下か」「橙の線の終点は A の器械より下か」「c の矢印は 2 本とも下向きか」を PNG で確かめる。
+
+## 書体の決まり（前の便と同じ）
+
+- 日本語・点名（A、B、P）・略号（HI）・数値と単位は、立体のゴシック（`figlib.JP_FONT`、BIZ UDPGothic）。mathtext の `$…$` には入れない。
+- 量の記号（i、s、α、c、h など）だけ mathtext の斜体。
+- 数値と単位の間は半角の空き 1 つ（`1.50 m`）。
+- 1 枚の図の中で文字の大きさを混ぜない（表の大きさ）。
+
+## 守ること
+
+- 図に入れる文字は、仕様の `labels` にあるものだけ。題名・説明文・出典・番号は入れない。
+- 色の意味: 青 = 既知の側、橙 = 求める側、緑 = 水平な基準、赤紫 = 誤差と補正。どれでもないものは黒か灰。（第8回 5 節の 08-41・08-42 だけは h が青、N とジオイドが橙。）
+- `scripts/deck_v2/figlib.py`、`fig_job02.py`、`fig_job03.py`、`fig_job04.py`、`fig_job05.py`、`fig_leveling_examples.py` と、その部品（`parts_job02.py`、`parts_job03.py`、`parts_job04.py`）には触れない。
+- 保存先・寸法（枠のインチ寸法、200 dpi、白背景）は同じ。`bbox_inches="tight"` は使わない。
+- 仕様の JSON は書き換えない。
+- **git の操作はしない**（add、commit、push、作業用の git ディレクトリの作成、bundle の作成のどれもしない）。
+- **`notes/worklog.md` を含め、上の対象以外のファイルは作らない・書き換えない。** 記録は統括がまとめて行う。
+
+## 報告
+
+図ごとに「直した点」を 1 行で報告する。直せなかった点があれば理由を添える。
+報告の中のファイルは `Surveying/` からの相対パスで書く（`C:/…` で始まる絶対パスは書かない）。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+まず仕様の `brief` と `labels` を読み、08-39-fig の観測方向と補正の向きから直します。対象の6枚だけを出力し、PNGを1枚ずつ開いて確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g AGENTS.md -g '"'!**/.git/**'"'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 scripts/deck_v2/figures/fig_job06.py, scripts/deck_v2/figures/parts_job06.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'materials/slides/第08回_水準測量IIと間接水準測量/spec/slides'; Get-ChildItem -LiteralPath "'$d | Where-Object { $_.BaseName -in @('"'08-39','08-33','08-36','08-42') } | ForEach-Object { "'$j=Get-Content -Raw -Encoding utf8 -LiteralPath $_.FullName | ConvertFrom-Json; $_.Name; @($j.figure; $j.figures) | Where-Object { $_ } | ConvertTo-Json -Depth 16 }' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2053ms:
+"""第8回の水準測量図10枚を再生成する。引数に図IDを指定すると個別に描画する。"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from figlib import (ER, INK, KN, LV, MAIN, TG, dim_arrow, draw_ground,
+                    draw_level, draw_point, draw_total_station, label,
+                    new_figure, save, sight_line)
+from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+
+DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
+
+
+def slope_components():
+    return triangle_scene("wide", heights=False)
+
+
+def slope_heights():
+    return triangle_scene("wide", heights=True)
+
+
+def instrument_height():
+    fig, ax = new_figure("col2")
+    ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+    a, floor, center = 2.55, 0.57, 2.25
+    draw_ground(ax, [0.07, 1.10, a - 0.42, a + 0.42, 4.35, 5.63],
+                [0.47, 0.52, floor, floor, 0.65, 0.67])
+    draw_total_station(ax, a, floor, center - floor, width=0.80)
+    ax.plot(a, center, "o", ms=3.5, mfc=INK, mec=INK, zorder=7)
+    draw_point(ax, a, floor, "known")
+    label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+    vertical_dimension(ax, a, a + 0.70, floor, center,
+                       "$i$ =\n1.50 m", KN, size=34)
+    return fig
+
+
+def sight_elevation():
+    fig, ax = new_figure("col2")
+    ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+    level, datum, floor, sight = 2.05, 0.26, 1.23, 2.30
+    draw_ground(ax, [0.07, 0.85, 1.64, 2.46, 2.81, 3.20],
+                [1.10, 1.15, floor, floor, 1.26, 1.27], bottom=0.97)
+    draw_level(ax, level, floor, sight, width=0.77)
+    ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+    sight_line(ax, 0.07, 5.63, sight)
+    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV, offset=(0, 22), ha="left")
+    label(ax, 0.11, sight, "視準線", size=34, color=LV, offset=(0, 19), ha="left")
+    dim_arrow(ax, (5.43, datum), (5.43, sight), "HI =\n11.582 m",
+              LV, size=34, ha="right", offset=(-9, -20))
+    return fig
+
+
+def height_difference():
+    return triangle_scene("half", heights=True)
+
+
+def elevation_angle():
+    return signed_sight(1)
+
+
+def depression_angle():
+    return signed_sight(-1)
+
+
+def reciprocal_observations():
+    fig, ax = new_figure("half", aspect="equal")
+    ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+    a, b = 0.87, 4.72
+    floor_a, floor_b = 1.43, 1.78
+    xs = [0.06, 0.36, 0.58, 1.18, 1.48, 2.08, 2.58, 2.93,
+          3.35, 3.91, 4.41, 5.02, 5.32, 5.54]
+    ys = [0.98, 1.31, floor_a, floor_a, 1.21, 0.63, 0.38, 0.35,
+          0.55, 1.19, floor_b, floor_b, 1.63, 1.40]
+    draw_ground(ax, xs, ys)
+    center_a, center_b = floor_a + 1.04, floor_b + 1.04
+    correction = 1.12
+    for x, floor, center, kind, name, color in [
+            (a, floor_a, center_a, "known", "A", KN),
+            (b, floor_b, center_b, "target", "B", TG)]:
+        other_x, other_center = (b, center_b) if x == a else (a, center_a)
+        angle = np.degrees(np.arctan2(other_center + correction - center, other_x - x))
+        aimed_level(ax, x, floor, center, 0.65, angle, terrain=lambda t: np.interp(t, xs, ys))
+        draw_point(ax, x, floor, kind)
+        label(ax, x, floor, name, size=24, color=color, offset=(0, -22))
+
+    for start, end, y0, y1, color, text, side in [
+            (a, b, center_a, center_b + correction, KN, "A → B", 1),
+            (b, a, center_b, center_a + correction, TG, "B → A", -1)]:
+        dim_arrow(ax, (start, y0), (end, y1), "", color, style="-|>")
+        # 到達点から相手の器械中心まで、往復で同じ向き・長さの両差を示す。
+        dim_arrow(ax, (end, y1), (end, y1 - correction), "$c$", ER,
+                  style="-|>", size=24, offset=(side * 14, 0))
+        at = 0.78
+        label(ax, start + at * (end - start), y0 + at * (y1 - y0), text,
+              color=color, size=24, offset=(0, 28))
+    return fig
+
+
+def ellipsoid_height():
+    return height_scene(sea=False)
+
+
+def geoid_surface():
+    return height_scene(sea=True)
+
+
+FIGURES = {
+    "08-31-fig": slope_components,
+    "08-32-fig": slope_heights,
+    "08-33a-fig": instrument_height,
+    "08-33b-fig": sight_elevation,
+    "08-34-fig": height_difference,
+    "08-36a-fig": elevation_angle,
+    "08-36b-fig": depression_angle,
+    "08-39-fig": reciprocal_observations,
+    "08-41-fig": ellipsoid_height,
+    "08-42-fig": geoid_surface,
+}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
+    selected = parser.parse_args().figure_id
+    for fig_id in ([selected] if selected else FIGURES):
+        figure = FIGURES[fig_id]()
+        try:
+            save(figure, DECK, fig_id)
+        finally:
+            plt.close(figure)
+"""三角水準の観測図と、楕円体高・ジオイドの連続図で共用する作図部品。"""
+
+import numpy as np
+from matplotlib.patches import Ellipse, Polygon, Rectangle
+from matplotlib.transforms import Affine2D
+
+from figlib import (AUX, GROUND_LINE, INK, KN, LV, MAIN, SUB, TG, angle_arc,
+                    dim_arrow, draw_ground, draw_level, draw_point, draw_target,
+                    draw_total_station, label, new_figure, right_angle, sight_line)
+
+
+def guide(ax, x0, x1, y, color=SUB):
+    ax.plot([x0, x1], [y, y], color=color, lw=AUX, ls=(0, (2, 2)), zorder=3)
+
+
+def vertical_dimension(ax, x, offset_x, low, high, symbol, color, side=1, *, size=24):
+    """測点と寸法線の高さを、両端の引き出し線で対応させる。"""
+    for end in (low, high):
+        guide(ax, x, offset_x, end, color)
+    dim_arrow(ax, (offset_x, low), (offset_x, high), symbol, color,
+              size=size, offset=(side * 6, 0), ha="left" if side > 0 else "right")
+
+
+def triangle_scene(box, *, heights):
+    compact = box == "half"
+    size = 24 if heights else 28
+    fig, ax = new_figure(box, aspect="equal")
+    width = 5.6 if compact else 12.1
+    ax.set(xlim=(0, width), ylim=(0, 4.8))
+    a, b = (0.85, 3.45) if compact else (2.40, 9.10)
+    floor_a, floor_b, center, target = 0.58, 1.61, 2.20, 4.26
+    span = b - a
+    draw_ground(ax, [0.06, a - 0.4, a + 0.4, a + 0.36 * span,
+                     a + 0.68 * span, b - 0.25, b + 0.28, width - 0.06],
+                [0.50, floor_a, floor_a, 0.73, 1.21, floor_b, floor_b, 1.68])
+    draw_total_station(ax, a, floor_a, center - floor_a, width=0.71)
+    draw_target(ax, b, floor_b, target - floor_b, width=0.27)
+    sight_line(ax, a, b, center)
+    sight_line(ax, a, b, center, y1=target, color=INK)
+    angle = np.degrees(np.arctan2(target - center, span))
+    angle_arc(ax, (a, center), 0.50 if compact else 1.05, 0, angle,
+              "")
+    radius = 1.10 if compact else (1.87 if heights else 2.22)
+    mid = np.deg2rad(angle / 2)
+    label(ax, a + radius * np.cos(mid), center + radius * np.sin(mid), r"$\alpha$", size=size)
+    label(ax, a + span * 0.54, center + (target - center) * 0.54,
+          "$s$", size=size, offset=(-5, 18))
+    for x, y, kind, name, color in [(a, floor_a, "known", "A", KN),
+                                     (b, floor_b, "target", "B", TG)]:
+        draw_point(ax, x, y, kind)
+        label(ax, x, y, name, color=color, size=size, offset=(0, -23))
+
+    if heights:
+        vertical_dimension(ax, a, a - 0.50, floor_a, center, "$i$", KN, -1)
+        vertical_dimension(ax, b, b + 0.36, floor_b, target, "$t$", TG)
+        dim_x = b + (1.00 if compact else 1.08)
+        vertical_dimension(ax, b, dim_x, center, target, r"$s\,\sin\alpha$", INK)
+        guide(ax, a + 0.09, b + 0.36, floor_a)
+        dim_arrow(ax, (b + 0.36, floor_a), (b + 0.36, floor_b),
+                  r"$\Delta H$", size=size, offset=(8, 0), ha="left")
+    else:
+        vertical_dimension(ax, b, b + 0.48, center, target, r"$s\,\sin\alpha$", INK, size=size)
+        right_angle(ax, (b, center), (-1, 0), (0, 1), 0.21)
+        y = center - 0.37
+        ax.plot([b, b], [y - 0.06, center], color=SUB, lw=AUX, ls=":")
+        dim_arrow(ax, (a, y), (b, y), r"$s\,\cos\alpha$", size=size, offset=(-5, -20))
+    return fig
+
+
+def aimed_level(ax, x, floor, center, width, angle, terrain=None):
+    """共通レベルの脚は鉛直のまま、鏡筒を観測方向に合わせる。"""
+    draw_level(ax, x, floor, center, width=width, terrain=terrain)
+    turn = Affine2D().rotate_deg_around(x, center, angle)
+    for barrel in list(ax.patches)[-2:]:
+        barrel.set_transform(turn + ax.transData)
+
+
+def signed_sight(sign):
+    fig, ax = new_figure("col2", aspect="equal")
+    ax.set(xlim=(0, 5.5), ylim=(0, 2.65))
+    a, b, horizontal, rise = 0.56, 4.16, 1.34, 1.12
+    target = horizontal + sign * rise
+    sight_line(ax, a, b, horizontal)
+    angle = np.degrees(np.arctan2(target - horizontal, b - a))
+    aimed_level(ax, a, 0.45, horizontal, 0.66, angle)
+    sight_line(ax, a, b, horizontal, y1=target, color=INK)
+    angle_arc(ax, (a, horizontal), 0.90, min(angle, 0), max(angle, 0), "")
+    label(ax, 3.17, horizontal + sign * 0.42,
+          r"$\alpha$（+）" if sign > 0 else r"$\alpha$（−）", size=34)
+    label(ax, a + (b - a) * 0.61, horizontal + sign * rise * 0.61,
+          "$s$", size=34, offset=(-11, sign * 19))
+    label(ax, b - 0.40, horizontal, "水平線", size=34, color=LV, offset=(-4, -sign * 24))
+    dim_arrow(ax, (b, horizontal), (b, target), "", style="-|>")
+    ax.plot(b, target, "o", ms=7, mec=TG, mfc=TG, zorder=5)
+    label(ax, b + 0.08, (target + horizontal) / 2, r"$s\,\sin\alpha$", size=34, ha="left")
+    return fig
+
+
+def gnss_antenna(ax, x, y, terrain):
+    """三脚に、ポールと扁平な測量用アンテナを載せる。"""
+    stem = y + 0.57
+    for dx in (-0.31, 0, 0.31):
+        ax.plot([x + dx, x], [terrain(x + dx), stem], lw=MAIN + 0.5, color=INK)
+    ax.plot([x, x], [stem, stem + 0.16], lw=MAIN, color=INK)
+    ax.add_patch(Ellipse((x, stem + 0.20), 0.56, 0.15,
+                         ec=INK, fc="white", lw=MAIN, zorder=5))
+
+
+def satellite(ax, x, y):
+    """衛星本体と左右の太陽電池パネルを一体で回転する。"""
+    transform = Affine2D().rotate_deg(-18).translate(x, y) + ax.transData
+    ax.plot([-0.70, 0.70], [0, 0], color=INK, lw=MAIN, transform=transform)
+    for sign in (-1, 1):
+        left = 0.31 if sign > 0 else -0.94
+        ax.add_patch(Rectangle((left, -0.13), 0.63, 0.26, transform=transform,
+                               ec=INK, fc="white", lw=AUX, zorder=4))
+        for tick in (0.21, 0.42):
+            ax.plot([left + tick] * 2, [-0.13, 0.13], color=SUB,
+                    lw=AUX, transform=transform, zorder=5)
+    ax.add_patch(Rectangle((-0.17, -0.18), 0.34, 0.36, transform=transform,
+                           ec=INK, fc=SUB, lw=AUX, zorder=4))
+    ax.add_patch(Polygon([(-0.16, -0.22), (0.16, -0.22), (0, -0.35)],
+                         transform=transform, fc=INK, lw=0))
+
+
+def height_scene(*, sea):
+    fig, ax = new_figure("wide", aspect="equal")
+    ax.set(xlim=(0, 12.1), ylim=(0, 4.8))
+    x = np.linspace(0.07, 12.03, 1201)
+    p = 7.10
+
+    def ground(t):
+        return (0.75 + 1.32 / (1 + np.exp(-(t - 3.48) * 1.55))
+                + 1.00 * np.exp(-((t - p) / 1.45) ** 2)
+                + 0.25 * np.exp(-((t - 10.72) / 0.76) ** 2))
+
+    def ellipsoid(t):
+        return 0.52 - 0.0068 * (t - p) ** 2
+
+    # 海域は一定水位。海岸から内陸に向かって滑らかに波を立ち上げる。
+    sea_level = 1.31
+    coast = np.interp(sea_level, ground(x[x < 5]), x[x < 5])
+    inland = np.maximum(x - coast, 0)
+    geoid = sea_level + 0.14 * (1 - np.exp(-inland**2)) * np.sin(inland * 1.32)
+    draw_ground(ax, x, ground(x))
+    if sea:
+        ax.fill_between(x, ground(x), sea_level, where=x <= coast,
+                        interpolate=True, color="#CDEAF5", linewidth=0, zorder=1)
+        ax.plot(x, geoid, color=TG, lw=MAIN + 0.4, zorder=3)
+        label(ax, 0.84, 1.04, "海", size=24)
+        label(ax, 4.45, 1.06, "ジオイド", size=24, color=TG)
+        label(ax, 9.85, 0.91, "標高 0 m の面", size=24, color=TG)
+    ax.plot(x, ellipsoid(x), color=KN, lw=MAIN + 0.4, zorder=2)
+    gnss_antenna(ax, p, ground(p), ground)
+    satellite(ax, 3.45, 3.96)
+    point, = ax.plot(p, ground(p), "o", ms=9, mfc=INK, mec="white", mew=AUX, zorder=7)
+    arrow = dim_arrow(ax, (p, ellipsoid(p)), (p, ground(p)), "$h$", KN,
+                      style="-|>", offset=(-16, 0), size=24)
+    # 点 P の外縁までの距離を線幅と同じポイント単位で確保する。
+    outer_radius = (point.get_markersize() + point.get_markeredgewidth()) / 2
+    arrow.shrinkB = outer_radius - arrow.get_linewidth() / 2
+    label(ax, p, ground(p), "点 P", size=24, offset=(31, -31))
+    label(ax, 10.72, ground(10.72), "地表", color=GROUND_LINE, size=24, offset=(0, 19))
+    label(ax, 0.4, ellipsoid(0.4), "楕円体", color=KN, size=24, offset=(0, 19), ha="left")
+    if not sea:
+        label(ax, 3.45, 3.96, "衛星", size=24, offset=(0, 36))
+        label(ax, p + 0.49, ground(p) + 0.81, "GNSS アンテナ", size=24, ha="left")
+    return fig
+
+ exited 1 in 2314ms:
+ succeeded in 2742ms:
+08-33.json
+[
+    {
+        "id":  "08-33a-fig",
+        "box":  "col2",
+        "kind":  "diagram",
+        "brief":  "地面の断面（茶の線、下側を淡い茶で塗る）。中央に地面の点 A（青の丸印）。その真上に三脚と器械（濃い灰）を据える。器械の中心に小さな黒点。地面の点 A から器械の中心まで、鉛直な青の両矢印の寸法線を引き、横に「i = 1.50 m」と書く。寸法線の下端が地面であることがはっきり分かるように、地面の点に寸法線の端をそろえる。背景や他の点は描かない。「i = 1.50 m」は 1 つの量の表示なので、文字の高さをそろえる（i だけ斜体、= と数値・単位は立体のゴシックで同じ大きさ）。「i = 1.50 m」は文字の高さをそろえる（i だけ斜体、= と数値・単位は立体のゴシック）。",
+        "labels":  [
+                       "A",
+                       "i = 1.50 m"
+                   ]
+    },
+    {
+        "id":  "08-33b-fig",
+        "box":  "col2",
+        "kind":  "diagram",
+        "brief":  "図の下端近くに標高 0 m の面を緑の水平な実線で描き、左端に「標高 0 m」。その上に地面（茶の線、下側を淡い茶）を置き、地面の上にレベル（三脚＋望遠鏡、濃い灰）を据える。望遠鏡の高さから左右へ水平な視準線（緑の破線）。「視準線」の文字は破線に重ねず、破線の上に離して置く。標高 0 m の面から視準線まで、鉛直な緑の両矢印の寸法線を引き、横に「HI = 11.582 m」と書く。地面と 0 m の面の間は、器械の高さ（地面から視準線まで）の 2〜3 倍に見えるように空け、間に省略の波線（切れ目）を入れて、寸法線が地面ではなく 0 m の面から始まることを見せる。",
+        "labels":  [
+                       "標高 0 m",
+                       "視準線",
+                       "HI = 11.582 m"
+                   ]
+    }
+]
+08-36.json
+[
+    {
+        "id":  "08-36a-fig",
+        "box":  "col2",
+        "kind":  "diagram",
+        "brief":  "左端に器械（三脚＋望遠鏡、濃い灰）。器械の中心から右へ水平線を緑の破線で引く。同じ中心から右上へ向かう視準線を黒の実線で引いて s を付け、先端に目標の小さな丸（橙）。水平線と視準線の間に角の円弧を黒で描き、円弧の横に α（+）。目標から水平線へ下ろした鉛直の黒の寸法線（上向き）に s sin α を付け、水平線より上にあることが一目で分かるようにする。地面は描かず、角度は見やすいよう誇張してよい。α のラベルは角の円弧のすぐ外側、水平線と視準線の間に置き、どちらの線からも 12 px 以上離す。α のラベルは角の円弧のすぐ外側に置き、水平線・視準線に付けない。",
+        "labels":  [
+                       "水平線",
+                       "α（+）",
+                       "s",
+                       "s sin α"
+                   ]
+    },
+    {
+        "id":  "08-36b-fig",
+        "box":  "col2",
+        "kind":  "diagram",
+        "brief":  "08-36a-fig（右上を見上げる図）と同じ縮尺・同じ配置で、視準線だけを下へ向けた図。左端に器械（三脚＋望遠鏡、濃い灰）。器械の中心から右へ水平線を緑の破線で引く。同じ中心から右下へ向かう視準線を黒の実線で引いて s を付け、先端に目標の小さな丸（橙）。水平線と視準線の間に角の円弧を黒で描き、円弧の横に α（−）。水平線から目標へ下ろした鉛直の黒の寸法線（下向き）に s sin α を付け、水平線より下にあることを示す。地面は描かず、角度は誇張してよい。α のラベルは角の円弧のすぐ外側、水平線と視準線の間に置き、どちらの線からも 12 px 以上離す。α のラベルは角の円弧のすぐ外側に置き、水平線・視準線に付けない。",
+        "labels":  [
+                       "水平線",
+                       "α（−）",
+                       "s",
+                       "s sin α"
+                   ]
+    }
+]
+08-39.json
+{
+    "id":  "08-39-fig",
+    "box":  "half",
+    "kind":  "diagram",
+    "brief":  "地面の断面（茶の線、下は淡い茶）。左に丘 A、右に丘 B、間は谷。B の頂上は A よりはっきり高い。A の頂上に既知点（青の丸）と器械（濃い灰）、B の頂上に求点（橙の丸）と同じ器械。A の器械から B へ向かう青の実線（A → B）は右上がりに進み、B の器械より c だけ下の点で終わる。B の器械から A へ向かう橙の実線（B → A）は左下がりに進み、A の器械より c だけ下の点で終わる。各線の終点には、相手の器械の位置から終点へ鉛直に下へ向かう赤紫の片矢印を描き、c を付ける。2 本の c は同じ長さ・同じ下向きにし、どちらの観測でも相手が c だけ低く出ることを見せる。数値は入れない。",
+    "labels":  [
+                   "A",
+                   "B",
+                   "A → B",
+                   "B → A",
+                   "c"
+               ]
+}
+08-42.json
+{
+    "id":  "08-42-fig",
+    "box":  "wide",
+    "kind":  "diagram",
+    "brief":  "08-41-fig と同じ構図の断面図。茶の地表に山があり、地表の点 P（黒の丸印）の上に GNSS アンテナ、上空に衛星。その下になめらかな青の楕円体。左端に淡い水色の海を加え、海面から陸の下へ続くジオイドを橙のゆるやかに波打つ曲線で描く。ジオイドは楕円体より上、陸では地表より下を通る。ジオイドに「標高 0 m の面」と添える。楕円体から点 P への青い矢印 h は残す。ジオイドは海の下でも陸の下でも、一続きのゆるやかな波として描く。海面はその波に沿わせ、水平な直線にしない。ジオイドは海の下でも陸の下でも一続きのゆるやかな波として描き、海面はその波に沿わせる。",
+    "labels":  [
+                   "地表",
+                   "楕円体",
+                   "ジオイド",
+                   "標高 0 m の面",
+                   "海",
+                   "点 P",
+                   "h"
+               ]
+}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files | rg '08-(33[ab]|36[ab]|39|41|42)-fig\\.png|README|requirements' | Select-Object -First 65" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 scripts/deck_v2/figlib.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Command python,py -ErrorAction SilentlyContinue | Select-Object Name,Source; Get-ChildItem Env: | Where-Object Name -in @('MPLCONFIGDIR','PYTHONUTF8','VIRTUAL_ENV'); Get-ChildItem -Name -Force" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1538ms:
+"""水準測量の断面図で共用する部品。座標と高さは各図のデータ座標で指定する。"""
+
+import os
+from pathlib import Path
+
+import matplotlib as mpl
+import matplotlib.patheffects as effects
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import font_manager
+from matplotlib.patches import Arc, FancyArrowPatch, Polygon, Rectangle
+
+KN, TG, LV, ER = "#0B5FA5", "#D9480F", "#2B8A3E", "#C2255C"
+INK, SUB = "#1F2933", "#6B7280"
+GROUND_LINE, GROUND_FILL = "#8D6E63", "#EFE7DD"
+MAIN, AUX = 2.2, 1.4
+BOXES = {
+    "wide": (12.1, 4.9), "side": (7.4, 4.9), "half": (5.6, 4.9),
+    "col2": (5.7, 2.8), "col3": (3.7, 2.4),
+    "cover": (6.4, 7.5), "door": (5.0, 5.0),
+}
+FONT_DIR = Path("C:/Windows/Fonts")
+FONT_CACHE = Path(__file__).resolve().parent / "_fontcache"
+
+
+def _proportional_face(weight):
+    """BIZ-UDGothic{R,B}.ttc から BIZ UDPGothic（字幅が文字ごとに違う書体）を取り出して登録する。
+
+    matplotlib は TTC の先頭の書体（等幅の BIZ UDGothic）しか読めない。等幅だと
+    「1.582」の小数点の後ろが空いて見えるので、同じ TTC に入っている BIZ UDPGothic を
+    TTF にして使う。スライド本文の BIZ UDPゴシックとも字形がそろう。
+    取り出した TTF は _fontcache/ に置く（git には入れない。無ければ作り直す）。
+    """
+    out = FONT_CACHE / f"BIZ-UDPGothic{weight}.ttf"
+    if not out.exists():
+        from fontTools.ttLib import TTCollection
+        FONT_CACHE.mkdir(exist_ok=True)
+        for face in TTCollection(FONT_DIR / f"BIZ-UDGothic{weight}.ttc").fonts:
+            if face["name"].getDebugName(1) == "BIZ UDPGothic":
+                tmp = out.with_suffix(f".{os.getpid()}.tmp")
+                face.save(tmp)
+                os.replace(tmp, out)
+                break
+        else:
+            raise RuntimeError(f"BIZ-UDGothic{weight}.ttc に BIZ UDPGothic がありません")
+    font_manager.fontManager.addfont(out)
+    return out
+
+
+JP_FONT = font_manager.FontProperties(fname=_proportional_face("R")).get_name()
+_proportional_face("B")
+
+
+mpl.rcParams.update({"font.family": JP_FONT, "font.size": 20, "text.color": INK,
+                     "mathtext.fontset": "cm"})
+
+
+def new_figure(box, *, aspect="auto"):
+    """図枠をインチで固定する。データ範囲は各図が指定する。"""
+    with mpl.rc_context({"figure.autolayout": False, "figure.constrained_layout.use": False}):
+        fig = plt.figure(figsize=BOXES[box], facecolor="white")
+        ax = fig.add_axes((0.025, 0.035, 0.95, 0.93), facecolor="white")
+    ax.set_axis_off()
+    ax.set_aspect(aspect)
+    return fig, ax
+
+
+def save(fig, deck_dir, fig_id):
+    """スライドの貼付枠に合わせ、固定寸法・白背景の PNG を作る。"""
+    out = Path(deck_dir) / "assets" / "figures" / f"{fig_id}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with mpl.rc_context({"savefig.bbox": None}):
+        fig.savefig(out, dpi=200, facecolor="white", transparent=False)
+    return out
+
+
+def label(ax, x, y, text, *, color=INK, size=20, ha="center", va="center",
+          offset=(0, 0), weight="normal", halo=2.8, **kwargs):
+    """位置はデータ座標、文字の微調整 offset はポイント単位。記号は $…$ で囲む。"""
+    if size < 18:
+        raise ValueError("図中文字は 18 pt 以上にしてください")
+    with mpl.rc_context({"mathtext.fontset": "cm"}):
+        return ax.annotate(text, (x, y), xytext=offset, textcoords="offset points",
+                           color=color, fontsize=size, fontfamily=JP_FONT,
+                           math_fontfamily="cm", weight=weight, ha=ha, va=va,
+                           path_effects=[effects.withStroke(linewidth=halo, foreground="white")],
+                           zorder=8, **kwargs)
+
+
+def draw_ground(ax, xs, ys, *, bottom=None):
+    """地面を下端まで塗る。通常は呼び出し側で先に ylim を決める。"""
+    if bottom is None:
+        bottom = min(ax.get_ylim()[0], np.min(ys))
+    ax.fill_between(xs, bottom, ys, color=GROUND_FILL, linewidth=0, zorder=0)
+    return ax.plot(xs, ys, color=GROUND_LINE, lw=MAIN, zorder=2)[0]
+
+
+def draw_point(ax, x, y, kind, *, size=11):
+    color = {"known": KN, "target": TG, "tp": SUB}[kind]
+    return ax.plot(x, y, "o", ms=size, mec="white", mew=AUX, mfc=color, zorder=7)[0]
+
+
+def draw_staff(ax, x, y_base, height, *, width=0.12, divisions=16):
+    """目盛の左右を交互にする。幅は図の横座標に合わせて変更できる。"""
+    if divisions < 1 or height <= 0 or width <= 0:
+        raise ValueError("標尺の高さ・幅・目盛数は正にしてください")
+    left = x - width / 2
+    ax.add_patch(Rectangle((left, y_base), width, height, facecolor="white",
+                           edgecolor=INK, lw=AUX, zorder=4))
+    step = height / divisions
+    for i in range(divisions):
+        ax.add_patch(Rectangle((left + (i % 2) * width * 0.4, y_base + i * step),
+                               width * 0.6, step * 0.5, facecolor=INK, lw=0, zorder=4))
+
+
+def _tripod(ax, x, floor, joint, width, terrain=None):
+    for dx in (-width / 2, 0, width / 2):
+        foot = floor if terrain is None else terrain(x + dx)
+        ax.plot([x, x + dx], [joint, foot],
+                color=INK, lw=MAIN + 0.5, solid_capstyle="round", zorder=3)
+
+
+def draw_level(ax, x, y_ground, y_sight, *, width=0.65, terrain=None):
+    """望遠鏡の中心を視準線に合わせる。terrain(x) を渡すと各脚が斜面に接する。"""
+    h = y_sight - y_ground
+    _tripod(ax, x, y_ground, y_sight - h * 0.16, width, terrain)
+    ax.add_patch(Rectangle((x - width * 0.16, y_sight - h * 0.19),
+                           width * 0.32, h * 0.20, fc=SUB, lw=0, zorder=4))
+    ax.add_patch(Rectangle((x - width * 0.45, y_sight - h * 0.06),
+                           width * 0.9, h * 0.12, fc=INK, lw=0, zorder=5))
+    ax.add_patch(Rectangle((x + width * 0.30, y_sight - h * 0.082),
+                           width * 0.15, h * 0.164, fc=SUB, lw=0, zorder=5))
+
+
+def draw_total_station(ax, x, y_ground, height, *, width=0.7):
+    """高さは地面から測距・測角の中心まで。"""
+    center = y_ground + height
+    joint = center - height * 0.20
+    _tripod(ax, x, y_ground, joint, width)
+    ax.add_patch(Rectangle((x - width * 0.28, joint), width * 0.56, height * 0.35,
+                           fc=INK, lw=0, zorder=4))
+    ax.plot(x, center, "o", ms=7, mfc="white", mec=SUB, mew=AUX, zorder=5)
+
+
+def draw_target(ax, x, y_ground, height, *, width=0.28):
+    """プリズムの中心をポールの目標高に置く。"""
+    y = y_ground + height
+    ax.plot([x, x], [y_ground, y], color=INK, lw=MAIN, zorder=3)
+    points = [(x - width / 2, y), (x, y + height * 0.07),
+              (x + width / 2, y), (x, y - height * 0.07)]
+    ax.add_patch(Polygon(points, facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
+
+
+def sight_line(ax, x0, x1, y, *, y1=None, color=None):
+    """終点の高さを変えると、誤差を表す赤紫の実線になる。"""
+    tilted = y1 is not None and y1 != y
+    return ax.plot([x0, x1], [y, y1 if tilted else y],
+                   color=color or (ER if tilted else LV), lw=MAIN,
+                   linestyle="-" if tilted else (0, (5, 3)), zorder=3)[0]
+
+
+def dim_arrow(ax, p0, p1, text, color=INK, *, offset=(0, 0), style="<->",
+              size=20, ha="center", va="center"):
+    """両端の座標は読み位置に一致させ、文字だけをポイント単位でずらす。"""
+    arrow = FancyArrowPatch(p0, p1, arrowstyle=style, mutation_scale=16, color=color,
+                            lw=MAIN, shrinkA=0, shrinkB=0, zorder=6)
+    ax.add_patch(arrow)
+    if text:
+        label(ax, (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, text,
+              color=color, offset=offset, size=size, ha=ha, va=va)
+    return arrow
+
+
+def angle_arc(ax, center, r, theta0, theta1, text, *, color=INK, label_radius=1.25):
+    """角度は度、反時計回り。真円を使う図は aspect='equal' で作る。"""
+    arc = Arc(center, 2 * r, 2 * r, theta1=theta0, theta2=theta1,
+              lw=MAIN, color=color, zorder=5)
+    ax.add_patch(arc)
+    mid = np.deg2rad(theta0 + ((theta1 - theta0) % 360) / 2)
+    if text:
+        label(ax, center[0] + label_radius * r * np.cos(mid),
+              center[1] + label_radius * r * np.sin(mid), text, color=color)
+    return arc
+
+
+def right_angle(ax, corner, d1, d2, size):
+    """角をはさむ二方向のベクトルから直角記号を描く。"""
+    corner = np.asarray(corner)
+    u = size * np.asarray(d1) / np.linalg.norm(d1)
+    v = size * np.asarray(d2) / np.linalg.norm(d2)
+    pts = np.array([corner + u, corner + u + v, corner + v])
+    return ax.plot(*pts.T, color=SUB, lw=AUX, zorder=5)[0]
+
+ succeeded in 1959ms:
+
+Name       Source                                                           
+----       ------                                                           
+python.exe C:\Users\USER\AppData\Local\Programs\Python\Python311\python.exe
+py.exe     C:\WINDOWS\py.exe                                                
+.claude
+data
+materials
+notes
+ondemand
+scripts
+.gitignore
+README.md
+
+
+
+ succeeded in 2247ms:
+README.md
+ondemand\README.md
+notes\session03_visual_20261020\README.md
+notes\session03_redesign\README.md
+notes\session07_08_20261203\README.md
+notes\exam_research\README.md
+materials\slides\?08?_????II???????\README.md
+data\past_exams\H29_shiho\README_source_note.txt
+materials\slides\?02?_?????????\??_???????_20261014\README.md
+materials\slides\?05?_???????I\?3\README.md
+materials\slides\?02?_?????????\??_????????_20261015\README.md
+materials\slides\?08?_????II???????\assets\figures\08-42-fig.png
+materials\slides\?08?_????II???????\assets\figures\08-41-fig.png
+materials\slides\?08?_????II???????\assets\figures\08-39-fig.png
+materials\slides\?08?_????II???????\assets\figures\08-36b-fig.png
+materials\slides\?08?_????II???????\assets\figures\08-36a-fig.png
+materials\slides\?08?_????II???????\assets\figures\08-33b-fig.png
+materials\slides\?08?_????II???????\assets\figures\08-33a-fig.png
+materials\slides\?02?_?????????\???_20261008\README.md
+notes\rotation_supplement\README.md
+materials\slides\?02?_?????????\README.md
+materials\slides\?07?_????I\README.md
+materials\slides\?05?_???????I\README.md
+materials\exercises\?05?_???????I\?3\README.md
+materials\slides\?05?_???????I\diagrams\README.md
+materials\slides\?04?_???\README_?2.md
+materials\slides\?04?_???\README.md
+materials\slides\?03?_?????\README.md
+materials\slides\?03?_?????\??_????????\README.md
+materials\slides\?03?_?????\??_????????_20261020\README.md
+materials\slides\?03?_?????\??_?????_20261021\README.md
+materials\slides\?03?_?????\??_????????_20261015\README.md
+materials\slides\?03?_?????\diagrams\README.md
+materials\slides\?03?_?????\??_??????_20261015\README.md
+materials\slides\?03?_?????\UTM??_???_20261015\README.md
+materials\slides\?03?_?????\build\requirements.json
+materials\slides\?03?_?????\???????\README.md
+materials\slides\?03?_?????\???????\build\requirements.json
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-FileHash -Algorithm SHA256 'materials/slides/第08回_水準測量IIと間接水準測量/assets/figures/08-41-fig.png' | Select-Object -ExpandProperty Hash" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem scripts/deck_v2/_fontcache -Name; python -B -c "import matplotlib, PIL; print(matplotlib.__version__)"' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2683ms:
+7A846EEFD03F1DE56FFD5DAE603645D018EC870FEFE9492F041D330859812F57
+
+ succeeded in 5699ms:
+BIZ-UDPGothicB.ttf
+BIZ-UDPGothicR.ttf
+fontlist-v390.json
+3.10.8
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 -LiteralPath 'materials/slides/第08回_水準測量IIと間接水準測量/spec/slides/08-33.json' | Select-Object -First 60" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1583ms:
+{
+  "id": "08-33",
+  "session": 8,
+  "section_no": 4,
+  "layout": "compare",
+  "title": "器械高 <i>i</i> は地面から、器高 HI は標高 0 m から",
+  "compare": [
+    {
+      "head": "器械高 <i>i</i>",
+      "color": "k",
+      "items": [
+        "地面の点から器械の中心まで",
+        "巻尺で測る"
+      ],
+      "tex": "\\kn{i} = 1.50\\U{m}",
+      "figure_id": "08-33a-fig"
+    },
+    {
+      "head": "器高 HI",
+      "color": "l",
+      "items": [
+        "標高 0 m の面から視準線まで",
+        "既知点の標高 + 後視"
+      ],
+      "tex": "\\HI = 11.582\\U{m}",
+      "figure_id": "08-33b-fig"
+    }
+  ],
+  "figures": [
+    {
+      "id": "08-33a-fig",
+      "box": "col2",
+      "kind": "diagram",
+      "brief": "地面の断面（茶の線、下側を淡い茶で塗る）。中央に地面の点 A（青の丸印）。その真上に三脚と器械（濃い灰）を据える。器械の中心に小さな黒点。地面の点 A から器械の中心まで、鉛直な青の両矢印の寸法線を引き、横に「i = 1.50 m」と書く。寸法線の下端が地面であることがはっきり分かるように、地面の点に寸法線の端をそろえる。背景や他の点は描かない。「i = 1.50 m」は 1 つの量の表示なので、文字の高さをそろえる（i だけ斜体、= と数値・単位は立体のゴシックで同じ大きさ）。「i = 1.50 m」は文字の高さをそろえる（i だけ斜体、= と数値・単位は立体のゴシック）。",
+      "labels": [
+        "A",
+        "i = 1.50 m"
+      ]
+    },
+    {
+      "id": "08-33b-fig",
+      "box": "col2",
+      "kind": "diagram",
+      "brief": "図の下端近くに標高 0 m の面を緑の水平な実線で描き、左端に「標高 0 m」。その上に地面（茶の線、下側を淡い茶）を置き、地面の上にレベル（三脚＋望遠鏡、濃い灰）を据える。望遠鏡の高さから左右へ水平な視準線（緑の破線）。「視準線」の文字は破線に重ねず、破線の上に離して置く。標高 0 m の面から視準線まで、鉛直な緑の両矢印の寸法線を引き、横に「HI = 11.582 m」と書く。地面と 0 m の面の間は、器械の高さ（地面から視準線まで）の 2〜3 倍に見えるように空け、間に省略の波線（切れ目）を入れて、寸法線が地面ではなく 0 m の面から始まることを見せる。",
+      "labels": [
+        "標高 0 m",
+        "視準線",
+        "HI = 11.582 m"
+      ]
+    }
+  ],
+  "bridge_in": "器械高 i は、前回の器高 HI と同じものか",
+  "bridge_out": "i と t を入れると、式はどうなるか",
+  "notes": "前の枚で器械高 i が出てきましたが、前回の器高 HI と名前がよく似ています。同じものでしょうか。違いは、どこから測り始めるかです。器械高 i は、いま器械を据えた地面の点から器械の中心までの高さで、巻尺で測って 1.50 m のような値になります。器高 HI は、標高 0 m の面から視準線までの高さで、既知点の標高に後視を足して求めます。前回の例では 11.582 m でした。i は器械の足もとからの高さ、HI は標高そのものです。三角水準で使うのは地面からの i のほうです。では、i と t を入れると、高低差の式はどうなるでしょうか。"
+}
+
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job06.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job06.py b/Surveying/scripts/deck_v2/figures/fig_job06.py
+index dbeaad07d52c6648c4935df10883a850cb1bb2b8..feede3d63766b4e2573a80f34799742eba1456f6
+--- a/Surveying/scripts/deck_v2/figures/fig_job06.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job06.py
+@@ -8,12 +8,13 @@
+ import numpy as np
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+-from figlib import (ER, INK, KN, LV, MAIN, TG, dim_arrow, draw_ground,
+-                    draw_level, draw_point, draw_total_station, label,
++from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
++                    draw_level, draw_point, label,
+                     new_figure, save, sight_line)
+ from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
++LEVEL_HEIGHT, LEVEL_WIDTH = 0.64, 0.53  # 08-33 の左右で器械の実寸をそろえる。
+ 
+ 
+ def slope_components():
+@@ -27,31 +28,45 @@
+ def instrument_height():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    a, floor, center = 2.55, 0.57, 2.25
++    a, floor = 2.26, 1.03
++    center = floor + LEVEL_HEIGHT
+     draw_ground(ax, [0.07, 1.10, a - 0.42, a + 0.42, 4.35, 5.63],
+-                [0.47, 0.52, floor, floor, 0.65, 0.67])
+-    draw_total_station(ax, a, floor, center - floor, width=0.80)
+-    ax.plot(a, center, "o", ms=3.5, mfc=INK, mec=INK, zorder=7)
++                [0.86, 0.95, floor, floor, 1.04, 1.07])
++    draw_level(ax, a, floor, center, width=LEVEL_WIDTH)
++    ax.plot(a, center, "o", ms=4, mfc=INK, mec="white", mew=0.8, zorder=7)
+     draw_point(ax, a, floor, "known")
+     label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+-    vertical_dimension(ax, a, a + 0.70, floor, center,
+-                       "$i$ =\n1.50 m", KN, size=34)
++    dim_x = a + 0.54
++    vertical_dimension(ax, a, dim_x, floor, center, "", KN)
++    value = label(ax, dim_x + 0.12, (floor + center) / 2,
++                  "$i$ = 1.50 m", size=34, color=KN, ha="left")
++    value.set_math_fontfamily("dejavusans")
+     return fig
+ 
+ 
+ def sight_elevation():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    level, datum, floor, sight = 2.05, 0.26, 1.23, 2.30
+-    draw_ground(ax, [0.07, 0.85, 1.64, 2.46, 2.81, 3.20],
+-                [1.10, 1.15, floor, floor, 1.26, 1.27], bottom=0.97)
+-    draw_level(ax, level, floor, sight, width=0.77)
++    level, datum, floor = 2.26, 0.12, 1.52
++    sight = floor + LEVEL_HEIGHT
++    draw_ground(ax, [0.07, 0.95, level - 0.35, level + 0.35, 4.35, 5.63],
++                [1.42, 1.48, floor, floor, 1.58, 1.60], bottom=datum)
++    draw_level(ax, level, floor, sight, width=LEVEL_WIDTH)
+     ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+     sight_line(ax, 0.07, 5.63, sight)
+-    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV, offset=(0, 22), ha="left")
+-    label(ax, 0.11, sight, "視準線", size=34, color=LV, offset=(0, 19), ha="left")
+-    dim_arrow(ax, (5.43, datum), (5.43, sight), "HI =\n11.582 m",
+-              LV, size=34, ha="right", offset=(-9, -20))
++    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV,
++          offset=(0, 3), ha="left", va="bottom")
++    label(ax, 0.11, sight, "視準線", size=34, color=LV,
++          offset=(0, 6), ha="left", va="bottom")
++    dim_x = 5.43
++    dim_arrow(ax, (dim_x, datum), (dim_x, sight), "", LV)
++    label(ax, dim_x - 0.13, 1.15, "HI = 11.582 m", color=LV, size=34, ha="right")
++    # 地層と寸法線を同じ波形の白い帯で切る。
++    x = np.linspace(0.07, 5.63, 400)
++    wave = 0.73 + 0.03 * np.sin(2 * np.pi * x / 1.18)
++    ax.fill_between(x, wave - 0.05, wave + 0.05, color="white", lw=0, zorder=7)
++    for edge in (wave - 0.05, wave + 0.05):
++        ax.plot(x, edge, color=SUB, lw=AUX * 0.65, zorder=7)
+     return fig
+ 
+ 
+@@ -71,33 +86,36 @@
+     fig, ax = new_figure("half", aspect="equal")
+     ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+     a, b = 0.87, 4.72
+-    floor_a, floor_b = 1.43, 1.78
++    floor_a, floor_b = 1.20, 2.70
+     xs = [0.06, 0.36, 0.58, 1.18, 1.48, 2.08, 2.58, 2.93,
+           3.35, 3.91, 4.41, 5.02, 5.32, 5.54]
+-    ys = [0.98, 1.31, floor_a, floor_a, 1.21, 0.63, 0.38, 0.35,
+-          0.55, 1.19, floor_b, floor_b, 1.63, 1.40]
++    ys = [0.82, 1.07, floor_a, floor_a, 0.98, 0.52, 0.38, 0.35,
++          0.63, 1.63, floor_b, floor_b, 2.52, 2.28]
+     draw_ground(ax, xs, ys)
+     center_a, center_b = floor_a + 1.04, floor_b + 1.04
+-    correction = 1.12
++    correction = 0.50
+     for x, floor, center, kind, name, color in [
+             (a, floor_a, center_a, "known", "A", KN),
+             (b, floor_b, center_b, "target", "B", TG)]:
+         other_x, other_center = (b, center_b) if x == a else (a, center_a)
+-        angle = np.degrees(np.arctan2(other_center + correction - center, other_x - x))
++        angle = np.degrees(np.arctan2(other_center - correction - center, other_x - x))
+         aimed_level(ax, x, floor, center, 0.65, angle, terrain=lambda t: np.interp(t, xs, ys))
+         draw_point(ax, x, floor, kind)
+         label(ax, x, floor, name, size=24, color=color, offset=(0, -22))
+ 
+-    for start, end, y0, y1, color, text, side in [
+-            (a, b, center_a, center_b + correction, KN, "A → B", 1),
+-            (b, a, center_b, center_a + correction, TG, "B → A", -1)]:
+-        dim_arrow(ax, (start, y0), (end, y1), "", color, style="-|>")
+-        # 到達点から相手の器械中心まで、往復で同じ向き・長さの両差を示す。
+-        dim_arrow(ax, (end, y1), (end, y1 - correction), "$c$", ER,
+-                  style="-|>", size=24, offset=(side * 14, 0))
+-        at = 0.78
+-        label(ax, start + at * (end - start), y0 + at * (y1 - y0), text,
+-              color=color, size=24, offset=(0, 28))
++    for start, end, y0, opposite, color, text, side in [
++            (a, b, center_a, center_b, KN, "A → B", 1),
++            (b, a, center_b, center_a, TG, "B → A", -1)]:
++        y1 = opposite - correction
++        ax.plot([start, end], [y0, y1], color=color, lw=MAIN, zorder=6)
++        # 矢頭を途中に置くと、到達点と鉛直補正の先端が別々に読める。
++        def along(t):
++            return (start + t * (end - start), y0 + t * (y1 - y0))
++
++        dim_arrow(ax, along(0.20), along(0.29), "", color, style="-|>")
++        dim_arrow(ax, (end, opposite), (end, y1), "$c$", ER,
++                  style="-|>", size=24, offset=(side * 23, 0))
++        label(ax, *along(0.29), text, color=color, size=24, offset=(0, 25))
+     return fig
+ 
+ 
+
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\parts_job06.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job06.py b/Surveying/scripts/deck_v2/figures/fig_job06.py
+index dbeaad07d52c6648c4935df10883a850cb1bb2b8..feede3d63766b4e2573a80f34799742eba1456f6
+--- a/Surveying/scripts/deck_v2/figures/fig_job06.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job06.py
+@@ -8,12 +8,13 @@
+ import numpy as np
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+-from figlib import (ER, INK, KN, LV, MAIN, TG, dim_arrow, draw_ground,
+-                    draw_level, draw_point, draw_total_station, label,
++from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
++                    draw_level, draw_point, label,
+                     new_figure, save, sight_line)
+ from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
++LEVEL_HEIGHT, LEVEL_WIDTH = 0.64, 0.53  # 08-33 の左右で器械の実寸をそろえる。
+ 
+ 
+ def slope_components():
+@@ -27,31 +28,45 @@
+ def instrument_height():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    a, floor, center = 2.55, 0.57, 2.25
++    a, floor = 2.26, 1.03
++    center = floor + LEVEL_HEIGHT
+     draw_ground(ax, [0.07, 1.10, a - 0.42, a + 0.42, 4.35, 5.63],
+-                [0.47, 0.52, floor, floor, 0.65, 0.67])
+-    draw_total_station(ax, a, floor, center - floor, width=0.80)
+-    ax.plot(a, center, "o", ms=3.5, mfc=INK, mec=INK, zorder=7)
++                [0.86, 0.95, floor, floor, 1.04, 1.07])
++    draw_level(ax, a, floor, center, width=LEVEL_WIDTH)
++    ax.plot(a, center, "o", ms=4, mfc=INK, mec="white", mew=0.8, zorder=7)
+     draw_point(ax, a, floor, "known")
+     label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+-    vertical_dimension(ax, a, a + 0.70, floor, center,
+-                       "$i$ =\n1.50 m", KN, size=34)
++    dim_x = a + 0.54
++    vertical_dimension(ax, a, dim_x, floor, center, "", KN)
++    value = label(ax, dim_x + 0.12, (floor + center) / 2,
++                  "$i$ = 1.50 m", size=34, color=KN, ha="left")
++    value.set_math_fontfamily("dejavusans")
+     return fig
+ 
+ 
+ def sight_elevation():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    level, datum, floor, sight = 2.05, 0.26, 1.23, 2.30
+-    draw_ground(ax, [0.07, 0.85, 1.64, 2.46, 2.81, 3.20],
+-                [1.10, 1.15, floor, floor, 1.26, 1.27], bottom=0.97)
+-    draw_level(ax, level, floor, sight, width=0.77)
++    level, datum, floor = 2.26, 0.12, 1.52
++    sight = floor + LEVEL_HEIGHT
++    draw_ground(ax, [0.07, 0.95, level - 0.35, level + 0.35, 4.35, 5.63],
++                [1.42, 1.48, floor, floor, 1.58, 1.60], bottom=datum)
++    draw_level(ax, level, floor, sight, width=LEVEL_WIDTH)
+     ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+     sight_line(ax, 0.07, 5.63, sight)
+-    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV, offset=(0, 22), ha="left")
+-    label(ax, 0.11, sight, "視準線", size=34, color=LV, offset=(0, 19), ha="left")
+-    dim_arrow(ax, (5.43, datum), (5.43, sight), "HI =\n11.582 m",
+-              LV, size=34, ha="right", offset=(-9, -20))
++    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV,
++          offset=(0, 3), ha="left", va="bottom")
++    label(ax, 0.11, sight, "視準線", size=34, color=LV,
++          offset=(0, 6), ha="left", va="bottom")
++    dim_x = 5.43
++    dim_arrow(ax, (dim_x, datum), (dim_x, sight), "", LV)
++    label(ax, dim_x - 0.13, 1.15, "HI = 11.582 m", color=LV, size=34, ha="right")
++    # 地層と寸法線を同じ波形の白い帯で切る。
++    x = np.linspace(0.07, 5.63, 400)
++    wave = 0.73 + 0.03 * np.sin(2 * np.pi * x / 1.18)
++    ax.fill_between(x, wave - 0.05, wave + 0.05, color="white", lw=0, zorder=7)
++    for edge in (wave - 0.05, wave + 0.05):
++        ax.plot(x, edge, color=SUB, lw=AUX * 0.65, zorder=7)
+     return fig
+ 
+ 
+@@ -71,33 +86,36 @@
+     fig, ax = new_figure("half", aspect="equal")
+     ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+     a, b = 0.87, 4.72
+-    floor_a, floor_b = 1.43, 1.78
++    floor_a, floor_b = 1.20, 2.70
+     xs = [0.06, 0.36, 0.58, 1.18, 1.48, 2.08, 2.58, 2.93,
+           3.35, 3.91, 4.41, 5.02, 5.32, 5.54]
+-    ys = [0.98, 1.31, floor_a, floor_a, 1.21, 0.63, 0.38, 0.35,
+-          0.55, 1.19, floor_b, floor_b, 1.63, 1.40]
++    ys = [0.82, 1.07, floor_a, floor_a, 0.98, 0.52, 0.38, 0.35,
++          0.63, 1.63, floor_b, floor_b, 2.52, 2.28]
+     draw_ground(ax, xs, ys)
+     center_a, center_b = floor_a + 1.04, floor_b + 1.04
+-    correction = 1.12
++    correction = 0.50
+     for x, floor, center, kind, name, color in [
+             (a, floor_a, center_a, "known", "A", KN),
+             (b, floor_b, center_b, "target", "B", TG)]:
+         other_x, other_center = (b, center_b) if x == a else (a, center_a)
+-        angle = np.degrees(np.arctan2(other_center + correction - center, other_x - x))
++        angle = np.degrees(np.arctan2(other_center - correction - center, other_x - x))
+         aimed_level(ax, x, floor, center, 0.65, angle, terrain=lambda t: np.interp(t, xs, ys))
+         draw_point(ax, x, floor, kind)
+         label(ax, x, floor, name, size=24, color=color, offset=(0, -22))
+ 
+-    for start, end, y0, y1, color, text, side in [
+-            (a, b, center_a, center_b + correction, KN, "A → B", 1),
+-            (b, a, center_b, center_a + correction, TG, "B → A", -1)]:
+-        dim_arrow(ax, (start, y0), (end, y1), "", color, style="-|>")
+-        # 到達点から相手の器械中心まで、往復で同じ向き・長さの両差を示す。
+-        dim_arrow(ax, (end, y1), (end, y1 - correction), "$c$", ER,
+-                  style="-|>", size=24, offset=(side * 14, 0))
+-        at = 0.78
+-        label(ax, start + at * (end - start), y0 + at * (y1 - y0), text,
+-              color=color, size=24, offset=(0, 28))
++    for start, end, y0, opposite, color, text, side in [
++            (a, b, center_a, center_b, KN, "A → B", 1),
++            (b, a, center_b, center_a, TG, "B → A", -1)]:
++        y1 = opposite - correction
++        ax.plot([start, end], [y0, y1], color=color, lw=MAIN, zorder=6)
++        # 矢頭を途中に置くと、到達点と鉛直補正の先端が別々に読める。
++        def along(t):
++            return (start + t * (end - start), y0 + t * (y1 - y0))
++
++        dim_arrow(ax, along(0.20), along(0.29), "", color, style="-|>")
++        dim_arrow(ax, (end, opposite), (end, y1), "$c$", ER,
++                  style="-|>", size=24, offset=(side * 23, 0))
++        label(ax, *along(0.29), text, color=color, size=24, offset=(0, 25))
+     return fig
+ 
+ 
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job06.py b/Surveying/scripts/deck_v2/figures/parts_job06.py
+index 67b65705138b661c8f86a858d318625fc2c6d638..8b2f41e62bcbce4ae00608108b9dc7a30188489b
+--- a/Surveying/scripts/deck_v2/figures/parts_job06.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job06.py
+@@ -78,17 +78,18 @@
+ def signed_sight(sign):
+     fig, ax = new_figure("col2", aspect="equal")
+     ax.set(xlim=(0, 5.5), ylim=(0, 2.65))
+-    a, b, horizontal, rise = 0.56, 4.16, 1.34, 1.12
++    a, b, horizontal, rise = 0.43, 3.94, 1.325, 1.20
+     target = horizontal + sign * rise
+     sight_line(ax, a, b, horizontal)
+     angle = np.degrees(np.arctan2(target - horizontal, b - a))
+     aimed_level(ax, a, 0.45, horizontal, 0.66, angle)
+     sight_line(ax, a, b, horizontal, y1=target, color=INK)
+-    angle_arc(ax, (a, horizontal), 0.90, min(angle, 0), max(angle, 0), "")
+-    label(ax, 3.17, horizontal + sign * 0.42,
+-          r"$\alpha$（+）" if sign > 0 else r"$\alpha$（−）", size=34)
+-    label(ax, a + (b - a) * 0.61, horizontal + sign * rise * 0.61,
+-          "$s$", size=34, offset=(-11, sign * 19))
++    radius = 1.99
++    angle_arc(ax, (a, horizontal), radius, min(angle, 0), max(angle, 0), "")
++    label(ax, a + radius + 0.06, horizontal + sign * 0.37,
++          r"$\alpha$（+）" if sign > 0 else r"$\alpha$（−）", size=34, ha="left")
++    label(ax, a + (b - a) * 0.51, horizontal + sign * rise * 0.51,
++          "$s$", size=34, offset=(-11, sign * 21))
+     label(ax, b - 0.40, horizontal, "水平線", size=34, color=LV, offset=(-4, -sign * 24))
+     dim_arrow(ax, (b, horizontal), (b, target), "", style="-|>")
+     ax.plot(b, target, "o", ms=7, mec=TG, mfc=TG, zorder=5)
+@@ -137,19 +138,16 @@
+     def ellipsoid(t):
+         return 0.52 - 0.0068 * (t - p) ** 2
+ 
+-    # 海域は一定水位。海岸から内陸に向かって滑らかに波を立ち上げる。
+-    sea_level = 1.31
+-    coast = np.interp(sea_level, ground(x[x < 5]), x[x < 5])
+-    inland = np.maximum(x - coast, 0)
+-    geoid = sea_level + 0.14 * (1 - np.exp(-inland**2)) * np.sin(inland * 1.32)
+     draw_ground(ax, x, ground(x))
+     if sea:
+-        ax.fill_between(x, ground(x), sea_level, where=x <= coast,
++        # 同じ曲線を水面とジオイドに使い、地表との交点を海岸とする。
++        geoid = 1.46 + 0.18 * np.sin(1.55 * x - 0.15)
++        ax.fill_between(x, ground(x), geoid, where=ground(x) < geoid,
+                         interpolate=True, color="#CDEAF5", linewidth=0, zorder=1)
+         ax.plot(x, geoid, color=TG, lw=MAIN + 0.4, zorder=3)
+-        label(ax, 0.84, 1.04, "海", size=24)
+-        label(ax, 4.45, 1.06, "ジオイド", size=24, color=TG)
+-        label(ax, 9.85, 0.91, "標高 0 m の面", size=24, color=TG)
++        label(ax, 0.97, 1.18, "海", size=24)
++        label(ax, 4.45, 1.12, "ジオイド", size=24, color=TG)
++        label(ax, 9.85, 1.01, "標高 0 m の面", size=24, color=TG)
+     ax.plot(x, ellipsoid(x), color=KN, lw=MAIN + 0.4, zorder=2)
+     gnss_antenna(ax, p, ground(p), ground)
+     satellite(ax, 3.45, 3.96)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'; "'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path; foreach ($id in @('"'08-39-fig','08-33a-fig','08-33b-fig','08-36a-fig','08-36b-fig','08-42-fig')) { python -B scripts/deck_v2/figures/fig_job06.py "'$id; if ($LASTEXITCODE) {exit $LASTEXITCODE} }' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 21068ms:
+codex
+08-39-fig のPNGで、青線はBの器械より下、橙線はAの器械より下に届き、両側の *c* が鉛直下向きになっていることを確認しました。橙の「B → A」と線の間、08-33b-fig の「標高 0 m」と波線の間に、もう少し余白を取ります。
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job06.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job06.py b/Surveying/scripts/deck_v2/figures/fig_job06.py
+index dbeaad07d52c6648c4935df10883a850cb1bb2b8..7ce03c39371557fa51d6b32d5e8981b1675992e7
+--- a/Surveying/scripts/deck_v2/figures/fig_job06.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job06.py
+@@ -8,12 +8,13 @@
+ import numpy as np
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+-from figlib import (ER, INK, KN, LV, MAIN, TG, dim_arrow, draw_ground,
+-                    draw_level, draw_point, draw_total_station, label,
++from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
++                    draw_level, draw_point, label,
+                     new_figure, save, sight_line)
+ from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
++LEVEL_HEIGHT, LEVEL_WIDTH = 0.64, 0.53  # 08-33 の左右で器械の実寸をそろえる。
+ 
+ 
+ def slope_components():
+@@ -27,31 +28,45 @@
+ def instrument_height():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    a, floor, center = 2.55, 0.57, 2.25
++    a, floor = 2.26, 1.03
++    center = floor + LEVEL_HEIGHT
+     draw_ground(ax, [0.07, 1.10, a - 0.42, a + 0.42, 4.35, 5.63],
+-                [0.47, 0.52, floor, floor, 0.65, 0.67])
+-    draw_total_station(ax, a, floor, center - floor, width=0.80)
+-    ax.plot(a, center, "o", ms=3.5, mfc=INK, mec=INK, zorder=7)
++                [0.86, 0.95, floor, floor, 1.04, 1.07])
++    draw_level(ax, a, floor, center, width=LEVEL_WIDTH)
++    ax.plot(a, center, "o", ms=4, mfc=INK, mec="white", mew=0.8, zorder=7)
+     draw_point(ax, a, floor, "known")
+     label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+-    vertical_dimension(ax, a, a + 0.70, floor, center,
+-                       "$i$ =\n1.50 m", KN, size=34)
++    dim_x = a + 0.54
++    vertical_dimension(ax, a, dim_x, floor, center, "", KN)
++    value = label(ax, dim_x + 0.12, (floor + center) / 2,
++                  "$i$ = 1.50 m", size=34, color=KN, ha="left")
++    value.set_math_fontfamily("dejavusans")
+     return fig
+ 
+ 
+ def sight_elevation():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    level, datum, floor, sight = 2.05, 0.26, 1.23, 2.30
+-    draw_ground(ax, [0.07, 0.85, 1.64, 2.46, 2.81, 3.20],
+-                [1.10, 1.15, floor, floor, 1.26, 1.27], bottom=0.97)
+-    draw_level(ax, level, floor, sight, width=0.77)
++    level, datum, floor = 2.26, 0.12, 1.52
++    sight = floor + LEVEL_HEIGHT
++    draw_ground(ax, [0.07, 0.95, level - 0.35, level + 0.35, 4.35, 5.63],
++                [1.42, 1.48, floor, floor, 1.58, 1.60], bottom=datum)
++    draw_level(ax, level, floor, sight, width=LEVEL_WIDTH)
+     ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+     sight_line(ax, 0.07, 5.63, sight)
+-    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV, offset=(0, 22), ha="left")
+-    label(ax, 0.11, sight, "視準線", size=34, color=LV, offset=(0, 19), ha="left")
+-    dim_arrow(ax, (5.43, datum), (5.43, sight), "HI =\n11.582 m",
+-              LV, size=34, ha="right", offset=(-9, -20))
++    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV,
++          offset=(0, 3), ha="left", va="bottom")
++    label(ax, 0.11, sight, "視準線", size=34, color=LV,
++          offset=(0, 6), ha="left", va="bottom")
++    dim_x = 5.43
++    dim_arrow(ax, (dim_x, datum), (dim_x, sight), "", LV)
++    label(ax, dim_x - 0.13, 1.15, "HI = 11.582 m", color=LV, size=34, ha="right")
++    # 地層と寸法線を同じ波形の白い帯で切る。
++    x = np.linspace(0.07, 5.63, 400)
++    wave = 0.80 + 0.024 * np.sin(2 * np.pi * x / 1.18)
++    ax.fill_between(x, wave - 0.05, wave + 0.05, color="white", lw=0, zorder=7)
++    for edge in (wave - 0.05, wave + 0.05):
++        ax.plot(x, edge, color=SUB, lw=AUX * 0.65, zorder=7)
+     return fig
+ 
+ 
+@@ -71,33 +86,36 @@
+     fig, ax = new_figure("half", aspect="equal")
+     ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+     a, b = 0.87, 4.72
+-    floor_a, floor_b = 1.43, 1.78
++    floor_a, floor_b = 1.20, 2.70
+     xs = [0.06, 0.36, 0.58, 1.18, 1.48, 2.08, 2.58, 2.93,
+           3.35, 3.91, 4.41, 5.02, 5.32, 5.54]
+-    ys = [0.98, 1.31, floor_a, floor_a, 1.21, 0.63, 0.38, 0.35,
+-          0.55, 1.19, floor_b, floor_b, 1.63, 1.40]
++    ys = [0.82, 1.07, floor_a, floor_a, 0.98, 0.52, 0.38, 0.35,
++          0.63, 1.63, floor_b, floor_b, 2.52, 2.28]
+     draw_ground(ax, xs, ys)
+     center_a, center_b = floor_a + 1.04, floor_b + 1.04
+-    correction = 1.12
++    correction = 0.50
+     for x, floor, center, kind, name, color in [
+             (a, floor_a, center_a, "known", "A", KN),
+             (b, floor_b, center_b, "target", "B", TG)]:
+         other_x, other_center = (b, center_b) if x == a else (a, center_a)
+-        angle = np.degrees(np.arctan2(other_center + correction - center, other_x - x))
++        angle = np.degrees(np.arctan2(other_center - correction - center, other_x - x))
+         aimed_level(ax, x, floor, center, 0.65, angle, terrain=lambda t: np.interp(t, xs, ys))
+         draw_point(ax, x, floor, kind)
+         label(ax, x, floor, name, size=24, color=color, offset=(0, -22))
+ 
+-    for start, end, y0, y1, color, text, side in [
+-            (a, b, center_a, center_b + correction, KN, "A → B", 1),
+-            (b, a, center_b, center_a + correction, TG, "B → A", -1)]:
+-        dim_arrow(ax, (start, y0), (end, y1), "", color, style="-|>")
+-        # 到達点から相手の器械中心まで、往復で同じ向き・長さの両差を示す。
+-        dim_arrow(ax, (end, y1), (end, y1 - correction), "$c$", ER,
+-                  style="-|>", size=24, offset=(side * 14, 0))
+-        at = 0.78
+-        label(ax, start + at * (end - start), y0 + at * (y1 - y0), text,
+-              color=color, size=24, offset=(0, 28))
++    for start, end, y0, opposite, color, text, side, label_offset in [
++            (a, b, center_a, center_b, KN, "A → B", 1, 25),
++            (b, a, center_b, center_a, TG, "B → A", -1, 36)]:
++        y1 = opposite - correction
++        ax.plot([start, end], [y0, y1], color=color, lw=MAIN, zorder=6)
++        # 矢頭を途中に置くと、到達点と鉛直補正の先端が別々に読める。
++        def along(t):
++            return (start + t * (end - start), y0 + t * (y1 - y0))
++
++        dim_arrow(ax, along(0.20), along(0.29), "", color, style="-|>")
++        dim_arrow(ax, (end, opposite), (end, y1), "$c$", ER,
++                  style="-|>", size=24, offset=(side * 23, 0))
++        label(ax, *along(0.29), text, color=color, size=24, offset=(0, label_offset))
+     return fig
+ 
+ 
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job06.py b/Surveying/scripts/deck_v2/figures/parts_job06.py
+index 67b65705138b661c8f86a858d318625fc2c6d638..8b2f41e62bcbce4ae00608108b9dc7a30188489b
+--- a/Surveying/scripts/deck_v2/figures/parts_job06.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job06.py
+@@ -78,17 +78,18 @@
+ def signed_sight(sign):
+     fig, ax = new_figure("col2", aspect="equal")
+     ax.set(xlim=(0, 5.5), ylim=(0, 2.65))
+-    a, b, horizontal, rise = 0.56, 4.16, 1.34, 1.12
++    a, b, horizontal, rise = 0.43, 3.94, 1.325, 1.20
+     target = horizontal + sign * rise
+     sight_line(ax, a, b, horizontal)
+     angle = np.degrees(np.arctan2(target - horizontal, b - a))
+     aimed_level(ax, a, 0.45, horizontal, 0.66, angle)
+     sight_line(ax, a, b, horizontal, y1=target, color=INK)
+-    angle_arc(ax, (a, horizontal), 0.90, min(angle, 0), max(angle, 0), "")
+-    label(ax, 3.17, horizontal + sign * 0.42,
+-          r"$\alpha$（+）" if sign > 0 else r"$\alpha$（−）", size=34)
+-    label(ax, a + (b - a) * 0.61, horizontal + sign * rise * 0.61,
+-          "$s$", size=34, offset=(-11, sign * 19))
++    radius = 1.99
++    angle_arc(ax, (a, horizontal), radius, min(angle, 0), max(angle, 0), "")
++    label(ax, a + radius + 0.06, horizontal + sign * 0.37,
++          r"$\alpha$（+）" if sign > 0 else r"$\alpha$（−）", size=34, ha="left")
++    label(ax, a + (b - a) * 0.51, horizontal + sign * rise * 0.51,
++          "$s$", size=34, offset=(-11, sign * 21))
+     label(ax, b - 0.40, horizontal, "水平線", size=34, color=LV, offset=(-4, -sign * 24))
+     dim_arrow(ax, (b, horizontal), (b, target), "", style="-|>")
+     ax.plot(b, target, "o", ms=7, mec=TG, mfc=TG, zorder=5)
+@@ -137,19 +138,16 @@
+     def ellipsoid(t):
+         return 0.52 - 0.0068 * (t - p) ** 2
+ 
+-    # 海域は一定水位。海岸から内陸に向かって滑らかに波を立ち上げる。
+-    sea_level = 1.31
+-    coast = np.interp(sea_level, ground(x[x < 5]), x[x < 5])
+-    inland = np.maximum(x - coast, 0)
+-    geoid = sea_level + 0.14 * (1 - np.exp(-inland**2)) * np.sin(inland * 1.32)
+     draw_ground(ax, x, ground(x))
+     if sea:
+-        ax.fill_between(x, ground(x), sea_level, where=x <= coast,
++        # 同じ曲線を水面とジオイドに使い、地表との交点を海岸とする。
++        geoid = 1.46 + 0.18 * np.sin(1.55 * x - 0.15)
++        ax.fill_between(x, ground(x), geoid, where=ground(x) < geoid,
+                         interpolate=True, color="#CDEAF5", linewidth=0, zorder=1)
+         ax.plot(x, geoid, color=TG, lw=MAIN + 0.4, zorder=3)
+-        label(ax, 0.84, 1.04, "海", size=24)
+-        label(ax, 4.45, 1.06, "ジオイド", size=24, color=TG)
+-        label(ax, 9.85, 0.91, "標高 0 m の面", size=24, color=TG)
++        label(ax, 0.97, 1.18, "海", size=24)
++        label(ax, 4.45, 1.12, "ジオイド", size=24, color=TG)
++        label(ax, 9.85, 1.01, "標高 0 m の面", size=24, color=TG)
+     ax.plot(x, ellipsoid(x), color=KN, lw=MAIN + 0.4, zorder=2)
+     gnss_antenna(ax, p, ground(p), ground)
+     satellite(ax, 3.45, 3.96)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'; "'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path; foreach ($id in @('"'08-39-fig','08-33b-fig')) { python -B scripts/deck_v2/figures/fig_job06.py "'$id; if ($LASTEXITCODE) {exit $LASTEXITCODE} }' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 7557ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import numpy as np
+from hashlib import sha256
+d=next(Path('materials/slides').glob('*08*II*'))/'assets/figures'
+for key in ['39','33a','33b','36a','36b','42']:
+    im=Image.open(d/f'08-{key}-fig.png')
+    assert all(abs(n-200)<.01 for n in im.info['dpi'])
+    a=np.asarray(im.convert('RGB'))
+    assert all((s==255).all() for s in [a[0],a[-1],a[:,0],a[:,-1]])
+    print(key,im.size,'200 dpi, white margins')
+    if key=='39':
+        for col in [193,924]:
+            correction=(a[:,col-15:col+16]==[194,37,92]).all(axis=2)
+            yy=np.flatnonzero(correction.any(axis=1))
+            widest=yy[correction[yy].sum(axis=1).argmax()]
+            print('x, top, widest, tip:',col, yy[0], widest, yy[-1])
+            assert widest>yy[0]+.65*(yy[-1]-yy[0])
+    if key=='33b':
+        mask=(a[:150,:350]==[43,138,62]).all(axis=2)
+        last=np.nonzero(mask[:130])[0].max()
+        first=np.nonzero(mask[130:])[0].min()+130
+        print('sight label gap px:',first-last-1)
+        assert first-last-1>=10
+    if key in ('36a','36b'):
+        upper=key=='36a'
+        y0,y1=(153,259) if upper else (299,402)
+        y,x=np.nonzero((a[y0:y1,515:750]==[31,41,51]).all(axis=2))
+        x=x+515; y=y+y0
+        slope=(-1 if upper else 1)*236/690
+        to_sight=(abs((y-280)-slope*(x-114))/np.hypot(1,slope)).min()-4
+        to_datum=abs(y-280).min()-4
+        print('angle clearance px (horizontal, sight):',int(to_datum),int(to_sight))
+        assert min(to_sight,to_datum)>=12
+assert sha256((d/'08-41-fig.png').read_bytes()).hexdigest().upper()=='7A846EEFD03F1DE56FFD5DAE603645D018EC870FEFE9492F041D330859812F57'
+'@ | python -B -" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2539ms:
+39 (1120, 980) 200 dpi, white margins
+x, top, widest, tip: 193 518 590 610
+x, top, widest, tip: 924 239 305 325
+33a (1140, 560) 200 dpi, white margins
+33b (1140, 560) 200 dpi, white margins
+sight label gap px: 17
+36a (1140, 560) 200 dpi, white margins
+angle clearance px (horizontal, sight): 26 45
+36b (1140, 560) 200 dpi, white margins
+angle clearance px (horizontal, sight): 24 29
+42 (2420, 980) 200 dpi, white margins
+
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job06.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job06.py b/Surveying/scripts/deck_v2/figures/fig_job06.py
+index dbeaad07d52c6648c4935df10883a850cb1bb2b8..4c3dd7147212eb1f14b7111ea8549bb02bdef45f
+--- a/Surveying/scripts/deck_v2/figures/fig_job06.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job06.py
+@@ -8,12 +8,13 @@
+ import numpy as np
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+-from figlib import (ER, INK, KN, LV, MAIN, TG, dim_arrow, draw_ground,
+-                    draw_level, draw_point, draw_total_station, label,
++from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
++                    draw_level, draw_point, label,
+                     new_figure, save, sight_line)
+ from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
++LEVEL_HEIGHT, LEVEL_WIDTH = 0.64, 0.53  # 08-33 の左右で器械の実寸をそろえる。
+ 
+ 
+ def slope_components():
+@@ -27,31 +28,45 @@
+ def instrument_height():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    a, floor, center = 2.55, 0.57, 2.25
++    a, floor = 2.26, 1.03
++    center = floor + LEVEL_HEIGHT
+     draw_ground(ax, [0.07, 1.10, a - 0.42, a + 0.42, 4.35, 5.63],
+-                [0.47, 0.52, floor, floor, 0.65, 0.67])
+-    draw_total_station(ax, a, floor, center - floor, width=0.80)
+-    ax.plot(a, center, "o", ms=3.5, mfc=INK, mec=INK, zorder=7)
++                [0.86, 0.95, floor, floor, 1.04, 1.07])
++    draw_level(ax, a, floor, center, width=LEVEL_WIDTH)
++    ax.plot(a, center, "o", ms=4, mfc=INK, mec="white", mew=0.8, zorder=7)
+     draw_point(ax, a, floor, "known")
+     label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+-    vertical_dimension(ax, a, a + 0.70, floor, center,
+-                       "$i$ =\n1.50 m", KN, size=34)
++    dim_x = a + 0.54
++    vertical_dimension(ax, a, dim_x, floor, center, "", KN)
++    value = label(ax, dim_x + 0.12, (floor + center) / 2,
++                  "$i$ = 1.50 m", size=34, color=KN, ha="left")
++    value.set_math_fontfamily("dejavusans")
+     return fig
+ 
+ 
+ def sight_elevation():
+     fig, ax = new_figure("col2")
+     ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+-    level, datum, floor, sight = 2.05, 0.26, 1.23, 2.30
+-    draw_ground(ax, [0.07, 0.85, 1.64, 2.46, 2.81, 3.20],
+-                [1.10, 1.15, floor, floor, 1.26, 1.27], bottom=0.97)
+-    draw_level(ax, level, floor, sight, width=0.77)
++    level, datum, floor = 2.26, 0.12, 1.52
++    sight = floor + LEVEL_HEIGHT
++    draw_ground(ax, [0.07, 0.95, level - 0.35, level + 0.35, 4.35, 5.63],
++                [1.42, 1.48, floor, floor, 1.58, 1.60], bottom=datum)
++    draw_level(ax, level, floor, sight, width=LEVEL_WIDTH)
+     ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+     sight_line(ax, 0.07, 5.63, sight)
+-    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV, offset=(0, 22), ha="left")
+-    label(ax, 0.11, sight, "視準線", size=34, color=LV, offset=(0, 19), ha="left")
+-    dim_arrow(ax, (5.43, datum), (5.43, sight), "HI =\n11.582 m",
+-              LV, size=34, ha="right", offset=(-9, -20))
++    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV,
++          offset=(0, 3), ha="left", va="bottom")
++    label(ax, 0.11, sight, "視準線", size=34, color=LV,
++          offset=(0, 6), ha="left", va="bottom")
++    dim_x = 5.43
++    dim_arrow(ax, (dim_x, datum), (dim_x, sight), "", LV)
++    label(ax, dim_x - 0.13, 1.15, "HI = 11.582 m", color=LV, size=34, ha="right")
++    # 地層と寸法線を同じ波形の白い帯で切る。
++    x = np.linspace(0.07, 5.63, 400)
++    wave = 0.80 + 0.024 * np.sin(2 * np.pi * x / 1.18)
++    ax.fill_between(x, wave - 0.05, wave + 0.05, color="white", lw=0, zorder=7)
++    for edge in (wave - 0.05, wave + 0.05):
++        ax.plot(x, edge, color=SUB, lw=AUX * 0.65, zorder=7)
+     return fig
+ 
+ 
+@@ -71,33 +86,37 @@
+     fig, ax = new_figure("half", aspect="equal")
+     ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+     a, b = 0.87, 4.72
+-    floor_a, floor_b = 1.43, 1.78
++    floor_a, floor_b = 1.20, 2.70
+     xs = [0.06, 0.36, 0.58, 1.18, 1.48, 2.08, 2.58, 2.93,
+           3.35, 3.91, 4.41, 5.02, 5.32, 5.54]
+-    ys = [0.98, 1.31, floor_a, floor_a, 1.21, 0.63, 0.38, 0.35,
+-          0.55, 1.19, floor_b, floor_b, 1.63, 1.40]
++    ys = [0.82, 1.07, floor_a, floor_a, 0.98, 0.52, 0.38, 0.35,
++          0.63, 1.63, floor_b, floor_b, 2.52, 2.28]
+     draw_ground(ax, xs, ys)
+     center_a, center_b = floor_a + 1.04, floor_b + 1.04
+-    correction = 1.12
++    correction = 0.50
+     for x, floor, center, kind, name, color in [
+             (a, floor_a, center_a, "known", "A", KN),
+             (b, floor_b, center_b, "target", "B", TG)]:
+         other_x, other_center = (b, center_b) if x == a else (a, center_a)
+-        angle = np.degrees(np.arctan2(other_center + correction - center, other_x - x))
++        angle = np.degrees(np.arctan2(other_center - correction - center, other_x - x))
+         aimed_level(ax, x, floor, center, 0.65, angle, terrain=lambda t: np.interp(t, xs, ys))
+         draw_point(ax, x, floor, kind)
+         label(ax, x, floor, name, size=24, color=color, offset=(0, -22))
+ 
+-    for start, end, y0, y1, color, text, side in [
+-            (a, b, center_a, center_b + correction, KN, "A → B", 1),
+-            (b, a, center_b, center_a + correction, TG, "B → A", -1)]:
+-        dim_arrow(ax, (start, y0), (end, y1), "", color, style="-|>")
+-        # 到達点から相手の器械中心まで、往復で同じ向き・長さの両差を示す。
+-        dim_arrow(ax, (end, y1), (end, y1 - correction), "$c$", ER,
+-                  style="-|>", size=24, offset=(side * 14, 0))
+-        at = 0.78
+-        label(ax, start + at * (end - start), y0 + at * (y1 - y0), text,
+-              color=color, size=24, offset=(0, 28))
++    for start, end, y0, opposite, color, text, side, label_offset in [
++            (a, b, center_a, center_b, KN, "A → B", 1, 25),
++            (b, a, center_b, center_a, TG, "B → A", -1, 36)]:
++        y1 = opposite - correction
++        ax.plot([start, end], [y0, y1], color=color, lw=MAIN, zorder=6)
++        # 矢頭を途中に置くと、到達点と鉛直補正の先端が別々に読める。
++        def along(t):
++            return (start + t * (end - start), y0 + t * (y1 - y0))
++
++        dim_arrow(ax, along(0.20), along(0.29), "", color, style="-|>")
++        error_arrow = dim_arrow(ax, (end, opposite), (end, y1), "$c$", ER,
++                                style="-|>", size=24, offset=(side * 23, 0))
++        error_arrow.set_zorder(7)  # 器械中心で観測線が重なっても、両矢印の全長を見せる。
++        label(ax, *along(0.29), text, color=color, size=24, offset=(0, label_offset))
+     return fig
+ 
+ 
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job06.py b/Surveying/scripts/deck_v2/figures/parts_job06.py
+index 67b65705138b661c8f86a858d318625fc2c6d638..8b2f41e62bcbce4ae00608108b9dc7a30188489b
+--- a/Surveying/scripts/deck_v2/figures/parts_job06.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job06.py
+@@ -78,17 +78,18 @@
+ def signed_sight(sign):
+     fig, ax = new_figure("col2", aspect="equal")
+     ax.set(xlim=(0, 5.5), ylim=(0, 2.65))
+-    a, b, horizontal, rise = 0.56, 4.16, 1.34, 1.12
++    a, b, horizontal, rise = 0.43, 3.94, 1.325, 1.20
+     target = horizontal + sign * rise
+     sight_line(ax, a, b, horizontal)
+     angle = np.degrees(np.arctan2(target - horizontal, b - a))
+     aimed_level(ax, a, 0.45, horizontal, 0.66, angle)
+     sight_line(ax, a, b, horizontal, y1=target, color=INK)
+-    angle_arc(ax, (a, horizontal), 0.90, min(angle, 0), max(angle, 0), "")
+-    label(ax, 3.17, horizontal + sign * 0.42,
+-          r"$\alpha$（+）" if sign > 0 else r"$\alpha$（−）", size=34)
+-    label(ax, a + (b - a) * 0.61, horizontal + sign * rise * 0.61,
+-          "$s$", size=34, offset=(-11, sign * 19))
++    radius = 1.99
++    angle_arc(ax, (a, horizontal), radius, min(angle, 0), max(angle, 0), "")
++    label(ax, a + radius + 0.06, horizontal + sign * 0.37,
++          r"$\alpha$（+）" if sign > 0 else r"$\alpha$（−）", size=34, ha="left")
++    label(ax, a + (b - a) * 0.51, horizontal + sign * rise * 0.51,
++          "$s$", size=34, offset=(-11, sign * 21))
+     label(ax, b - 0.40, horizontal, "水平線", size=34, color=LV, offset=(-4, -sign * 24))
+     dim_arrow(ax, (b, horizontal), (b, target), "", style="-|>")
+     ax.plot(b, target, "o", ms=7, mec=TG, mfc=TG, zorder=5)
+@@ -137,19 +138,16 @@
+     def ellipsoid(t):
+         return 0.52 - 0.0068 * (t - p) ** 2
+ 
+-    # 海域は一定水位。海岸から内陸に向かって滑らかに波を立ち上げる。
+-    sea_level = 1.31
+-    coast = np.interp(sea_level, ground(x[x < 5]), x[x < 5])
+-    inland = np.maximum(x - coast, 0)
+-    geoid = sea_level + 0.14 * (1 - np.exp(-inland**2)) * np.sin(inland * 1.32)
+     draw_ground(ax, x, ground(x))
+     if sea:
+-        ax.fill_between(x, ground(x), sea_level, where=x <= coast,
++        # 同じ曲線を水面とジオイドに使い、地表との交点を海岸とする。
++        geoid = 1.46 + 0.18 * np.sin(1.55 * x - 0.15)
++        ax.fill_between(x, ground(x), geoid, where=ground(x) < geoid,
+                         interpolate=True, color="#CDEAF5", linewidth=0, zorder=1)
+         ax.plot(x, geoid, color=TG, lw=MAIN + 0.4, zorder=3)
+-        label(ax, 0.84, 1.04, "海", size=24)
+-        label(ax, 4.45, 1.06, "ジオイド", size=24, color=TG)
+-        label(ax, 9.85, 0.91, "標高 0 m の面", size=24, color=TG)
++        label(ax, 0.97, 1.18, "海", size=24)
++        label(ax, 4.45, 1.12, "ジオイド", size=24, color=TG)
++        label(ax, 9.85, 1.01, "標高 0 m の面", size=24, color=TG)
+     ax.plot(x, ellipsoid(x), color=KN, lw=MAIN + 0.4, zorder=2)
+     gnss_antenna(ax, p, ground(p), ground)
+     satellite(ax, 3.45, 3.96)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'; "'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path; python -B scripts/deck_v2/figures/fig_job06.py 08-39-fig' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 4220ms:
+codex
+対象の6枚を指定寸法・200 dpiで再生成し、PNGを1枚ずつ開いて、文字の重なり・はみ出し・切れがないことを確認しました。
+
+| 図ID | 直した点 |
+|---|---|
+| **08-39-fig** | Bの頂上をAより図高の約29%高くしました。青線は右上がりでBの器械より *c* だけ下に、橙線は左下がりでAの器械より *c* だけ下に届きます。両端の *c* が同じ長さの鉛直下向き矢印であることをPNGで確認しました。 |
+| 08-33a-fig | 「*i* = 1.50 m」を1行に収め、斜体の *i* と立体ゴシックの数値・単位の高さをそろえました。 |
+| 08-33b-fig | 器械を33aと同じ大きさにし、地面から標高0 mの面までを器械高の約2.2倍にしました。HIの寸法線を波線の位置で切り、「視準線」と破線の間に17 pxの余白を確保しました。 |
+| 08-36a-fig | α（+）を仰角の円弧のすぐ外側に置き、水平線・視準線の両方から26 px以上離しました。 |
+| 08-36b-fig | 36aと同じ縮尺・器械位置で、α（−）を俯角の円弧のすぐ外側に置き、両線から24 px以上離しました。 |
+| 08-42-fig | 海面から陸の下までジオイドを一続きの波として描き、海の塗りの上端をその曲線に合わせました。「標高 0 m の面」は曲線のすぐ下に置きました。 |
+
+共通部品を使う08-41-figは、既存PNGのSHA-256が作業前後で一致しました。
+tokens used
+42,913

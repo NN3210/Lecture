@@ -1,3 +1,6 @@
 # Python
 __pycache__/
 *.pyc
+
+# 図用に Windows の TTC から取り出した書体（figlib.py が無ければ作り直す）
+scripts/deck_v2/_fontcache/

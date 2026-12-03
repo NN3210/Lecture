@@ -1,0 +1,1619 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a239aa-5108-7043-b428-42ff7bfdbad3
+--------
+user
+# Codex 依頼 17: 通し点検の指摘を図に反映する（第7回 2・3 節の図 4 枚）
+
+あなたは大学の測量学講義スライドの「図」を描く担当です。作業ディレクトリは `Surveying/`。
+組み立てたスライド全 112 枚を通して点検したところ、図の中に「仕組みが図から読めない」「本文の言葉と図の言葉が合わない」「寸法の比が誤解を生む」ものが見つかった。この便では `fig_job03.py` の図 4 枚を描き直します。
+
+## 対象
+
+| スクリプト | 図ID | 枠 | 置かれる倍率 | 図の中の文字 |
+|---|---|---|---|---|
+| `scripts/deck_v2/figures/fig_job03.py` | 07-18-fig、07-19-fig、07-20-fig | side | 1.0 | 24 pt |
+| 同上 | 07-30-fig | half | 1.0 | 24 pt |
+
+- 各図の仕様は `materials/slides/第07回_水準測量I/spec/slides/<枚ID>.json` の `figure` にある `brief` と `labels`。**仕様は統括が書き直してある。まず仕様を読み、そのとおりに描く。**
+- 部品の側を直す必要があれば `scripts/deck_v2/figures/parts_job03.py` も直してよい。
+- `fig_job03.py` のほかの図（07-21、07-24、07-25、07-29）は描き直さない。共通の関数を変えるときは、それらの見え方が変わらないことを確かめる。
+
+## 図ごとの直し
+
+### 07-18-fig
+
+この枚の題は「自動レベルは振り子が視線を水平に保つ」。図だけで「本体が傾いても、振り子（吊られたプリズム）が視線を水平に戻す」ことが読めるようにする。
+
+- 図の中の「コンペンセータ」を「振り子」に替える（本文が「振り子」で統一されている）。
+- 上段（水平）: 本体の軸と視準線（緑の破線）が一致する。
+- 下段（わずかに傾く）: 本体の軸に沿って傾いたままの視線を、**赤紫の細い破線**で本体の中から右の外まで描き、「振り子がないとき」と添える。実際の視準線は、プリズムの位置で折れて水平になり、**緑の破線**で右へ出る。赤紫と緑の 2 本が右へ行くほど開いていくのが見えるようにする。
+- プリズムは上段・下段とも鉛直に下がったまま（吊り糸は鉛直）。本体だけが傾く。
+- 文字は線に重ねない。「振り子がないとき」は赤紫の破線の右端の近くに置く。
+
+### 07-19-fig
+
+この枚の箇条書きは「① 脚の長さで脚頭をほぼ水平に」「② 整準ねじで気泡を中央の円へ」。図の言葉をこれに合わせる。
+
+- 気泡管の拡大図の中の目標の輪は 1 つだけにする（いまは二重の輪があり、どれが「中央の円」か分からない）。右コマでその輪に「中央の円」と添える。
+- 左コマ: 気泡は中央の円のはっきり外（円に接しない）。赤紫の×印を添える。右コマ: 気泡は中央の円の中。
+- 「気泡」は左右の両方のコマで気泡に添える。
+- 「整準ねじ」の文字は接眼部などほかの部品から PNG 上で 10 px 以上離し、引き出し線でねじだけを指す。
+
+### 07-20-fig
+
+- 標尺を、淡い灰で塗った縦の帯と枠線で描き、十字線の縦線が帯の幅の中ほどを通る位置に置く（いまは縦線が標尺の端にあり、標尺を視準しているように見えない）。
+- 「十字線」の引き出し線は、縦線と横線が交わる点に向ける。
+- 「1.58」の引き出し線は目盛の端からすぐ斜めに折り、緑の横線から PNG 上で 15 px 以上離す（いまは緑の線と平行に走って重なって見える）。
+- 読み値は「1.582 m」と単位つきで、黒で大きく書く。
+
+### 07-30-fig
+
+- 標高 0 m の面と A の地面の間に、必ず波線の省略記号（切れ目）を入れ、H_A と HI の寸法線もそこで切る。いまは H_A（10.000 m）の矢印が BS（1.582 m）の矢印より短く見えて、大きさの関係が逆に見える。
+- 値は単位つき: 「H_A 10.000 m」「BS 1.582 m」「HI 11.582 m」。H_A の H は斜体で A は下付き、BS と HI は立体。
+- 色: H_A と BS は青、HI と視準線は緑。
+
+## やること
+
+1. 仕様（`brief` と `labels`）と上の直しを読み、対象の図を描き直す。
+2. 図ID を渡して対象の図だけ描き直し、PNG を 1 枚ずつ開いて見て、重なり・はみ出し・切れがないこと、上の直しが入ったことを確かめる。
+
+## 書体の決まり（前の便と同じ）
+
+- 日本語・点名（A）・略号（BS、HI）・数値と単位は、立体のゴシック（`figlib.JP_FONT`、BIZ UDPGothic）。mathtext の `$…$` には入れない。
+- 量の記号（H と添え字）だけ mathtext の斜体。
+- 数値と単位の間は半角の空き 1 つ（`1.582 m`）。
+- 1 枚の図の中で文字の大きさを混ぜない（表の大きさ）。
+
+## 守ること
+
+- 図に入れる文字は、仕様の `labels` にあるものだけ。題名・説明文・出典・番号は入れない。
+- 色の意味: 青 = 既知の側（A、BS）、橙 = 求める側（B、FS）、緑 = 水平な基準（視準線、HI、標高 0 m の面）、赤紫 = 誤差と補正。どれでもないものは黒か灰。
+- `scripts/deck_v2/figlib.py`、`fig_job02.py`、`fig_job04.py`、`fig_job05.py`、`fig_job06.py`、`fig_leveling_examples.py` と、その部品（`parts_job02.py`、`parts_job04.py`、`parts_job06.py`）には触れない。
+- 保存先・寸法（枠のインチ寸法、200 dpi、白背景）は同じ。`bbox_inches="tight"` は使わない。
+- 仕様の JSON は書き換えない。
+- **git の操作はしない**（add、commit、push、作業用の git ディレクトリの作成、bundle の作成のどれもしない）。
+- **`notes/worklog.md` を含め、上の対象以外のファイルは作らない・書き換えない。** 記録は統括がまとめて行う。
+
+## 報告
+
+図ごとに「直した点」を 1 行で報告する。直せなかった点があれば理由を添える。
+報告の中のファイルは `Surveying/` からの相対パスで書く（`C:/…` で始まる絶対パスは書かない）。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+まず4枚の仕様と既存の描画コードを照合します。図IDを指定して対象だけを描画し、各PNGを開いて線の位置と文字の間隔を確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 -Raw scripts/deck_v2/figures/fig_job03.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files materials | rg '07-(18|19|20|30)(-fig.png|.json)"'$'"'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g AGENTS.md -g '"'!**/__pycache__/**'"'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 -Raw scripts/deck_v2/figures/parts_job03.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 -Raw scripts/deck_v2/figlib.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1879ms:
+"""第7回の依頼3の図を描く。図IDを指定すると、その図だけを保存する。"""
+
+import argparse
+import sys
+from functools import partial
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Circle, Rectangle
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from figlib import (AUX, INK, KN, LV, MAIN, SUB, TG, dim_arrow as _dim_arrow, draw_ground,
+                    draw_level, draw_point, draw_staff, label as _label, new_figure, save, sight_line)
+from parts_job03 import (CENTERS, FLOORS, HEIGHTS, PROFILE_X, PROFILE_Y, SIGHTS,
+                         STATIONS, bubble_vial, cutaway, ground_height, leader, tripod_head)
+
+DECK = Path(__file__).resolve().parents[3] / "materials" / "slides" / "第07回_水準測量I"
+
+
+label = partial(_label, size=24)
+dim_arrow = partial(_dim_arrow, size=24)
+
+
+def compensator():
+    fig, ax = new_figure("side", aspect="equal")
+    ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+    for y, angle, name in [(3.37, 0, "水平"), (1.12, -5, "わずかに傾く")]:
+        px, py = cutaway(ax, 2.48, y, angle)
+        sight_line(ax, px, 7.16, py)
+        label(ax, 0.79, y + 0.81, name, ha="left")
+        if angle == 0:
+            leader(ax, (px + 0.20, py - 0.09), (3.26, 2.50), (3.54, 2.50))
+            label(ax, 3.62, 2.50, "コンペンセータ", ha="left")
+            label(ax, 5.85, py, "視準線", color=LV, offset=(0, 17))
+    return fig
+
+
+def leveling_screws():
+    fig, ax = new_figure("side", aspect="equal")
+    ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+    ax.plot([3.70, 3.70], [0.16, 4.62], lw=AUX, color=SUB)
+    for x, tilt, left, right in [(1.72, -15, 0.06, 3.59), (5.29, 0, 3.81, 7.33)]:
+        draw_ground(ax, [left, right], [0.37, 0.37], bottom=0.13)
+        head, screw = tripod_head(ax, x, 0.37, tilt)
+        bubble_vial(ax, x, 3.74, centered=(tilt == 0))
+        if tilt == 0:
+            leader(ax, (x + 0.11, 3.75), (6.02, 4.10), (6.16, 4.10))
+            label(ax, 6.23, 4.10, "気泡", ha="left")
+            leader(ax, screw, (5.91, 2.05), (5.97, 2.05))
+            label(ax, 6.02, 2.05, "整準ねじ", ha="left")
+            leader(ax, head, (6.05, 1.48), (6.20, 1.48))
+            label(ax, 6.26, 1.48, "脚頭", ha="left")
+    return fig
+
+
+def reticle():
+    fig, ax = new_figure("side", aspect="equal")
+    ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+    cx, cy, radius = 3.23, 2.40, 2.13
+    rim = Circle((cx, cy), radius, fc="none", ec=INK, lw=MAIN, zorder=7)
+    ax.add_patch(rim)
+    # 1 cm を同じ長さで描き、1.582 m を十字線の原点に取る。
+    def tick_y(cm):
+        return cy + (cm - 158.2) * 0.207
+
+    left, right = cx - 0.78, cx + 0.57
+    staff = Rectangle((left, cy - radius), right - left, 2 * radius,
+                      fc="white", ec=INK, lw=AUX)
+    ax.add_patch(staff)
+    staff.set_clip_path(rim)
+    for cm in range(147, 170):
+        y = tick_y(cm)
+        length = 0.54 if cm % 5 == 0 else 0.36
+        tick, = ax.plot([right - length, right], [y, y], color=INK, lw=AUX)
+        tick.set_clip_path(rim)
+    for cm, name in [(150, "1.5"), (160, "1.6")]:
+        label(ax, (left + cx) / 2, tick_y(cm), name)
+    ax.plot([cx, cx], [cy - radius, cy + radius], color=INK, lw=AUX, zorder=5)
+    ax.plot([cx - radius, cx + radius], [cy, cy], color=LV, lw=AUX, zorder=5)
+    for cm, anchor_y, text in [(159, 3.58, "1.59"), (158, 1.30, "1.58")]:
+        leader(ax, (right + 0.025, tick_y(cm)), (right + 0.18, tick_y(cm)),
+               (5.34, anchor_y), (5.58, anchor_y))
+        label(ax, 5.70, anchor_y, text, ha="left")
+    label(ax, 5.70, cy, "1.582", ha="left")
+    leader(ax, (cx - 1.17, cy), (1.46, 3.63), (1.29, 3.63))
+    label(ax, 1.22, 3.63, "十字線", color=LV, ha="right")
+    return fig
+
+
+def digital_level():
+    fig, ax = new_figure("side", aspect="equal")
+    ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+    floor, sight = 0.51, 2.72
+    draw_ground(ax, [0.08, 7.32], [floor, floor], bottom=0.12)
+    left, width, height = 1.04, 0.32, 3.35
+    ax.add_patch(Rectangle((left, floor), width, height, fc="white", ec=INK, lw=AUX, zorder=4))
+    bars = [2, 1, 4, 2, 1, 3, 2, 4, 1, 2, 3, 1, 2, 2, 1, 4, 3, 1, 2, 3,
+            1, 2, 4, 1, 2, 3, 1, 4, 2, 1, 2, 3, 1, 1, 4, 2, 2, 1, 3]
+    unit = height / sum(bars)
+    base = floor
+    for i, n in enumerate(bars):
+        if i % 2 == 0:
+            ax.add_patch(Rectangle((left, base), width, n * unit, fc=INK, lw=0, zorder=5))
+        base += n * unit
+    x = 5.50
+    sight_line(ax, left + width, x, sight)
+    draw_level(ax, x, floor, sight, width=1.61)
+    ax.add_patch(Rectangle((x - 0.77, sight - 0.28), 1.54, 0.56, fc=INK, ec=INK, lw=MAIN, zorder=5))
+    ax.add_patch(Rectangle((x - 0.88, sight - 0.17), 0.11, 0.34, fc=SUB, ec=INK, lw=AUX, zorder=5))
+    ax.add_patch(Rectangle((x - 0.38, sight - 0.19), 1.01, 0.38, fc="white", ec=SUB, lw=AUX, zorder=6))
+    # 固定幅の表示窓に収めるため、24 pt の字形を保ち、各文字の中心だけを配置する。
+    for digit, dx in zip("1.582", (-26.7, -19.8, -8.9, 8.2, 25.5)):
+        label(ax, x + 0.125, sight, digit, offset=(dx, 0), halo=0)
+    label(ax, 1.32, 4.31, "バーコード標尺")
+    label(ax, x, sight + 0.64, "電子レベル")
+    label(ax, 3.02, sight, "視準線", color=LV, offset=(0, 16))
+    return fig
+
+
+def turning_point():
+    fig, ax = new_figure("side")
+    tp, base = STATIONS[1], HEIGHTS[1]
+    ax.set(xlim=(tp - 2.17, tp + 2.17), ylim=(9.76, 13.03))
+    draw_ground(ax, PROFILE_X, PROFILE_Y)
+    draw_staff(ax, tp, base, SIGHTS[1] - base + 0.22, width=0.095)
+    draw_point(ax, tp, base, "tp")
+    for i, sign, name, color in [(0, -1, "前視", TG), (1, 1, "後視", KN)]:
+        x, y = CENTERS[i], SIGHTS[i]
+        sight_line(ax, x, tp, y)
+        draw_level(ax, x, FLOORS[i], y, width=0.65, terrain=ground_height)
+        dim_arrow(ax, (tp + sign * 0.48, y), (tp + sign * 0.055, y), "",
+                  color, style="-|>")
+        label(ax, tp + sign * 0.51, y, name, color=color, offset=(0, 18))
+        label(ax, x, y, f"据付 {i + 1}", offset=(0, 27))
+    label(ax, tp, base, "TP1", offset=(0, -22))
+    label(ax, tp, base, "動かさない", offset=(0, -48))
+    return fig
+
+
+def sum_of_readings():
+    fig, ax = new_figure("half")
+    ax.set(xlim=(0, 12), ylim=(9.35, 13.80))
+    draw_ground(ax, PROFILE_X, PROFILE_Y)
+    for i, (x, base, kind) in enumerate(zip(STATIONS, HEIGHTS, ["known", "tp", "tp", "target"])):
+        top = max(SIGHTS[max(0, i - 1):min(i + 1, 3)]) + 0.22
+        draw_staff(ax, x, base, top - base, width=0.16, divisions=round((top - base) * 9))
+        draw_point(ax, x, base, kind)
+    for i, (x, floor, y) in enumerate(zip(CENTERS, FLOORS, SIGHTS)):
+        line = sight_line(ax, STATIONS[i], STATIONS[i + 1], y)
+        line.set_dashes((3.1, 2.0))
+        draw_level(ax, x, floor, y, width=0.88, terrain=ground_height)
+        for pos, sign, color in [(STATIONS[i], 1, KN), (STATIONS[i + 1], -1, TG)]:
+            dim_arrow(ax, (pos + sign * 0.48, y), (pos + sign * 0.085, y), "",
+                      color, style="-|>")
+    for x, y, char, color in [(STATIONS[0], HEIGHTS[0], "A", KN),
+                               (STATIONS[-1], HEIGHTS[-1], "B", TG)]:
+        label(ax, x, y, char, color=color, offset=(0, -21))
+    for x, sign, color, name in [(3.0, -1, KN, "後視"), (7.0, 1, TG, "前視")]:
+        y = 13.44
+        dim_arrow(ax, (x - 0.36 * sign, y), (x + 0.36 * sign, y), "", color, style="-|>")
+        label(ax, x + 0.59, y, name, color=color, ha="left")
+    return fig
+
+
+def intermediate_point():
+    fig, ax = new_figure("side")
+    ax.set(xlim=(3.00, 8.94), ylim=(10.22, 12.99))
+    y = SIGHTS[1]
+    p, ground_p = 6.48, y - 1.210
+    # 中間点の標高は共通の視準線から求める。既存の地形の節点と据付は保つ。
+    index = np.searchsorted(PROFILE_X, p)
+    xs = np.insert(PROFILE_X, index, p)
+    ys = np.insert(PROFILE_Y, index, ground_p)
+    draw_ground(ax, xs, ys)
+    sight_line(ax, STATIONS[1], STATIONS[2], y)
+    draw_level(ax, CENTERS[1], FLOORS[1], y, width=0.65, terrain=lambda x: np.interp(x, xs, ys))
+    label(ax, CENTERS[1] - 0.66, y, "水平な視準線", color=LV, offset=(0, 29))
+    for x, base, kind, name, reading, color, side in [
+        (STATIONS[1], HEIGHTS[1], "tp", "TP1", "BS\n1.763", KN, -1),
+        (p, ground_p, "target", "P", "IS 1.210", TG, 1),
+        (STATIONS[2], HEIGHTS[2], "tp", "TP2", "FS\n0.628", TG, 1),
+    ]:
+        height = y - base + 0.22
+        draw_staff(ax, x, base, height, width=0.095, divisions=round(height * 9))
+        draw_point(ax, x, base, kind)
+        label(ax, x, base, name, color=TG if kind == "target" else INK,
+              offset=(0, -32 if name == "TP2" else -25))
+        col = x + side * 0.20
+        for end in (base, y):
+            ax.plot([x, col + side * 0.06], [end, end], color=color, lw=AUX, zorder=5)
+        if kind == "target":
+            arrow = dim_arrow(ax, (col, base), (col, y), "", color)
+            arrow.set_linestyle(":")
+            leader(ax, (col, y + 0.025), (col + 0.12, y + 0.38),
+                   (col + 0.22, y + 0.38))
+            label(ax, col + 0.26, y + 0.38, reading, color=color, ha="left")
+        else:
+            dim_arrow(ax, (col, base), (col, y), reading, color,
+                      offset=(side * 5, 0), ha="left" if side > 0 else "right")
+    return fig
+
+
+def height_of_instrument():
+    fig, ax = new_figure("half")
+    ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+    zero, base, y = 0.53, 2.12, 3.95
+    staff, level = 3.28, 4.93
+    draw_ground(ax, [0.12, staff, 4.02, level, 5.53],
+                [base, base, base + 0.015, base + 0.06, base + 0.06], bottom=zero)
+    ax.plot([0.12, 5.53], [zero, zero], color=LV, lw=MAIN)
+    label(ax, 0.15, zero, "標高 0 m", color=LV, ha="left", offset=(0, -17))
+    sight_line(ax, 0.23, level, y)
+    draw_staff(ax, staff, base, y - base + 0.27, width=0.105)
+    draw_point(ax, staff, base, "known")
+    draw_level(ax, level, base + 0.06, y, width=0.94,
+               terrain=lambda x: np.interp(x, [4.02, level, 5.53],
+                                            [base + 0.015, base + 0.06, base + 0.06]))
+    col = 1.77
+    ax.plot([col - 0.09, staff], [base, base], color=KN, lw=AUX)
+    dim_arrow(ax, (0.23, zero), (0.23, y), "HI\n11.582", LV,
+              offset=(5, 32), ha="left")
+    for low, high, text in [(zero, base, "$H_A$\n10.000"), (base, y, "BS\n1.582")]:
+        dim_arrow(ax, (col, low), (col, high), text, KN, offset=(5, 0), ha="left")
+    label(ax, staff, base, "既知点 A", color=KN, offset=(27, -20))
+    label(ax, 1.30, y, "視準線", color=LV, offset=(0, 15))
+    label(ax, level, y, "レベル", offset=(0, 23))
+    return fig
+
+
+FIGURES = {
+    "07-18-fig": compensator,
+    "07-19-fig": leveling_screws,
+    "07-20-fig": reticle,
+    "07-21-fig": digital_level,
+    "07-24-fig": turning_point,
+    "07-25-fig": sum_of_readings,
+    "07-29-fig": intermediate_point,
+    "07-30-fig": height_of_instrument,
+}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figure", nargs="?", choices=FIGURES)
+    selected = parser.parse_args().figure
+    for fig_id in ([selected] if selected else FIGURES):
+        fig = FIGURES[fig_id]()
+        try:
+            save(fig, DECK, fig_id)
+        finally:
+            plt.close(fig)
+
+
+ succeeded in 1831ms:
+"""第7回の器械の拡大図と、見本 07-23 と同じ路線の地形。"""
+
+import numpy as np
+from matplotlib.patches import Circle, Polygon, Rectangle
+from matplotlib.transforms import Affine2D
+
+from figlib import AUX, ER, INK, MAIN, SUB, draw_level
+
+
+# 07-23 の標高、後視、器械の据付位置。部分図も同じ地形から切り出す。
+STATIONS = np.array([1.0, 4.28, 7.60, 10.95])
+HEIGHTS = np.array([10.000, 10.635, 11.770, 11.132])
+CENTERS = (STATIONS[:-1] + STATIONS[1:]) / 2
+SIGHTS = HEIGHTS[:-1] + [1.582, 1.763, 0.854]
+FLOORS = (HEIGHTS[:-1] + HEIGHTS[1:]) / 2 - 0.10
+PROFILE_X = np.r_[0.10, np.column_stack([STATIONS[:-1], CENTERS]).ravel(),
+                  STATIONS[-1], 11.90]
+PROFILE_Y = np.r_[9.96, np.column_stack([HEIGHTS[:-1], FLOORS]).ravel(),
+                  HEIGHTS[-1], 11.06]
+
+
+def ground_height(x):
+    return np.interp(x, PROFILE_X, PROFILE_Y)
+
+
+def leader(ax, *vertices):
+    ax.plot(*zip(*vertices), lw=AUX, color=SUB, solid_capstyle="round", zorder=6)
+
+
+def cutaway(ax, x, y, angle):
+    """筒だけを傾け、吊り点から糸とプリズムを重力の方向に配置する。"""
+    rotation = Affine2D().rotate_deg_around(x, y, angle)
+    transform = rotation + ax.transData
+    for left, bottom, width, height, face, edge in [
+        (-1.60, -0.44, 3.20, 0.88, INK, INK),
+        (-1.42, -0.33, 2.84, 0.66, "white", INK),
+        (-1.69, -0.31, 0.11, 0.62, SUB, INK),
+        (1.59, -0.49, 0.13, 0.98, SUB, INK),
+    ]:
+        ax.add_patch(Rectangle((x + left, y + bottom), width, height,
+                               fc=face, ec=edge, lw=AUX, transform=transform, zorder=4))
+    px, top = rotation.transform((x + 0.16, y + 0.33))
+    py = top - 0.38
+    ax.plot([px, px], [top, py], color=SUB, lw=AUX, zorder=6)
+    ax.plot(px, top, "o", ms=4, color=INK, zorder=6)
+    ax.add_patch(Polygon([(px - 0.23, py), (px + 0.23, py),
+                          (px + 0.10, py - 0.21), (px - 0.10, py - 0.21)],
+                         fc="#D1D5DB", ec=INK, lw=AUX, zorder=5))
+    return px, py - 0.11
+
+
+def tripod_head(ax, x, floor, angle):
+    """見本の望遠鏡と三脚に、脚頭とその上の整準ねじを側面から描き足す。"""
+    sight = floor + 2.00
+    joint = sight - 0.32
+    rotation = Affine2D().rotate_deg_around(x, joint, angle)
+    transform = rotation + ax.transData
+    # 傾けた後も3本の脚が地表面に着くよう、回転前の地表面を逆算する。
+    theta = np.deg2rad(angle)
+    def foot(t):
+        return joint + (floor - joint - np.sin(theta) * (t - x)) / np.cos(theta)
+
+    old_lines, old_patches = len(ax.lines), len(ax.patches)
+    draw_level(ax, x, floor, sight, width=1.65, terrain=foot)
+    for artist in [*ax.lines[old_lines:], *ax.patches[old_patches:]]:
+        artist.set_transform(transform)
+    head_y = joint - 0.23
+    ax.add_patch(Rectangle((x - 0.44, head_y - 0.04), 0.88, 0.08,
+                           fc=INK, ec=INK, lw=AUX, transform=transform, zorder=5))
+    for dx in (-0.26, 0.26):
+        ax.add_patch(Rectangle((x + dx - 0.045, head_y + 0.04), 0.09, 0.18,
+                               fc=SUB, ec=INK, lw=AUX, transform=transform, zorder=5))
+        ax.add_patch(Rectangle((x + dx - 0.105, head_y + 0.12), 0.21, 0.05,
+                               fc=INK, ec=INK, lw=AUX, transform=transform, zorder=5))
+    return rotation.transform((x + 0.43, head_y)), rotation.transform((x + 0.36, head_y + 0.15))
+
+
+def bubble_vial(ax, x, y, centered):
+    for radius, color, width in [(0.51, INK, MAIN), (0.22, SUB, AUX)]:
+        ax.add_patch(Circle((x, y), radius, fc="white", ec=color, lw=width, zorder=4))
+    dx, dy = (0, 0) if centered else (-0.32, 0.10)
+    ax.add_patch(Circle((x + dx, y + dy), 0.095, ec=INK, fc="white", lw=AUX, zorder=5))
+    if not centered:
+        for sign in (-1, 1):
+            ax.plot([x + 0.64, x + 0.88], [y - sign * 0.12, y + sign * 0.12],
+                    color=ER, lw=MAIN, solid_capstyle="round")
+
+
+ exited 1 in 2113ms:
+ succeeded in 2009ms:
+"""水準測量の断面図で共用する部品。座標と高さは各図のデータ座標で指定する。"""
+
+import os
+from pathlib import Path
+
+import matplotlib as mpl
+import matplotlib.patheffects as effects
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import font_manager
+from matplotlib.patches import Arc, FancyArrowPatch, Polygon, Rectangle
+
+KN, TG, LV, ER = "#0B5FA5", "#D9480F", "#2B8A3E", "#C2255C"
+INK, SUB = "#1F2933", "#6B7280"
+GROUND_LINE, GROUND_FILL = "#8D6E63", "#EFE7DD"
+MAIN, AUX = 2.2, 1.4
+BOXES = {
+    "wide": (12.1, 4.9), "side": (7.4, 4.9), "half": (5.6, 4.9),
+    "col2": (5.7, 2.8), "col3": (3.7, 2.4),
+    "cover": (6.4, 7.5), "door": (5.0, 5.0),
+}
+FONT_DIR = Path("C:/Windows/Fonts")
+FONT_CACHE = Path(__file__).resolve().parent / "_fontcache"
+
+
+def _proportional_face(weight):
+    """BIZ-UDGothic{R,B}.ttc から BIZ UDPGothic（字幅が文字ごとに違う書体）を取り出して登録する。
+
+    matplotlib は TTC の先頭の書体（等幅の BIZ UDGothic）しか読めない。等幅だと
+    「1.582」の小数点の後ろが空いて見えるので、同じ TTC に入っている BIZ UDPGothic を
+    TTF にして使う。スライド本文の BIZ UDPゴシックとも字形がそろう。
+    取り出した TTF は _fontcache/ に置く（git には入れない。無ければ作り直す）。
+    """
+    out = FONT_CACHE / f"BIZ-UDPGothic{weight}.ttf"
+    if not out.exists():
+        from fontTools.ttLib import TTCollection
+        FONT_CACHE.mkdir(exist_ok=True)
+        for face in TTCollection(FONT_DIR / f"BIZ-UDGothic{weight}.ttc").fonts:
+            if face["name"].getDebugName(1) == "BIZ UDPGothic":
+                tmp = out.with_suffix(f".{os.getpid()}.tmp")
+                face.save(tmp)
+                os.replace(tmp, out)
+                break
+        else:
+            raise RuntimeError(f"BIZ-UDGothic{weight}.ttc に BIZ UDPGothic がありません")
+    font_manager.fontManager.addfont(out)
+    return out
+
+
+JP_FONT = font_manager.FontProperties(fname=_proportional_face("R")).get_name()
+_proportional_face("B")
+
+
+mpl.rcParams.update({"font.family": JP_FONT, "font.size": 20, "text.color": INK,
+                     "mathtext.fontset": "cm"})
+
+
+def new_figure(box, *, aspect="auto"):
+    """図枠をインチで固定する。データ範囲は各図が指定する。"""
+    with mpl.rc_context({"figure.autolayout": False, "figure.constrained_layout.use": False}):
+        fig = plt.figure(figsize=BOXES[box], facecolor="white")
+        ax = fig.add_axes((0.025, 0.035, 0.95, 0.93), facecolor="white")
+    ax.set_axis_off()
+    ax.set_aspect(aspect)
+    return fig, ax
+
+
+def save(fig, deck_dir, fig_id):
+    """スライドの貼付枠に合わせ、固定寸法・白背景の PNG を作る。"""
+    out = Path(deck_dir) / "assets" / "figures" / f"{fig_id}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with mpl.rc_context({"savefig.bbox": None}):
+        fig.savefig(out, dpi=200, facecolor="white", transparent=False)
+    return out
+
+
+def label(ax, x, y, text, *, color=INK, size=20, ha="center", va="center",
+          offset=(0, 0), weight="normal", halo=2.8, **kwargs):
+    """位置はデータ座標、文字の微調整 offset はポイント単位。記号は $…$ で囲む。"""
+    if size < 18:
+        raise ValueError("図中文字は 18 pt 以上にしてください")
+    with mpl.rc_context({"mathtext.fontset": "cm"}):
+        return ax.annotate(text, (x, y), xytext=offset, textcoords="offset points",
+                           color=color, fontsize=size, fontfamily=JP_FONT,
+                           math_fontfamily="cm", weight=weight, ha=ha, va=va,
+                           path_effects=[effects.withStroke(linewidth=halo, foreground="white")],
+                           zorder=8, **kwargs)
+
+
+def draw_ground(ax, xs, ys, *, bottom=None):
+    """地面を下端まで塗る。通常は呼び出し側で先に ylim を決める。"""
+    if bottom is None:
+        bottom = min(ax.get_ylim()[0], np.min(ys))
+    ax.fill_between(xs, bottom, ys, color=GROUND_FILL, linewidth=0, zorder=0)
+    return ax.plot(xs, ys, color=GROUND_LINE, lw=MAIN, zorder=2)[0]
+
+
+def draw_point(ax, x, y, kind, *, size=11):
+    color = {"known": KN, "target": TG, "tp": SUB}[kind]
+    return ax.plot(x, y, "o", ms=size, mec="white", mew=AUX, mfc=color, zorder=7)[0]
+
+
+def draw_staff(ax, x, y_base, height, *, width=0.12, divisions=16):
+    """目盛の左右を交互にする。幅は図の横座標に合わせて変更できる。"""
+    if divisions < 1 or height <= 0 or width <= 0:
+        raise ValueError("標尺の高さ・幅・目盛数は正にしてください")
+    left = x - width / 2
+    ax.add_patch(Rectangle((left, y_base), width, height, facecolor="white",
+                           edgecolor=INK, lw=AUX, zorder=4))
+    step = height / divisions
+    for i in range(divisions):
+        ax.add_patch(Rectangle((left + (i % 2) * width * 0.4, y_base + i * step),
+                               width * 0.6, step * 0.5, facecolor=INK, lw=0, zorder=4))
+
+
+def _tripod(ax, x, floor, joint, width, terrain=None):
+    for dx in (-width / 2, 0, width / 2):
+        foot = floor if terrain is None else terrain(x + dx)
+        ax.plot([x, x + dx], [joint, foot],
+                color=INK, lw=MAIN + 0.5, solid_capstyle="round", zorder=3)
+
+
+def draw_level(ax, x, y_ground, y_sight, *, width=0.65, terrain=None):
+    """望遠鏡の中心を視準線に合わせる。terrain(x) を渡すと各脚が斜面に接する。"""
+    h = y_sight - y_ground
+    _tripod(ax, x, y_ground, y_sight - h * 0.16, width, terrain)
+    ax.add_patch(Rectangle((x - width * 0.16, y_sight - h * 0.19),
+                           width * 0.32, h * 0.20, fc=SUB, lw=0, zorder=4))
+    ax.add_patch(Rectangle((x - width * 0.45, y_sight - h * 0.06),
+                           width * 0.9, h * 0.12, fc=INK, lw=0, zorder=5))
+    ax.add_patch(Rectangle((x + width * 0.30, y_sight - h * 0.082),
+                           width * 0.15, h * 0.164, fc=SUB, lw=0, zorder=5))
+
+
+def draw_total_station(ax, x, y_ground, height, *, width=0.7):
+    """高さは地面から測距・測角の中心まで。"""
+    center = y_ground + height
+    joint = center - height * 0.20
+    _tripod(ax, x, y_ground, joint, width)
+    ax.add_patch(Rectangle((x - width * 0.28, joint), width * 0.56, height * 0.35,
+                           fc=INK, lw=0, zorder=4))
+    ax.plot(x, center, "o", ms=7, mfc="white", mec=SUB, mew=AUX, zorder=5)
+
+
+def draw_target(ax, x, y_ground, height, *, width=0.28):
+    """プリズムの中心をポールの目標高に置く。"""
+    y = y_ground + height
+    ax.plot([x, x], [y_ground, y], color=INK, lw=MAIN, zorder=3)
+    points = [(x - width / 2, y), (x, y + height * 0.07),
+              (x + width / 2, y), (x, y - height * 0.07)]
+    ax.add_patch(Polygon(points, facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
+
+
+def sight_line(ax, x0, x1, y, *, y1=None, color=None):
+    """終点の高さを変えると、誤差を表す赤紫の実線になる。"""
+    tilted = y1 is not None and y1 != y
+    return ax.plot([x0, x1], [y, y1 if tilted else y],
+                   color=color or (ER if tilted else LV), lw=MAIN,
+                   linestyle="-" if tilted else (0, (5, 3)), zorder=3)[0]
+
+
+def dim_arrow(ax, p0, p1, text, color=INK, *, offset=(0, 0), style="<->",
+              size=20, ha="center", va="center"):
+    """両端の座標は読み位置に一致させ、文字だけをポイント単位でずらす。"""
+    arrow = FancyArrowPatch(p0, p1, arrowstyle=style, mutation_scale=16, color=color,
+                            lw=MAIN, shrinkA=0, shrinkB=0, zorder=6)
+    ax.add_patch(arrow)
+    if text:
+        label(ax, (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, text,
+              color=color, offset=offset, size=size, ha=ha, va=va)
+    return arrow
+
+
+def angle_arc(ax, center, r, theta0, theta1, text, *, color=INK, label_radius=1.25):
+    """角度は度、反時計回り。真円を使う図は aspect='equal' で作る。"""
+    arc = Arc(center, 2 * r, 2 * r, theta1=theta0, theta2=theta1,
+              lw=MAIN, color=color, zorder=5)
+    ax.add_patch(arc)
+    mid = np.deg2rad(theta0 + ((theta1 - theta0) % 360) / 2)
+    if text:
+        label(ax, center[0] + label_radius * r * np.cos(mid),
+              center[1] + label_radius * r * np.sin(mid), text, color=color)
+    return arc
+
+
+def right_angle(ax, corner, d1, d2, size):
+    """角をはさむ二方向のベクトルから直角記号を描く。"""
+    corner = np.asarray(corner)
+    u = size * np.asarray(d1) / np.linalg.norm(d1)
+    v = size * np.asarray(d2) / np.linalg.norm(d2)
+    pts = np.array([corner + u, corner + u + v, corner + v])
+    return ax.plot(*pts.T, color=SUB, lw=AUX, zorder=5)[0]
+
+
+ exited 1 in 2921ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py | Select-Object Name,Source' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force -Name' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force scripts/deck_v2/_fontcache | Select-Object Name,Length' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Name 'materials/slides/第07回_水準測量I/spec/slides' | Select-Object -First 35" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden --no-ignore -g AGENTS.md -g '"'!node_modules'"' ." in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1790ms:
+.claude
+data
+materials
+notes
+ondemand
+scripts
+.gitignore
+README.md
+
+ succeeded in 2147ms:
+
+Name       Source                                                           
+----       ------                                                           
+python.exe C:\Users\USER\AppData\Local\Programs\Python\Python311\python.exe
+py.exe     C:\WINDOWS\py.exe                                                
+
+
+
+ exited 1 in 2027ms:
+ succeeded in 2227ms:
+
+Name                Length
+----                ------
+BIZ-UDPGothicB.ttf 4693928
+BIZ-UDPGothicR.ttf 4723376
+fontlist-v390.json  122582
+
+
+
+ succeeded in 2269ms:
+07-01.json
+07-02.json
+07-03.json
+07-04.json
+07-05.json
+07-06.json
+07-07.json
+07-08.json
+07-09.json
+07-10.json
+07-11.json
+07-12.json
+07-13.json
+07-14.json
+07-15.json
+07-16.json
+07-17.json
+07-18.json
+07-19.json
+07-20.json
+07-21.json
+07-22.json
+07-23.json
+07-24.json
+07-25.json
+07-26.json
+07-27.json
+07-28.json
+07-29.json
+07-30.json
+07-31.json
+07-32.json
+07-33.json
+07-34.json
+07-35.json
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding utf8 'materials/slides/第07回_水準測量I/spec/slides/07-19.json'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding utf8 'materials/slides/第07回_水準測量I/spec/slides/07-18.json'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding utf8 'materials/slides/第07回_水準測量I/spec/slides/07-30.json'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding utf8 'materials/slides/第07回_水準測量I/spec/slides/07-20.json'" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1304ms:
+{
+  "id": "07-19",
+  "session": 7,
+  "section_no": 2,
+  "layout": "figure_side",
+  "title": "脚頭が大きく傾くと、整準ねじでは直しきれない",
+  "bullets": [
+    "整準ねじの動く範囲は小さい",
+    "① 脚の長さで脚頭をほぼ水平に",
+    "② 整準ねじで気泡を中央の円へ"
+  ],
+  "figure": {
+    "id": "07-19-fig",
+    "box": "side",
+    "kind": "diagram",
+    "brief": "左右 2 コマの側面図。左コマ: 脚の長さがそろわず、脚頭が大きく（15° 程度）傾いた三脚とレベル。右コマ: 脚頭がほぼ水平な三脚とレベル。各コマのレベルの上に、円形気泡管を上から見た拡大を添える。拡大の中には目標の輪を 1 つだけ描き、右コマで「中央の円」と添える。左は気泡が中央の円のはっきり外にあり、赤紫の×印。右は気泡が中央の円の中。両コマで気泡に「気泡」と添える。「脚頭」は三脚の頭の板、「整準ねじ」はねじだけを指す。レベルと三脚は濃い灰、地面は茶の線で下を淡い茶で塗る。2 コマの間は縦の細い灰線で区切る。",
+    "labels": [
+      "脚頭",
+      "気泡",
+      "整準ねじ",
+      "中央の円"
+    ]
+  },
+  "bridge_in": "円形気泡管が合わないとき、現場では何が起きているか",
+  "bridge_out": "標尺の目盛は、どこまで読むのか",
+  "notes": "前の枚で、円形気泡管を合わせるのは人だと見ました。ところが実習では、気泡がどうしても円に入らない班がよく出ます。原因の多くは、三脚の頭、つまり脚頭が大きく傾いたまま据えていることです。整準ねじが動かせる範囲には限りがあるので、傾きが大きいと回しても足りません。先に脚の長さを伸縮して脚頭をほぼ水平にし、整準ねじは仕上げに使います。さて、水平な視線ができました。標尺の目盛は、どこまで読むのでしょうか。"
+}
+
+
+ succeeded in 1365ms:
+{
+  "id": "07-18",
+  "session": 7,
+  "section_no": 2,
+  "layout": "figure_side",
+  "title": "自動レベルは振り子が視線を水平に保つ",
+  "bullets": [
+    "円形気泡管を合わせるのは人",
+    "残りのわずかな傾きを振り子が補う"
+  ],
+  "figure": {
+    "id": "07-18-fig",
+    "box": "side",
+    "kind": "diagram",
+    "brief": "上下 2 段の線画。上段（見出し「水平」）: 水平に置かれたレベル本体（濃い灰の横長の筒の断面）。内部に糸で吊られたプリズム（淡い灰）が鉛直に下がり、「振り子」と添える。本体を通って右へ出る視準線は水平（緑の破線、「視準線」）。下段（見出し「わずかに傾く」）: 同じ本体が右下がりに 5° 程度傾く。プリズムは鉛直に下がったまま。本体の軸に沿って傾いたままの視線を赤紫の細い破線で右の外まで描き、「振り子がないとき」と添える。実際の視準線はプリズムの位置で折れて水平になり、緑の破線で右へ出る。吊り糸は鉛直の細い灰線。",
+    "labels": [
+      "水平",
+      "わずかに傾く",
+      "振り子",
+      "視準線",
+      "振り子がないとき"
+    ]
+  },
+  "bridge_in": "自動レベルは、どうやって自動で水平に保つのか",
+  "bridge_out": "円形気泡管が合わないとき、現場では何が起きているか",
+  "notes": "前の枚で、自動レベルは内部の振り子で視線を水平に保つと言いました。その中身を見ましょう。本体がわずかに傾いても、中に吊られたプリズムが重力で鉛直に下がり、視線を水平に戻します。ただし効くのは、円形気泡管の気泡が円の中にある範囲だけです。気泡を円の中に入れるのは人の仕事で、残ったわずかな傾きを振り子が受け持ちます。では、円形気泡管がどうしても合わないとき、現場では何が起きているのでしょうか。"
+}
+
+
+ succeeded in 1603ms:
+{
+  "id": "07-30",
+  "session": 7,
+  "section_no": 3,
+  "layout": "formula",
+  "title": "器高 HI は視準線の標高",
+  "lead": "視準線の標高を先に出しておけば、あとは引くだけ",
+  "formulas": [
+    {
+      "tex": "\\HI = \\kn{H_A} + \\BS",
+      "size": "L"
+    },
+    {
+      "tex": "\\HI = 10.000 + 1.582 = 11.582\\U{m}",
+      "size": "M"
+    }
+  ],
+  "legend": [
+    {
+      "tex": "\\HI",
+      "text": "器高: 視準線の標高"
+    },
+    {
+      "tex": "\\kn{H_A}",
+      "text": "既知点 A の標高"
+    },
+    {
+      "tex": "\\BS",
+      "text": "後視: A の標尺の読み"
+    }
+  ],
+  "figure": {
+    "id": "07-30-fig",
+    "box": "half",
+    "kind": "diagram",
+    "brief": "左端の下に標高 0 m の面（緑の水平な実線）。その上に地面（茶の線、下は淡い茶）、地面の上に既知点 A（青の丸印）。A の真上に標尺を鉛直に立て、右側にレベル（濃い灰）。標高 0 m の面から A の地面までを青の両矢印の寸法線で H_A 10.000 m、A の地面から標尺の読みの位置までを青の寸法線で BS 1.582 m。読みの位置を通ってレベルへ水平に延びる視準線（緑の破線）。図の左端に、標高 0 m の面から視準線までを緑の両矢印で HI 11.582 m。標高 0 m の面と A の地面の間には波線の省略記号を入れ、H_A と HI の寸法線もそこで切る。",
+    "labels": [
+      "標高 0 m",
+      "既知点 A",
+      "H_A 10.000 m",
+      "BS 1.582 m",
+      "HI 11.582 m",
+      "視準線",
+      "レベル"
+    ]
+  },
+  "bridge_in": "1 つの据付から何点も読むとき、楽な計算の仕方はないか",
+  "bridge_out": "視準線の標高が分かると、他の点の標高はどう出るか",
+  "notes": "1 つの据付から何点も読むとき、毎回高低差を出して足していくのは手間です。そこで発想を変えます。視準線は水平なので、その高さは据付の間ずっと一定です。既知点 A の標高 10.000 m に、A の標尺の読み 1.582 m を足すと、基準面から視準線までの高さ 11.582 m が出ます。これを器高 HI と呼びます。器高といっても器械の脚の高さではなく、視準線の標高だという点を押さえてください。据付を替えると視準線の高さも変わるので、HI は据付ごとに 1 つ決まります。では、視準線の標高が分かると、他の点の標高はどう出るでしょうか。"
+}
+
+
+ succeeded in 1539ms:
+{
+  "id": "07-20",
+  "session": 7,
+  "section_no": 2,
+  "layout": "figure_side",
+  "title": "標尺は 1 mm まで読む",
+  "bullets": [
+    "目盛から 1.58 m",
+    "1 mm の桁は目分量で 2"
+  ],
+  "figure": {
+    "id": "07-20-fig",
+    "box": "side",
+    "kind": "diagram",
+    "brief": "望遠鏡の視野を表す大きな円。円の中に標尺の目盛の拡大を縦に置く。標尺は淡い灰で塗った縦の帯と枠線で描き、十字線の縦線が帯の幅の中ほどを通る位置に置く。数字 1.5 と 1.6 が見え、1 cm 刻みの目盛線が並ぶ。十字線の横線（緑）が 1.58 と 1.59 の目盛線の間、1.58 から 1 目盛の約 2 割上の位置を横切る。縦線は円の中心を通る。「十字線」の引き出し線は、縦線と横線が交わる点に向ける。1.58 と 1.59 の目盛線には円の外から細い引き出し線で数値を添える。円の右横に読み値 1.582 m を文字色（黒）で大きく、単位つきで書く。",
+    "labels": [
+      "1.5",
+      "1.6",
+      "1.58",
+      "1.59",
+      "十字線",
+      "1.582 m"
+    ]
+  },
+  "bridge_in": "標尺の目盛は、どこまで読むのか",
+  "bridge_out": "目で読んで手で書くと、間違いは入らないのか",
+  "notes": "水平な視線ができたところで、次は標尺をどう読むかです。標尺の目盛は 1 cm 刻み、標尺によっては 5 mm 刻みです。望遠鏡をのぞくと、十字線の横線が目盛のどこを切っているかが見えます。メートル、デシメートル、センチメートルの桁は目盛から読み、ミリメートルの桁は目盛と目盛の間を 10 等分するつもりで目分量で読みます。この例では 1.58 の目盛から 1 目盛の 2 割ほど上なので、1.582 m です。では、目で読んで手で書くという作業に、間違いは入らないのでしょうか。"
+}
+
+
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\parts_job03.py
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job03.py b/Surveying/scripts/deck_v2/figures/parts_job03.py
+index e086b31bc8d7e0300ac1ab2fc670d14a957f1b2b..6aff8def12f3c61117a793af9f047c467539ad76
+--- a/Surveying/scripts/deck_v2/figures/parts_job03.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job03.py
+@@ -32,19 +32,19 @@
+     rotation = Affine2D().rotate_deg_around(x, y, angle)
+     transform = rotation + ax.transData
+     for left, bottom, width, height, face, edge in [
+-        (-1.60, -0.44, 3.20, 0.88, INK, INK),
+-        (-1.42, -0.33, 2.84, 0.66, "white", INK),
+-        (-1.69, -0.31, 0.11, 0.62, SUB, INK),
+-        (1.59, -0.49, 0.13, 0.98, SUB, INK),
++        (-1.60, -0.53, 3.20, 1.06, INK, INK),
++        (-1.45, -0.43, 2.90, 0.86, "white", INK),
++        (-1.69, -0.37, 0.11, 0.74, SUB, INK),
++        (1.59, -0.57, 0.13, 1.14, SUB, INK),
+     ]:
+         ax.add_patch(Rectangle((x + left, y + bottom), width, height,
+                                fc=face, ec=edge, lw=AUX, transform=transform, zorder=4))
+-    px, top = rotation.transform((x + 0.16, y + 0.33))
+-    py = top - 0.38
++    px, top = rotation.transform((x + 0.16, y + 0.43))
++    py = top - 0.32
+     ax.plot([px, px], [top, py], color=SUB, lw=AUX, zorder=6)
+     ax.plot(px, top, "o", ms=4, color=INK, zorder=6)
+-    ax.add_patch(Polygon([(px - 0.23, py), (px + 0.23, py),
+-                          (px + 0.10, py - 0.21), (px - 0.10, py - 0.21)],
++    ax.add_patch(Polygon([(px - 0.24, py), (px + 0.24, py),
++                          (px + 0.12, py - 0.22), (px - 0.12, py - 0.22)],
+                          fc="#D1D5DB", ec=INK, lw=AUX, zorder=5))
+     return px, py - 0.11
+ 
+@@ -76,11 +76,14 @@
+ 
+ 
+ def bubble_vial(ax, x, y, centered):
+-    for radius, color, width in [(0.51, INK, MAIN), (0.22, SUB, AUX)]:
+-        ax.add_patch(Circle((x, y), radius, fc="white", ec=color, lw=width, zorder=4))
+-    dx, dy = (0, 0) if centered else (-0.32, 0.10)
+-    ax.add_patch(Circle((x + dx, y + dy), 0.095, ec=INK, fc="white", lw=AUX, zorder=5))
++    # 淡い面が気泡管の外形。内側に刻む目標の輪は一つだけ。
++    ax.add_patch(Circle((x, y), 0.70, fc="#E5E7EB", ec="none", zorder=4))
++    ax.add_patch(Circle((x, y), 0.265, fc="none", ec=SUB, lw=AUX, zorder=4))
++    dx, dy = (0, 0) if centered else (-0.47, 0.15)
++    bubble = (x + dx, y + dy)
++    ax.add_patch(Circle(bubble, 0.103, ec=INK, fc="white", lw=AUX, zorder=5))
+     if not centered:
+         for sign in (-1, 1):
+-            ax.plot([x + 0.64, x + 0.88], [y - sign * 0.12, y + sign * 0.12],
++            ax.plot([x + 0.85, x + 1.10], [y - sign * 0.125, y + sign * 0.125],
+                     color=ER, lw=MAIN, solid_capstyle="round")
++    return bubble
+
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job03.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job03.py b/Surveying/scripts/deck_v2/figures/fig_job03.py
+index 14d127221a504c05bdff04a24e993ce26fe15bc5..d82c85271232438eefebc6651dd4326335088fc5
+--- a/Surveying/scripts/deck_v2/figures/fig_job03.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job03.py
+@@ -10,7 +10,7 @@
+ from matplotlib.patches import Circle, Rectangle
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+-from figlib import (AUX, INK, KN, LV, MAIN, SUB, TG, dim_arrow as _dim_arrow, draw_ground,
++from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow as _dim_arrow, draw_ground,
+                     draw_level, draw_point, draw_staff, label as _label, new_figure, save, sight_line)
+ from parts_job03 import (CENTERS, FLOORS, HEIGHTS, PROFILE_X, PROFILE_Y, SIGHTS,
+                          STATIONS, bubble_vial, cutaway, ground_height, leader, tripod_head)
+@@ -25,14 +25,24 @@
+ def compensator():
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+-    for y, angle, name in [(3.37, 0, "水平"), (1.12, -5, "わずかに傾く")]:
+-        px, py = cutaway(ax, 2.48, y, angle)
+-        sight_line(ax, px, 7.16, py)
+-        label(ax, 0.79, y + 0.81, name, ha="left")
++    for y, angle, name in [(3.69, 0, "水平"), (1.35, -6, "わずかに傾く")]:
++        px, py = cutaway(ax, 2.03, y, angle)
++        left, right = 0.34, 7.19
++        slope = np.tan(np.deg2rad(angle))
++        # 入射側は本体の軸に沿い、吊られたプリズムで水平に折れる。
++        ax.plot([left, px, right], [py + (left - px) * slope, py, py],
++                color=LV, lw=MAIN, linestyle=(0, (5, 3)), zorder=7)
++        label(ax, 0.34, y + 0.84, name, ha="left")
+         if angle == 0:
+-            leader(ax, (px + 0.20, py - 0.09), (3.26, 2.50), (3.54, 2.50))
+-            label(ax, 3.62, 2.50, "コンペンセータ", ha="left")
+-            label(ax, 5.85, py, "視準線", color=LV, offset=(0, 17))
++            leader(ax, (px + 0.10, py - 0.11), (2.96, 2.79), (3.22, 2.79))
++            label(ax, 3.31, 2.79, "振り子", ha="left")
++            label(ax, right, py + 0.33, "視準線", color=LV, ha="right")
++        else:
++            end_y = py + (right - px) * slope
++            ax.plot([px, right], [py, end_y], color=ER, lw=AUX,
++                    linestyle=(0, (3, 2.5)), zorder=6)
++            label(ax, right, py + 0.32, "視準線", color=LV, ha="right")
++            label(ax, right, end_y - 0.35, "振り子がないとき", color=ER, ha="right")
+     return fig
+ 
+ 
+@@ -40,33 +50,38 @@
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+     ax.plot([3.70, 3.70], [0.16, 4.62], lw=AUX, color=SUB)
+-    for x, tilt, left, right in [(1.72, -15, 0.06, 3.59), (5.29, 0, 3.81, 7.33)]:
++    for x, tilt, left, right in [(1.72, -15, 0.06, 3.59), (4.92, 0, 3.81, 7.33)]:
+         draw_ground(ax, [left, right], [0.37, 0.37], bottom=0.13)
+         head, screw = tripod_head(ax, x, 0.37, tilt)
+-        bubble_vial(ax, x, 3.74, centered=(tilt == 0))
++        bx, by = bubble_vial(ax, x, 3.76, centered=(tilt == 0))
+         if tilt == 0:
+-            leader(ax, (x + 0.11, 3.75), (6.02, 4.10), (6.16, 4.10))
+-            label(ax, 6.23, 4.10, "気泡", ha="left")
+-            leader(ax, screw, (5.91, 2.05), (5.97, 2.05))
+-            label(ax, 6.02, 2.05, "整準ねじ", ha="left")
+-            leader(ax, head, (6.05, 1.48), (6.20, 1.48))
+-            label(ax, 6.26, 1.48, "脚頭", ha="left")
++            leader(ax, (bx + 0.09, by + 0.05), (5.63, 4.23), (5.83, 4.23))
++            label(ax, 5.92, 4.23, "気泡", ha="left")
++            leader(ax, (x + 0.23, 3.63), (5.63, 3.43), (5.83, 3.43))
++            label(ax, 5.92, 3.43, "中央の円", ha="left")
++            leader(ax, screw, (5.85, 2.12), (5.99, 2.12))
++            label(ax, 6.07, 2.12, "整準ねじ", ha="left")
++            leader(ax, head, (5.85, 1.46), (5.99, 1.46))
++            label(ax, 6.07, 1.46, "脚頭", ha="left")
++        else:
++            leader(ax, (bx - 0.08, by + 0.07), (0.87, 4.25), (0.78, 4.25))
++            label(ax, 0.69, 4.25, "気泡", ha="right")
+     return fig
+ 
+ 
+ def reticle():
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+-    cx, cy, radius = 3.23, 2.40, 2.13
++    cx, cy, radius = 2.75, 2.40, 2.13
+     rim = Circle((cx, cy), radius, fc="none", ec=INK, lw=MAIN, zorder=7)
+     ax.add_patch(rim)
+     # 1 cm を同じ長さで描き、1.582 m を十字線の原点に取る。
+     def tick_y(cm):
+         return cy + (cm - 158.2) * 0.207
+ 
+-    left, right = cx - 0.78, cx + 0.57
++    left, right = cx - 0.99, cx + 0.99
+     staff = Rectangle((left, cy - radius), right - left, 2 * radius,
+-                      fc="white", ec=INK, lw=AUX)
++                      fc="#E5E7EB", ec=INK, lw=AUX)
+     ax.add_patch(staff)
+     staff.set_clip_path(rim)
+     for cm in range(147, 170):
+@@ -75,16 +90,19 @@
+         tick, = ax.plot([right - length, right], [y, y], color=INK, lw=AUX)
+         tick.set_clip_path(rim)
+     for cm, name in [(150, "1.5"), (160, "1.6")]:
+-        label(ax, (left + cx) / 2, tick_y(cm), name)
++        label(ax, (left + cx) / 2, tick_y(cm), name, halo=0)
+     ax.plot([cx, cx], [cy - radius, cy + radius], color=INK, lw=AUX, zorder=5)
+     ax.plot([cx - radius, cx + radius], [cy, cy], color=LV, lw=AUX, zorder=5)
+-    for cm, anchor_y, text in [(159, 3.58, "1.59"), (158, 1.30, "1.58")]:
+-        leader(ax, (right + 0.025, tick_y(cm)), (right + 0.18, tick_y(cm)),
+-               (5.34, anchor_y), (5.58, anchor_y))
+-        label(ax, 5.70, anchor_y, text, ha="left")
+-    label(ax, 5.70, cy, "1.582", ha="left")
+-    leader(ax, (cx - 1.17, cy), (1.46, 3.63), (1.29, 3.63))
+-    label(ax, 1.22, 3.63, "十字線", color=LV, ha="right")
++    for cm, anchor_y, text in [(159, 3.64, "1.59"), (158, 1.13, "1.58")]:
++        # 目盛端を指す斜線。始点に余白を取り、緑の横線との間を空ける。
++        end_x = 4.94
++        gap = 0.08
++        start_y = tick_y(cm) + gap * (anchor_y - tick_y(cm)) / (end_x - right)
++        leader(ax, (right + gap, start_y), (end_x, anchor_y), (5.18, anchor_y))
++        label(ax, 5.29, anchor_y, text, ha="left")
++    label(ax, 5.29, cy, "1.582 m", color=INK, ha="left", weight="bold")
++    leader(ax, (cx, cy), (0.75, 1.12), (0.52, 1.12))
++    label(ax, 0.64, 0.82, "十字線", color=INK)
+     return fig
+ 
+ 
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job03.py b/Surveying/scripts/deck_v2/figures/parts_job03.py
+index e086b31bc8d7e0300ac1ab2fc670d14a957f1b2b..6aff8def12f3c61117a793af9f047c467539ad76
+--- a/Surveying/scripts/deck_v2/figures/parts_job03.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job03.py
+@@ -32,19 +32,19 @@
+     rotation = Affine2D().rotate_deg_around(x, y, angle)
+     transform = rotation + ax.transData
+     for left, bottom, width, height, face, edge in [
+-        (-1.60, -0.44, 3.20, 0.88, INK, INK),
+-        (-1.42, -0.33, 2.84, 0.66, "white", INK),
+-        (-1.69, -0.31, 0.11, 0.62, SUB, INK),
+-        (1.59, -0.49, 0.13, 0.98, SUB, INK),
++        (-1.60, -0.53, 3.20, 1.06, INK, INK),
++        (-1.45, -0.43, 2.90, 0.86, "white", INK),
++        (-1.69, -0.37, 0.11, 0.74, SUB, INK),
++        (1.59, -0.57, 0.13, 1.14, SUB, INK),
+     ]:
+         ax.add_patch(Rectangle((x + left, y + bottom), width, height,
+                                fc=face, ec=edge, lw=AUX, transform=transform, zorder=4))
+-    px, top = rotation.transform((x + 0.16, y + 0.33))
+-    py = top - 0.38
++    px, top = rotation.transform((x + 0.16, y + 0.43))
++    py = top - 0.32
+     ax.plot([px, px], [top, py], color=SUB, lw=AUX, zorder=6)
+     ax.plot(px, top, "o", ms=4, color=INK, zorder=6)
+-    ax.add_patch(Polygon([(px - 0.23, py), (px + 0.23, py),
+-                          (px + 0.10, py - 0.21), (px - 0.10, py - 0.21)],
++    ax.add_patch(Polygon([(px - 0.24, py), (px + 0.24, py),
++                          (px + 0.12, py - 0.22), (px - 0.12, py - 0.22)],
+                          fc="#D1D5DB", ec=INK, lw=AUX, zorder=5))
+     return px, py - 0.11
+ 
+@@ -76,11 +76,14 @@
+ 
+ 
+ def bubble_vial(ax, x, y, centered):
+-    for radius, color, width in [(0.51, INK, MAIN), (0.22, SUB, AUX)]:
+-        ax.add_patch(Circle((x, y), radius, fc="white", ec=color, lw=width, zorder=4))
+-    dx, dy = (0, 0) if centered else (-0.32, 0.10)
+-    ax.add_patch(Circle((x + dx, y + dy), 0.095, ec=INK, fc="white", lw=AUX, zorder=5))
++    # 淡い面が気泡管の外形。内側に刻む目標の輪は一つだけ。
++    ax.add_patch(Circle((x, y), 0.70, fc="#E5E7EB", ec="none", zorder=4))
++    ax.add_patch(Circle((x, y), 0.265, fc="none", ec=SUB, lw=AUX, zorder=4))
++    dx, dy = (0, 0) if centered else (-0.47, 0.15)
++    bubble = (x + dx, y + dy)
++    ax.add_patch(Circle(bubble, 0.103, ec=INK, fc="white", lw=AUX, zorder=5))
+     if not centered:
+         for sign in (-1, 1):
+-            ax.plot([x + 0.64, x + 0.88], [y - sign * 0.12, y + sign * 0.12],
++            ax.plot([x + 0.85, x + 1.10], [y - sign * 0.125, y + sign * 0.125],
+                     color=ER, lw=MAIN, solid_capstyle="round")
++    return bubble
+
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job03.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job03.py b/Surveying/scripts/deck_v2/figures/fig_job03.py
+index 14d127221a504c05bdff04a24e993ce26fe15bc5..5307229f3fb4d2769c5740d6a9257de1da0a9e47
+--- a/Surveying/scripts/deck_v2/figures/fig_job03.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job03.py
+@@ -10,7 +10,7 @@
+ from matplotlib.patches import Circle, Rectangle
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+-from figlib import (AUX, INK, KN, LV, MAIN, SUB, TG, dim_arrow as _dim_arrow, draw_ground,
++from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow as _dim_arrow, draw_ground,
+                     draw_level, draw_point, draw_staff, label as _label, new_figure, save, sight_line)
+ from parts_job03 import (CENTERS, FLOORS, HEIGHTS, PROFILE_X, PROFILE_Y, SIGHTS,
+                          STATIONS, bubble_vial, cutaway, ground_height, leader, tripod_head)
+@@ -25,14 +25,24 @@
+ def compensator():
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+-    for y, angle, name in [(3.37, 0, "水平"), (1.12, -5, "わずかに傾く")]:
+-        px, py = cutaway(ax, 2.48, y, angle)
+-        sight_line(ax, px, 7.16, py)
+-        label(ax, 0.79, y + 0.81, name, ha="left")
++    for y, angle, name in [(3.69, 0, "水平"), (1.35, -6, "わずかに傾く")]:
++        px, py = cutaway(ax, 2.03, y, angle)
++        left, right = 0.34, 7.19
++        slope = np.tan(np.deg2rad(angle))
++        # 入射側は本体の軸に沿い、吊られたプリズムで水平に折れる。
++        ax.plot([left, px, right], [py + (left - px) * slope, py, py],
++                color=LV, lw=MAIN, linestyle=(0, (5, 3)), zorder=7)
++        label(ax, 0.34, y + 0.84, name, ha="left")
+         if angle == 0:
+-            leader(ax, (px + 0.20, py - 0.09), (3.26, 2.50), (3.54, 2.50))
+-            label(ax, 3.62, 2.50, "コンペンセータ", ha="left")
+-            label(ax, 5.85, py, "視準線", color=LV, offset=(0, 17))
++            leader(ax, (px + 0.10, py - 0.11), (2.96, 2.79), (3.22, 2.79))
++            label(ax, 3.31, 2.79, "振り子", ha="left")
++            label(ax, right, py + 0.33, "視準線", color=LV, ha="right")
++        else:
++            end_y = py + (right - px) * slope
++            ax.plot([px, right], [py, end_y], color=ER, lw=AUX,
++                    linestyle=(0, (3, 2.5)), zorder=6)
++            label(ax, right, py + 0.32, "視準線", color=LV, ha="right")
++            label(ax, right, end_y - 0.35, "振り子がないとき", color=ER, ha="right")
+     return fig
+ 
+ 
+@@ -40,33 +50,38 @@
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+     ax.plot([3.70, 3.70], [0.16, 4.62], lw=AUX, color=SUB)
+-    for x, tilt, left, right in [(1.72, -15, 0.06, 3.59), (5.29, 0, 3.81, 7.33)]:
++    for x, tilt, left, right in [(1.72, -15, 0.06, 3.59), (4.92, 0, 3.81, 7.33)]:
+         draw_ground(ax, [left, right], [0.37, 0.37], bottom=0.13)
+         head, screw = tripod_head(ax, x, 0.37, tilt)
+-        bubble_vial(ax, x, 3.74, centered=(tilt == 0))
++        bx, by = bubble_vial(ax, x, 3.76, centered=(tilt == 0))
+         if tilt == 0:
+-            leader(ax, (x + 0.11, 3.75), (6.02, 4.10), (6.16, 4.10))
+-            label(ax, 6.23, 4.10, "気泡", ha="left")
+-            leader(ax, screw, (5.91, 2.05), (5.97, 2.05))
+-            label(ax, 6.02, 2.05, "整準ねじ", ha="left")
+-            leader(ax, head, (6.05, 1.48), (6.20, 1.48))
+-            label(ax, 6.26, 1.48, "脚頭", ha="left")
++            leader(ax, (bx + 0.09, by + 0.05), (5.63, 4.23), (5.83, 4.23))
++            label(ax, 5.92, 4.23, "気泡", ha="left")
++            leader(ax, (x + 0.23, 3.63), (5.63, 3.43), (5.83, 3.43))
++            label(ax, 5.92, 3.43, "中央の円", ha="left")
++            leader(ax, screw, (5.85, 2.12), (5.99, 2.12))
++            label(ax, 6.07, 2.12, "整準ねじ", ha="left")
++            leader(ax, head, (5.85, 1.46), (5.99, 1.46))
++            label(ax, 6.07, 1.46, "脚頭", ha="left")
++        else:
++            leader(ax, (bx - 0.08, by + 0.07), (0.87, 4.25), (0.78, 4.25))
++            label(ax, 0.69, 4.25, "気泡", ha="right")
+     return fig
+ 
+ 
+ def reticle():
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+-    cx, cy, radius = 3.23, 2.40, 2.13
++    cx, cy, radius = 2.75, 2.40, 2.13
+     rim = Circle((cx, cy), radius, fc="none", ec=INK, lw=MAIN, zorder=7)
+     ax.add_patch(rim)
+     # 1 cm を同じ長さで描き、1.582 m を十字線の原点に取る。
+     def tick_y(cm):
+         return cy + (cm - 158.2) * 0.207
+ 
+-    left, right = cx - 0.78, cx + 0.57
++    left, right = cx - 0.99, cx + 0.99
+     staff = Rectangle((left, cy - radius), right - left, 2 * radius,
+-                      fc="white", ec=INK, lw=AUX)
++                      fc="#E5E7EB", ec=INK, lw=AUX)
+     ax.add_patch(staff)
+     staff.set_clip_path(rim)
+     for cm in range(147, 170):
+@@ -75,16 +90,19 @@
+         tick, = ax.plot([right - length, right], [y, y], color=INK, lw=AUX)
+         tick.set_clip_path(rim)
+     for cm, name in [(150, "1.5"), (160, "1.6")]:
+-        label(ax, (left + cx) / 2, tick_y(cm), name)
++        label(ax, (left + cx) / 2, tick_y(cm), name, halo=0)
+     ax.plot([cx, cx], [cy - radius, cy + radius], color=INK, lw=AUX, zorder=5)
+     ax.plot([cx - radius, cx + radius], [cy, cy], color=LV, lw=AUX, zorder=5)
+-    for cm, anchor_y, text in [(159, 3.58, "1.59"), (158, 1.30, "1.58")]:
+-        leader(ax, (right + 0.025, tick_y(cm)), (right + 0.18, tick_y(cm)),
+-               (5.34, anchor_y), (5.58, anchor_y))
+-        label(ax, 5.70, anchor_y, text, ha="left")
+-    label(ax, 5.70, cy, "1.582", ha="left")
+-    leader(ax, (cx - 1.17, cy), (1.46, 3.63), (1.29, 3.63))
+-    label(ax, 1.22, 3.63, "十字線", color=LV, ha="right")
++    for cm, anchor_y, text in [(159, 3.64, "1.59"), (158, 1.13, "1.58")]:
++        # 目盛端を指す斜線。始点に余白を取り、緑の横線との間を空ける。
++        end_x = 4.94
++        gap = 0.08
++        start_y = tick_y(cm) + gap * (anchor_y - tick_y(cm)) / (end_x - right)
++        leader(ax, (right + gap, start_y), (end_x, anchor_y), (5.18, anchor_y))
++        label(ax, 5.29, anchor_y, text, ha="left")
++    label(ax, 5.29, cy, "1.582 m", color=INK, ha="left", weight="bold")
++    leader(ax, (cx, cy), (0.75, 1.12), (0.52, 1.12))
++    label(ax, 0.64, 0.82, "十字線", color=INK)
+     return fig
+ 
+ 
+@@ -204,8 +222,8 @@
+ def height_of_instrument():
+     fig, ax = new_figure("half")
+     ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+-    zero, base, y = 0.53, 2.12, 3.95
+-    staff, level = 3.28, 4.93
++    zero, base, y = 0.53, 2.62, 4.02
++    staff, level = 3.91, 4.98
+     draw_ground(ax, [0.12, staff, 4.02, level, 5.53],
+                 [base, base, base + 0.015, base + 0.06, base + 0.06], bottom=zero)
+     ax.plot([0.12, 5.53], [zero, zero], color=LV, lw=MAIN)
+@@ -216,12 +234,24 @@
+     draw_level(ax, level, base + 0.06, y, width=0.94,
+                terrain=lambda x: np.interp(x, [4.02, level, 5.53],
+                                             [base + 0.015, base + 0.06, base + 0.06]))
+-    col = 1.77
++    col = 2.01
+     ax.plot([col - 0.09, staff], [base, base], color=KN, lw=AUX)
+-    dim_arrow(ax, (0.23, zero), (0.23, y), "HI\n11.582", LV,
+-              offset=(5, 32), ha="left")
+-    for low, high, text in [(zero, base, "$H_A$\n10.000"), (base, y, "BS\n1.582")]:
+-        dim_arrow(ax, (col, low), (col, high), text, KN, offset=(5, 0), ha="left")
++    # 同じ波形で地層と二つの寸法線を切り、省略区間の両端には矢尻を付けない。
++    def wave(x):
++        return 1.17 + 0.045 * np.sin(2 * np.pi * (x - 0.12) / 0.95)
++
++    xs = np.linspace(0.12, 5.53, 480)
++    gap = 0.075
++    ax.fill_between(xs, wave(xs) - gap, wave(xs) + gap, color="white", lw=0, zorder=4)
++    for edge in (-gap, gap):
++        ax.plot(xs, wave(xs) + edge, color=SUB, lw=AUX, zorder=5)
++    for x, top, color in [(0.23, y, LV), (col, base, KN)]:
++        dim_arrow(ax, (x, wave(x) - gap), (x, zero), "", color, style="->")
++        dim_arrow(ax, (x, wave(x) + gap), (x, top), "", color, style="->")
++    dim_arrow(ax, (col, base), (col, y), "", KN)
++    label(ax, 0.36, 3.29, "HI\n11.582 m", color=LV, ha="left")
++    label(ax, col + 0.13, 3.29, "BS\n1.582 m", color=KN, ha="left")
++    label(ax, col + 0.13, 1.93, "$H_A$\n10.000 m", color=KN, ha="left")
+     label(ax, staff, base, "既知点 A", color=KN, offset=(27, -20))
+     label(ax, 1.30, y, "視準線", color=LV, offset=(0, 15))
+     label(ax, level, y, "レベル", offset=(0, 23))
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job03.py b/Surveying/scripts/deck_v2/figures/parts_job03.py
+index e086b31bc8d7e0300ac1ab2fc670d14a957f1b2b..6aff8def12f3c61117a793af9f047c467539ad76
+--- a/Surveying/scripts/deck_v2/figures/parts_job03.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job03.py
+@@ -32,19 +32,19 @@
+     rotation = Affine2D().rotate_deg_around(x, y, angle)
+     transform = rotation + ax.transData
+     for left, bottom, width, height, face, edge in [
+-        (-1.60, -0.44, 3.20, 0.88, INK, INK),
+-        (-1.42, -0.33, 2.84, 0.66, "white", INK),
+-        (-1.69, -0.31, 0.11, 0.62, SUB, INK),
+-        (1.59, -0.49, 0.13, 0.98, SUB, INK),
++        (-1.60, -0.53, 3.20, 1.06, INK, INK),
++        (-1.45, -0.43, 2.90, 0.86, "white", INK),
++        (-1.69, -0.37, 0.11, 0.74, SUB, INK),
++        (1.59, -0.57, 0.13, 1.14, SUB, INK),
+     ]:
+         ax.add_patch(Rectangle((x + left, y + bottom), width, height,
+                                fc=face, ec=edge, lw=AUX, transform=transform, zorder=4))
+-    px, top = rotation.transform((x + 0.16, y + 0.33))
+-    py = top - 0.38
++    px, top = rotation.transform((x + 0.16, y + 0.43))
++    py = top - 0.32
+     ax.plot([px, px], [top, py], color=SUB, lw=AUX, zorder=6)
+     ax.plot(px, top, "o", ms=4, color=INK, zorder=6)
+-    ax.add_patch(Polygon([(px - 0.23, py), (px + 0.23, py),
+-                          (px + 0.10, py - 0.21), (px - 0.10, py - 0.21)],
++    ax.add_patch(Polygon([(px - 0.24, py), (px + 0.24, py),
++                          (px + 0.12, py - 0.22), (px - 0.12, py - 0.22)],
+                          fc="#D1D5DB", ec=INK, lw=AUX, zorder=5))
+     return px, py - 0.11
+ 
+@@ -76,11 +76,14 @@
+ 
+ 
+ def bubble_vial(ax, x, y, centered):
+-    for radius, color, width in [(0.51, INK, MAIN), (0.22, SUB, AUX)]:
+-        ax.add_patch(Circle((x, y), radius, fc="white", ec=color, lw=width, zorder=4))
+-    dx, dy = (0, 0) if centered else (-0.32, 0.10)
+-    ax.add_patch(Circle((x + dx, y + dy), 0.095, ec=INK, fc="white", lw=AUX, zorder=5))
++    # 淡い面が気泡管の外形。内側に刻む目標の輪は一つだけ。
++    ax.add_patch(Circle((x, y), 0.70, fc="#E5E7EB", ec="none", zorder=4))
++    ax.add_patch(Circle((x, y), 0.265, fc="none", ec=SUB, lw=AUX, zorder=4))
++    dx, dy = (0, 0) if centered else (-0.47, 0.15)
++    bubble = (x + dx, y + dy)
++    ax.add_patch(Circle(bubble, 0.103, ec=INK, fc="white", lw=AUX, zorder=5))
+     if not centered:
+         for sign in (-1, 1):
+-            ax.plot([x + 0.64, x + 0.88], [y - sign * 0.12, y + sign * 0.12],
++            ax.plot([x + 0.85, x + 1.10], [y - sign * 0.125, y + sign * 0.125],
+                     color=ER, lw=MAIN, solid_capstyle="round")
++    return bubble
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:MPLBACKEND = '"'Agg'
+foreach ("'$id in '"'07-18-fig','07-19-fig','07-20-fig','07-30-fig') {
+    python -B scripts/deck_v2/figures/fig_job03.py "'$id
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 13635ms:
+codex
+初回のPNG確認で、07-30の「HI 11.582 m」が隣の青い寸法線に掛かっていました。寸法線と標尺を右へ移して余白を取り、07-18と07-20も文字と輪郭が近い箇所を調整します。
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_job03.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_job03.py b/Surveying/scripts/deck_v2/figures/fig_job03.py
+index 14d127221a504c05bdff04a24e993ce26fe15bc5..dcadec423f4cb4e4bc72f81cbffa97c8a1a67d4f
+--- a/Surveying/scripts/deck_v2/figures/fig_job03.py
++++ b/Surveying/scripts/deck_v2/figures/fig_job03.py
+@@ -10,7 +10,7 @@
+ from matplotlib.patches import Circle, Rectangle
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+-from figlib import (AUX, INK, KN, LV, MAIN, SUB, TG, dim_arrow as _dim_arrow, draw_ground,
++from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow as _dim_arrow, draw_ground,
+                     draw_level, draw_point, draw_staff, label as _label, new_figure, save, sight_line)
+ from parts_job03 import (CENTERS, FLOORS, HEIGHTS, PROFILE_X, PROFILE_Y, SIGHTS,
+                          STATIONS, bubble_vial, cutaway, ground_height, leader, tripod_head)
+@@ -25,14 +25,24 @@
+ def compensator():
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+-    for y, angle, name in [(3.37, 0, "水平"), (1.12, -5, "わずかに傾く")]:
+-        px, py = cutaway(ax, 2.48, y, angle)
+-        sight_line(ax, px, 7.16, py)
+-        label(ax, 0.79, y + 0.81, name, ha="left")
++    for y, angle, name in [(3.69, 0, "水平"), (1.35, -6, "わずかに傾く")]:
++        px, py = cutaway(ax, 2.03, y, angle)
++        left, right = 0.34, 7.19
++        slope = np.tan(np.deg2rad(angle))
++        # 入射側は本体の軸に沿い、吊られたプリズムで水平に折れる。
++        ax.plot([left, px, right], [py + (left - px) * slope, py, py],
++                color=LV, lw=MAIN, linestyle=(0, (5, 3)), zorder=7)
++        label(ax, 0.34, y + (0.84 if angle == 0 else 1.00), name, ha="left")
+         if angle == 0:
+-            leader(ax, (px + 0.20, py - 0.09), (3.26, 2.50), (3.54, 2.50))
+-            label(ax, 3.62, 2.50, "コンペンセータ", ha="left")
+-            label(ax, 5.85, py, "視準線", color=LV, offset=(0, 17))
++            leader(ax, (px + 0.10, py - 0.11), (2.96, 2.79), (3.22, 2.79))
++            label(ax, 3.31, 2.79, "振り子", ha="left")
++            label(ax, right, py + 0.33, "視準線", color=LV, ha="right")
++        else:
++            end_y = py + (right - px) * slope
++            ax.plot([px, right], [py, end_y], color=ER, lw=AUX,
++                    linestyle=(0, (3, 2.5)), zorder=6)
++            label(ax, right, py + 0.32, "視準線", color=LV, ha="right")
++            label(ax, right, end_y - 0.35, "振り子がないとき", color=ER, ha="right")
+     return fig
+ 
+ 
+@@ -40,33 +50,38 @@
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+     ax.plot([3.70, 3.70], [0.16, 4.62], lw=AUX, color=SUB)
+-    for x, tilt, left, right in [(1.72, -15, 0.06, 3.59), (5.29, 0, 3.81, 7.33)]:
++    for x, tilt, left, right in [(1.72, -15, 0.06, 3.59), (4.92, 0, 3.81, 7.33)]:
+         draw_ground(ax, [left, right], [0.37, 0.37], bottom=0.13)
+         head, screw = tripod_head(ax, x, 0.37, tilt)
+-        bubble_vial(ax, x, 3.74, centered=(tilt == 0))
++        bx, by = bubble_vial(ax, x, 3.76, centered=(tilt == 0))
+         if tilt == 0:
+-            leader(ax, (x + 0.11, 3.75), (6.02, 4.10), (6.16, 4.10))
+-            label(ax, 6.23, 4.10, "気泡", ha="left")
+-            leader(ax, screw, (5.91, 2.05), (5.97, 2.05))
+-            label(ax, 6.02, 2.05, "整準ねじ", ha="left")
+-            leader(ax, head, (6.05, 1.48), (6.20, 1.48))
+-            label(ax, 6.26, 1.48, "脚頭", ha="left")
++            leader(ax, (bx + 0.09, by + 0.05), (5.63, 4.23), (5.83, 4.23))
++            label(ax, 5.92, 4.23, "気泡", ha="left")
++            leader(ax, (x + 0.23, 3.63), (5.63, 3.43), (5.83, 3.43))
++            label(ax, 5.92, 3.43, "中央の円", ha="left")
++            leader(ax, screw, (5.85, 2.12), (5.99, 2.12))
++            label(ax, 6.07, 2.12, "整準ねじ", ha="left")
++            leader(ax, head, (5.85, 1.46), (5.99, 1.46))
++            label(ax, 6.07, 1.46, "脚頭", ha="left")
++        else:
++            leader(ax, (bx - 0.08, by + 0.07), (0.87, 4.25), (0.78, 4.25))
++            label(ax, 0.69, 4.25, "気泡", ha="right")
+     return fig
+ 
+ 
+ def reticle():
+     fig, ax = new_figure("side", aspect="equal")
+     ax.set(xlim=(0, 7.4), ylim=(0, 4.8))
+-    cx, cy, radius = 3.23, 2.40, 2.13
++    cx, cy, radius = 2.75, 2.40, 2.13
+     rim = Circle((cx, cy), radius, fc="none", ec=INK, lw=MAIN, zorder=7)
+     ax.add_patch(rim)
+     # 1 cm を同じ長さで描き、1.582 m を十字線の原点に取る。
+     def tick_y(cm):
+         return cy + (cm - 158.2) * 0.207
+ 
+-    left, right = cx - 0.78, cx + 0.57
++    left, right = cx - 0.99, cx + 0.99
+     staff = Rectangle((left, cy - radius), right - left, 2 * radius,
+-                      fc="white", ec=INK, lw=AUX)
++                      fc="#E5E7EB", ec=INK, lw=AUX)
+     ax.add_patch(staff)
+     staff.set_clip_path(rim)
+     for cm in range(147, 170):
+@@ -75,16 +90,19 @@
+         tick, = ax.plot([right - length, right], [y, y], color=INK, lw=AUX)
+         tick.set_clip_path(rim)
+     for cm, name in [(150, "1.5"), (160, "1.6")]:
+-        label(ax, (left + cx) / 2, tick_y(cm), name)
++        label(ax, (left + cx) / 2, tick_y(cm), name, halo=0)
+     ax.plot([cx, cx], [cy - radius, cy + radius], color=INK, lw=AUX, zorder=5)
+     ax.plot([cx - radius, cx + radius], [cy, cy], color=LV, lw=AUX, zorder=5)
+-    for cm, anchor_y, text in [(159, 3.58, "1.59"), (158, 1.30, "1.58")]:
+-        leader(ax, (right + 0.025, tick_y(cm)), (right + 0.18, tick_y(cm)),
+-               (5.34, anchor_y), (5.58, anchor_y))
+-        label(ax, 5.70, anchor_y, text, ha="left")
+-    label(ax, 5.70, cy, "1.582", ha="left")
+-    leader(ax, (cx - 1.17, cy), (1.46, 3.63), (1.29, 3.63))
+-    label(ax, 1.22, 3.63, "十字線", color=LV, ha="right")
++    for cm, anchor_y, text in [(159, 3.64, "1.59"), (158, 1.13, "1.58")]:
++        # 目盛端を指す斜線。始点に余白を取り、緑の横線との間を空ける。
++        end_x = 4.94
++        gap = 0.08 if cm == 158 else 0.015
++        start_y = tick_y(cm) + gap * (anchor_y - tick_y(cm)) / (end_x - right)
++        leader(ax, (right + gap, start_y), (end_x, anchor_y), (5.18, anchor_y))
++        label(ax, 5.29, anchor_y, text, ha="left")
++    label(ax, 5.29, cy, "1.582 m", color=INK, ha="left", weight="bold")
++    leader(ax, (cx, cy), (0.75, 1.12), (0.52, 1.12))
++    label(ax, 0.64, 0.72, "十字線")
+     return fig
+ 
+ 
+@@ -204,9 +222,9 @@
+ def height_of_instrument():
+     fig, ax = new_figure("half")
+     ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+-    zero, base, y = 0.53, 2.12, 3.95
+-    staff, level = 3.28, 4.93
+-    draw_ground(ax, [0.12, staff, 4.02, level, 5.53],
++    zero, base, y = 0.53, 2.62, 4.02
++    staff, level = 4.19, 4.98
++    draw_ground(ax, [0.12, staff, 4.39, level, 5.53],
+                 [base, base, base + 0.015, base + 0.06, base + 0.06], bottom=zero)
+     ax.plot([0.12, 5.53], [zero, zero], color=LV, lw=MAIN)
+     label(ax, 0.15, zero, "標高 0 m", color=LV, ha="left", offset=(0, -17))
+@@ -214,14 +232,26 @@
+     draw_staff(ax, staff, base, y - base + 0.27, width=0.105)
+     draw_point(ax, staff, base, "known")
+     draw_level(ax, level, base + 0.06, y, width=0.94,
+-               terrain=lambda x: np.interp(x, [4.02, level, 5.53],
++               terrain=lambda x: np.interp(x, [4.39, level, 5.53],
+                                             [base + 0.015, base + 0.06, base + 0.06]))
+-    col = 1.77
++    col = 2.31
+     ax.plot([col - 0.09, staff], [base, base], color=KN, lw=AUX)
+-    dim_arrow(ax, (0.23, zero), (0.23, y), "HI\n11.582", LV,
+-              offset=(5, 32), ha="left")
+-    for low, high, text in [(zero, base, "$H_A$\n10.000"), (base, y, "BS\n1.582")]:
+-        dim_arrow(ax, (col, low), (col, high), text, KN, offset=(5, 0), ha="left")
++    # 同じ波形で地層と二つの寸法線を切り、省略区間の両端には矢尻を付けない。
++    def wave(x):
++        return 1.17 + 0.045 * np.sin(2 * np.pi * (x - 0.12) / 0.95)
++
++    xs = np.linspace(0.12, 5.53, 480)
++    gap = 0.075
++    ax.fill_between(xs, wave(xs) - gap, wave(xs) + gap, color="white", lw=0, zorder=4)
++    for edge in (-gap, gap):
++        ax.plot(xs, wave(xs) + edge, color=SUB, lw=AUX, zorder=5)
++    for x, top, color in [(0.23, y, LV), (col, base, KN)]:
++        dim_arrow(ax, (x, wave(x) - gap), (x, zero), "", color, style="->")
++        dim_arrow(ax, (x, wave(x) + gap), (x, top), "", color, style="->")
++    dim_arrow(ax, (col, base), (col, y), "", KN)
++    label(ax, 0.36, 3.29, "HI\n11.582 m", color=LV, ha="left")
++    label(ax, col + 0.13, 3.29, "BS\n1.582 m", color=KN, ha="left")
++    label(ax, col + 0.13, 1.93, "$H_A$\n10.000 m", color=KN, ha="left")
+     label(ax, staff, base, "既知点 A", color=KN, offset=(27, -20))
+     label(ax, 1.30, y, "視準線", color=LV, offset=(0, 15))
+     label(ax, level, y, "レベル", offset=(0, 23))
+diff --git a/Surveying/scripts/deck_v2/figures/parts_job03.py b/Surveying/scripts/deck_v2/figures/parts_job03.py
+index e086b31bc8d7e0300ac1ab2fc670d14a957f1b2b..6aff8def12f3c61117a793af9f047c467539ad76
+--- a/Surveying/scripts/deck_v2/figures/parts_job03.py
++++ b/Surveying/scripts/deck_v2/figures/parts_job03.py
+@@ -32,19 +32,19 @@
+     rotation = Affine2D().rotate_deg_around(x, y, angle)
+     transform = rotation + ax.transData
+     for left, bottom, width, height, face, edge in [
+-        (-1.60, -0.44, 3.20, 0.88, INK, INK),
+-        (-1.42, -0.33, 2.84, 0.66, "white", INK),
+-        (-1.69, -0.31, 0.11, 0.62, SUB, INK),
+-        (1.59, -0.49, 0.13, 0.98, SUB, INK),
++        (-1.60, -0.53, 3.20, 1.06, INK, INK),
++        (-1.45, -0.43, 2.90, 0.86, "white", INK),
++        (-1.69, -0.37, 0.11, 0.74, SUB, INK),
++        (1.59, -0.57, 0.13, 1.14, SUB, INK),
+     ]:
+         ax.add_patch(Rectangle((x + left, y + bottom), width, height,
+                                fc=face, ec=edge, lw=AUX, transform=transform, zorder=4))
+-    px, top = rotation.transform((x + 0.16, y + 0.33))
+-    py = top - 0.38
++    px, top = rotation.transform((x + 0.16, y + 0.43))
++    py = top - 0.32
+     ax.plot([px, px], [top, py], color=SUB, lw=AUX, zorder=6)
+     ax.plot(px, top, "o", ms=4, color=INK, zorder=6)
+-    ax.add_patch(Polygon([(px - 0.23, py), (px + 0.23, py),
+-                          (px + 0.10, py - 0.21), (px - 0.10, py - 0.21)],
++    ax.add_patch(Polygon([(px - 0.24, py), (px + 0.24, py),
++                          (px + 0.12, py - 0.22), (px - 0.12, py - 0.22)],
+                          fc="#D1D5DB", ec=INK, lw=AUX, zorder=5))
+     return px, py - 0.11
+ 
+@@ -76,11 +76,14 @@
+ 
+ 
+ def bubble_vial(ax, x, y, centered):
+-    for radius, color, width in [(0.51, INK, MAIN), (0.22, SUB, AUX)]:
+-        ax.add_patch(Circle((x, y), radius, fc="white", ec=color, lw=width, zorder=4))
+-    dx, dy = (0, 0) if centered else (-0.32, 0.10)
+-    ax.add_patch(Circle((x + dx, y + dy), 0.095, ec=INK, fc="white", lw=AUX, zorder=5))
++    # 淡い面が気泡管の外形。内側に刻む目標の輪は一つだけ。
++    ax.add_patch(Circle((x, y), 0.70, fc="#E5E7EB", ec="none", zorder=4))
++    ax.add_patch(Circle((x, y), 0.265, fc="none", ec=SUB, lw=AUX, zorder=4))
++    dx, dy = (0, 0) if centered else (-0.47, 0.15)
++    bubble = (x + dx, y + dy)
++    ax.add_patch(Circle(bubble, 0.103, ec=INK, fc="white", lw=AUX, zorder=5))
+     if not centered:
+         for sign in (-1, 1):
+-            ax.plot([x + 0.64, x + 0.88], [y - sign * 0.12, y + sign * 0.12],
++            ax.plot([x + 0.85, x + 1.10], [y - sign * 0.125, y + sign * 0.125],
+                     color=ER, lw=MAIN, solid_capstyle="round")
++    return bubble
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:MPLBACKEND = '"'Agg'
+foreach ("'$id in '"'07-18-fig','07-20-fig','07-30-fig') {
+    python -B scripts/deck_v2/figures/fig_job03.py "'$id
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 10425ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from PIL import Image
+from pathlib import Path
+import numpy as np
+base = next(Path('materials/slides').glob('*/spec/slides/07-18.json')).parents[2] / 'assets/figures'
+for n in (18, 19, 20, 30):
+    im = Image.open(base / f'07-{n}-fig.png')
+    assert im.size == ((1120 if n == 30 else 1480), 980)
+    assert all(abs(v-200) < .01 for v in im.info['dpi'])
+    rgb = np.asarray(im.convert('RGB'))
+    if n == 20:
+        a = rgb[478:530, 755:800]
+        green = np.where((a == [43,138,62]).all(2))[0]
+        gray = np.where((a == [107,114,128]).all(2))[0]
+        gap = gray.min()-green.max()-1
+        print('07-20 horizontal clear rows:', gap)
+        assert gap >= 15
+    if n == 19:
+        parts = rgb[460:530, 975:1150]
+        txt = rgb[500:585, 1180:1465]
+        x1 = 975 + np.where((parts[:,:,:].min(2)<150))[1].max()
+        x2 = 1180 + np.where((txt==[31,41,51]).all(2))[1].min()
+        print('07-19 eyepiece to label horizontal clear columns:', x2-x1-1)
+        assert x2-x1-1 >= 10
+    print(n, im.size, im.info['dpi'])
+'@ | python -B -" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2515ms:
+18 (1480, 980) (199.9996, 199.9996)
+07-19 eyepiece to label horizontal clear columns: 79
+19 (1480, 980) (199.9996, 199.9996)
+07-20 horizontal clear rows: 21
+20 (1480, 980) (199.9996, 199.9996)
+30 (1120, 980) (199.9996, 199.9996)
+
+codex
+対象4枚だけを図ID指定で再描画し、各PNGを開いて文字・線の重なり、はみ出し、切れを確認しました。
+
+- [07-18-fig](materials/slides/第07回_水準測量I/assets/figures/07-18-fig.png)　上下とも振り子を鉛直に保ち、下段ではプリズムで水平に折れる緑の視準線と、振り子がない場合に本体の傾きに沿って進む赤紫の破線を描きました。
+- [07-19-fig](materials/slides/第07回_水準測量I/assets/figures/07-19-fig.png)　目標の輪を各コマ1つにし、左は輪外の気泡と×印、右は輪内の気泡を示しました。「整準ねじ」は接眼部から横に79 px離し、ねじだけを指しています。
+- [07-20-fig](materials/slides/第07回_水準測量I/assets/figures/07-20-fig.png)　淡い灰色の標尺の中央に十字線を通し、交点を引き出し線で示しました。「1.58」の斜めの引き出し線と緑の横線には21 pxの間隔を取り、読み値を黒太字の「1.582 m」としました。
+- [07-30-fig](materials/slides/第07回_水準測量I/assets/figures/07-30-fig.png)　標高0 mの面とAの地面の間に波形の切れ目を入れ、$H_A$ とHIの寸法線を同じ位置で中断しました。$H_A$ 10.000 mとBS 1.582 mを青、HI 11.582 mと視準線を緑で示しました。
+tokens used
+39,932
