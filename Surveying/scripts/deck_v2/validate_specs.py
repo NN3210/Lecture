@@ -7,6 +7,8 @@
 
 ERROR が 1 つでもあれば終了コード 1。字数は上限を超えると WARN、上限の 1.2 倍を超えると ERROR。
 ディレクトリを渡したときは、1 つ上の deck.json と突き合わせて、枚の過不足・図 ID の重複・再利用先も調べる。
+第7・8回を 1 回にまとめた統合版（id 78-NN、session 78、section_no 6・92・93 も可）にも使える。
+統合版は図を全部使い回すので、デッキの assets/figures/<図ID>.png があれば、描く枚がなくても再利用を認める。
 """
 import json
 import math
@@ -40,7 +42,7 @@ FIG_BOX = {
     "formula": {"half"}, "number": {"half"}, "exercise": {"half"},
 }
 BOXES = {"wide", "side", "half", "col2", "col3", "cover", "door"}
-SECTION_NOS = {0, 1, 2, 3, 4, 5, 90, 91, 99}
+SECTION_NOS = {0, 1, 2, 3, 4, 5, 6, 90, 91, 92, 93, 99}
 BULLET_MAX = {"table": 2, "number": 2, "formula": 2}
 FORMULA_RULE = {  # layout: (最大本数, L を許すか)
     "formula": (3, True), "statement": (1, True), "figure_side": (2, False),
@@ -302,7 +304,7 @@ def validate_slide(path):
         R.err("id", f"id の形が違う: {sid!r}")
         sid = path.stem
     sess = d.get("session")
-    if sess not in (7, 8) or f"{sess:02d}" != sid[:2]:
+    if sess not in (7, 8, 78) or f"{sess:02d}" != sid[:2]:
         R.err("session", f"session {sess!r} が id と合わない")
     if d.get("section_no") not in SECTION_NOS:
         R.err("section_no", f"section_no が不正: {d.get('section_no')!r}")
@@ -581,9 +583,10 @@ def main(argv):
                         print(f"ERROR deck {sid}: 図 ID {fg['id']} が {defined[fg['id']]} と重複")
                         n_err += 1
                     defined[fg["id"]] = sid
+        fig_dir = dpath.resolve().parent.parent / "assets" / "figures"
         for sid, figs, _ in items:
             for fg in figs:
-                if fg["reuse"] and fg["id"] not in defined:
+                if fg["reuse"] and fg["id"] not in defined and not (fig_dir / f"{fg['id']}.png").exists():
                     print(f"ERROR deck {sid}: 再利用する図 {fg['id']} を描く枚がない")
                     n_err += 1
     print(f"--- {len(files)} ファイル: ERROR {n_err} / WARN {n_warn}")
