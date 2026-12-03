@@ -369,3 +369,11 @@
 - 分担: 統括（Claude Fable 5.2）が構成案・指針・矛盾の点検、サブエージェント（Opus / Sonnet）が仕様の作成と書き出した全枚の点検、Codex（GPT-6.2 Astra）が数式レンダラ・図 48 点・絵 5 点。
 - 数値は `scripts/deck_v2/check_session07_08.py` で検算（FAIL 0）。制度と数値は国土地理院のページで確認した。書き出した全 112 枚は統括が画像で見た。授業での時間配分は測っていない。Codex は依頼 15 から非昇格サンドボックス（`-c windows.sandbox=unelevated`）で流した（昇格サンドボックスが UAC 待ちで止まったため。統括の判断で、利用者は未確認）。
 - 記録は `notes/session07_08_20261203/README.md`（構成案、直しの記録、Codex への依頼文と報告）。続きは、仕様を直して各回 README の「作り直し方」で作り直す。
+
+## 2026-12-03（仕様から量産して全数点検する進め方をスキルにした）
+
+- 第7回・第8回の作り方を、成果物の種類によらない形でスキル `spec-driven-production` にまとめた（`.claude/skills/spec-driven-production/`。SKILL.md、references 6 点、scripts 6 本、templates 3 点）。講義スライドでの値は `references/profile_lecture_slides.md` に分けた。正本はこのリポジトリで、同じ中身を利用者のグローバルのスキル置き場にも複製してある（直すときは正本を直して写す）。
+- 既存スキルとの境界を書き足した: `lecture-deck-build`（経路 B の注記と参照）、`lecture-design-pipeline`（手順 5）。何をどの順で教えるかは `lecture-design-pipeline`、既存 pptx の並べ替えは `lecture-deck-build`、決まった構成の量産と全数点検は `spec-driven-production`。
+- `pptx_export.ps1`（`.claude/skills/lecture-deck-build/scripts/` と `Surveying/scripts/` の同じファイル）を、開いている PowerPoint を終了させない形に書き直し、ASCII だけにした。確かめたのは構文と ASCII だけで、PowerPoint での実走はしていない（空きメモリ不足のため）。実走済みは `scripts/deck_v2/pptx_export_safe.ps1`。
+- `notes/session07_08_20261203/README.md` の直しスクリプトの説明を訂正した（「何度実行しても同じ結果」は誤り。仕上がった仕様の写しにかけ直して確かめた結果を書いた）。
+- スキルの確かめた範囲: 検査・並べ画像・公開前点検・組の一覧は実物と壊したデータで動かした。`run_lane.ps1` は空実行と代わりのプログラムだけ、Workflow の雛形はエージェントを起動しない模擬実行だけ。公開前点検（`scan_private.py`）は、2 字の姓を黙って探さずに「0 件」と出す穴があったので直した（漢字などは 2 字から探す。UTF-16・cp932 も探す。短すぎる文字列を渡したら何も調べずに終了コード 2）。

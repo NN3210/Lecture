@@ -1,0 +1,45 @@
+{
+  "id_field": "id",
+  "id_matches_filename": true,
+  "width": {"half": 0.5, "strip": "</?(i|sub|sup|b|k|t|l|e)>"},
+  "hard_ratio": 1.2,
+  "face_paths": ["title", "lead", "subtitle", "bullets[]", "steps[].head", "steps[].body", "points[].head", "points[].body"],
+  "require": [
+    "id",
+    "layout",
+    "title",
+    "notes",
+    {"path": "figure.brief", "when": {"layout": ["figure", "figure_side"]}}
+  ],
+  "lengths": [
+    {"path": "title", "max": 24, "hard": 28},
+    {"path": "lead", "max": 40, "unless": {"layout": "exercise"}},
+    {"path": "lead", "max": 110, "when": {"layout": "exercise"}},
+    {"path": "bullets[]", "max": 24},
+    {"path": "steps[].head", "max": 12},
+    {"path": "steps[].body", "max": 28},
+    {"path": "figure.labels[]", "max": 10},
+    {"path": "figure.brief", "min": 120, "max": 300, "hard": 600},
+    {"path": "notes", "min": 150, "max": 350, "hard": 450}
+  ],
+  "counts": [
+    {"path": "bullets", "max": 3},
+    {"path": "steps", "min": 2, "max": 4},
+    {"path": "figure.labels", "max": 8, "level": "WARN"}
+  ],
+  "banned": [
+    {"pattern": "出典|引用|参考", "why": "出典の断りは画面に書かない"},
+    {"pattern": "重要|大切|注意|ポイント|覚えよう|ましょう|ですね", "why": "掛け声・評価語"},
+    {"pattern": "ちなみに|いよいよ|まとめると", "why": "つなぎ・前置き"},
+    {"pattern": "(違う|異なる|別物)[。]?$", "why": "中身のない対比。どこが・どれだけを図か数値で"},
+    {"pattern": "[！!]|※", "why": "感嘆符・注記"},
+    {"pattern": "(について|とは|の概要|の種類)[？?]?$", "why": "話題だけの題。主張の文にする", "paths": ["title"]}
+  ],
+  "match": [
+    {"path": "bridge_out", "pattern": "か[。？?]?$", "why": "次への問いは「〜か」で終える", "level": "WARN",
+     "unless": {"layout": ["exercise", "answer", "summary", "cover"]}}
+  ],
+  "unique": ["figure.id"],
+  "order": {"file": "../deck.json", "key": "order"},
+  "chain": {"from": "bridge_out", "to": "bridge_in", "level": "WARN"}
+}

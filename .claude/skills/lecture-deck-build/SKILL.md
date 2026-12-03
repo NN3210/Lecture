@@ -29,6 +29,7 @@ description: 指針 03（順序の抽象化と理由）と既存デッキの構�
 
 - **A. 既存デッキがある**（DECK あり）：並べ替え・削除・差し込みで作る。本スキルの主経路。
 - **B. 新規設計**（DECK なし）：`slides.md`（Marp）を 03 §5 の骨格どおりに書き、`scripts/md2pptx.py` → `pptx_export.ps1`。B の後に改訂するときは A に移る。
+  B は、文字が中心の回を手早く作るための簡易版。図と式が多い回や、字の大きさ・字数・枚と枚のつながりの決まりを全枚で守らせたい回を新しく作るときは、B でなく `spec-driven-production`（1 枚 1 仕様 → 検査 → 生成 → 全数点検。講義スライドでの値は同スキルの `references/profile_lecture_slides.md`）を使う。枚順の根拠（03）は、そちらの構成案の入力になる。
 
 ## 手順 A（既存デッキ）
 
@@ -76,6 +77,7 @@ powershell -ExecutionPolicy Bypass -File $SK/lecture-deck-build/scripts/pptx_exp
 ```
 
 PDF は pptx と同じ場所に同名で出る。PNG は `スライド1.PNG`…（1280×720）。
+PowerPoint が開いていれば相乗りして自分が開いたファイルだけを閉じ、PowerPoint は終了させない（2026-12-03 にそう書き直した。それより前の版は最後に必ず終了させていた。書き直した版は構文と ASCII だけを確かめてあり、PowerPoint での実走はまだしていない。実走で確かめてあるのは `spec-driven-production/scripts/pptx_export_safe.ps1` のほうで、こちらは PNG の名前が `slide_NNN.png`、幅が 1600 と違う）。このスクリプトは ASCII だけで書く（日本語のコメントを入れない）。
 注意：PowerPoint COM は Codex の計算機操作と同時に動かさない（画面を取り合う）。`-PngDir` は空のフォルダーを先に作らない（既にあると Export が失敗する例があった。無ければ作られる）。
 
 ### A7. 点検する（3 段）
@@ -132,3 +134,4 @@ PDF は pptx と同じ場所に同名で出る。PNG は `スライド1.PNG`…�
 - 第 3 回の実例：`Surveying/notes/session03_kai2_20261021/`（`改1_構成診断.md`、`04_改2構成案.md`、`04_新規枚.md`、`手順書/手順書_04_改2組み立てと確認.md`、`確認画像/`）。元スクリプト `Surveying/scripts/kai2_build_pptx.py`。
 - 新規設計の書き方：`Surveying/materials/slides/_guidelines/slide_guidelines.md`、`Surveying/scripts/md2pptx.py`。
 - 前の段階：`lecture-order-guideline`。できた枚の「一本の筋」を講師向けに解説するなら `lecture-storyline-guide`。
+- 図・式の多い回を仕様から量産して全数点検するなら `spec-driven-production`（実例：`Surveying/notes/session07_08_20261203/`、道具 `Surveying/scripts/deck_v2/`）。
