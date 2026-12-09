@@ -182,7 +182,8 @@ def fig_25():
     t = {r[0]: r for r in D["表6.1"]["rows"]}["高齢者人口率"]
     names = ["全国", "中間農業地域", "山間農業地域"]
     vals = [float(t[2].strip("%")), t[4], t[5]]
-    fig, ax = F.new_chart("side", left=0.36, right=0.93, bottom=0.10, top=0.92)
+    fig, ax = F.new_chart("side", left=0.36, right=0.93, bottom=0.06, top=0.80)
+    fig.text(0.04, 0.90, "高齢者の割合（1995 年）", fontsize=24, color=F.INK, ha="left", va="center")
     F.hbar(ax, names, vals, colors=[F.SUB, F.MID, F.MTN], unit=" %", xmax=36, size=26, fmt="{:.1f}", bar_h=0.56)
     for lab, c in zip(ax.get_yticklabels(), [F.SUB, F.MID, F.MTN]):
         lab.set_color(c)
