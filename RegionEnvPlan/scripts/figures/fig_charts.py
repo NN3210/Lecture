@@ -131,14 +131,15 @@ def fig_22():
 
 def fig_27():
     r = D["表6.3"]["rows"]
-    cats = ["9戸以下", "10〜29戸", "30〜49戸", "50〜99戸", "100戸以上"]
+    # 5 区分を 3 つにまとめる（29 戸以下／30〜99 戸／100 戸以上）
+    groups = [["9戸以下", "10〜29戸"], ["30〜49戸", "50〜99戸"], ["100戸以上"]]
     cols = D["表6.3"]["columns"]
     names = ["全国"] + TYPES
-    parts = [[r[c][cols.index(n)] for c in cats] for n in names]
-    colors = [F.ISSUE, "#E58BA8", "#DDE1E6", "#C3CAD2", "#9AA5B1"]
-    txt = [F.WHITE, F.INK, F.INK, F.INK, F.INK]
-    _stack("09-27-fig", names, parts, ["9 戸以下", "10〜29 戸", "30〜49 戸", "50〜99 戸", "100 戸以上"],
-           colors, txt, min_label=5.0)
+    parts = [[sum(Decimal(str(r[c][cols.index(n)])) for c in g) for g in groups] for n in names]
+    parts = [[float(v) for v in p] for p in parts]
+    colors = [F.ISSUE, "#DDE1E6", "#9AA5B1"]
+    txt = [F.WHITE, F.INK, F.INK]
+    _stack("09-27-fig", names, parts, ["29 戸以下", "30〜99 戸", "100 戸以上"], colors, txt, min_label=5.0)
 
 
 def fig_21():
@@ -195,11 +196,11 @@ def fig_31():
     rename = {"工業投入企業誘致等": "企業誘致など", "新規就農支援": "新規就農の支援", "販売促進": "販売の促進",
               "加工支援": "加工の支援", "共同活動支援": "共同活動の支援", "交流支援": "交流の支援",
               "公社設立": "公社の設立", "女性起業支援": "女性の起業支援"}
-    items = list(rows.keys())
+    items = list(rows.keys())[:5]          # 上位 5 項目だけ描く（残りはノートのメモへ）
     fig, ax = F.new_figure("wide", margins=(0.0, 0.0, 1.0, 1.0))
     ax.set_xlim(0, 12.1)
     ax.set_ylim(0, 4.9)
-    x0, cw, top, rh = 3.55, 2.05, 4.22, 0.50
+    x0, cw, top, rh = 3.55, 2.05, 4.22, 0.80
     for j, t in enumerate(TYPES):
         ax.add_patch(Rectangle((x0 + j * cw + 0.04, top + 0.04), cw - 0.08, 0.56, fc=F.TYPE_TINTS[t],
                                ec=F.TYPE_COLORS[t], lw=F.AUX))
@@ -208,12 +209,12 @@ def fig_31():
     vmax = 60.0
     for i, it in enumerate(items):
         y = top - (i + 1) * rh
-        ax.text(x0 - 0.2, y + rh / 2, rename.get(it, it), ha="right", va="center", fontsize=22, color=F.INK)
+        ax.text(x0 - 0.2, y + rh / 2, rename.get(it, it), ha="right", va="center", fontsize=24, color=F.INK)
         for j, v in enumerate(rows[it]):
             a = min(1.0, v / vmax)
             col = tuple(1 - a * (1 - c) for c in (0xC2 / 255, 0x25 / 255, 0x5C / 255))
             ax.add_patch(Rectangle((x0 + j * cw + 0.04, y + 0.03), cw - 0.08, rh - 0.06, fc=col, ec="none"))
-            ax.text(x0 + j * cw + cw / 2, y + rh / 2, f"{rnd(v)} %", ha="center", va="center", fontsize=22,
+            ax.text(x0 + j * cw + cw / 2, y + rh / 2, f"{rnd(v)} %", ha="center", va="center", fontsize=24,
                     fontweight="bold", color=F.WHITE if a > 0.62 else F.INK)
     F.save(fig, DECK, "09-31-fig")
 

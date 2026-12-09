@@ -48,7 +48,6 @@ def main():
     slope(ax, 3.62, 1, "傾斜 1/100", F.FLAT, "1 m", 0.82)
     slope(ax, 0.86, 5, "傾斜 1/20", F.MID, "5 m", 1.36)
 
-    F.label(ax, 7.3, 0.22, "高さは強調", color=F.SUB, size=18, ha="right", halo=0)
     F.save(fig, DECK, "09-19-fig")
 
 

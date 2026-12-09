@@ -58,6 +58,8 @@ def main():
     # あり得ない領域との境界（耕地率＋林野率＝100）
     ax.plot([0, 60], [100, 40], color=F.SUB, lw=1.0, zorder=5)
 
+    F.label(ax, 48, 90, "合計が 100% を超える\n（ありえない）", color=F.SUB, size=20, halo=0, zorder=6)
+
     # ラベル
     F.label(ax, 10, 33, "中間農業地域", color=F.MID, size=24, weight="bold", halo=0, zorder=6)
     F.label(ax, 39, 22, "平地農業地域", color=F.FLAT, size=24, weight="bold", halo=0, zorder=6)
@@ -73,7 +75,7 @@ def main():
         ax.spines[sp].set_color(F.INK)
         ax.spines[sp].set_linewidth(F.AUX)
         ax.spines[sp].set_zorder(7)
-    ax.set_xticks([0, 10, 20])
+    ax.set_xticks([0, 10, 20, 40, 60])
     ax.set_yticks([0, 50, 80, 100])
     ax.tick_params(length=5, width=F.AUX, labelsize=20)
     ax.set_xlabel("耕地率（%）", fontsize=22, labelpad=6)

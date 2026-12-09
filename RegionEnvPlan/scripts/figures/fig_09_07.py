@@ -135,11 +135,6 @@ def _scatter(m):
 def _disperse(m):
     rng = np.random.default_rng(11)
     m.rect(0, 0, 1, 1, F.MTN_T, z=1)
-    # 等高線（谷で上流側へとがる）
-    us = np.linspace(0, 1, 120)
-    for c in (0.30, 0.52, 0.74, 0.96):
-        vs = c - 0.20 * np.sqrt((us - 0.48) ** 2 + 0.012) + 0.12
-        m.line(np.c_[us, vs], F.SOIL_LINE, 1.2, z=1.5)
     # 谷筋の川と道
     main = smooth([(0.56, 0), (0.52, 0.25), (0.47, 0.50), (0.46, 0.75), (0.48, 1.0)])
     right = smooth([(0.47, 0.52), (0.66, 0.64), (0.84, 0.72), (1.0, 0.78)])
@@ -196,6 +191,8 @@ def main():
         else:
             items += [("非農家", F.ROOF_GRAY, F.INK), ("田畑", F.FIELD, F.FIELD_LINE)]
         legend(ax, 5.15, 1.45, items)
+        if kind == "dense":
+            F.tag(ax, 0.2 + 0.20 * 4.5, 0.2 + 0.90 * 4.5, "市街地", color=F.URBAN, size=20, pad=0.25, zorder=25)
         F.save(fig, DECK, FIG_IDS[kind])
 
     fig, ax = F.new_figure("wide", margins=(0.0, 0.0, 1.0, 1.0))

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """09-05a/b/c-fig: 「中山間地域の特徴は 3 つ」のカード用の小さな絵（文字なし）。
 a = 地形（急な斜面と森、わずかな棚田）、b = 距離（山あいの家から遠い市街地へ曲がりくねった道）、
-c = 仕事と人口（空き家と残る人、市街地へ出ていく人）。
+c = 仕事と人口（家を出て、働く場所のある市街地へ向かう人）。
 """
 import sys
 from pathlib import Path
@@ -94,16 +94,11 @@ def fig_c():
     fig, ax = frame()
     base = 0.25
     ax.plot([0.08, W - 0.08], [base, base], color=F.SOIL_LINE, lw=F.MAIN, zorder=2)
-    # 家 3 軒（左は住まい、右の 2 軒は空き家 = 灰）と、家の前に残る人
-    F.house(ax, 0.36, base, 0.46, lw=F.AUX)
-    F.person(ax, 0.80, base, 0.46, color=F.INK)
-    F.house(ax, 1.24, base, 0.46, roof=F.ROOF_GRAY, wall=F.WALL_GRAY, lw=F.AUX)
-    F.house(ax, 1.80, base, 0.46, roof=F.ROOF_GRAY, wall=F.WALL_GRAY, lw=F.AUX)
-
-    # 右へ出ていく矢印と、その上を歩いて出ていく人、先にビル
-    ay = 1.15
-    F.arrow(ax, (0.55, ay), (2.85, ay), color=F.ISSUE, lw=3.2, scale=32)
-    F.person(ax, 1.75, ay + 0.12, 0.62, color=F.ISSUE)
+    # 左に家 2 軒（1 軒は空き家 = 灰）。家を出た 1 人が、右のビル（働く場所）へ向かう
+    F.house(ax, 0.42, base, 0.56, lw=F.AUX)
+    F.house(ax, 1.12, base, 0.56, roof=F.ROOF_GRAY, wall=F.WALL_GRAY, lw=F.AUX)
+    F.person(ax, 1.82, base, 0.62, color=F.ISSUE)
+    F.arrow(ax, (2.10, base + 0.32), (2.88, base + 0.32), color=F.ISSUE, lw=3.2, scale=32)
     F.building(ax, 3.30, base, 0.55, 1.45, rows=3, cols=2, lw=F.AUX)
     F.save(fig, DECK, "09-05c-fig")
 
