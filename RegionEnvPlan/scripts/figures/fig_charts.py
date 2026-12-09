@@ -3,6 +3,7 @@
 09-15, 09-17, 09-20, 09-21, 09-22, 09-23, 09-25, 09-27, 09-31, 09-33
 """
 import json
+from decimal import ROUND_HALF_UP, Decimal
 import sys
 from pathlib import Path
 
@@ -20,10 +21,16 @@ SEQ3 = ["#F6D9C9", "#EE9A6B", F.MID]          # 淡 → 濃（橙の 3 段）
 SEQ3_TXT = [F.INK, F.INK, F.WHITE]
 
 
+def rnd(v):
+    """四捨五入（Python の round は 8.5 を 8 にするので使わない）。"""
+    return int(Decimal(str(v)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
 def fig_15():
     """農村（DID 以外）と都市（DID）: 面積と人口。"""
     fig, ax = F.new_chart("wide", left=0.12, right=0.97, bottom=0.08, top=0.80)
-    rows = [("面積", 97, 3), ("人口", 35, 65)]
+    t = D["本文_DID以外"]
+    rows = [("面積", t["面積"], 100 - t["面積"]), ("人口", t["人口"], 100 - t["人口"])]
     ys = [1, 0]
     for y, (name, rural, urban) in zip(ys, rows):
         ax.barh(y, rural, height=0.56, color=F.MTN, edgecolor=F.WHITE, linewidth=2, zorder=3)
@@ -81,7 +88,7 @@ def fig_17():
 def _stack(fig_id, names, parts, part_names, colors, txt, **kw):
     fig, ax = F.new_chart("wide", left=0.20, right=0.97, bottom=0.04, top=0.86)
     kw.setdefault("min_label", 4.5)
-    labels = [[round(v) for v in p] for p in parts]
+    labels = [[rnd(v) for v in p] for p in parts]
     norm = [[v * 100.0 / sum(p) for v in p] for p in parts]      # 四捨五入で 99〜101 になる行の幅をそろえる
     F.stacked100(ax, names, norm, part_names, colors, text_colors=txt, size=24, legend=False, **kw)
     for t in list(ax.texts):
@@ -154,7 +161,7 @@ def fig_21():
 def fig_23():
     items = D["図6.2"]["items"]
     names = [i[0].replace("，", "、") for i in items]
-    vals = [round(i[1]) for i in items]
+    vals = [rnd(i[1]) for i in items]
     fig, ax = F.new_chart("wide", left=0.40, right=0.95, bottom=0.03, top=0.98)
     F.hbar(ax, names, vals, colors=[F.SUB] * len(vals), highlight=[0], unit=" %", xmax=58, size=22, bar_h=0.66)
     F.save(fig, DECK, "09-23-fig")
@@ -163,7 +170,7 @@ def fig_23():
 def fig_33():
     items = D["図6.4"]["items"][:7]
     names = [i[0] for i in items]
-    vals = [round(i[1]) for i in items]
+    vals = [rnd(i[1]) for i in items]
     fig, ax = F.new_chart("wide", left=0.40, right=0.95, bottom=0.03, top=0.98)
     F.hbar(ax, names, vals, colors=[F.SUB] * len(vals), highlight=[0, 1, 2], unit=" %", xmax=62, size=24,
            bar_h=0.64)
@@ -206,7 +213,7 @@ def fig_31():
             a = min(1.0, v / vmax)
             col = tuple(1 - a * (1 - c) for c in (0xC2 / 255, 0x25 / 255, 0x5C / 255))
             ax.add_patch(Rectangle((x0 + j * cw + 0.04, y + 0.03), cw - 0.08, rh - 0.06, fc=col, ec="none"))
-            ax.text(x0 + j * cw + cw / 2, y + rh / 2, f"{round(v)} %", ha="center", va="center", fontsize=22,
+            ax.text(x0 + j * cw + cw / 2, y + rh / 2, f"{rnd(v)} %", ha="center", va="center", fontsize=22,
                     fontweight="bold", color=F.WHITE if a > 0.62 else F.INK)
     F.save(fig, DECK, "09-31-fig")
 
