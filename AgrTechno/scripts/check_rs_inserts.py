@@ -29,7 +29,7 @@ def verify_package(path, pages):
                 if rel.lower().endswith(".gif"):
                     with Image.open(io.BytesIO(original)) as im:
                         assert im.n_frames > 1
-                        print(i,rel,im.n_frames,"frames")
+                        print(i,rel,im.n_frames,"frames",f"1周 {gif_seconds(path.parent / rel):.1f} 秒")
 
 
 def make_sheet(shots, path):
@@ -44,22 +44,35 @@ def make_sheet(shots, path):
     sheet.save(path,quality=90,optimize=True)
 
 
-def export_movie(pres, pages, out):
+def gif_seconds(path):
+    """GIF を1周するのにかかる秒数。"""
+    with Image.open(path) as im:
+        total = 0
+        for k in range(im.n_frames):
+            im.seek(k)
+            total += im.info.get("duration", 100)
+    return total / 1000
+
+
+def export_movie(pres, pages, out, folder):
     animated = {n for n,p in enumerate(pages,1) if any(r.lower().endswith(".gif") for _,r in p["images"])}
     if not animated:
         return
+    # 1枚の表示時間は、いちばん長い GIF の1周より少し長くする（最後の状態まで動画に入れるため）。
+    longest = max(gif_seconds(folder / r) for p in pages for _, r in p["images"] if r.lower().endswith(".gif"))
+    seconds = int(longest) + 3
     # 編集はUntitledで開いた検査用コピーのみに反映される。
     for n in range(len(pages),0,-1):
         if n not in animated:
             pres.Slides(n).Delete()
     out.parent.mkdir(exist_ok=True)
-    pres.CreateVideo(str(out),False,12,480,10,75)
-    deadline=time.monotonic()+180
+    pres.CreateVideo(str(out),False,seconds,480,10,75)
+    deadline=time.monotonic()+600
     while pres.CreateVideoStatus in (1,2) and time.monotonic()<deadline:
         time.sleep(1)
     if pres.CreateVideoStatus != 3:
         raise RuntimeError(f"PowerPointの動画出力ステータス {pres.CreateVideoStatus}")
-    print(out.name,out.stat().st_size)
+    print(out.name,out.stat().st_size,f"1枚 {seconds} 秒")
 
 
 def main():
@@ -86,7 +99,7 @@ def main():
             make_sheet(shots,folder/"投影画像一覧.jpg")
             print(tag,len(shots),"slides")
             if args.movie:
-                export_movie(pres,pages,folder/"build"/"再生点検.mp4")
+                export_movie(pres,pages,folder/"build"/"再生点検.mp4",folder)
         finally:
             pres.Saved=True
             pres.Close()
