@@ -1,0 +1,15 @@
+{
+  "データ": "MODIS MOD13Q1 Vegetation Indices 16-Day L3 Global 250m",
+  "提供元": "NASA LP DAAC / ORNL DAAC MODIS subset service",
+  "地点": {
+    "緯度": 43.2,
+    "経度": 141.8,
+    "説明": "北海道岩見沢周辺の概略点"
+  },
+  "観測期間": "2024-01-01〜2024-12-18（16日合成）",
+  "指標": "250m_16_days_NDVI",
+  "単位": "無次元（格納整数値×0.0001）",
+  "品質": "250m_16_days_pixel_reliability：0=良好、1=やや不良を採用。2以上は図の線から除外。",
+  "取得API": "https://modis.ornl.gov/rst/api/v1/MOD13Q1/subset",
+  "注意": "元データのコピー画像ではなく、APIから取得した数値を再描画。冬季は積雪等で品質が低下しやすい。"
+}

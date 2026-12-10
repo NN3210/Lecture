@@ -1,5 +1,6 @@
 # 昨年度の原本と大きな中間ファイルは入れない
 *.pptm
+__pycache__/
 materials/slides/*/png/
 materials/slides/*/figures/_raw/
 materials/slides/*/build/
