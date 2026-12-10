@@ -26,7 +26,7 @@
 
 ## 2026-12-11
 
-- 差し替え教材 4 本（GNSS 5 枚、GIS 洪水 4 枚、電磁波 20 枚、衛星観測 15 枚）を、初めて受講する学生の立場で見直して作り直した。点検と修正を 5 巡（Sonnet のサブエージェント延べ 192 体、図は Codex に matplotlib で描かせた）。前回の 24 枚・自己採点 100 点は前提にしていない。
+- 差し替え教材 4 本（GNSS 5 枚、GIS 洪水 4 枚、電磁波 20 枚、衛星観測 15 枚）を、初めて受講する学生の立場で見直して作り直した。点検と修正を 5 巡と、そのあとの確認 2 回（Sonnet のサブエージェント延べ 259 体、図は Codex に matplotlib で描かせた）。前回の 24 枚・自己採点 100 点は前提にしていない。
 - 電磁波は、原本 16〜22 枚の本文・図の字・ノートから学習事項の一覧を作り、巡ごとに照合した（`notes/20261210_再点検/r0`〜`r4` の `orig_NN.md`）。原本 18 の表は 15 行すべて残し、可視光線の行など原本の値を直した所は理由をノートと点検記録に書いた。
 - `scripts/build_rs_inserts.py` を書き直した（分岐図、表、太字、凡例、行の色分け、字数の警告）。図の共通書式 `scripts/figures/rs_style.py`、4 枚組の一覧 `scripts/montage_rs_inserts.py`、動画のコマの確認 `scripts/gifcheck_rs_inserts.py`、Codex を順に走らせる `scripts/codex/run_codex_chain.ps1` を足した。旧版の図と作図スクリプトは削除。
-- PowerPoint から全 44 枚を書き出して目で確かめ、動画 4 本は動画書き出しのコマで途中と最後を確かめた。結果・点数・残る懸念は `notes/20261210_差し替え教材の点検.md`。次に直すときは `slides.md` を直して `python scripts/build_rs_inserts.py` → `python scripts/check_rs_inserts.py GNSS GIS洪水 電磁波 衛星観測 --movie`。
+- PowerPoint から全 44 枚を書き出して目で確かめ、動画 4 本は動画書き出しのコマで途中と最後を確かめた。結果・点数・残る懸念は `notes/20261210_差し替え教材の点検.md`（最終の点は、最後の直しのあとに別のサブエージェント 55＋12 体に確かめさせた結果から出した：GNSS 90、GIS 88、電磁波 88、衛星 90。図への書き足しの提案が 12 枚ぶん残っている）。次に直すときは `slides.md` を直して `python scripts/build_rs_inserts.py` → `python scripts/check_rs_inserts.py GNSS GIS洪水 電磁波 衛星観測 --movie`。
