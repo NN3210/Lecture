@@ -1,0 +1,1933 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a25e85-834c-7462-b7a4-1a8d6f3f6710
+--------
+user
+# Codex 依頼 1: GNSS の図の部品と、見本の図 3 枚（第9回 GNSS 測量スライド）
+
+あなたは大学の測量学講義スライドの「図」を描く担当です。作業ディレクトリは `Surveying/`。
+講義は第9回「GNSS 測量」（大学 2 年生向け。高校生でもわかることを目指す）。全体の筋は `notes/session09_20261210/outline_09.md` の 1〜3 章にあります（最初に読む）。
+
+この便の仕事は 2 つです。
+
+1. GNSS の図で繰り返し使う部品を `scripts/deck_v2/figures/parts_gnss.py` に作る。
+2. その部品で、見本の図 3 枚を描く。この 3 枚の見た目が、あとの便で描く 26 枚の基準になる。
+
+作図の土台は、前の回で作った `scripts/deck_v2/figlib.py`（`new_figure`、`save`、`label`、`draw_ground`、`draw_point`、`dim_arrow`、色の定数）。前の回の図の例は `materials/slides/第08回_水準測量IIと間接水準測量/assets/figures/08-41-fig.png`、`08-43-fig.png`（線の太さ・余白・文字の置き方の手本。必ず開いて見る）。スクリプトの手本は `scripts/deck_v2/figures/fig_job06.py`。
+
+## いちばん大事なこと: 静かで、ひと目でわかる図
+
+依頼者は、これまでの図について「ギラギラしている」「いろいろ詰め込まれていて分からない」「図の中の字が小さくて読めない」と不満を持っています。今回は次を守ってください。
+
+- **1 枚の図で言うことは 1 つ**。依頼文の「描く内容」にあるものだけを描く。背景の星、地球の模様、雲、影、光の筋、飾りの線、枠、凡例の箱は描かない。
+- **平らな塗りと線だけ**。グラデーション、ぼかし、光彩、立体の陰影、透過の重ね塗りの多用はしない。色数は少なく（意味のある 4 色＋灰＋地面の茶＋淡い帯の色）。
+- **余白を広く取る**。要素どうしを詰めない。図の端から文字・線まで、枠の短辺の 4% 以上あける。
+- **文字は大きく、少なく**。図に入れる文字は依頼文の labels だけ。**スライドに置いた大きさで 24 pt**（図は枠のインチ寸法のまま貼られるので、matplotlib の fontsize=24 がそのまま 24 pt）。入りきらないときだけ 22 pt、最小 20 pt。書体は figlib の `label()` が使う BIZ UDPGothic。量の記号（r、h、N、H、k、λ、φ、w など）だけ mathtext の斜体。
+- **文字は線・図形に重ねない**。ラベルは指すもののすぐ横に置き、離れるときは細い灰色の引き出し線 1 本でつなぐ。
+- **線は太め**。主役の線は figlib の `MAIN` 以上、補助線は `AUX`。細すぎて後ろの席から見えない線を作らない。
+
+## 色の意味（この回）
+
+| 色 | 意味 | 使う所 |
+|---|---|---|
+| 青 `KN` #0B5FA5 | わかっているもの | 衛星、既知点 A、基準局、電子基準点。5 節では楕円体と h |
+| 橙 `TG` #D9480F | 求めるもの | 受信機の位置、新点 B、移動局。5 節ではジオイドと N |
+| 緑 `LV` #2B8A3E | 測る量 | 衛星から受信機への距離の線・電波の直接波、基線ベクトル。5 節では標高 H |
+| 赤紫 `ER` #C2255C | 誤差と点検 | 時計のずれ、大気による遅れ、反射波、あいまいさ、環閉合差 |
+| 濃い灰（INK）・灰（SUB） | どちらでもないもの | 建物、補助線、寸法線、通信の矢印 |
+| 茶 | 地面 | 線 #8D6E63、下側の塗り #EFE7DD（`draw_ground`） |
+| 淡い帯 | 大気の層 | 電離層 = 淡い紫 #ECE6F6、対流圏 = 淡い水色 #DCEEFB。輪郭線なしの横帯 |
+
+色を付けるのは、この表の意味に当てはまるものだけ。迷ったら灰。
+
+## 部品（`scripts/deck_v2/figures/parts_gnss.py`）
+
+どの図でも同じ形・同じ比率で出てくるように、関数にしてください。形は「記号」として単純に（写実的にしない）。大きさは引数で変えられるようにし、線の太さは図の大きさによらず一定に。
+
+| 関数（名前は例） | 形 |
+|---|---|
+| `draw_satellite(ax, x, y, size, color=KN)` | 小さな四角い本体の左右に、長方形の太陽電池の板を 1 枚ずつ。本体の下に短い棒のアンテナ。塗りは 1 色（板は同じ色の淡い色でもよい）。傾ける角度の引数つき |
+| `draw_receiver(ax, x, y_ground, height, color=TG)` | 三脚（濃い灰の 3 本線）の上に、横長の円盤形アンテナ（半楕円）。真下の地面に点の丸印を描くかどうかは引数で |
+| `draw_rover(ax, x, y_ground, height, color=TG)` | まっすぐなポール 1 本の先に円盤形アンテナ |
+| `draw_smartphone(ax, x, y, height)` | 角の丸い縦長の長方形（濃い灰の線、白い画面） |
+| `draw_building(ax, x, y_ground, width, height)` | 灰色の長方形（淡い灰の塗り、濃い灰の線）。窓は描かない |
+| `draw_clock(ax, x, y, r, minute_angle, rim_color)` | 円の縁（色つき）と 12 時・3 時・6 時・9 時の短い目盛、針 1 本 |
+| `draw_wave(ax, p0, p1, n_waves, color, lw)` | 2 点の間に正弦波を n 個（波の向きは 2 点を結ぶ線に沿う） |
+| `draw_signal(ax, p0, p1, color=LV, style="-")` | 衛星から受信機への線（緑の実線。反射波は赤紫） |
+| `draw_layer(ax, y0, y1, color)` | 大気の層の横帯 |
+| `draw_earth_arc(...)` | 地球を表す円弧（淡い青緑 #D7EDE9 の塗り、輪郭は灰）。必要な図でだけ使う |
+
+足りない部品は足してかまいません。作った部品は、3 枚の見本の中で実際に使って形を確かめてください。
+
+## 描くもの（見本 3 枚）
+
+デッキは `materials/slides/第09回_GNSS測量`。
+
+### `09-07-fig` — 枠 half（5.6×4.9 インチ）
+- スライド `09-07`（formula）「距離は、電波が届くまでの時間 × 光速」
+- 描く内容: 左上に衛星（青）、右下の地面に受信機（橙、三脚つきアンテナ）。2 つを緑の直線で結び、直線の中ほどにラベル r。衛星の横に時計の文字盤の簡単な絵とラベル「出た時刻」、受信機の横にも時計の文字盤とラベル「届いた時刻」。2 つの時計の針の位置を少し変えて、時間の差があることを見せる。
+- 図に入れる文字（labels）: 衛星 ／ 受信機 ／ 出た時刻 ／ 届いた時刻 ／ r
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 式: `\lv{r} = c\,t`
+  - 式: `t = \dfrac{20{,}200\U{km}}{299{,}792\U{km/s}} \approx 0.067\U{s}`
+  - 凡例: `\lv{r}` … 衛星から受信機までの距離
+  - 凡例: `c` … 光速 299,792,458 m/s
+  - 凡例: `t` … 電波が届くまでの時間
+
+### `09-10-fig` — 枠 side（7.4×4.9 インチ）
+- スライド `09-10`（figure_side）「未知数は 4 つ。だから衛星は 4 機要る」
+- 描く内容: 平面で考えた図。衛星 3 つ（青の点）を上の方に離して置く。各衛星を中心に、測った距離の円を赤紫の破線で描く。3 つの破線の円は 1 点で交わらず、まん中に小さな三角形のすき間ができる。各円を同じ量だけ小さくした円を緑の実線で描くと、3 つが 1 点で交わる。その点に橙の点。破線の円と実線の円の間隔（どの円でも同じ幅）を 1 か所だけ赤紫の両矢印で示す。
+- 図に入れる文字（labels）: 測った距離の円 ／ 同じ量だけ縮める ／ 位置 ／ 時計のずれの分
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 箇条: 未知数: 位置の 3 つと時計のずれ
+  - 箇条: 衛星 1 機につき式が 1 本
+  - 箇条: 衛星 4 機で式が 4 本そろう
+
+### `09-23-fig` — 枠 wide（12.1×4.9 インチ）
+- スライド `09-23`（figure）「2 台で同時に測り、差を取ると誤差が消える」
+- 描く内容: 横から見た図。地面（茶の線）の左に既知点 A（青の丸印と、三脚つきアンテナ）、右に新点 B（橙の丸印と、三脚つきアンテナ）。上空に衛星 2 つ（青）。各衛星から A と B の両方へ緑の線（計 4 本）。線が通る高さに、大気を表す淡い水色の横の帯を 1 本。帯の中の A への線と B への線に、同じ大きさの赤紫の印（短い太線）を付けて、同じ誤差が入ることを見せる。A と B を地面の下で結ぶ灰色の寸法線にラベル「基線」。
+- 図に入れる文字（labels）: 既知点 A ／ 新点 B ／ 同じ衛星 ／ 共通の誤差 ／ 基線
+
+<!-- 3 図 -->
+
+## 描きかたの決まり
+
+- 図 1 枚 = 関数 1 つ。この便の図は `scripts/deck_v2/figures/fig_gnss_job01.py` 1 本にまとめ、`python scripts/deck_v2/figures/fig_gnss_job01.py` で全部描き直せるようにする（引数に図 ID を渡すとその図だけ描く）。
+- 保存先は `materials/slides/第09回_GNSS測量/assets/figures/<図ID>.png`。寸法は枠（box）のインチそのまま、200 dpi、白背景（`figlib.new_figure` と `figlib.save` を使う。`bbox_inches="tight"` は使わない）。
+- 図に入れる文字は、依頼文の labels にあるものだけ。題名・説明文・出典・番号・凡例の箱は図に入れない（スライドの側に書いてある）。labels の文字は一字一句そのまま使う（「約 20,200 km」の空白も）。
+- 文字はスライド上で 24 pt（入りきらないときだけ 22 pt、最小 20 pt）。記号は mathtext の斜体、添え字は下付き。
+- 文字と線、文字と文字が重ならないこと。寸法線の数値は線のすぐ横に置き、どの寸法の数値か迷わないこと。枠の外にはみ出さないこと。
+- 同じ場面の図（「○○-fig と同じ構図」「同じ描き方・同じ縮尺」とあるもの）は、点の位置・部品の大きさ・縮尺を変えない。違いはその枚で変える要素だけにする。
+- `figlib.py` は書き換えない。部品は `scripts/deck_v2/figures/parts_gnss.py` に置く（前の便が作ったものがあれば、それを import して使い、同じ部品を二重に作らない。足りない部品は `parts_gnss.py` に足してよいが、すでにある関数の形と引数は変えない）。
+- 描いた PNG を 1 枚ずつ自分で開いて見て、(a) 重なり・はみ出し、(b) 小さすぎる文字、(c) 色の取り違え、(d) 要素の詰め込みすぎ、(e) 何を言う図かがひと目でわかるか、を確かめて直してから次へ進む。
+
+## 守ること
+
+- 変更・作成してよいのは、`scripts/deck_v2/figures/` の中のこの便のファイル（`fig_gnss_job01.py`、`parts_gnss.py`）と、この便の図の PNG だけ。ほかの便のスクリプトと PNG、仕様 JSON（spec/）、指針、構成案、`assets/formulas/` は読むだけで変えない。
+- このリポジトリは公開です。個人名・ユーザー名・ホームディレクトリの絶対経路を、スクリプトや出力に書かない。
+- git の commit / push はしない。PowerPoint は操作しない。
+- メモリが少ない機械です（空き 1 GB 前後）。重い処理を同時に走らせない。一時ファイルは最後に消す。
+
+## 報告
+
+最後に、描いた図の ID の一覧、作った部品の一覧（この便で足したもの）、自分で見て直した点、依頼どおりに描けなかった点（あれば理由）を、日本語で簡潔に報告してください。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\<user>\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\<user>\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+まず第9回の構成案と第8回の見本を確認します。3枚を描いた後は、PNGを1枚ずつ開き、文字の読みやすさと、線や記号が何を指すかを確かめます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short -- .; rg --files | rg 'parts_gnss|fig_gnss_job01|08-(41|43)-fig.png|09-(07|10|23)-fig.png'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding UTF8 -LiteralPath notes/session09_20261210/outline_09.md -TotalCount 155' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 scripts/deck_v2/figlib.py' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 3089ms:
+fatal: detected dubious ownership in repository at 'C:/Users/<user>/Documents/Workplace/MISC/Lecture'
+'C:/Users/<user>/Documents/Workplace/MISC/Lecture' is owned by:
+	'S-1-5-21-388006970-3362472995-347258755-1001'
+but the current user is:
+	'S-1-5-21-388006970-3362472995-347258755-1011'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/<user>/Documents/Workplace/MISC/Lecture
+materials\slides\?08?_????II???????\assets\figures\08-43-fig.png
+materials\slides\?08?_????II???????\assets\figures\08-41-fig.png
+materials\slides\?07-08?_????_??90?\assets\figures\08-43-fig.png
+materials\slides\?07-08?_????_??90?\assets\figures\08-41-fig.png
+
+ succeeded in 2038ms:
+# 第9回 GNSS 測量 — 構成案（統括 2026-12-10）
+
+授業計画 `materials/lecture_plan_13.md` の第9回。仕様の書き方は `materials/slides/_guidelines/slide_guidelines_v2.md`（指針 v2）と、この回だけの決まり `notes/session09_20261210/spec_brief.md`。
+ここにある「題・受・渡・面・式・凡例・図」は**そのまま**仕様に写す。「核」は話す原稿（notes）の材料で、面には写さない。
+
+## 1. この回の筋
+
+**中心の問い**: 2 万 km 先の衛星で、なぜ 2 cm が測れるのか。
+
+| 動詞 | 節 | 中身 |
+|---|---|---|
+| 測る | 1 衛星で測る | 衛星までの距離は「電波が届く時間 × 光速」。受信機の時計がずれているので 4 機で解く（擬似距離）。1 台だけだと約 10 m |
+| 消す | 2 誤差の正体 | 10 m のずれは、衛星・通り道（電離層・対流圏）・受信機のまわり（マルチパス）で入る。多くは近くの 2 点で共通 |
+| 消す | 3 差で消す | 2 台で同時に測って差を取る（相対測位）。さらに波長 19 cm の搬送波を物差しにする（干渉測位）。観測方法 5 つ、電子基準点 |
+| 確かめる | 4 確かめる | 固定解（FIX）か。環閉合差は水平 20 mm√n・高さ 30 mm√n の内側か。超えたら再測 |
+| 使う | 5 高さと活用 | GNSS の高さは楕円体高 h。標高 H = h − N。スマートフォン・農機の自動操舵・ICT 施工 |
+
+前回（第7・8回 水準測量）の「測る → 消す → 確かめる → 広げる」と同じ型で進める。前回の最後に残した問い「h を衛星でどう測るのか」から始め、5 節でその問いに戻る。
+
+時間: 導入 5 分（09-01〜04）、講義 55 分（09-05〜46）、演習 25 分（09-47・48）、まとめ 5 分（09-49〜52）。付録（09-53・54）は次回の導入で使う。
+
+## 2. 共通の数値（ここにある値だけを使う。新しい数値を作らない）
+
+| 項目 | 値 | 確かめ先 |
+|---|---|---|
+| GPS 衛星の高度 | 約 20,200 km（6 つの軌道面、基本 24 機、現在は 30 機以上、約 12 時間で 1 周） | gps.gov、ESA Navipedia |
+| 地球の半径 | 約 6,370 km（第8回と同じ） | — |
+| 光速 | c = 299,792,458 m/s（約 30 万 km/s） | NIST |
+| 電波が 20,200 km を進む時間 | 約 0.067 秒 | 計算 |
+| 時計のずれと距離 | 100 万分の 1 秒（1 マイクロ秒）で約 300 m、10 億分の 1 秒（1 ナノ秒）で約 30 cm | 計算、Navipedia |
+| 2 cm ÷ 20,200 km | 10 億分の 1（東京〜大阪 400 km を 0.4 mm の誤差で測る割合） | 計算 |
+| 各国の GNSS | GPS（米国、約 20,200 km）、GLONASS（ロシア、約 19,100 km）、Galileo（欧州連合、約 23,200 km）、BeiDou（中国、約 21,500 km）、みちびき（日本、準天頂軌道） | ESA、NASA、qzss.go.jp |
+| みちびき | 2026 年 12 月時点で 5 機を運用、7 機体制を目指している。1 機が東京から見て仰角 70 度以上に約 8 時間とどまる | qzss.go.jp |
+| 単独測位の精度 | 約 10 m（空の開けた場所のスマートフォンで約 5 m） | 国土地理院、gps.gov |
+| DGNSS の精度 | 約 1 m 〜 数 m | 国土地理院、みちびき |
+| 干渉測位の精度 | 数 mm 〜 数 cm。スタティックは 10 km で 1 cm（100 万分の 1）。RTK は水平 2〜3 cm・高さ 3〜4 cm | 国土地理院、九州地方整備局 |
+| 誤差の大きさ（距離に直した目安） | 衛星の時計 約 1.5 m、軌道情報 約 1 m、電離層 数 m 〜 数十 m、対流圏 真上で約 2.3 m・低い衛星で約 10 m、マルチパス 2〜3 m 未満（コード） | IGS、Navipedia |
+| 搬送波 L1 | 周波数 1575.42 MHz（1 秒間に約 16 億回の振動）、波長 約 19 cm。衛星から受信機まで波は約 1 億個 | Navipedia、計算 |
+| コードの 1 目盛 | 約 300 m（読める細かさ 約 1 m）。搬送波で読める細かさは数 mm | Navipedia |
+| 準則の観測方法 | スタティック 60 分以上（10 km 以上は 120 分以上）・1〜4 級、短縮スタティック 20 分以上・3〜4 級、キネマティック 10 秒以上・3〜4 級、RTK とネットワーク型 RTK は固定解を得てから 10 秒以上・3〜4 級 | 作業規程の準則 第37条（全文で確認） |
+| 衛星の数と高度角 | スタティック 4 機以上、ほかは 5 機以上（GPS・みちびきの場合）。最低高度角 15 度。片寄った配置は避ける | 同上 |
+| 基線解析 | 結果は固定解（FIX）とする。10 km 以上は 2 周波。気象の補正は標準大気 | 準則 第38・41条 |
+| 点検の許容範囲 | 環閉合差: 水平 20 mm√n、高さ 30 mm√n（n は辺の数。準則は N と書く）。重複する基線の較差: 水平 20 mm、高さ 30 mm。超えたら再測 | 準則 第42条 |
+| RTK の距離 | 基準局から 10 km 以内が目安 | 準則 第37条 |
+| 電子基準点 | 全国 約 1,300 点、約 20 km 間隔、高さ約 5 m のステンレス製の柱、24 時間連続観測（GEONET、1996 年から） | 国土地理院 |
+| ジオイド 2024 | 「ジオイド 2024 日本とその周辺」。精度 約 3 cm。日本の陸地のジオイド高は約 20〜40 m。2025 年 4 月 1 日から（測地成果 2024） | 国土地理院 |
+| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 ジオイド高計算 |
+| GNSS 標高測量 | 2025 年 4 月から 3 級水準測量に使える（スタティック法で 5 時間以上） | 準則 第2編第4章 |
+| 自動操舵の出荷 | 2008〜2025 年度の累計で全国 約 48,000 台、うち北海道 約 27,000 台 | 北海道庁 |
+
+講義の計算例（4 節、3 辺の環。単位 m）:
+
+| 基線 | ΔN | ΔE | ΔU |
+|---|---|---|---|
+| A→B | +812.346 | +1,254.118 | +12.482 |
+| B→C | −1,530.207 | +310.552 | −27.915 |
+| C→A | +717.873 | −1,564.688 | +15.461 |
+| 環閉合差 | +12 mm | −18 mm | +28 mm |
+
+許容範囲: 水平 20 mm × √3 = 34.6 mm、高さ 30 mm × √3 = 52.0 mm → 3 成分とも内側（合格）。
+
+演習 1（単位 m）: A（h 57.812、N 32.195）→ H 25.617。B（h 44.126、N 31.339）→ H 12.787。C（h 39.404、N 37.098）→ H 2.306。A と B の標高差 12.830 m、楕円体高の差 13.686 m、食い違い 0.856 m（= ジオイド高の差 32.195 − 31.339）。
+
+演習 2（4 辺の環。単位 m）:
+
+| 基線 | ΔN | ΔE | ΔU |
+|---|---|---|---|
+| A→B | +1,204.518 | +356.207 | +8.214 |
+| B→C | −402.133 | +1,518.642 | −15.630 |
+| C→D | −1,310.774 | −211.095 | +21.377 |
+| D→A | +508.412 | −1,663.787 | −13.896 |
+
+環閉合差: w_N = +23 mm、w_E = −33 mm、w_U = +65 mm。許容範囲: 水平 20 mm × √4 = 40 mm、高さ 30 mm × √4 = 60 mm。高さが 65 mm > 60 mm で不合格 → 再測（観測値は書き換えない）。
+
+## 3. 記号・色・用語
+
+色（図・式・表で共通。指針 4.1 の読み替え）:
+
+| 色 | マクロ・タグ | この回の意味 |
+|---|---|---|
+| 青 | `\kn{}` `<k>` | 既知のもの: 衛星の位置、既知点 A、基準局、電子基準点 |
+| 橙 | `\tg{}` `<t>` | 求めるもの: 受信機の位置、新点 B、移動局 |
+| 緑 | `\lv{}` `<l>` | 測る量: 距離 r・擬似距離 ρ、基線ベクトル、電波の経路（直接波） |
+| 赤紫 | `\er{}` `<e>` | 誤差と点検: 時計のずれ δt、遅れ、反射波、あいまいさ、閉合差 w |
+
+5 節の高さの図と式だけは第8回と同じ色にする: 楕円体と h = 青、ジオイドと N = 橙、標高 H = 緑。
+
+記号:
+
+| 量 | 記号 | 備考 |
+|---|---|---|
+| 光速 | c | |
+| 電波が届くまでの時間 | t | |
+| 衛星までの本当の距離 | r = c t | 緑 |
+| 擬似距離（時計のずれを含む） | ρ | 緑 |
+| 受信機の時計のずれ | δt | 赤紫 |
+| 衛星 i の位置 | (X_i, Y_i, Z_i) | 青 |
+| 受信機の位置 | (x, y, z) | 橙 |
+| 基線ベクトル | (ΔX, ΔY, ΔZ)。点検では南北 ΔN・東西 ΔE・高さ ΔU の成分 | 緑 |
+| 波長・端数・波の数 | λ、φ、k（k は整数。教科書では N と書くことが多い「整数値バイアス」） | |
+| 環閉合差 | w_N、w_E、w_U | 赤紫 |
+| 環の辺の数 | n（準則は N。ジオイド高 N と区別するため小文字） | |
+| 楕円体高・ジオイド高・標高 | h、N、H = h − N | 青・橙・緑 |
+
+用語（表記をそろえる）: GNSS・衛星・受信機・電波・原子時計・擬似距離・時計のずれ・単独測位・相対測位・DGNSS・干渉測位・搬送波・コード・波長・整数値バイアス・固定解（FIX）・浮動解（FLOAT）・基線・基線ベクトル・基線解析・スタティック法・短縮スタティック法・キネマティック法・RTK 法・ネットワーク型 RTK 法・基準局・移動局・補正データ・電子基準点・電離層・対流圏・マルチパス・直接波・反射波・高度角・DOP・上空視界・環閉合差・重複する基線・較差・許容範囲・セッション・楕円体高・ジオイド高・標高・ジオイド 2024・測地成果 2024・自動操舵・マシンガイダンス・マシンコントロール。
+
+- 「受信機」: スマートフォンも測量機もまとめて受信機と呼ぶ。測量の機材を言うときは「GNSS 測量機」。
+- 「時計のずれ」: 面でも話す原稿でも「時計誤差」と言わず「時計のずれ」。
+- 「遅れ」: 大気による遅延は「遅れ」。
+- 「固定解（FIX）」「浮動解（FLOAT）」: 初出で両方書き、以後は「固定解」「浮動解」。
+- 「許容範囲を超えたら再測。観測値は書き換えない」は前回までと同じ言い回し。
+- みちびきの正式名（準天頂衛星システム、QZSS）は話す原稿で 1 回だけ言う。
+
+## 4. 枚ごとの構成（全 54 枚）
+
+deck.json の節: 0 導入、1 衛星で測る、2 誤差の正体、3 差で消す、4 確かめる、5 高さと活用、90 演習、91 まとめ、99 付録。
+
+---
+
+### 09-01｜cover｜節 0
+- 題: GNSS 測量 — 衛星から位置を決める
+- subtitle: 測量学 第9回
+- 受: （なし）
+- 渡: 前回の式で、まだ測り方を知らない量はどれか
+- 図: 09-01-fig｜cover｜illustration｜brief: 縦長の絵。下 3 分の 1 に、ゆるやかな地平線のある畑と、三脚に載った円盤形の GNSS アンテナ 1 台。上 3 分の 2 の空に、太陽電池の板を左右に広げた衛星 4 機が弧を描いて並び、それぞれからアンテナへ細い破線が 1 本ずつ伸びる。平らな塗りのやさしい絵。色は淡い青・橙・緑・灰だけ。文字や数字は入れない。
+- 核: 今日のテーマの紹介。スマートフォンの地図の現在地、カーナビ、畑をまっすぐ走るトラクタは、どれも同じ仕組み（衛星からの電波で位置を決める）で動いている。今日はその仕組みを最初から順に説明し、測量ではなぜ cm まで測れるのかを理解する。前回の式を思い出すところから始める。
+
+### 09-02｜formula｜節 0
+- 題: 標高の式の <i>h</i> は、まだ測り方を知らない
+- 受: 前回の式で、まだ測り方を知らない量はどれか
+- 渡: その衛星は、どれほど遠くにあるのか
+- 式: L `\lv{H} = \kn{h} - \tg{N}`
+- 凡例: `\lv{H}` 標高（求めたい高さ）／ `\tg{N}` ジオイド高（モデルから読む）／ `\kn{h}` 楕円体高（衛星で測る）
+- 図: 09-42-fig｜half｜reuse
+- 核: 前回の最後に出てきた式。標高 H は、楕円体高 h からジオイド高 N を引くと求まる。N は国土地理院のモデルから読めると説明した。しかし h は「衛星で測る」と言っただけで、どう測るのかは説明していない。今日はこの h を、高さだけでなく水平の位置も含めて、衛星でどう測るのかを学ぶ。図の見方も簡単に復習する（青い線が楕円体、橙の線がジオイド、h・N・H の矢印）。
+
+### 09-03｜figure｜節 0
+- 題: 2 万 km 先の衛星で、2 cm を測る
+- lead: 距離の 10 億分の 1 を見分ける測量
+- 受: その衛星は、どれほど遠くにあるのか
+- 渡: この精度を、どんな順番で手に入れるのか
+- 図: 09-03-fig｜wide｜diagram｜brief: 地球と衛星の距離を同じ縮尺で描く。左下に地球（淡い青緑の円の一部、半径 6,370 km）。地表の 1 点に小さな受信機（橙の丸印）。そこから右上へ緑の直線を引き、先に衛星（青、太陽電池の板つき）。直線の長さは地球の半径の約 3.2 倍（20,200 km）。直線に沿って寸法線「約 20,200 km」。地球の中心から地表へ灰色の寸法線「半径 約 6,370 km」。ほかは何も描かない。｜labels: ["衛星", "受信機", "約 20,200 km", "地球", "半径 約 6,370 km"]
+- 核: GPS 衛星は地上から約 20,200 km の高さを飛んでいる。地球の直径（約 12,700 km）の 1.6 倍も離れていて、時速 300 km の新幹線で走り続けても 3 日近くかかる。ところが測量では、この衛星を使って 2 cm ほどの精度で位置を決める。2 cm は 20,200 km の 10 億分の 1。東京から大阪までの 400 km を、0.4 mm の誤差で測るのと同じ割合。巻尺もトータルステーションも届かない相手を使って、なぜそんなことができるのか。これが今日の中心の問い。
+
+### 09-04｜steps｜節 0
+- 題: 今日の道筋: 測る・消す・確かめる・使う
+- 受: この精度を、どんな順番で手に入れるのか
+- 渡: 衛星は、何を測らせてくれるのか
+- 面（steps）: ① head「測る」body「衛星までの距離から位置を決める」／ ② head「消す」body「誤差の正体を知り、差を取って消す」／ ③ head「確かめる」body「固定解と閉合差で点検する」／ ④ head「使う」body「標高に直し、現場で使う」
+- 核: 今日は 4 つの動詞の順に進む。前回の水準測量と同じ型。「測る」で原理、「消す」で誤差とその消し方、「確かめる」で点検、「使う」で標高への直し方と現場での利用。今日の到達目標は 3 つ: GNSS で位置が決まる原理と誤差の原因を説明できる、測位方式の違いを説明できる、楕円体高から標高を計算できる。講義 55 分のあと、演習 2 問を 25 分で解く。関数電卓を出しておく。
+
+---
+
+### 09-05｜section｜節 1
+- 題: 衛星は、何を測らせてくれるのか
+
+ succeeded in 773ms:
+"""水準測量の断面図で共用する部品。座標と高さは各図のデータ座標で指定する。"""
+
+import os
+from pathlib import Path
+
+import matplotlib as mpl
+import matplotlib.patheffects as effects
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import font_manager
+from matplotlib.patches import Arc, FancyArrowPatch, Polygon, Rectangle
+
+KN, TG, LV, ER = "#0B5FA5", "#D9480F", "#2B8A3E", "#C2255C"
+INK, SUB = "#1F2933", "#6B7280"
+GROUND_LINE, GROUND_FILL = "#8D6E63", "#EFE7DD"
+MAIN, AUX = 2.2, 1.4
+BOXES = {
+    "wide": (12.1, 4.9), "side": (7.4, 4.9), "half": (5.6, 4.9),
+    "col2": (5.7, 2.8), "col3": (3.7, 2.4),
+    "cover": (6.4, 7.5), "door": (5.0, 5.0),
+}
+FONT_DIR = Path("C:/Windows/Fonts")
+FONT_CACHE = Path(__file__).resolve().parent / "_fontcache"
+
+
+def _proportional_face(weight):
+    """BIZ-UDGothic{R,B}.ttc から BIZ UDPGothic（字幅が文字ごとに違う書体）を取り出して登録する。
+
+    matplotlib は TTC の先頭の書体（等幅の BIZ UDGothic）しか読めない。等幅だと
+    「1.582」の小数点の後ろが空いて見えるので、同じ TTC に入っている BIZ UDPGothic を
+    TTF にして使う。スライド本文の BIZ UDPゴシックとも字形がそろう。
+    取り出した TTF は _fontcache/ に置く（git には入れない。無ければ作り直す）。
+    """
+    out = FONT_CACHE / f"BIZ-UDPGothic{weight}.ttf"
+    if not out.exists():
+        from fontTools.ttLib import TTCollection
+        FONT_CACHE.mkdir(exist_ok=True)
+        for face in TTCollection(FONT_DIR / f"BIZ-UDGothic{weight}.ttc").fonts:
+            if face["name"].getDebugName(1) == "BIZ UDPGothic":
+                tmp = out.with_suffix(f".{os.getpid()}.tmp")
+                face.save(tmp)
+                os.replace(tmp, out)
+                break
+        else:
+            raise RuntimeError(f"BIZ-UDGothic{weight}.ttc に BIZ UDPGothic がありません")
+    font_manager.fontManager.addfont(out)
+    return out
+
+
+JP_FONT = font_manager.FontProperties(fname=_proportional_face("R")).get_name()
+_proportional_face("B")
+
+
+mpl.rcParams.update({"font.family": JP_FONT, "font.size": 20, "text.color": INK,
+                     "mathtext.fontset": "cm"})
+
+
+def new_figure(box, *, aspect="auto"):
+    """図枠をインチで固定する。データ範囲は各図が指定する。"""
+    with mpl.rc_context({"figure.autolayout": False, "figure.constrained_layout.use": False}):
+        fig = plt.figure(figsize=BOXES[box], facecolor="white")
+        ax = fig.add_axes((0.025, 0.035, 0.95, 0.93), facecolor="white")
+    ax.set_axis_off()
+    ax.set_aspect(aspect)
+    return fig, ax
+
+
+def save(fig, deck_dir, fig_id):
+    """スライドの貼付枠に合わせ、固定寸法・白背景の PNG を作る。"""
+    out = Path(deck_dir) / "assets" / "figures" / f"{fig_id}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with mpl.rc_context({"savefig.bbox": None}):
+        fig.savefig(out, dpi=200, facecolor="white", transparent=False)
+    return out
+
+
+def label(ax, x, y, text, *, color=INK, size=20, ha="center", va="center",
+          offset=(0, 0), weight="normal", halo=2.8, **kwargs):
+    """位置はデータ座標、文字の微調整 offset はポイント単位。記号は $…$ で囲む。"""
+    if size < 18:
+        raise ValueError("図中文字は 18 pt 以上にしてください")
+    with mpl.rc_context({"mathtext.fontset": "cm"}):
+        return ax.annotate(text, (x, y), xytext=offset, textcoords="offset points",
+                           color=color, fontsize=size, fontfamily=JP_FONT,
+                           math_fontfamily="cm", weight=weight, ha=ha, va=va,
+                           path_effects=[effects.withStroke(linewidth=halo, foreground="white")],
+                           zorder=8, **kwargs)
+
+
+def draw_ground(ax, xs, ys, *, bottom=None):
+    """地面を下端まで塗る。通常は呼び出し側で先に ylim を決める。"""
+    if bottom is None:
+        bottom = min(ax.get_ylim()[0], np.min(ys))
+    ax.fill_between(xs, bottom, ys, color=GROUND_FILL, linewidth=0, zorder=0)
+    return ax.plot(xs, ys, color=GROUND_LINE, lw=MAIN, zorder=2)[0]
+
+
+def draw_point(ax, x, y, kind, *, size=11):
+    color = {"known": KN, "target": TG, "tp": SUB}[kind]
+    return ax.plot(x, y, "o", ms=size, mec="white", mew=AUX, mfc=color, zorder=7)[0]
+
+
+def draw_staff(ax, x, y_base, height, *, width=0.12, divisions=16):
+    """目盛の左右を交互にする。幅は図の横座標に合わせて変更できる。"""
+    if divisions < 1 or height <= 0 or width <= 0:
+        raise ValueError("標尺の高さ・幅・目盛数は正にしてください")
+    left = x - width / 2
+    ax.add_patch(Rectangle((left, y_base), width, height, facecolor="white",
+                           edgecolor=INK, lw=AUX, zorder=4))
+    step = height / divisions
+    for i in range(divisions):
+        ax.add_patch(Rectangle((left + (i % 2) * width * 0.4, y_base + i * step),
+                               width * 0.6, step * 0.5, facecolor=INK, lw=0, zorder=4))
+
+
+def _tripod(ax, x, floor, joint, width, terrain=None):
+    for dx in (-width / 2, 0, width / 2):
+        foot = floor if terrain is None else terrain(x + dx)
+        ax.plot([x, x + dx], [joint, foot],
+                color=INK, lw=MAIN + 0.5, solid_capstyle="round", zorder=3)
+
+
+def draw_level(ax, x, y_ground, y_sight, *, width=0.65, terrain=None):
+    """望遠鏡の中心を視準線に合わせる。terrain(x) を渡すと各脚が斜面に接する。"""
+    h = y_sight - y_ground
+    _tripod(ax, x, y_ground, y_sight - h * 0.16, width, terrain)
+    ax.add_patch(Rectangle((x - width * 0.16, y_sight - h * 0.19),
+                           width * 0.32, h * 0.20, fc=SUB, lw=0, zorder=4))
+    ax.add_patch(Rectangle((x - width * 0.45, y_sight - h * 0.06),
+                           width * 0.9, h * 0.12, fc=INK, lw=0, zorder=5))
+    ax.add_patch(Rectangle((x + width * 0.30, y_sight - h * 0.082),
+                           width * 0.15, h * 0.164, fc=SUB, lw=0, zorder=5))
+
+
+def draw_total_station(ax, x, y_ground, height, *, width=0.7):
+    """高さは地面から測距・測角の中心まで。"""
+    center = y_ground + height
+    joint = center - height * 0.20
+    _tripod(ax, x, y_ground, joint, width)
+    ax.add_patch(Rectangle((x - width * 0.28, joint), width * 0.56, height * 0.35,
+                           fc=INK, lw=0, zorder=4))
+    ax.plot(x, center, "o", ms=7, mfc="white", mec=SUB, mew=AUX, zorder=5)
+
+
+def draw_target(ax, x, y_ground, height, *, width=0.28):
+    """プリズムの中心をポールの目標高に置く。"""
+    y = y_ground + height
+    ax.plot([x, x], [y_ground, y], color=INK, lw=MAIN, zorder=3)
+    points = [(x - width / 2, y), (x, y + height * 0.07),
+              (x + width / 2, y), (x, y - height * 0.07)]
+    ax.add_patch(Polygon(points, facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
+
+
+def sight_line(ax, x0, x1, y, *, y1=None, color=None):
+    """終点の高さを変えると、誤差を表す赤紫の実線になる。"""
+    tilted = y1 is not None and y1 != y
+    return ax.plot([x0, x1], [y, y1 if tilted else y],
+                   color=color or (ER if tilted else LV), lw=MAIN,
+                   linestyle="-" if tilted else (0, (5, 3)), zorder=3)[0]
+
+
+def dim_arrow(ax, p0, p1, text, color=INK, *, offset=(0, 0), style="<->",
+              size=20, ha="center", va="center"):
+    """両端の座標は読み位置に一致させ、文字だけをポイント単位でずらす。"""
+    arrow = FancyArrowPatch(p0, p1, arrowstyle=style, mutation_scale=16, color=color,
+                            lw=MAIN, shrinkA=0, shrinkB=0, zorder=6)
+    ax.add_patch(arrow)
+    if text:
+        label(ax, (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, text,
+              color=color, offset=offset, size=size, ha=ha, va=va)
+    return arrow
+
+
+def angle_arc(ax, center, r, theta0, theta1, text, *, color=INK, label_radius=1.25):
+    """角度は度、反時計回り。真円を使う図は aspect='equal' で作る。"""
+    arc = Arc(center, 2 * r, 2 * r, theta1=theta0, theta2=theta1,
+              lw=MAIN, color=color, zorder=5)
+    ax.add_patch(arc)
+    mid = np.deg2rad(theta0 + ((theta1 - theta0) % 360) / 2)
+    if text:
+        label(ax, center[0] + label_radius * r * np.cos(mid),
+              center[1] + label_radius * r * np.sin(mid), text, color=color)
+    return arc
+
+
+def right_angle(ax, corner, d1, d2, size):
+    """角をはさむ二方向のベクトルから直角記号を描く。"""
+    corner = np.asarray(corner)
+    u = size * np.asarray(d1) / np.linalg.norm(d1)
+    v = size * np.asarray(d2) / np.linalg.norm(d2)
+    pts = np.array([corner + u, corner + u + v, corner + v])
+    return ax.plot(*pts.T, color=SUB, lw=AUX, zorder=5)[0]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 scripts/deck_v2/figures/fig_job06.py -TotalCount 230' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g AGENTS.md -g '"'!**/.git/**'"'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ exited 1 in 706ms:
+ succeeded in 842ms:
+"""第8回の水準測量図10枚を再生成する。引数に図IDを指定すると個別に描画する。"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from figlib import (AUX, ER, INK, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
+                    draw_level, draw_point, label,
+                    new_figure, save, sight_line)
+from parts_job06 import aimed_level, height_scene, signed_sight, triangle_scene, vertical_dimension
+
+DECK = Path(__file__).resolve().parents[3] / "materials/slides/第08回_水準測量IIと間接水準測量"
+LEVEL_HEIGHT, LEVEL_WIDTH = 1.00, 0.94  # 08-33 の左右で器械の実寸をそろえる。
+
+
+def slope_components():
+    return triangle_scene("wide", heights=False)
+
+
+def slope_heights():
+    return triangle_scene("wide", heights=True)
+
+
+def instrument_height():
+    fig, ax = new_figure("col2")
+    ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+    a, floor = 2.15, 0.90
+    center = floor + LEVEL_HEIGHT
+    draw_ground(ax, [0.07, 1.10, a - 0.55, a + 0.80, 4.35, 5.63],
+                [0.78, 0.84, floor, floor, 0.92, 0.96])
+    draw_level(ax, a, floor, center, width=LEVEL_WIDTH)
+    ax.plot(a, center, "o", ms=4, mfc=INK, mec="white", mew=0.8, zorder=7)
+    draw_point(ax, a, floor, "known")
+    label(ax, a, floor, "A", color=KN, size=34, offset=(0, -24))
+    dim_x = a + 0.69
+    vertical_dimension(ax, a, dim_x, floor, center, "", KN)
+    value = label(ax, dim_x + 0.12, (floor + center) / 2,
+                  "$i$ = 1.50 m", size=34, color=KN, ha="left")
+    value.set_math_fontfamily("dejavusans")
+    return fig
+
+
+def sight_elevation():
+    fig, ax = new_figure("col2")
+    ax.set(xlim=(0, 5.7), ylim=(0, 2.8))
+    level, datum, floor = 0.86, 0.07, 1.15
+    sight = floor + LEVEL_HEIGHT
+    draw_ground(ax, [0.07, level - 0.54, level + 0.54, 4.35, 5.63],
+                [1.10, floor, floor, 1.19, 1.21], bottom=datum)
+    draw_level(ax, level, floor, sight, width=LEVEL_WIDTH)
+    ax.plot([0.07, 5.63], [datum, datum], color=LV, lw=MAIN)
+    left, right = ax.transData.inverted().transform([(0, 0), (fig.bbox.xmax, 0)])[:, 0]
+    sight_line(ax, left, right, sight).set_clip_on(False)
+    label(ax, 0.11, datum, "標高 0 m", size=34, color=LV,
+          offset=(0, 3), ha="left", va="bottom")
+    label(ax, 2.85, sight, "視準線", size=34, color=LV,
+          offset=(0, 9), va="bottom")
+    dim_x = 5.43
+    dim_arrow(ax, (dim_x, datum), (dim_x, sight), "", LV)
+    label(ax, dim_x - 0.13, (floor + sight) / 2, "HI = 11.582 m",
+          color=LV, size=34, ha="right")
+    # 地層と寸法線を同じ波形の白い帯で切る。
+    x = np.linspace(0.07, 5.63, 400)
+    wave = 0.80 + 0.024 * np.sin(2 * np.pi * x / 1.18)
+    ax.fill_between(x, wave - 0.05, wave + 0.05, color="white", lw=0, zorder=7)
+    for edge in (wave - 0.05, wave + 0.05):
+        ax.plot(x, edge, color=SUB, lw=AUX * 0.65, zorder=7)
+    return fig
+
+
+def height_difference():
+    return triangle_scene("half", heights=True)
+
+
+def elevation_angle():
+    return signed_sight(1)
+
+
+def depression_angle():
+    return signed_sight(-1)
+
+
+def reciprocal_observations():
+    fig, ax = new_figure("half", aspect="equal")
+    ax.set(xlim=(0, 5.6), ylim=(0, 4.8))
+    a, b = 0.87, 4.72
+    floor_a, floor_b = 1.20, 2.70
+    xs = [0.06, 0.36, 0.58, 1.18, 1.48, 2.08, 2.58, 2.93,
+          3.35, 3.91, 4.41, 5.02, 5.32, 5.54]
+    ys = [0.82, 1.07, floor_a, floor_a, 0.98, 0.52, 0.38, 0.35,
+          0.63, 1.63, floor_b, floor_b, 2.52, 2.28]
+    draw_ground(ax, xs, ys)
+    center_a, center_b = floor_a + 1.04, floor_b + 1.04
+    correction = 0.50
+    for x, floor, center, kind, name, color in [
+            (a, floor_a, center_a, "known", "A", KN),
+            (b, floor_b, center_b, "target", "B", TG)]:
+        other_x, other_center = (b, center_b) if x == a else (a, center_a)
+        angle = np.degrees(np.arctan2(other_center - correction - center, other_x - x))
+        aimed_level(ax, x, floor, center, 0.65, angle, terrain=lambda t: np.interp(t, xs, ys))
+        draw_point(ax, x, floor, kind)
+        label(ax, x, floor, name, size=24, color=color, offset=(0, -22))
+
+    for start, end, y0, opposite, color, text, side, label_offset in [
+            (a, b, center_a, center_b, KN, "A → B", 1, 25),
+            (b, a, center_b, center_a, TG, "B → A", -1, 36)]:
+        y1 = opposite - correction
+        ax.plot([start, end], [y0, y1], color=color, lw=MAIN, zorder=6)
+        # 矢頭を途中に置くと、到達点と鉛直補正の先端が別々に読める。
+        def along(t):
+            return (start + t * (end - start), y0 + t * (y1 - y0))
+
+        dim_arrow(ax, along(0.20), along(0.29), "", color, style="-|>")
+        error_arrow = dim_arrow(ax, (end, opposite), (end, y1), "$c$", ER,
+                                style="-|>", size=24, offset=(side * 23, 0))
+        error_arrow.set_zorder(7)  # 器械中心で観測線が重なっても、両矢印の全長を見せる。
+        label(ax, *along(0.29), text, color=color, size=24, offset=(0, label_offset))
+    return fig
+
+
+def ellipsoid_height():
+    return height_scene(sea=False)
+
+
+def geoid_surface():
+    return height_scene(sea=True)
+
+
+FIGURES = {
+    "08-31-fig": slope_components,
+    "08-32-fig": slope_heights,
+    "08-33a-fig": instrument_height,
+    "08-33b-fig": sight_elevation,
+    "08-34-fig": height_difference,
+    "08-36a-fig": elevation_angle,
+    "08-36b-fig": depression_angle,
+    "08-39-fig": reciprocal_observations,
+    "08-41-fig": ellipsoid_height,
+    "08-42-fig": geoid_surface,
+}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
+    selected = parser.parse_args().figure_id
+    for fig_id in ([selected] if selected else FIGURES):
+        figure = FIGURES[fig_id]()
+        try:
+            save(figure, DECK, fig_id)
+        finally:
+            plt.close(figure)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,py -ErrorAction SilentlyContinue | Select-Object Name,Source; python -B -c "import sys, matplotlib, PIL; print(sys.version, matplotlib.__version__)"' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Name scripts/deck_v2; Get-ChildItem scripts/deck_v2/_fontcache -Name; Get-ChildItem -Name -Force; git -c safe.directory=C:/Users/<user>/Documents/Workplace/MISC/Lecture status --short -- scripts/deck_v2/figures 'materials/slides/第09回_GNSS測量'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 749ms:
+figures
+_fontcache
+__pycache__
+build_deck.py
+check_merged.py
+check_session07_08.py
+deck_tex.py
+deck_text.py
+dump_specs.py
+figlib.py
+make_merged_skeletons.py
+pptx_export_safe.ps1
+pptx_preview_pil.py
+prune_formulas.py
+render_formulas.mjs
+validate_specs.py
+BIZ-UDPGothicB.ttf
+BIZ-UDPGothicR.ttf
+fontlist-v390.json
+.claude
+data
+materials
+notes
+ondemand
+scripts
+.gitignore
+README.md
+?? "materials/slides/\347\254\25409\345\233\236_GNSS\346\270\254\351\207\217/"
+
+ succeeded in 4181ms:
+
+3.11.3 (tags/v3.11.3:f3909b8, Apr  4 2023, 23:49:59) [MSC v.1934 64 bit (AMD64)] 3.10.8
+Name       Source                                                           
+----       ------                                                           
+python.exe C:\Users\<user>\AppData\Local\Programs\Python\Python311\python.exe
+py.exe     C:\WINDOWS\py.exe                                                
+
+
+
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\parts_gnss.py
+diff --git a/Surveying/scripts/deck_v2/figures/parts_gnss.py b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f7bcada103fdb2ee6fed47355fe76296a80e3461
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+@@ -0,0 +1,114 @@
++"""GNSS 測量の模式図で共用する記号。縦横同縮尺の座標軸で使う。"""
++
++import numpy as np
++from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
++from matplotlib.transforms import Affine2D
++
++from figlib import AUX, INK, KN, LV, MAIN, SUB, TG
++
++
++IONOSPHERE = "#ECE6F6"
++TROPOSPHERE = "#DCEEFB"
++
++
++def draw_satellite(ax, x, y, size, color=KN, *, angle=0):
++    """size は両翼端の間隔。反時計回りに angle 度回転し、アンテナ先端を返す。"""
++    pose = Affine2D().scale(size).rotate_deg(angle).translate(x, y)
++    transform = pose + ax.transData
++    for left, bottom, width, height in [
++        (-0.11, -0.11, 0.22, 0.22),
++        (-0.50, -0.075, 0.34, 0.15),
++        (0.16, -0.075, 0.34, 0.15),
++    ]:
++        ax.add_patch(Rectangle((left, bottom), width, height, transform=transform,
++                               facecolor=color, linewidth=0, zorder=5))
++    ax.plot([-0.18, 0.18], [0, 0], color=color, lw=AUX, transform=transform, zorder=4)
++    ax.plot([0, 0], [-0.10, -0.23], color=color, lw=MAIN, transform=transform,
++            solid_capstyle="round", zorder=5)
++    return pose.transform((0, -0.23))
++
++
++def _antenna(ax, x, y_top, height, color):
++    theta = np.linspace(0, np.pi, 48)
++    points = np.column_stack((x + 0.33 * height * np.cos(theta),
++                              y_top - 0.15 * height + 0.15 * height * np.sin(theta)))
++    ax.add_patch(Polygon(points, closed=True, facecolor=color, edgecolor=color,
++                         lw=AUX, joinstyle="round", zorder=5))
++
++
++def draw_receiver(ax, x, y_ground, height, color=TG, *, point=False):
++    """三脚の受信機を描き、信号線をつなぐアンテナ上端を返す。"""
++    top = y_ground + height
++    joint = top - 0.24 * height
++    ax.plot([x, x], [top - 0.12 * height, joint], color=INK, lw=MAIN, zorder=4)
++    for dx in [-0.30 * height, 0, 0.30 * height]:
++        ax.plot([x, x + dx], [joint, y_ground], color=INK, lw=MAIN,
++                solid_capstyle="round", zorder=4)
++    _antenna(ax, x, top, height, color)
++    if point:
++        ax.plot(x, y_ground, "o", ms=9, mfc=color, mec="white", mew=AUX, zorder=7)
++    return x, top
++
++
++def draw_rover(ax, x, y_ground, height, color=TG):
++    """ポール式移動局を描き、アンテナ上端を返す。"""
++    top = y_ground + height
++    ax.plot([x, x], [y_ground, top - 0.12 * height], color=INK, lw=MAIN, zorder=4)
++    _antenna(ax, x, top, height, color)
++    return x, top
++
++
++def draw_smartphone(ax, x, y, height):
++    """中心が (x, y) のスマートフォン。"""
++    width = 0.51 * height
++    return ax.add_patch(FancyBboxPatch((x - width / 2, y - height / 2), width, height,
++                                       boxstyle=f"round,pad=0,rounding_size={0.07 * height}",
++                                       facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
++
++
++def draw_building(ax, x, y_ground, width, height):
++    """底辺の中点を指定して、反射面になる建物を描く。"""
++    return ax.add_patch(Rectangle((x - width / 2, y_ground), width, height,
++                                  facecolor="#E5E7EB", edgecolor=INK, lw=MAIN, zorder=3))
++
++
++def draw_clock(ax, x, y, r, minute_angle, rim_color=SUB):
++    """針の角度は 12 時を 0 度として時計回り。"""
++    ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=rim_color, lw=MAIN,
++                        zorder=4))
++    for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
++        ax.plot([x + r * 0.76 * dx, x + r * dx], [y + r * 0.76 * dy, y + r * dy],
++                color=rim_color, lw=AUX, zorder=5)
++    theta = np.deg2rad(minute_angle)
++    ax.plot([x, x + 0.65 * r * np.sin(theta)], [y, y + 0.65 * r * np.cos(theta)],
++            color=INK, lw=MAIN, solid_capstyle="round", zorder=5)
++
++
++def draw_wave(ax, p0, p1, n_waves, color=LV, lw=MAIN, *, amplitude=None):
++    """両端が節の正弦波。振幅はデータ座標で指定できる。"""
++    delta = np.subtract(p1, p0)
++    length = np.linalg.norm(delta)
++    if length == 0 or n_waves <= 0:
++        raise ValueError("波の長さと波数は正にしてください")
++    normal = np.array([-delta[1], delta[0]]) / length
++    if amplitude is None:
++        amplitude = 0.16 * length / n_waves
++    t = np.linspace(0, 1, int(np.ceil(48 * n_waves)) + 1)
++    xy = p0 + np.outer(t, delta) + np.outer(amplitude * np.sin(2 * np.pi * n_waves * t), normal)
++    return ax.plot(*xy.T, color=color, lw=lw, zorder=3)[0]
++
++
++def draw_signal(ax, p0, p1, color=LV, style="-"):
++    return ax.plot(*zip(p0, p1), color=color, ls=style, lw=MAIN, zorder=3)[0]
++
++
++def draw_layer(ax, y0, y1, color):
++    return ax.axhspan(y0, y1, facecolor=color, edgecolor="none", zorder=0)
++
++
++def draw_earth_arc(ax, x, y, radius, theta0=0, theta1=180):
++    """中心・半径と反時計回りの角度（度）で指定。円弧と弦の間を塗る。"""
++    theta = np.deg2rad(np.linspace(theta0, theta1, 360))
++    xs, ys = x + radius * np.cos(theta), y + radius * np.sin(theta)
++    ax.fill(xs, ys, color="#D7EDE9", lw=0, zorder=0)
++    return ax.plot(xs, ys, color=SUB, lw=MAIN, zorder=2)[0]
+
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_gnss_job01.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..23486def378e8c41b5b1cc8633179f85779b86e3
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+@@ -0,0 +1,118 @@
++"""第9回 GNSS 測量の見本図。図 ID を省略すると 3 枚すべてを再生成する。"""
++
++import argparse
++import sys
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++import numpy as np
++from matplotlib.patches import Circle
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from figlib import (AUX, BOXES, ER, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
++                    draw_point, label, new_figure, save)
++from parts_gnss import (TROPOSPHERE, draw_clock, draw_layer, draw_receiver,
++                        draw_satellite, draw_signal)
++
++DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
++
++
++def _canvas(box):
++    """1 座標単位を 1 インチとし、四辺に同じ余白を残す。"""
++    fig, ax = new_figure(box, aspect="equal")
++    w, h = BOXES[box]
++    pad = 0.24
++    ax.set_position((pad / w, pad / h, 1 - 2 * pad / w, 1 - 2 * pad / h))
++    ax.set(xlim=(pad, w - pad), ylim=(pad, h - pad))
++    return fig, ax
++
++
++def travel_time():
++    fig, ax = _canvas("half")
++    floor = 0.86
++    draw_ground(ax, [2.75, 5.34], [floor, floor], bottom=0.26)
++    start = draw_satellite(ax, 1.09, 3.78, 1.32, angle=18)
++    end = draw_receiver(ax, 4.19, floor, 0.94)
++    draw_signal(ax, start, end)
++    label(ax, 1.09, 4.40, "衛星", color=KN, size=24)
++    label(ax, 4.19, 0.54, "受信機", color=TG, size=24, halo=0)
++    label(ax, 2.82, 2.90, "$r$", color=LV, size=24)
++
++    draw_clock(ax, 2.47, 3.89, 0.25, -12)
++    label(ax, 2.89, 3.89, "出た時刻", size=24, ha="left")
++    draw_clock(ax, 3.16, 1.38, 0.25, 35)
++    label(ax, 2.74, 1.38, "届いた時刻", size=24, ha="right")
++    return fig
++
++
++def clock_correction():
++    fig, ax = _canvas("side")
++    position = np.array([2.70, 1.80])
++    centers = [(1.71, 2.32), (2.72, 2.98), (3.70, 2.32)]
++    bias = 0.29
++    for center in centers:
++        radius = np.linalg.norm(position - center)
++        for r, color, style in [(radius + bias, ER, (0, (3, 3))), (radius, LV, "-")]:
++            ax.add_patch(Circle(center, r, fill=False, edgecolor=color, lw=MAIN,
++                                linestyle=style, zorder=3))
++        draw_point(ax, *center, "known", size=9)
++    draw_point(ax, *position, "target", size=11)
++
++    label(ax, 0.32, 4.39, "測った距離の円", color=ER, size=24, ha="left")
++    ax.plot([1.30, 1.55], [4.14, 3.75], color=SUB, lw=AUX)
++    label(ax, 4.43, 4.28, "同じ量だけ縮める", color=LV, size=24, ha="left")
++    ax.plot([4.45, 3.48], [4.05, 3.89], color=SUB, lw=AUX)
++
++    cx, cy = centers[-1]
++    radius = np.linalg.norm(position - centers[-1])
++    dim_arrow(ax, (cx + radius, cy), (cx + radius + bias, cy), "", ER)
++    label(ax, 4.64, 1.52, "時計のずれの分", color=ER, size=24, ha="left")
++    ax.plot([5.11, cx + radius + bias / 2], [1.78, cy - 0.10], color=SUB, lw=AUX)
++    label(ax, 2.70, 0.54, "位置", color=TG, size=24)
++    ax.plot([2.70, position[0]], [0.81, position[1] - 0.10], color=SUB, lw=AUX)
++    return fig
++
++
++def common_error():
++    fig, ax = _canvas("wide")
++    floor = 1.08
++    a, b = 2.04, 10.06
++    draw_ground(ax, ax.get_xlim(), [floor, floor])
++    draw_layer(ax, 2.42, 2.96, TROPOSPHERE)
++    stations = [draw_receiver(ax, x, floor, 0.86, color, point=True)
++                for x, color in [(a, KN), (b, TG)]]
++    satellites = [draw_satellite(ax, x, 4.18, 1.16, angle=angle)
++                  for x, angle in [(3.06, 12), (9.04, -12)]]
++    for start in satellites:
++        for end in stations:
++            draw_signal(ax, start, end)
++            direction = np.subtract(end, start)
++            middle = start + direction * ((2.69 - start[1]) / direction[1])
++            half_mark = 0.105 * direction / np.linalg.norm(direction)
++            ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
++                    lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
++
++    label(ax, 6.05, 4.18, "同じ衛星", color=KN, size=24)
++    label(ax, 6.05, 2.69, "共通の誤差", color=ER, size=24, halo=0)
++    label(ax, a + 0.50, 1.43, "既知点 A", color=KN, size=24, ha="left")
++    label(ax, b - 0.50, 1.43, "新点 B", color=TG, size=24, ha="right")
++    for x in [a, b]:
++        ax.plot([x, x], [0.35, floor - 0.10], color=SUB, lw=AUX)
++    dim_arrow(ax, (a, 0.42), (b, 0.42), "基線", SUB, size=24, offset=(0, 21))
++    return fig
++
++
++FIGURES = {"09-07-fig": travel_time, "09-10-fig": clock_correction,
++           "09-23-fig": common_error}
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
++    selected = parser.parse_args().figure_id
++    for fig_id in ([selected] if selected else FIGURES):
++        figure = FIGURES[fig_id]()
++        try:
++            save(figure, DECK, fig_id)
++        finally:
++            plt.close(figure)
+diff --git a/Surveying/scripts/deck_v2/figures/parts_gnss.py b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f7bcada103fdb2ee6fed47355fe76296a80e3461
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+@@ -0,0 +1,114 @@
++"""GNSS 測量の模式図で共用する記号。縦横同縮尺の座標軸で使う。"""
++
++import numpy as np
++from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
++from matplotlib.transforms import Affine2D
++
++from figlib import AUX, INK, KN, LV, MAIN, SUB, TG
++
++
++IONOSPHERE = "#ECE6F6"
++TROPOSPHERE = "#DCEEFB"
++
++
++def draw_satellite(ax, x, y, size, color=KN, *, angle=0):
++    """size は両翼端の間隔。反時計回りに angle 度回転し、アンテナ先端を返す。"""
++    pose = Affine2D().scale(size).rotate_deg(angle).translate(x, y)
++    transform = pose + ax.transData
++    for left, bottom, width, height in [
++        (-0.11, -0.11, 0.22, 0.22),
++        (-0.50, -0.075, 0.34, 0.15),
++        (0.16, -0.075, 0.34, 0.15),
++    ]:
++        ax.add_patch(Rectangle((left, bottom), width, height, transform=transform,
++                               facecolor=color, linewidth=0, zorder=5))
++    ax.plot([-0.18, 0.18], [0, 0], color=color, lw=AUX, transform=transform, zorder=4)
++    ax.plot([0, 0], [-0.10, -0.23], color=color, lw=MAIN, transform=transform,
++            solid_capstyle="round", zorder=5)
++    return pose.transform((0, -0.23))
++
++
++def _antenna(ax, x, y_top, height, color):
++    theta = np.linspace(0, np.pi, 48)
++    points = np.column_stack((x + 0.33 * height * np.cos(theta),
++                              y_top - 0.15 * height + 0.15 * height * np.sin(theta)))
++    ax.add_patch(Polygon(points, closed=True, facecolor=color, edgecolor=color,
++                         lw=AUX, joinstyle="round", zorder=5))
++
++
++def draw_receiver(ax, x, y_ground, height, color=TG, *, point=False):
++    """三脚の受信機を描き、信号線をつなぐアンテナ上端を返す。"""
++    top = y_ground + height
++    joint = top - 0.24 * height
++    ax.plot([x, x], [top - 0.12 * height, joint], color=INK, lw=MAIN, zorder=4)
++    for dx in [-0.30 * height, 0, 0.30 * height]:
++        ax.plot([x, x + dx], [joint, y_ground], color=INK, lw=MAIN,
++                solid_capstyle="round", zorder=4)
++    _antenna(ax, x, top, height, color)
++    if point:
++        ax.plot(x, y_ground, "o", ms=9, mfc=color, mec="white", mew=AUX, zorder=7)
++    return x, top
++
++
++def draw_rover(ax, x, y_ground, height, color=TG):
++    """ポール式移動局を描き、アンテナ上端を返す。"""
++    top = y_ground + height
++    ax.plot([x, x], [y_ground, top - 0.12 * height], color=INK, lw=MAIN, zorder=4)
++    _antenna(ax, x, top, height, color)
++    return x, top
++
++
++def draw_smartphone(ax, x, y, height):
++    """中心が (x, y) のスマートフォン。"""
++    width = 0.51 * height
++    return ax.add_patch(FancyBboxPatch((x - width / 2, y - height / 2), width, height,
++                                       boxstyle=f"round,pad=0,rounding_size={0.07 * height}",
++                                       facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
++
++
++def draw_building(ax, x, y_ground, width, height):
++    """底辺の中点を指定して、反射面になる建物を描く。"""
++    return ax.add_patch(Rectangle((x - width / 2, y_ground), width, height,
++                                  facecolor="#E5E7EB", edgecolor=INK, lw=MAIN, zorder=3))
++
++
++def draw_clock(ax, x, y, r, minute_angle, rim_color=SUB):
++    """針の角度は 12 時を 0 度として時計回り。"""
++    ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=rim_color, lw=MAIN,
++                        zorder=4))
++    for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
++        ax.plot([x + r * 0.76 * dx, x + r * dx], [y + r * 0.76 * dy, y + r * dy],
++                color=rim_color, lw=AUX, zorder=5)
++    theta = np.deg2rad(minute_angle)
++    ax.plot([x, x + 0.65 * r * np.sin(theta)], [y, y + 0.65 * r * np.cos(theta)],
++            color=INK, lw=MAIN, solid_capstyle="round", zorder=5)
++
++
++def draw_wave(ax, p0, p1, n_waves, color=LV, lw=MAIN, *, amplitude=None):
++    """両端が節の正弦波。振幅はデータ座標で指定できる。"""
++    delta = np.subtract(p1, p0)
++    length = np.linalg.norm(delta)
++    if length == 0 or n_waves <= 0:
++        raise ValueError("波の長さと波数は正にしてください")
++    normal = np.array([-delta[1], delta[0]]) / length
++    if amplitude is None:
++        amplitude = 0.16 * length / n_waves
++    t = np.linspace(0, 1, int(np.ceil(48 * n_waves)) + 1)
++    xy = p0 + np.outer(t, delta) + np.outer(amplitude * np.sin(2 * np.pi * n_waves * t), normal)
++    return ax.plot(*xy.T, color=color, lw=lw, zorder=3)[0]
++
++
++def draw_signal(ax, p0, p1, color=LV, style="-"):
++    return ax.plot(*zip(p0, p1), color=color, ls=style, lw=MAIN, zorder=3)[0]
++
++
++def draw_layer(ax, y0, y1, color):
++    return ax.axhspan(y0, y1, facecolor=color, edgecolor="none", zorder=0)
++
++
++def draw_earth_arc(ax, x, y, radius, theta0=0, theta1=180):
++    """中心・半径と反時計回りの角度（度）で指定。円弧と弦の間を塗る。"""
++    theta = np.deg2rad(np.linspace(theta0, theta1, 360))
++    xs, ys = x + radius * np.cos(theta), y + radius * np.sin(theta)
++    ax.fill(xs, ys, color="#D7EDE9", lw=0, zorder=0)
++    return ax.plot(xs, ys, color=SUB, lw=MAIN, zorder=2)[0]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'
+"'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:PYTHONDONTWRITEBYTECODE='"'1'
+python scripts/deck_v2/figures/fig_gnss_job01.py 09-07-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 3867ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'
+"'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:PYTHONDONTWRITEBYTECODE='"'1'
+python scripts/deck_v2/figures/fig_gnss_job01.py 09-10-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1497ms:
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_gnss_job01.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ae3c20c35ea3000e660ac22eafd9bbc15edd7786
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+@@ -0,0 +1,120 @@
++"""第9回 GNSS 測量の見本図。図 ID を省略すると 3 枚すべてを再生成する。"""
++
++import argparse
++import sys
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++import numpy as np
++from matplotlib.patches import Circle
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from figlib import (AUX, BOXES, ER, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
++                    draw_point, label, new_figure, save)
++from parts_gnss import (TROPOSPHERE, draw_clock, draw_layer, draw_receiver,
++                        draw_satellite, draw_signal)
++
++DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
++
++
++def _canvas(box):
++    """1 座標単位を 1 インチとし、四辺に同じ余白を残す。"""
++    fig, ax = new_figure(box, aspect="equal")
++    w, h = BOXES[box]
++    pad = 0.24
++    ax.set_position((pad / w, pad / h, 1 - 2 * pad / w, 1 - 2 * pad / h))
++    ax.set(xlim=(pad, w - pad), ylim=(pad, h - pad))
++    return fig, ax
++
++
++def travel_time():
++    fig, ax = _canvas("half")
++    floor = 0.86
++    draw_ground(ax, [2.75, 5.34], [floor, floor], bottom=0.26)
++    start = draw_satellite(ax, 1.09, 3.78, 1.32, angle=18)
++    end = draw_receiver(ax, 4.19, floor, 0.94)
++    draw_signal(ax, start, end)
++    label(ax, 1.09, 4.40, "衛星", color=KN, size=24)
++    label(ax, 4.19, 0.54, "受信機", color=TG, size=24, halo=0)
++    label(ax, 2.82, 2.90, "$r$", color=LV, size=24)
++
++    draw_clock(ax, 2.47, 3.89, 0.25, -12)
++    label(ax, 2.89, 3.89, "出た時刻", size=24, ha="left")
++    draw_clock(ax, 3.16, 1.38, 0.25, 35)
++    label(ax, 2.74, 1.38, "届いた時刻", size=24, ha="right")
++    return fig
++
++
++def clock_correction():
++    fig, ax = _canvas("side")
++    position = np.array([2.70, 1.57])
++    centers = [(1.78, 2.19), (2.63, 2.74), (3.70, 2.02)]
++    bias = 0.29
++    for center in centers:
++        radius = np.linalg.norm(position - center)
++        for r, color, style in [(radius + bias, ER, (0, (3, 3))), (radius, LV, "-")]:
++            ax.add_patch(Circle(center, r, fill=False, edgecolor=color, lw=MAIN,
++                                linestyle=style, zorder=3))
++        draw_point(ax, *center, "known", size=9)
++    draw_point(ax, *position, "target", size=11)
++
++    label(ax, 0.32, 4.49, "測った距離の円", color=ER, size=24, ha="left")
++    ax.plot([1.05, 1.36], [4.24, 3.54], color=SUB, lw=AUX)
++    label(ax, 4.43, 4.28, "同じ量だけ縮める", color=LV, size=24, ha="left")
++    ax.plot([4.45, 3.43], [4.05, 3.61], color=SUB, lw=AUX)
++
++    cx, cy = centers[-1]
++    radius = np.linalg.norm(position - centers[-1])
++    radial = np.array([np.cos(np.deg2rad(40)), -np.sin(np.deg2rad(40))])
++    inner = np.array([cx, cy]) + radius * radial
++    dim_arrow(ax, inner, inner + bias * radial, "", ER)
++    label(ax, 4.72, 0.69, "時計のずれの分", color=ER, size=24, ha="left")
++    ax.plot([4.91, 4.73], [0.94, 1.17], color=SUB, lw=AUX)
++    label(ax, 1.78, 1.60, "位置", color=TG, size=24)
++    ax.plot([2.17, position[0] - 0.08], [1.60, position[1]], color=SUB, lw=AUX)
++    return fig
++
++
++def common_error():
++    fig, ax = _canvas("wide")
++    floor = 1.08
++    a, b = 2.04, 10.06
++    draw_ground(ax, ax.get_xlim(), [floor, floor])
++    draw_layer(ax, 2.42, 2.96, TROPOSPHERE)
++    stations = [draw_receiver(ax, x, floor, 0.86, color, point=True)
++                for x, color in [(a, KN), (b, TG)]]
++    satellites = [draw_satellite(ax, x, 4.18, 1.16, angle=angle)
++                  for x, angle in [(3.06, 12), (9.04, -12)]]
++    for start in satellites:
++        for end in stations:
++            draw_signal(ax, start, end)
++            direction = np.subtract(end, start)
++            middle = start + direction * ((2.69 - start[1]) / direction[1])
++            half_mark = 0.105 * direction / np.linalg.norm(direction)
++            ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
++                    lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
++
++    label(ax, 6.05, 4.18, "同じ衛星", color=KN, size=24)
++    label(ax, 6.05, 2.69, "共通の誤差", color=ER, size=24, halo=0)
++    label(ax, a + 0.50, 1.43, "既知点 A", color=KN, size=24, ha="left")
++    label(ax, b - 0.50, 1.43, "新点 B", color=TG, size=24, ha="right")
++    for x in [a, b]:
++        ax.plot([x, x], [0.35, floor - 0.10], color=SUB, lw=AUX)
++    dim_arrow(ax, (a, 0.42), (b, 0.42), "基線", SUB, size=24, offset=(0, 21))
++    return fig
++
++
++FIGURES = {"09-07-fig": travel_time, "09-10-fig": clock_correction,
++           "09-23-fig": common_error}
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
++    selected = parser.parse_args().figure_id
++    for fig_id in ([selected] if selected else FIGURES):
++        figure = FIGURES[fig_id]()
++        try:
++            save(figure, DECK, fig_id)
++        finally:
++            plt.close(figure)
+diff --git a/Surveying/scripts/deck_v2/figures/parts_gnss.py b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f7bcada103fdb2ee6fed47355fe76296a80e3461
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+@@ -0,0 +1,114 @@
++"""GNSS 測量の模式図で共用する記号。縦横同縮尺の座標軸で使う。"""
++
++import numpy as np
++from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
++from matplotlib.transforms import Affine2D
++
++from figlib import AUX, INK, KN, LV, MAIN, SUB, TG
++
++
++IONOSPHERE = "#ECE6F6"
++TROPOSPHERE = "#DCEEFB"
++
++
++def draw_satellite(ax, x, y, size, color=KN, *, angle=0):
++    """size は両翼端の間隔。反時計回りに angle 度回転し、アンテナ先端を返す。"""
++    pose = Affine2D().scale(size).rotate_deg(angle).translate(x, y)
++    transform = pose + ax.transData
++    for left, bottom, width, height in [
++        (-0.11, -0.11, 0.22, 0.22),
++        (-0.50, -0.075, 0.34, 0.15),
++        (0.16, -0.075, 0.34, 0.15),
++    ]:
++        ax.add_patch(Rectangle((left, bottom), width, height, transform=transform,
++                               facecolor=color, linewidth=0, zorder=5))
++    ax.plot([-0.18, 0.18], [0, 0], color=color, lw=AUX, transform=transform, zorder=4)
++    ax.plot([0, 0], [-0.10, -0.23], color=color, lw=MAIN, transform=transform,
++            solid_capstyle="round", zorder=5)
++    return pose.transform((0, -0.23))
++
++
++def _antenna(ax, x, y_top, height, color):
++    theta = np.linspace(0, np.pi, 48)
++    points = np.column_stack((x + 0.33 * height * np.cos(theta),
++                              y_top - 0.15 * height + 0.15 * height * np.sin(theta)))
++    ax.add_patch(Polygon(points, closed=True, facecolor=color, edgecolor=color,
++                         lw=AUX, joinstyle="round", zorder=5))
++
++
++def draw_receiver(ax, x, y_ground, height, color=TG, *, point=False):
++    """三脚の受信機を描き、信号線をつなぐアンテナ上端を返す。"""
++    top = y_ground + height
++    joint = top - 0.24 * height
++    ax.plot([x, x], [top - 0.12 * height, joint], color=INK, lw=MAIN, zorder=4)
++    for dx in [-0.30 * height, 0, 0.30 * height]:
++        ax.plot([x, x + dx], [joint, y_ground], color=INK, lw=MAIN,
++                solid_capstyle="round", zorder=4)
++    _antenna(ax, x, top, height, color)
++    if point:
++        ax.plot(x, y_ground, "o", ms=9, mfc=color, mec="white", mew=AUX, zorder=7)
++    return x, top
++
++
++def draw_rover(ax, x, y_ground, height, color=TG):
++    """ポール式移動局を描き、アンテナ上端を返す。"""
++    top = y_ground + height
++    ax.plot([x, x], [y_ground, top - 0.12 * height], color=INK, lw=MAIN, zorder=4)
++    _antenna(ax, x, top, height, color)
++    return x, top
++
++
++def draw_smartphone(ax, x, y, height):
++    """中心が (x, y) のスマートフォン。"""
++    width = 0.51 * height
++    return ax.add_patch(FancyBboxPatch((x - width / 2, y - height / 2), width, height,
++                                       boxstyle=f"round,pad=0,rounding_size={0.07 * height}",
++                                       facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
++
++
++def draw_building(ax, x, y_ground, width, height):
++    """底辺の中点を指定して、反射面になる建物を描く。"""
++    return ax.add_patch(Rectangle((x - width / 2, y_ground), width, height,
++                                  facecolor="#E5E7EB", edgecolor=INK, lw=MAIN, zorder=3))
++
++
++def draw_clock(ax, x, y, r, minute_angle, rim_color=SUB):
++    """針の角度は 12 時を 0 度として時計回り。"""
++    ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=rim_color, lw=MAIN,
++                        zorder=4))
++    for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
++        ax.plot([x + r * 0.76 * dx, x + r * dx], [y + r * 0.76 * dy, y + r * dy],
++                color=rim_color, lw=AUX, zorder=5)
++    theta = np.deg2rad(minute_angle)
++    ax.plot([x, x + 0.65 * r * np.sin(theta)], [y, y + 0.65 * r * np.cos(theta)],
++            color=INK, lw=MAIN, solid_capstyle="round", zorder=5)
++
++
++def draw_wave(ax, p0, p1, n_waves, color=LV, lw=MAIN, *, amplitude=None):
++    """両端が節の正弦波。振幅はデータ座標で指定できる。"""
++    delta = np.subtract(p1, p0)
++    length = np.linalg.norm(delta)
++    if length == 0 or n_waves <= 0:
++        raise ValueError("波の長さと波数は正にしてください")
++    normal = np.array([-delta[1], delta[0]]) / length
++    if amplitude is None:
++        amplitude = 0.16 * length / n_waves
++    t = np.linspace(0, 1, int(np.ceil(48 * n_waves)) + 1)
++    xy = p0 + np.outer(t, delta) + np.outer(amplitude * np.sin(2 * np.pi * n_waves * t), normal)
++    return ax.plot(*xy.T, color=color, lw=lw, zorder=3)[0]
++
++
++def draw_signal(ax, p0, p1, color=LV, style="-"):
++    return ax.plot(*zip(p0, p1), color=color, ls=style, lw=MAIN, zorder=3)[0]
++
++
++def draw_layer(ax, y0, y1, color):
++    return ax.axhspan(y0, y1, facecolor=color, edgecolor="none", zorder=0)
++
++
++def draw_earth_arc(ax, x, y, radius, theta0=0, theta1=180):
++    """中心・半径と反時計回りの角度（度）で指定。円弧と弦の間を塗る。"""
++    theta = np.deg2rad(np.linspace(theta0, theta1, 360))
++    xs, ys = x + radius * np.cos(theta), y + radius * np.sin(theta)
++    ax.fill(xs, ys, color="#D7EDE9", lw=0, zorder=0)
++    return ax.plot(xs, ys, color=SUB, lw=MAIN, zorder=2)[0]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'
+"'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:PYTHONDONTWRITEBYTECODE='"'1'
+python scripts/deck_v2/figures/fig_gnss_job01.py 09-10-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1729ms:
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_gnss_job01.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..74bc2972997c06582e28d106df2db98cd3d7be22
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+@@ -0,0 +1,120 @@
++"""第9回 GNSS 測量の見本図。図 ID を省略すると 3 枚すべてを再生成する。"""
++
++import argparse
++import sys
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++import numpy as np
++from matplotlib.patches import Circle
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from figlib import (AUX, BOXES, ER, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
++                    draw_point, label, new_figure, save)
++from parts_gnss import (TROPOSPHERE, draw_clock, draw_layer, draw_receiver,
++                        draw_satellite, draw_signal)
++
++DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
++
++
++def _canvas(box):
++    """1 座標単位を 1 インチとし、四辺に同じ余白を残す。"""
++    fig, ax = new_figure(box, aspect="equal")
++    w, h = BOXES[box]
++    pad = 0.24
++    ax.set_position((pad / w, pad / h, 1 - 2 * pad / w, 1 - 2 * pad / h))
++    ax.set(xlim=(pad, w - pad), ylim=(pad, h - pad))
++    return fig, ax
++
++
++def travel_time():
++    fig, ax = _canvas("half")
++    floor = 0.86
++    draw_ground(ax, [2.75, 5.34], [floor, floor], bottom=0.26)
++    start = draw_satellite(ax, 1.09, 3.78, 1.32, angle=18)
++    end = draw_receiver(ax, 4.19, floor, 0.94)
++    draw_signal(ax, start, end)
++    label(ax, 1.09, 4.40, "衛星", color=KN, size=24)
++    label(ax, 4.19, 0.54, "受信機", color=TG, size=24, halo=0)
++    label(ax, 2.82, 2.90, "$r$", color=LV, size=24)
++
++    draw_clock(ax, 2.47, 3.89, 0.25, -12)
++    label(ax, 2.89, 3.89, "出た時刻", size=24, ha="left")
++    draw_clock(ax, 3.16, 1.38, 0.25, 35)
++    label(ax, 2.74, 1.38, "届いた時刻", size=24, ha="right")
++    return fig
++
++
++def clock_correction():
++    fig, ax = _canvas("side")
++    position = np.array([2.70, 1.57])
++    centers = [(1.78, 2.19), (2.63, 2.74), (3.70, 2.02)]
++    bias = 0.29
++    for center in centers:
++        radius = np.linalg.norm(position - center)
++        for r, color, style in [(radius + bias, ER, (0, (3, 3))), (radius, LV, "-")]:
++            ax.add_patch(Circle(center, r, fill=False, edgecolor=color, lw=MAIN,
++                                linestyle=style, zorder=3))
++        draw_point(ax, *center, "known", size=9)
++    draw_point(ax, *position, "target", size=11)
++
++    label(ax, 0.32, 4.49, "測った距離の円", color=ER, size=24, ha="left")
++    ax.plot([0.92, 1.02], [4.24, 3.37], color=SUB, lw=AUX)
++    label(ax, 4.43, 4.28, "同じ量だけ縮める", color=LV, size=24, ha="left")
++    ax.plot([4.45, 3.43], [4.05, 3.61], color=SUB, lw=AUX)
++
++    cx, cy = centers[-1]
++    radius = np.linalg.norm(position - centers[-1])
++    radial = np.array([np.cos(np.deg2rad(40)), -np.sin(np.deg2rad(40))])
++    inner = np.array([cx, cy]) + radius * radial
++    dim_arrow(ax, inner, inner + bias * radial, "", ER)
++    label(ax, 4.72, 0.69, "時計のずれの分", color=ER, size=24, ha="left")
++    ax.plot([4.91, 4.73], [0.94, 1.17], color=SUB, lw=AUX)
++    label(ax, 1.48, 0.44, "位置", color=TG, size=24)
++    ax.plot([1.87, position[0] - 0.06], [0.49, position[1] - 0.06], color=SUB, lw=AUX)
++    return fig
++
++
++def common_error():
++    fig, ax = _canvas("wide")
++    floor = 1.08
++    a, b = 2.04, 10.06
++    draw_ground(ax, ax.get_xlim(), [floor, floor])
++    draw_layer(ax, 2.42, 2.96, TROPOSPHERE)
++    stations = [draw_receiver(ax, x, floor, 0.86, color, point=True)
++                for x, color in [(a, KN), (b, TG)]]
++    satellites = [draw_satellite(ax, x, 4.18, 1.16, angle=angle)
++                  for x, angle in [(3.06, 12), (9.04, -12)]]
++    for start in satellites:
++        for end in stations:
++            draw_signal(ax, start, end)
++            direction = np.subtract(end, start)
++            middle = start + direction * ((2.69 - start[1]) / direction[1])
++            half_mark = 0.105 * direction / np.linalg.norm(direction)
++            ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
++                    lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
++
++    label(ax, 6.05, 4.18, "同じ衛星", color=KN, size=24)
++    label(ax, 6.05, 2.69, "共通の誤差", color=ER, size=24, halo=0)
++    label(ax, a + 0.50, 1.43, "既知点 A", color=KN, size=24, ha="left")
++    label(ax, b - 0.50, 1.43, "新点 B", color=TG, size=24, ha="right")
++    for x in [a, b]:
++        ax.plot([x, x], [0.35, floor - 0.10], color=SUB, lw=AUX)
++    dim_arrow(ax, (a, 0.42), (b, 0.42), "基線", SUB, size=24, offset=(0, 21))
++    return fig
++
++
++FIGURES = {"09-07-fig": travel_time, "09-10-fig": clock_correction,
++           "09-23-fig": common_error}
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
++    selected = parser.parse_args().figure_id
++    for fig_id in ([selected] if selected else FIGURES):
++        figure = FIGURES[fig_id]()
++        try:
++            save(figure, DECK, fig_id)
++        finally:
++            plt.close(figure)
+diff --git a/Surveying/scripts/deck_v2/figures/parts_gnss.py b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f7bcada103fdb2ee6fed47355fe76296a80e3461
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+@@ -0,0 +1,114 @@
++"""GNSS 測量の模式図で共用する記号。縦横同縮尺の座標軸で使う。"""
++
++import numpy as np
++from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
++from matplotlib.transforms import Affine2D
++
++from figlib import AUX, INK, KN, LV, MAIN, SUB, TG
++
++
++IONOSPHERE = "#ECE6F6"
++TROPOSPHERE = "#DCEEFB"
++
++
++def draw_satellite(ax, x, y, size, color=KN, *, angle=0):
++    """size は両翼端の間隔。反時計回りに angle 度回転し、アンテナ先端を返す。"""
++    pose = Affine2D().scale(size).rotate_deg(angle).translate(x, y)
++    transform = pose + ax.transData
++    for left, bottom, width, height in [
++        (-0.11, -0.11, 0.22, 0.22),
++        (-0.50, -0.075, 0.34, 0.15),
++        (0.16, -0.075, 0.34, 0.15),
++    ]:
++        ax.add_patch(Rectangle((left, bottom), width, height, transform=transform,
++                               facecolor=color, linewidth=0, zorder=5))
++    ax.plot([-0.18, 0.18], [0, 0], color=color, lw=AUX, transform=transform, zorder=4)
++    ax.plot([0, 0], [-0.10, -0.23], color=color, lw=MAIN, transform=transform,
++            solid_capstyle="round", zorder=5)
++    return pose.transform((0, -0.23))
++
++
++def _antenna(ax, x, y_top, height, color):
++    theta = np.linspace(0, np.pi, 48)
++    points = np.column_stack((x + 0.33 * height * np.cos(theta),
++                              y_top - 0.15 * height + 0.15 * height * np.sin(theta)))
++    ax.add_patch(Polygon(points, closed=True, facecolor=color, edgecolor=color,
++                         lw=AUX, joinstyle="round", zorder=5))
++
++
++def draw_receiver(ax, x, y_ground, height, color=TG, *, point=False):
++    """三脚の受信機を描き、信号線をつなぐアンテナ上端を返す。"""
++    top = y_ground + height
++    joint = top - 0.24 * height
++    ax.plot([x, x], [top - 0.12 * height, joint], color=INK, lw=MAIN, zorder=4)
++    for dx in [-0.30 * height, 0, 0.30 * height]:
++        ax.plot([x, x + dx], [joint, y_ground], color=INK, lw=MAIN,
++                solid_capstyle="round", zorder=4)
++    _antenna(ax, x, top, height, color)
++    if point:
++        ax.plot(x, y_ground, "o", ms=9, mfc=color, mec="white", mew=AUX, zorder=7)
++    return x, top
++
++
++def draw_rover(ax, x, y_ground, height, color=TG):
++    """ポール式移動局を描き、アンテナ上端を返す。"""
++    top = y_ground + height
++    ax.plot([x, x], [y_ground, top - 0.12 * height], color=INK, lw=MAIN, zorder=4)
++    _antenna(ax, x, top, height, color)
++    return x, top
++
++
++def draw_smartphone(ax, x, y, height):
++    """中心が (x, y) のスマートフォン。"""
++    width = 0.51 * height
++    return ax.add_patch(FancyBboxPatch((x - width / 2, y - height / 2), width, height,
++                                       boxstyle=f"round,pad=0,rounding_size={0.07 * height}",
++                                       facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
++
++
++def draw_building(ax, x, y_ground, width, height):
++    """底辺の中点を指定して、反射面になる建物を描く。"""
++    return ax.add_patch(Rectangle((x - width / 2, y_ground), width, height,
++                                  facecolor="#E5E7EB", edgecolor=INK, lw=MAIN, zorder=3))
++
++
++def draw_clock(ax, x, y, r, minute_angle, rim_color=SUB):
++    """針の角度は 12 時を 0 度として時計回り。"""
++    ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=rim_color, lw=MAIN,
++                        zorder=4))
++    for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
++        ax.plot([x + r * 0.76 * dx, x + r * dx], [y + r * 0.76 * dy, y + r * dy],
++                color=rim_color, lw=AUX, zorder=5)
++    theta = np.deg2rad(minute_angle)
++    ax.plot([x, x + 0.65 * r * np.sin(theta)], [y, y + 0.65 * r * np.cos(theta)],
++            color=INK, lw=MAIN, solid_capstyle="round", zorder=5)
++
++
++def draw_wave(ax, p0, p1, n_waves, color=LV, lw=MAIN, *, amplitude=None):
++    """両端が節の正弦波。振幅はデータ座標で指定できる。"""
++    delta = np.subtract(p1, p0)
++    length = np.linalg.norm(delta)
++    if length == 0 or n_waves <= 0:
++        raise ValueError("波の長さと波数は正にしてください")
++    normal = np.array([-delta[1], delta[0]]) / length
++    if amplitude is None:
++        amplitude = 0.16 * length / n_waves
++    t = np.linspace(0, 1, int(np.ceil(48 * n_waves)) + 1)
++    xy = p0 + np.outer(t, delta) + np.outer(amplitude * np.sin(2 * np.pi * n_waves * t), normal)
++    return ax.plot(*xy.T, color=color, lw=lw, zorder=3)[0]
++
++
++def draw_signal(ax, p0, p1, color=LV, style="-"):
++    return ax.plot(*zip(p0, p1), color=color, ls=style, lw=MAIN, zorder=3)[0]
++
++
++def draw_layer(ax, y0, y1, color):
++    return ax.axhspan(y0, y1, facecolor=color, edgecolor="none", zorder=0)
++
++
++def draw_earth_arc(ax, x, y, radius, theta0=0, theta1=180):
++    """中心・半径と反時計回りの角度（度）で指定。円弧と弦の間を塗る。"""
++    theta = np.deg2rad(np.linspace(theta0, theta1, 360))
++    xs, ys = x + radius * np.cos(theta), y + radius * np.sin(theta)
++    ax.fill(xs, ys, color="#D7EDE9", lw=0, zorder=0)
++    return ax.plot(xs, ys, color=SUB, lw=MAIN, zorder=2)[0]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'
+"'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:PYTHONDONTWRITEBYTECODE='"'1'
+python scripts/deck_v2/figures/fig_gnss_job01.py 09-10-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1663ms:
+codex
+距離円の図では、引き出し線が破線の小さな三角形を横切っていたので、「位置」を左下へ移しました。緑の3円が橙の点で交わるところと、破線のすき間を見分けられる配置にしています。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'
+"'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:PYTHONDONTWRITEBYTECODE='"'1'
+python scripts/deck_v2/figures/fig_gnss_job01.py 09-23-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2027ms:
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_gnss_job01.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f522be6072228f58880eeb606db3360341c7d1ce
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+@@ -0,0 +1,122 @@
++"""第9回 GNSS 測量の見本図。図 ID を省略すると 3 枚すべてを再生成する。"""
++
++import argparse
++import sys
++from pathlib import Path
++
++import matplotlib.pyplot as plt
++import numpy as np
++from matplotlib.patches import Circle
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from figlib import (AUX, BOXES, ER, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
++                    draw_point, label, new_figure, save)
++from parts_gnss import (TROPOSPHERE, draw_clock, draw_layer, draw_receiver,
++                        draw_satellite, draw_signal)
++
++DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
++
++
++def _canvas(box):
++    """1 座標単位を 1 インチとし、四辺に同じ余白を残す。"""
++    fig, ax = new_figure(box, aspect="equal")
++    w, h = BOXES[box]
++    pad = 0.24
++    ax.set_position((pad / w, pad / h, 1 - 2 * pad / w, 1 - 2 * pad / h))
++    ax.set(xlim=(pad, w - pad), ylim=(pad, h - pad))
++    return fig, ax
++
++
++def travel_time():
++    fig, ax = _canvas("half")
++    floor = 0.86
++    draw_ground(ax, [2.75, 5.34], [floor, floor], bottom=0.26)
++    start = draw_satellite(ax, 1.09, 3.78, 1.32, angle=18)
++    end = draw_receiver(ax, 4.19, floor, 0.94)
++    draw_signal(ax, start, end)
++    label(ax, 1.09, 4.40, "衛星", color=KN, size=24)
++    label(ax, 4.19, 0.54, "受信機", color=TG, size=24, halo=0)
++    label(ax, 2.82, 2.90, "$r$", color=LV, size=24)
++
++    draw_clock(ax, 2.47, 3.89, 0.25, -12)
++    label(ax, 2.89, 3.89, "出た時刻", size=24, ha="left")
++    draw_clock(ax, 3.16, 1.38, 0.25, 35)
++    label(ax, 2.74, 1.38, "届いた時刻", size=24, ha="right")
++    return fig
++
++
++def clock_correction():
++    fig, ax = _canvas("side")
++    position = np.array([2.70, 1.57])
++    centers = [(1.78, 2.19), (2.63, 2.74), (3.70, 2.02)]
++    bias = 0.29
++    for center in centers:
++        radius = np.linalg.norm(position - center)
++        for r, color, style in [(radius + bias, ER, (0, (3, 3))), (radius, LV, "-")]:
++            ax.add_patch(Circle(center, r, fill=False, edgecolor=color, lw=MAIN,
++                                linestyle=style, zorder=3))
++        draw_point(ax, *center, "known", size=9)
++    draw_point(ax, *position, "target", size=11)
++
++    label(ax, 0.32, 4.49, "測った距離の円", color=ER, size=24, ha="left")
++    ax.plot([0.92, 1.02], [4.24, 3.37], color=SUB, lw=AUX)
++    label(ax, 4.43, 4.28, "同じ量だけ縮める", color=LV, size=24, ha="left")
++    ax.plot([4.45, 3.43], [4.05, 3.61], color=SUB, lw=AUX)
++
++    cx, cy = centers[-1]
++    radius = np.linalg.norm(position - centers[-1])
++    radial = np.array([np.cos(np.deg2rad(40)), -np.sin(np.deg2rad(40))])
++    inner = np.array([cx, cy]) + radius * radial
++    dim_arrow(ax, inner, inner + bias * radial, "", ER)
++    label(ax, 4.72, 0.69, "時計のずれの分", color=ER, size=24, ha="left")
++    ax.plot([4.91, 4.73], [0.94, 1.17], color=SUB, lw=AUX)
++    label(ax, 1.48, 0.44, "位置", color=TG, size=24)
++    ax.plot([1.87, position[0] - 0.06], [0.49, position[1] - 0.06], color=SUB, lw=AUX)
++    return fig
++
++
++def common_error():
++    fig, ax = _canvas("wide")
++    floor = 1.08
++    a, b = 2.04, 10.06
++    draw_ground(ax, ax.get_xlim(), [floor, floor])
++    band_center = 2.56
++    draw_layer(ax, band_center - 0.27, band_center + 0.27, TROPOSPHERE)
++    stations = [draw_receiver(ax, x, floor, 0.86, color, point=True)
++                for x, color in [(a, KN), (b, TG)]]
++    satellites = [draw_satellite(ax, x, 4.18, 1.16, angle=angle)
++                  for x, angle in [(3.06, 12), (9.04, -12)]]
++    for start in satellites:
++        for end in stations:
++            draw_signal(ax, start, end)
++            direction = np.subtract(end, start)
++            middle = start + direction * ((band_center - start[1]) / direction[1])
++            half_mark = 0.105 * direction / np.linalg.norm(direction)
++            ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
++                    lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
++
++    label(ax, 3.84, 4.18, "同じ衛星", color=KN, size=24, ha="left")
++    label(ax, 6.05, band_center, "共通の誤差", color=ER, size=24, halo=0)
++    label(ax, a + 0.50, 1.43, "既知点 A", color=KN, size=24, ha="left")
++    label(ax, b - 0.50, 1.43, "新点 B", color=TG, size=24, ha="right")
++    for x in [a, b]:
++        ax.plot([x, x], [0.35, floor - 0.10], color=SUB, lw=AUX)
++    dim_arrow(ax, (a, 0.42), (b, 0.42), "", SUB)
++    label(ax, (a + b) / 2, 0.72, "基線", color=SUB, size=24, halo=0)
++    return fig
++
++
++FIGURES = {"09-07-fig": travel_time, "09-10-fig": clock_correction,
++           "09-23-fig": common_error}
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
++    selected = parser.parse_args().figure_id
++    for fig_id in ([selected] if selected else FIGURES):
++        figure = FIGURES[fig_id]()
++        try:
++            save(figure, DECK, fig_id)
++        finally:
++            plt.close(figure)
+diff --git a/Surveying/scripts/deck_v2/figures/parts_gnss.py b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f7bcada103fdb2ee6fed47355fe76296a80e3461
+--- /dev/null
++++ b/Surveying/scripts/deck_v2/figures/parts_gnss.py
+@@ -0,0 +1,114 @@
++"""GNSS 測量の模式図で共用する記号。縦横同縮尺の座標軸で使う。"""
++
++import numpy as np
++from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
++from matplotlib.transforms import Affine2D
++
++from figlib import AUX, INK, KN, LV, MAIN, SUB, TG
++
++
++IONOSPHERE = "#ECE6F6"
++TROPOSPHERE = "#DCEEFB"
++
++
++def draw_satellite(ax, x, y, size, color=KN, *, angle=0):
++    """size は両翼端の間隔。反時計回りに angle 度回転し、アンテナ先端を返す。"""
++    pose = Affine2D().scale(size).rotate_deg(angle).translate(x, y)
++    transform = pose + ax.transData
++    for left, bottom, width, height in [
++        (-0.11, -0.11, 0.22, 0.22),
++        (-0.50, -0.075, 0.34, 0.15),
++        (0.16, -0.075, 0.34, 0.15),
++    ]:
++        ax.add_patch(Rectangle((left, bottom), width, height, transform=transform,
++                               facecolor=color, linewidth=0, zorder=5))
++    ax.plot([-0.18, 0.18], [0, 0], color=color, lw=AUX, transform=transform, zorder=4)
++    ax.plot([0, 0], [-0.10, -0.23], color=color, lw=MAIN, transform=transform,
++            solid_capstyle="round", zorder=5)
++    return pose.transform((0, -0.23))
++
++
++def _antenna(ax, x, y_top, height, color):
++    theta = np.linspace(0, np.pi, 48)
++    points = np.column_stack((x + 0.33 * height * np.cos(theta),
++                              y_top - 0.15 * height + 0.15 * height * np.sin(theta)))
++    ax.add_patch(Polygon(points, closed=True, facecolor=color, edgecolor=color,
++                         lw=AUX, joinstyle="round", zorder=5))
++
++
++def draw_receiver(ax, x, y_ground, height, color=TG, *, point=False):
++    """三脚の受信機を描き、信号線をつなぐアンテナ上端を返す。"""
++    top = y_ground + height
++    joint = top - 0.24 * height
++    ax.plot([x, x], [top - 0.12 * height, joint], color=INK, lw=MAIN, zorder=4)
++    for dx in [-0.30 * height, 0, 0.30 * height]:
++        ax.plot([x, x + dx], [joint, y_ground], color=INK, lw=MAIN,
++                solid_capstyle="round", zorder=4)
++    _antenna(ax, x, top, height, color)
++    if point:
++        ax.plot(x, y_ground, "o", ms=9, mfc=color, mec="white", mew=AUX, zorder=7)
++    return x, top
++
++
++def draw_rover(ax, x, y_ground, height, color=TG):
++    """ポール式移動局を描き、アンテナ上端を返す。"""
++    top = y_ground + height
++    ax.plot([x, x], [y_ground, top - 0.12 * height], color=INK, lw=MAIN, zorder=4)
++    _antenna(ax, x, top, height, color)
++    return x, top
++
++
++def draw_smartphone(ax, x, y, height):
++    """中心が (x, y) のスマートフォン。"""
++    width = 0.51 * height
++    return ax.add_patch(FancyBboxPatch((x - width / 2, y - height / 2), width, height,
++                                       boxstyle=f"round,pad=0,rounding_size={0.07 * height}",
++                                       facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
++
++
++def draw_building(ax, x, y_ground, width, height):
++    """底辺の中点を指定して、反射面になる建物を描く。"""
++    return ax.add_patch(Rectangle((x - width / 2, y_ground), width, height,
++                                  facecolor="#E5E7EB", edgecolor=INK, lw=MAIN, zorder=3))
++
++
++def draw_clock(ax, x, y, r, minute_angle, rim_color=SUB):
++    """針の角度は 12 時を 0 度として時計回り。"""
++    ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=rim_color, lw=MAIN,
++                        zorder=4))
++    for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
++        ax.plot([x + r * 0.76 * dx, x + r * dx], [y + r * 0.76 * dy, y + r * dy],
++                color=rim_color, lw=AUX, zorder=5)
++    theta = np.deg2rad(minute_angle)
++    ax.plot([x, x + 0.65 * r * np.sin(theta)], [y, y + 0.65 * r * np.cos(theta)],
++            color=INK, lw=MAIN, solid_capstyle="round", zorder=5)
++
++
++def draw_wave(ax, p0, p1, n_waves, color=LV, lw=MAIN, *, amplitude=None):
++    """両端が節の正弦波。振幅はデータ座標で指定できる。"""
++    delta = np.subtract(p1, p0)
++    length = np.linalg.norm(delta)
++    if length == 0 or n_waves <= 0:
++        raise ValueError("波の長さと波数は正にしてください")
++    normal = np.array([-delta[1], delta[0]]) / length
++    if amplitude is None:
++        amplitude = 0.16 * length / n_waves
++    t = np.linspace(0, 1, int(np.ceil(48 * n_waves)) + 1)
++    xy = p0 + np.outer(t, delta) + np.outer(amplitude * np.sin(2 * np.pi * n_waves * t), normal)
++    return ax.plot(*xy.T, color=color, lw=lw, zorder=3)[0]
++
++
++def draw_signal(ax, p0, p1, color=LV, style="-"):
++    return ax.plot(*zip(p0, p1), color=color, ls=style, lw=MAIN, zorder=3)[0]
++
++
++def draw_layer(ax, y0, y1, color):
++    return ax.axhspan(y0, y1, facecolor=color, edgecolor="none", zorder=0)
++
++
++def draw_earth_arc(ax, x, y, radius, theta0=0, theta1=180):
++    """中心・半径と反時計回りの角度（度）で指定。円弧と弦の間を塗る。"""
++    theta = np.deg2rad(np.linspace(theta0, theta1, 360))
++    xs, ys = x + radius * np.cos(theta), y + radius * np.sin(theta)
++    ax.fill(xs, ys, color="#D7EDE9", lw=0, zorder=0)
++    return ax.plot(xs, ys, color=SUB, lw=MAIN, zorder=2)[0]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'
+"'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:PYTHONDONTWRITEBYTECODE='"'1'
+python scripts/deck_v2/figures/fig_gnss_job01.py" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1997ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'
+"'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:PYTHONDONTWRITEBYTECODE='"'1'
+@'
+import sys, base64, io
+sys.path[:0] = ['scripts/deck_v2', 'scripts/deck_v2/figures']
+from figlib import new_figure, LV, MAIN
+from parts_gnss import draw_rover, draw_smartphone, draw_building, draw_wave, draw_earth_arc
+fig, ax = new_figure('wide', aspect='equal')
+ax.set(xlim=(0, 12), ylim=(0, 3.5))
+draw_rover(ax, 1, 1, 1.3)
+draw_smartphone(ax, 2.8, 1.6, 1.2)
+draw_building(ax, 4.7, 1, 1, 1.5)
+draw_wave(ax, (6, 1.1), (8, 2), 4, LV, MAIN)
+draw_earth_arc(ax, 10, 1.0, 1.05, 5, 175)
+out = io.BytesIO()
+fig.savefig(out, format='png', dpi=72)
+print(base64.b64encode(out.getvalue()).decode('ascii'))
+'@ | python -" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1642ms:
+iVBORw0KGgoAAAANSUhEUgAAA2cAAAFgCAYAAAA/0QH0AAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjEwLjgsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvwVt1zgAAAAlwSFlzAAALEwAACxMBAJqcGAAAJdNJREFUeJzt3QecVdd94PE/U5hhGHrvoooqJCSECpJQbyAJS5bjxHHcIzvxxnba7iZO8tnk483GaU6c3bhXxZFlFVBHQg1UkIQkeu+9l4GB6ft5F0GsZguY4Z2Z+X79uZ93H2XemTsgz49z3rltGhoaGgIAAIC8KsjvywMAAJAjzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgAAABIgzgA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kfA8HAIAm1KahoaGhKV+AY9ug795zbHlV925dk90RkGNWr10fi5csi4MVFXl7D1phUVF06dQpC7NcNHJqf994N/8NAoB0iTMAAIAE2K0RAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAgAeIMAAAg8u//AzgPgR6i02J+AAAAAElFTkSuQmCC
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLBACKEND='"'Agg'
+"'$env:MPLCONFIGDIR=(Resolve-Path scripts/deck_v2/_fontcache).Path
+$env:PYTHONDONTWRITEBYTECODE='"'1'
+@'
+import sys
+from PIL import Image, ImageChops
+sys.path.insert(0, 'scripts/deck_v2/figures')
+from fig_gnss_job01 import FIGURES, DECK, plt
+for (key, make), pixels, count in zip(FIGURES.items(), [(1120,980),(1480,980),(2420,980)], [5,4,5]):
+    fig = make()
+    labels = fig.axes[0].texts
+    assert len(labels) == count and all(item.get_fontsize() == 24 for item in labels)
+    plt.close(fig)
+    with Image.open(DECK/'assets'/'figures'/(key+'.png')) as im:
+        assert im.size == pixels and all(abs(dpi-200) < .01 for dpi in im.info['dpi'])
+        rgb = im.convert('RGB')
+        l,t,r,b = ImageChops.difference(rgb, Image.new('RGB',im.size,'white')).getbbox()
+        margin = min(l,t,im.width-r,im.height-b)
+        assert margin >= .04 * min(pixels)
+        print(key, pixels, 'labels', count, 'min margin', margin, 'px')
+'@ | python -" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1593ms:
+09-07-fig (1120, 980) labels 5 min margin 48 px
+09-10-fig (1480, 980) labels 4 min margin 48 px
+09-23-fig (2420, 980) labels 5 min margin 48 px
+
+codex
+第9回「GNSS測量」の見本図3枚を作成しました。全図を原寸で開いて確認し、指定ラベルはすべて24 pt、PNGは200 dpi、外周の余白は最小48 pxです。
+
+| 図 | 内容 |
+|---|---|
+| [09-07-fig](materials/slides/第09回_GNSS測量/assets/figures/09-07-fig.png) | 衛星と受信機を緑の距離線で結び、送信と受信の時刻を2つの時計で示しました。 |
+| [09-10-fig](materials/slides/第09回_GNSS測量/assets/figures/09-10-fig.png) | 3つの距離円を同じ量だけ縮めると、緑の円が橙の位置で交わります。「位置」のラベルを左下に移し、破線がつくる小さな三角形を見やすくしました。 |
+| [09-23-fig](materials/slides/第09回_GNSS測量/assets/figures/09-23-fig.png) | 2地点に届く4本の信号線に、共通の誤差を同じ長さの赤紫の印で示しました。大気の帯を少し下げ、「共通の誤差」と信号線の間に余白を取りました。 |
+
+[共通部品](scripts/deck_v2/figures/parts_gnss.py)には、衛星、三脚式受信機、ポール式移動局、スマートフォン、建物、時計、正弦波、信号線、大気層、地球の円弧の10種を追加しました。指定の3場面に登場しないポール式移動局・スマートフォン・建物・正弦波・地球の円弧は、別途試し描きして形を確認しました。
+
+[再生成スクリプト](scripts/deck_v2/figures/fig_gnss_job01.py)は、引数なしで3枚すべて、図IDを渡すと該当の1枚を生成します。どちらの実行方法も確認済みです。
+tokens used
+50,066

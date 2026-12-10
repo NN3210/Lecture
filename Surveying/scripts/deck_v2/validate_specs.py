@@ -8,6 +8,10 @@
 ERROR が 1 つでもあれば終了コード 1。字数は上限を超えると WARN、上限の 1.2 倍を超えると ERROR。
 ディレクトリを渡したときは、1 つ上の deck.json と突き合わせて、枚の過不足・図 ID の重複・再利用先も調べる。
 第7・8回を 1 回にまとめた統合版（id 78-NN、session 78、section_no 6・92・93 も可）にも使える。
+回ごとの決まりは deck.json の "rules" で変えられる（第9回から）:
+  notes_soft / notes_hard … 話す原稿の字数 [下限, 上限]。notes_short_layouts の枚は notes_short_soft / notes_short_hard。
+  notes_script … true なら、話す原稿に箇条書きの記号を書かせず、です・ます体の文の割合も見る。
+  labels_max … 図のラベルの数の上限（既定 8）。
 統合版は図を全部使い回すので、デッキの assets/figures/<図ID>.png があれば、描く枚がなくても再利用を認める。
 """
 import json
@@ -62,6 +66,7 @@ BANNED = [
     (re.compile(r"(違う|異なる|別物|違います|異なります)[。]?$"), "中身のない対比（どこが・どれだけを図か数値で）"),
     (re.compile(r"[！!]|※|（笑）|\(笑\)"), "感嘆符・※・（笑）"),
 ]
+BANNED.append((re.compile(r"とは(違う|異なる|別)"), "中身のない対比（どこが・どれだけを図か数値で）"))
 TITLE_TOPIC = re.compile(r"(について|とは|の概要|の種類)[？?]?$")
 POLITE = re.compile(r"(です|ます|でしょう)[。]?$")
 
@@ -71,7 +76,32 @@ epsilon sigma theta phi rho pi mu Sigma propto approx simeq sim begin end circ m
 quad qquad le ge leq geq lt gt neq ne pm mp to rightarrow Rightarrow Leftrightarrow leftarrow dots cdots ldots
 overline underline bar hat vec infty prime text color textcolor displaystyle lvert rvert big Big bigl bigr Bigl Bigr
 underbrace overbrace boxed phantom hphantom vphantom mathstrut strut ell
+rho lambda tau nabla Phi varphi omega ll gg min max log ln exp dot tilde longrightarrow iff bigm mid
 """.split())
+
+
+DEFAULT_RULES = {
+    "notes_soft": [150, 350], "notes_hard": [100, 450],
+    "notes_short_layouts": [], "notes_short_soft": [150, 350], "notes_short_hard": [100, 450],
+    "notes_script": False, "labels_max": 8,
+}
+_RULES_CACHE = {}
+NOTE_BULLET = re.compile(r"(?m)^\s*([・•\-–—*＊●■□◆▶]|[①-⑳]|\d+[.)．）]|[（(]\d+[)）])")
+NOTE_POLITE_END = re.compile(r"(です|ます|ません|でした|ました|でしょう|ください|ましょう|ですね|ますね|ですよ|ますよ|ですか|ますか|でしょうか|ませんか|ですよね|ますよね)[」）)]?$")
+
+
+def load_rules(path):
+    """仕様ファイル（spec/slides/x.json）の 1 つ上にある deck.json の rules を読む。無ければ既定。"""
+    deck = Path(path).resolve().parent.parent / "deck.json"
+    if deck not in _RULES_CACHE:
+        rules = dict(DEFAULT_RULES)
+        if deck.exists():
+            try:
+                rules.update(json.loads(deck.read_text(encoding="utf-8-sig")).get("rules", {}) or {})
+            except Exception:
+                pass
+        _RULES_CACHE[deck] = rules
+    return _RULES_CACHE[deck]
 
 
 def width(s):
@@ -169,7 +199,7 @@ def chk_tex(R, field, tex):
         R.warn(field, "単位は \\U{m} の形で書く")
 
 
-def chk_figure(R, field, fig, slide_id, layout, allowed_boxes):
+def chk_figure(R, field, fig, slide_id, layout, allowed_boxes, labels_max=8):
     if not isinstance(fig, dict):
         R.err(field, "figure はオブジェクト")
         return None
@@ -215,8 +245,8 @@ def chk_figure(R, field, fig, slide_id, layout, allowed_boxes):
         if not isinstance(labels, list):
             R.err(field, "labels は配列")
             labels = []
-        if len(labels) > 8:
-            R.err(field, f"labels は 8 個まで（現在 {len(labels)}）")
+        if len(labels) > labels_max:
+            R.err(field, f"labels は {labels_max} 個まで（現在 {len(labels)}）")
         for i, lab in enumerate(labels):
             if not isinstance(lab, str):
                 R.err(field, f"labels[{i}] は文字列")
@@ -288,6 +318,7 @@ def validate_slide(path):
     sid_guess = path.stem
     R = Report(sid_guess)
     figs = []
+    rules = load_rules(path)
     try:
         d = json.loads(path.read_text(encoding="utf-8-sig"))
     except Exception as ex:
@@ -304,7 +335,7 @@ def validate_slide(path):
         R.err("id", f"id の形が違う: {sid!r}")
         sid = path.stem
     sess = d.get("session")
-    if sess not in (7, 8, 78) or f"{sess:02d}" != sid[:2]:
+    if sess not in (7, 8, 9, 78) or f"{sess:02d}" != sid[:2]:
         R.err("session", f"session {sess!r} が id と合わない")
     if d.get("section_no") not in SECTION_NOS:
         R.err("section_no", f"section_no が不正: {d.get('section_no')!r}")
@@ -338,10 +369,22 @@ def validate_slide(path):
     notes = d.get("notes", "")
     if isinstance(notes, str):
         w = width(notes)
-        if w < 100 or w > 450:
-            R.err("notes", f"notes は 150〜350 字（現在 {w:g} 字）")
-        elif w < 150 or w > 350:
-            R.warn("notes", f"notes は 150〜350 字（現在 {w:g} 字）")
+        short = layout in rules["notes_short_layouts"]
+        s_lo, s_hi = rules["notes_short_soft"] if short else rules["notes_soft"]
+        h_lo, h_hi = rules["notes_short_hard"] if short else rules["notes_hard"]
+        if w < h_lo or w > h_hi:
+            R.err("notes", f"notes は {s_lo}〜{s_hi} 字（現在 {w:g} 字）")
+        elif w < s_lo or w > s_hi:
+            R.warn("notes", f"notes は {s_lo}〜{s_hi} 字（現在 {w:g} 字）")
+        if rules["notes_script"]:
+            m = NOTE_BULLET.search(notes)
+            if m:
+                R.err("notes", f"話す原稿に箇条書きの記号「{m.group(0).strip()}」。つながった文章で書く")
+            sents = [x.strip() for x in re.split(r"[。？?\n]", notes) if x.strip()]
+            if sents:
+                polite = sum(1 for x in sents if NOTE_POLITE_END.search(x))
+                if polite / len(sents) < 0.7:
+                    R.warn("notes", f"です・ます体の文が {polite}/{len(sents)}。体言止めや書き言葉を話し言葉に直す")
     else:
         R.err("notes", "文字列")
 
@@ -438,7 +481,7 @@ def validate_slide(path):
             R.err("figures", "配列")
         else:
             for i, fg in enumerate(fl):
-                info = chk_figure(R, f"figures[{i}]", fg, sid, layout, {"col2", "col3"})
+                info = chk_figure(R, f"figures[{i}]", fg, sid, layout, {"col2", "col3"}, rules["labels_max"])
                 if info:
                     figs.append(info)
                     local_fig_ids.add(info["id"])
@@ -528,7 +571,7 @@ def validate_slide(path):
             if rs.get("tex"):
                 chk_tex(R, "result.tex", rs["tex"])
     if "figure" in d:
-        info = chk_figure(R, "figure", d["figure"], sid, layout, FIG_BOX.get(layout))
+        info = chk_figure(R, "figure", d["figure"], sid, layout, FIG_BOX.get(layout), rules["labels_max"])
         if info:
             figs.append(info)
     R.sid = sid

@@ -1322,9 +1322,11 @@ LAYOUTS = {
 
 
 # ---------------------------------------------------------------- 発表者ノート
-def write_notes(sl, spec):
+def write_notes(sl, spec, bridge_lines=True):
     parts = [strip_tags(spec.get("notes", "")).strip()]
     extra = []
+    if not bridge_lines:
+        spec = {}
     if spec.get("bridge_in"):
         head = "前の問い: " if is_question(spec["bridge_in"]) else "前から: "
         extra.append(head + strip_tags(spec["bridge_in"]))
@@ -1358,7 +1360,8 @@ def build(deck_dir, out, bridge=True):
             skeleton(ctx, sl, spec, page)
         else:
             fn(ctx, sl, spec, page)
-        write_notes(sl, spec)
+        # deck.json の rules.notes_bridge_lines が false なら、原稿の後ろに問いの控えを付けない（そのまま読める原稿にする）
+        write_notes(sl, spec, (ctx.deck.get("rules") or {}).get("notes_bridge_lines", True))
     # python-pptx の既定テンプレートに入っている更新者名を残さない
     prs.core_properties.last_modified_by = ""
     prs.save(out)

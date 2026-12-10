@@ -1,0 +1,19 @@
+{
+  "id": "09-54",
+  "session": 9,
+  "section_no": 99,
+  "layout": "answer",
+  "title": "演習 2 の答え: 高さが許容範囲を超え、再測",
+  "result": {
+    "text": "高さの閉合差 65 mm が許容範囲 60 mm を超える。再測"
+  },
+  "formulas": [
+    {
+      "tex": "\\begin{array}{ccc} \\er{w_N} = +23\\U{mm} & \\er{w_E} = -33\\U{mm} & \\er{w_U} = +65\\U{mm} \\\\[0.5ex] \\begin{array}{c}20\\U{mm}\\times\\sqrt{4}\\\\[-0.45ex]{}=40\\U{mm}\\end{array} & \\begin{array}{c}20\\U{mm}\\times\\sqrt{4}\\\\[-0.45ex]{}=40\\U{mm}\\end{array} & \\begin{array}{c}30\\U{mm}\\times\\sqrt{4}\\\\[-0.45ex]{}=60\\U{mm}\\end{array} \\\\[0.5ex] \\begin{array}{c}\\lvert\\er{w_N}\\rvert = 23\\U{mm}\\\\[-0.45ex]{}\\le 40\\U{mm}\\end{array} & \\begin{array}{c}\\lvert\\er{w_E}\\rvert = 33\\U{mm}\\\\[-0.45ex]{}\\le 40\\U{mm}\\end{array} & \\begin{array}{c}\\lvert\\er{w_U}\\rvert = 65\\U{mm}\\\\[-0.45ex]{}>60\\U{mm}\\end{array} \\end{array}",
+      "size": "M"
+    }
+  ],
+  "bridge_in": "演習 2 の答えは何か",
+  "bridge_out": "第 10 回の講義へ",
+  "notes": "前回の演習 2 の答えです。左から南北、東西、高さの 3 列で、最初の値 w（ダブリュー）は環閉合差、つまり 1 周しても残るずれです。\n手元の演習用紙の表で、高さの列を上から足します。8.214 − 15.630 + 21.377 − 13.896 = 0.065 m、つまり 65 mm です。画面の右上の値です。\n次は許容範囲です。辺の数は 4 で、ルート 4、つまり 2 乗して 4 になる数は 2 です。水平は 20 mm の 2 倍で 40 mm、高さは 30 mm の 2 倍で 60 mm です。\n判定は、3 成分とも大きさで比べます。東西はマイナス 33 mm ですが、符号を外した 33 mm を 40 mm と比べます。南北も内側です。ところが高さの閉合差 65 mm は、60 mm を超えています。1 つでも超えたら不合格で、再測します。観測値は書き換えません。アンテナの高さや入力の間違いも疑います。続いて、第 10 回の講義に入ります。"
+}

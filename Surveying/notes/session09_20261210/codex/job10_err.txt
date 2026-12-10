@@ -1,0 +1,2041 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a25ec6-0f83-7b41-b528-563161142432
+--------
+user
+# Codex 依頼 10: 図の描き直し 7 枚（検証 1 回目の指摘。1 節・2 節と 09-23）（第9回 GNSS 測量スライド）
+
+あなたは大学の測量学講義スライドの「図」を描く担当です。作業ディレクトリは `Surveying/`。
+講義は第9回「GNSS 測量」（大学 2 年生向け。高校生でもわかることを目指す）。全体の筋は `notes/session09_20261210/outline_09.md` の 1〜3 章。
+
+この便は**描き直し**です。すでにある図（`materials/slides/第09回_GNSS測量/assets/figures/<図ID>.png`、描いたスクリプトは `scripts/deck_v2/figures/fig_gnss_job01.py`・`fig_gnss_job02.py`）を、査読で見つかった問題に合わせて直します。
+最初に、いまの PNG と、スライドに置いた姿（`materials/slides/第09回_GNSS測量/preview/slide_NNN.png`）を開いて見てください。部品・色・線の太さ・文字の大きさは、いまの図とそろえます。変えるのは、下の「直す理由」に書いた点だけです。
+
+## いちばん大事なこと: 静かで、ひと目でわかる図
+
+依頼者は、図について「ギラギラしている」「いろいろ詰め込まれていて分からない」「図の中の字が小さくて読めない」ことを嫌います。直しで要素を足すときも、1 枚の図で言うことは 1 つ、平らな塗りと線だけ、余白を広く、文字は大きく少なく、を守ってください。
+
+## 図ごとの「直す理由」と「直し方」
+
+| 図 ID（スライド） | 直す理由（査読の指摘） | 直し方 |
+|---|---|---|
+| `09-06-fig`（slide_006） | 右のスマートフォンを持つ手の輪郭が不自然で、何の形か分からない | 手を描かない。スマートフォンは角の丸い縦長の長方形だけ（橙の線、淡い橙の塗り）。地面から少し浮かせて置く。ほかは変えない |
+| `09-10-fig`（slide_010） | スライドの題は「衛星は 4 機要る」なのに、図の青い点は 3 個。平面で描いた例だと図から分からない | 左右 2 つの図の上に、またがる形でラベル「平面の例: 衛星 3 機」を 1 つ足す（灰色の字、24 pt）。入れる場所を作るために全体を少し下げてよい。ほかは変えない |
+| `09-16-fig`（slide_016） | ①②③ を囲む赤紫の大きな丸が 3 つあり、緑の線より先に目に入る。③ で何が起きるのか絵から読めない。対流圏の帯が地面から浮いている | 大きな丸をやめ、赤紫の小さな番号つきラベル（「① 衛星」など）を、それぞれの場所のすぐ横に置く。対流圏の帯は地面に接するところから描く（地面と帯の間を空けない）。その上に離して電離層。③ には、衛星から建物の壁に当たって受信機へ届く赤紫の細い線を 1 本だけ足す |
+| `09-17-fig`（slide_017） | 対流圏の帯が受信機より上に浮いていて、電波が対流圏を抜けてから地面に届くように見える | 対流圏の帯を地面に接するところから描き、受信機のアンテナが帯の中に入るようにする。電離層はその上に離す。赤紫の太線（帯の中を通る部分）も帯に合わせて直す。「15°」の弧とラベルは残す |
+| `09-20a-fig`・`09-20b-fig`（slide_020） | 青い点（衛星）と緑の帯の間が白く空いていて、どの帯がどの衛星の距離なのか対応が追えない | 各衛星から、その衛星の帯のまん中へ、淡い灰色の細い線（半径）を 1 本ずつ引く。左右で帯の幅・縮尺・線の太さはそろえたまま。ラベルは「衛星」「あいまいさ」のまま |
+| `09-23-fig`（slide_023） | 衛星が 2 機、線が 4 本あり、どの 2 本の差を取るのかが図から読めない。4 本すべてに同じ印があり、衛星が違っても誤差が同じに見える | 衛星を上空のまん中に 1 機だけにする。その衛星から既知点 A と新点 B へ緑の線を 1 本ずつ。大気の帯の中で 2 本それぞれに同じ大きさの赤紫の印を付け、2 つの印の間に「共通の誤差」。ラベル「同じ衛星」は衛星の横。地面・基線の寸法線はいまのまま |
+
+## 描くもの（仕様の新しい依頼文）
+
+デッキは `materials/slides/第09回_GNSS測量`。
+
+### `09-06-fig` — 枠 side（7.4×4.9 インチ）
+- スライド `09-06`（figure_side）「衛星は位置と時刻を放送し、受信機は聞くだけ」
+- 描く内容: 上に衛星 1 機（青）。衛星から下向きに、放送を表す同心の円弧を 3 本（緑）。下の地面（茶の線）に受信機を 2 台: 左に三脚つきのアンテナ、右にスマートフォン（角の丸い縦長の長方形だけ。手は描かない）を地面から少し浮かせて置く（どちらも橙）。衛星から各受信機へ緑の矢印（下向きだけ。上向きの矢印は描かない）。衛星の横に吹き出しの枠を置かず、ラベル「位置と時刻」を円弧の横に置く。
+- 図に入れる文字（labels）: 衛星 ／ 位置と時刻 ／ 電波 ／ 受信機
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 箇条: 衛星: 自分の位置と時刻を放送
+  - 箇条: 受信機: 電波を受けて計算するだけ
+  - 箇条: 受信機から衛星へは何も送らない
+
+### `09-10-fig` — 枠 side（7.4×4.9 インチ）
+- スライド `09-10`（figure_side）「未知数は 4 つ。だから衛星は 4 機要る」
+- 描く内容: 平面で考えた図を、左右に 2 つ並べる。2 つの上に、またがる形でラベル「平面の例: 衛星 3 機」を 1 つ置く。どちらも上の方に衛星 3 つ（青の点）を離して置き、円は受信機の近くを通る短い円弧だけを描く（円の全周は描かない）。左の図: 測った距離の円弧 3 本（赤紫の破線）が 1 点で交わらず、まん中に小さな三角形のすき間ができる。すき間を淡い赤紫で塗る。右の図: 3 本を同じ量だけ縮めた円弧（緑の実線）が 1 点で交わり、そこに橙の点。右の図にだけ、縮める前の破線の円弧を 1 本残し、実線との間隔を赤紫の両矢印で示す。
+- 図に入れる文字（labels）: 平面の例: 衛星 3 機 ／ 測った距離の円 ／ すき間 ／ 同じ量だけ縮める ／ 位置 ／ 時計のずれの分
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 箇条: 未知数: 位置の 3 つと時計のずれ
+  - 箇条: 衛星 1 機につき式が 1 本
+  - 箇条: 衛星 4 機で式が 4 本そろう
+
+### `09-16-fig` — 枠 wide（12.1×4.9 インチ）
+- スライド `09-16`（figure）「誤差は、衛星・通り道・受信機のまわりで入る」
+- 描く内容: 左上に衛星（青）、右下の地面に受信機（橙、三脚つきアンテナ）と、その右に建物（灰色の長方形）。衛星から受信機へ緑の線。地面のすぐ上から対流圏（淡い水色の帯。地面に接する）、その上に離して電離層（淡い紫の帯）。緑の線は 2 つの帯を横切る。誤差が入る 3 か所に、赤紫の小さな番号（①②③）とラベルを置く。大きな丸では囲まない。① は衛星の横、② は線が 2 つの帯を横切る所の横、③ は受信機の横。③ には、衛星から建物の壁に当たって受信機へ届く赤紫の細い線（反射）を 1 本だけ足す。
+- 図に入れる文字（labels）: ① 衛星 ／ ② 通り道 ／ ③ 受信機のまわり ／ 電離層 ／ 対流圏
+
+### `09-17-fig` — 枠 side（7.4×4.9 インチ）
+- スライド `09-17`（figure_side）「大気を通ると電波が遅れ、距離は長く出る」
+- 描く内容: 横から見た図。下に地面（茶の線）と受信機（橙）。地面に接して対流圏（淡い水色の帯。地面と帯の間を空けない。受信機のアンテナは帯の中にある）、その上に離して電離層（淡い紫の帯）。真上に衛星 1 つ（青）、右の低い位置に衛星 1 つ（青）。各衛星から受信機へ緑の線。線が 2 つの帯の中を通る部分だけ赤紫の太い線にして、低い衛星の方が帯の中を長く通ることを見せる。地面と低い衛星への線の間に角度の弧と「15°」。
+- 図に入れる文字（labels）: 電離層 ／ 対流圏 ／ 高い衛星 ／ 低い衛星 ／ 15°
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 箇条: 電離層: 数 m 〜 数十 m の遅れ
+  - 箇条: 対流圏: 真上で約 2.3 m の遅れ
+  - 箇条: 低い衛星ほど大気を長く通る
+
+### `09-20a-fig` — 枠 col2（5.7×2.8 インチ）
+- スライド `09-20`（compare）「衛星が空に散らばるほど、位置はよく決まる」
+- 描く内容: 平面で考えた図。上の方に衛星 2 つ（青の点）を近づけて置く。各衛星を中心とする円弧を、幅のある淡い緑の帯として描く（距離の誤差の幅）。2 本の帯は浅い角度で交わり、重なった部分が細長いひし形になる。重なりを赤紫で塗る。帯は図の下半分だけを描き、衛星と帯の間は空ける。 各衛星から、その衛星の帯のまん中へ、淡い灰色の細い半径の線を 1 本ずつ引く（どの衛星の帯かを示す）。
+- 図に入れる文字（labels）: 衛星 ／ あいまいさ
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 列「かたまった配置」: 交わりが細長くのびる／DOP が大きい
+  - 列「散らばった配置」: 交わりが小さくまとまる／DOP が小さい
+
+### `09-20b-fig` — 枠 col2（5.7×2.8 インチ）
+- スライド `09-20`（compare）「衛星が空に散らばるほど、位置はよく決まる」
+- 描く内容: 09-20a-fig と同じ描き方・同じ帯の幅・同じ縮尺。衛星 2 つ（青の点）を左上と右上に大きく離して置く。2 本の帯は直角に近い角度で交わり、重なった部分が小さな四角になる。重なりを赤紫で塗る。 各衛星から、その衛星の帯のまん中へ、淡い灰色の細い半径の線を 1 本ずつ引く（どの衛星の帯かを示す）。
+- 図に入れる文字（labels）: 衛星 ／ あいまいさ
+- この枚で図のとなりに書かれること（図には入れない。記号と数値を合わせるための参考）:
+  - 列「かたまった配置」: 交わりが細長くのびる／DOP が大きい
+  - 列「散らばった配置」: 交わりが小さくまとまる／DOP が小さい
+
+### `09-23-fig` — 枠 wide（12.1×4.9 インチ）
+- スライド `09-23`（figure）「2 台で同時に測り、差を取ると共通の誤差が消える」
+- 描く内容: 横から見た図。地面（茶の線）の左に既知点 A（青の丸印と、三脚つきアンテナ）、右に新点 B（橙の丸印と、三脚つきアンテナ）。上空のまん中に衛星を 1 機だけ（青）。その衛星から A と B へ緑の線を 1 本ずつ（計 2 本）。線が通る高さに、大気を表す淡い水色の横の帯を 1 本。帯の中で、2 本の線のそれぞれに同じ大きさの赤紫の印（短い太線）を付け、2 つの印の間にラベル「共通の誤差」を置く。A と B を地面の下で結ぶ灰色の寸法線にラベル「基線」。衛星の横にラベル「同じ衛星」。
+- 図に入れる文字（labels）: 既知点 A ／ 新点 B ／ 同じ衛星 ／ 共通の誤差 ／ 基線
+
+<!-- 7 図 -->
+
+## 描きかたの決まり（描き直しの便）
+
+- 図 1 枚 = 関数 1 つ。**元の図を描いた関数を直す**（`scripts/deck_v2/figures/fig_gnss_job01.py`〜`fig_gnss_job04.py` のどれかにある。図 ID で探す）。新しいスクリプトは作らない。同じスクリプトの、この便で挙げていない図の関数は変えない。
+- 直した図だけを描き直す: `python scripts/deck_v2/figures/<そのスクリプト> <図ID>`（引数に図 ID を渡すとその図だけ描く）。この便で挙げていない図の PNG を上書きしない。
+- 保存先は `materials/slides/第09回_GNSS測量/assets/figures/<図ID>.png`。寸法は枠（box）のインチそのまま、200 dpi、白背景（`figlib.new_figure` と `figlib.save`。`bbox_inches="tight"` は使わない）。
+- 図に入れる文字は、依頼文の labels にあるものだけ。labels の文字は一字一句そのまま使う。題名・説明文・出典・凡例の箱は図に入れない。
+- 文字はスライド上で 24 pt（入りきらないときだけ 22 pt、最小 20 pt）。記号（ΔX、h、w など）は mathtext の斜体。
+- 文字と線、文字と文字が重ならないこと。枠の外にはみ出さないこと。余白を広く取り、要素を詰めないこと。
+- 色の意味は変えない: 青 = わかっているもの（衛星、既知点、基準局、電子基準点、あらかじめ決めた目標の線・設計の面）、橙 = 求めるもの（受信機の位置、新点、移動局）、緑 = 測る量（距離の線、基線ベクトル）、赤紫 = 誤差と点検。迷ったら灰。
+- `figlib.py` は書き換えない。部品は `scripts/deck_v2/figures/parts_gnss.py` のものを使う（足りない部品は足してよいが、すでにある関数の形と引数は変えない）。
+- 描き直した PNG を 1 枚ずつ自分で開いて見て、(a) この便の「直す理由」が解消したか、(b) 重なり・はみ出し、(c) 小さすぎる文字、(d) 色の取り違え、(e) 要素の詰め込みすぎ、を確かめてから次へ進む。直す前より込み合ってしまう場合は、要素を足すのをやめて報告に書く。
+
+## 守ること
+
+- 変更してよいのは、`scripts/deck_v2/figures/fig_gnss_job0N.py` のこの便の図の関数、`parts_gnss.py`（足すだけ）、この便の図の PNG だけ。仕様 JSON（spec/）、指針、構成案、`assets/formulas/`、ほかの図は読むだけで変えない。
+- このリポジトリは公開です。個人名・ユーザー名・ホームディレクトリの絶対経路を、スクリプトや出力や報告に書かない（経路は `Surveying/` からの相対で書く）。
+- git の commit / push はしない。PowerPoint は操作しない。
+- メモリが少ない機械です（空き 1〜2 GB）。重い処理を同時に走らせない。一時ファイルは最後に消す。
+
+## 報告
+
+最後に、図 ID ごとに「何を変えたか」「自分で見て確かめたこと」「依頼どおりにできなかった点（あれば理由）」を、日本語で簡潔に報告してください。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\<user>\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\<user>\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+まず対象の原図7枚と掲載スライド6枚を見比べます。修正後は図を1枚ずつ描画して開き、指摘箇所とラベルの読みやすさを確かめます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short -- .' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g AGENTS.md -g 'fig_gnss_job0?.py' -g 'figlib.py' -g 'parts_gnss.py' -g 'outline_09.md'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ exited 1 in 1402ms:
+fatal: detected dubious ownership in repository at 'C:/Users/<user>/Documents/Workplace/MISC/Lecture'
+'C:/Users/<user>/Documents/Workplace/MISC/Lecture' is owned by:
+	'S-1-5-21-388006970-3362472995-347258755-1001'
+but the current user is:
+	'S-1-5-21-388006970-3362472995-347258755-1011'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/<user>/Documents/Workplace/MISC/Lecture
+
+ succeeded in 470ms:
+scripts\deck_v2\figures\parts_gnss.py
+scripts\deck_v2\figures\fig_gnss_job04.py
+scripts\deck_v2\figures\fig_gnss_job03.py
+scripts\deck_v2\figures\fig_gnss_job02.py
+scripts\deck_v2\figures\fig_gnss_job01.py
+scripts\deck_v2\figlib.py
+notes\session09_20261210\outline_09.md
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Name 'materials/slides/第09回_GNSS測量/preview' | Select-Object -First 25" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 579ms:
+slide_001.png
+slide_002.png
+slide_003.png
+slide_004.png
+slide_005.png
+slide_006.png
+slide_007.png
+slide_008.png
+slide_009.png
+slide_010.png
+slide_011.png
+slide_012.png
+slide_013.png
+slide_014.png
+slide_015.png
+slide_016.png
+slide_017.png
+slide_018.png
+slide_019.png
+slide_020.png
+slide_021.png
+slide_022.png
+slide_023.png
+slide_024.png
+slide_025.png
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 -Raw 'scripts/deck_v2/figures/fig_gnss_job01.py'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 -Raw 'scripts/deck_v2/figures/parts_gnss.py'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 -Raw 'scripts/deck_v2/figlib.py'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 0ms:
+"""GNSS 測量の模式図で共用する記号。縦横同縮尺の座標軸で使う。"""
+
+import numpy as np
+from matplotlib.patches import Circle, FancyBboxPatch, PathPatch, Polygon, Rectangle, Wedge
+from matplotlib.path import Path
+from matplotlib.transforms import Affine2D
+
+from figlib import AUX, INK, KN, LV, MAIN, SUB, TG
+
+
+IONOSPHERE = "#ECE6F6"
+TROPOSPHERE = "#DCEEFB"
+
+
+def draw_satellite(ax, x, y, size, color=KN, *, angle=0):
+    """size は両翼端の間隔。反時計回りに angle 度回転し、アンテナ先端を返す。"""
+    pose = Affine2D().scale(size).rotate_deg(angle).translate(x, y)
+    transform = pose + ax.transData
+    for left, bottom, width, height in [
+        (-0.11, -0.11, 0.22, 0.22),
+        (-0.50, -0.075, 0.34, 0.15),
+        (0.16, -0.075, 0.34, 0.15),
+    ]:
+        ax.add_patch(Rectangle((left, bottom), width, height, transform=transform,
+                               facecolor=color, linewidth=0, zorder=5))
+    ax.plot([-0.18, 0.18], [0, 0], color=color, lw=AUX, transform=transform, zorder=4)
+    ax.plot([0, 0], [-0.10, -0.23], color=color, lw=MAIN, transform=transform,
+            solid_capstyle="round", zorder=5)
+    return pose.transform((0, -0.23))
+
+
+def _antenna(ax, x, y_top, height, color):
+    theta = np.linspace(0, np.pi, 48)
+    points = np.column_stack((x + 0.33 * height * np.cos(theta),
+                              y_top - 0.15 * height + 0.15 * height * np.sin(theta)))
+    ax.add_patch(Polygon(points, closed=True, facecolor=color, edgecolor=color,
+                         lw=AUX, joinstyle="round", zorder=5))
+
+
+def draw_receiver(ax, x, y_ground, height, color=TG, *, point=False):
+    """三脚の受信機を描き、信号線をつなぐアンテナ上端を返す。"""
+    top = y_ground + height
+    joint = top - 0.24 * height
+    ax.plot([x, x], [top - 0.12 * height, joint], color=INK, lw=MAIN, zorder=4)
+    for dx in [-0.30 * height, 0, 0.30 * height]:
+        ax.plot([x, x + dx], [joint, y_ground], color=INK, lw=MAIN,
+                solid_capstyle="round", zorder=4)
+    _antenna(ax, x, top, height, color)
+    if point:
+        ax.plot(x, y_ground, "o", ms=9, mfc=color, mec="white", mew=AUX, zorder=7)
+    return x, top
+
+
+def draw_rover(ax, x, y_ground, height, color=TG):
+    """ポール式移動局を描き、アンテナ上端を返す。"""
+    top = y_ground + height
+    ax.plot([x, x], [y_ground, top - 0.12 * height], color=INK, lw=MAIN, zorder=4)
+    _antenna(ax, x, top, height, color)
+    return x, top
+
+
+def draw_smartphone(ax, x, y, height):
+    """中心が (x, y) のスマートフォン。"""
+    width = 0.51 * height
+    return ax.add_patch(FancyBboxPatch((x - width / 2, y - height / 2), width, height,
+                                       boxstyle=f"round,pad=0,rounding_size={0.07 * height}",
+                                       facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
+
+
+def draw_handheld_phone(ax, x, y, height):
+    """手首から親指にかけての輪郭を添え、端末の上端を返す。"""
+    phone = draw_smartphone(ax, x, y, height)
+    phone.set_edgecolor(TG)
+    hand = np.array([[-0.49, -0.79], [-0.60, -0.50], [-0.60, 0.03],
+                     [-0.53, 0.13], [-0.45, 0.11], [-0.26, -0.18],
+                     [-0.16, -0.10]])
+    ax.plot(x + height * hand[:, 0], y + height * hand[:, 1], color=SUB,
+            lw=MAIN, solid_capstyle="round", solid_joinstyle="round", zorder=5)
+    ax.plot(x + height * np.array([0.17, 0.26, 0.12]),
+            y + height * np.array([-0.51, -0.55, -0.79]), color=SUB, lw=MAIN)
+    return np.array([x, y + height / 2])
+
+
+def draw_building(ax, x, y_ground, width, height):
+    """底辺の中点を指定して、反射面になる建物を描く。"""
+    return ax.add_patch(Rectangle((x - width / 2, y_ground), width, height,
+                                  facecolor="#E5E7EB", edgecolor=INK, lw=MAIN, zorder=3))
+
+
+def draw_clock(ax, x, y, r, minute_angle, rim_color=SUB):
+    """針の角度は 12 時を 0 度として時計回り。"""
+    ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=rim_color, lw=MAIN,
+                        zorder=4))
+    for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
+        ax.plot([x + r * 0.76 * dx, x + r * dx], [y + r * 0.76 * dy, y + r * dy],
+                color=rim_color, lw=AUX, zorder=5)
+    theta = np.deg2rad(minute_angle)
+    ax.plot([x, x + 0.65 * r * np.sin(theta)], [y, y + 0.65 * r * np.cos(theta)],
+            color=INK, lw=MAIN, solid_capstyle="round", zorder=5)
+
+
+def draw_wave(ax, p0, p1, n_waves, color=LV, lw=MAIN, *, amplitude=None):
+    """両端が節の正弦波。振幅はデータ座標で指定できる。"""
+    delta = np.subtract(p1, p0)
+    length = np.linalg.norm(delta)
+    if length == 0 or n_waves <= 0:
+        raise ValueError("波の長さと波数は正にしてください")
+    normal = np.array([-delta[1], delta[0]]) / length
+    if amplitude is None:
+        amplitude = 0.16 * length / n_waves
+    t = np.linspace(0, 1, int(np.ceil(48 * n_waves)) + 1)
+    xy = p0 + np.outer(t, delta) + np.outer(amplitude * np.sin(2 * np.pi * n_waves * t), normal)
+    return ax.plot(*xy.T, color=color, lw=lw, zorder=3)[0]
+
+
+def draw_signal(ax, p0, p1, color=LV, style="-"):
+    return ax.plot(*zip(p0, p1), color=color, ls=style, lw=MAIN, zorder=3)[0]
+
+
+def draw_layer(ax, y0, y1, color):
+    return ax.axhspan(y0, y1, facecolor=color, edgecolor="none", zorder=0)
+
+
+def draw_earth_arc(ax, x, y, radius, theta0=0, theta1=180):
+    """中心・半径と反時計回りの角度（度）で指定。円弧と弦の間を塗る。"""
+    theta = np.deg2rad(np.linspace(theta0, theta1, 360))
+    xs, ys = x + radius * np.cos(theta), y + radius * np.sin(theta)
+    ax.fill(xs, ys, color="#D7EDE9", lw=0, zorder=0)
+    return ax.plot(xs, ys, color=SUB, lw=MAIN, zorder=2)[0]
+
+
+def draw_ruler(ax, ticks, bottom, height, margin):
+    """両端の目盛の外に同じ余りを持つ白い物差し。"""
+    left, right = ticks[0] - margin, ticks[-1] + margin
+    ax.add_patch(Rectangle((left, bottom), right - left, height, fc="white",
+                           ec=INK, lw=MAIN))
+    ax.vlines(ticks, bottom + height * 0.36, bottom + height, color=INK, lw=AUX)
+
+
+def draw_overbrace(ax, left, right, y, height):
+    """上側の波かっこ。座標 y は左右の先端の高さ。"""
+    mid = (left + right) / 2
+    curl = min(height, (right - left) / 8)
+    shelf = y + height / 2
+    points = [(left, y), (left, shelf), (left + curl, shelf),
+              (mid - curl, shelf), (mid, shelf), (mid, y + height),
+              (mid, shelf), (mid + curl, shelf), (right - curl, shelf),
+              (right, shelf), (right, y)]
+    codes = [Path.MOVETO, Path.CURVE3, Path.CURVE3, Path.LINETO,
+             Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CURVE3,
+             Path.LINETO, Path.CURVE3, Path.CURVE3]
+    ax.add_patch(PathPatch(Path(points, codes), fc="none", ec=SUB, lw=AUX))
+
+
+def draw_reference_pillar(ax, x, floor, height):
+    """電子基準点の金属柱と半球形のアンテナ。"""
+    radius = 0.086 * height
+    shoulder = floor + height - radius
+    width = 0.105 * height
+    ax.add_patch(Rectangle((x - width / 2, floor), width, shoulder - floor,
+                           fc="#E5E7EB", ec=SUB, lw=MAIN))
+    ax.add_patch(Wedge((x, shoulder), radius, 0, 180, fc=KN, ec=KN, lw=AUX))
+
+
+def draw_standing_person(ax, x, floor, height):
+    """電子基準点と高さを比べるための直立した人物。"""
+    ax.add_patch(Circle((x, floor + 0.90 * height), 0.10 * height,
+                        fc=SUB, ec="none"))
+    outline = np.array([[-.09, .77], [.09, .77], [.14, .71], [.21, .45],
+                        [.15, .42], [.09, .60], [.10, .40], [.10, 0],
+                        [.035, 0], [0, .34], [-.035, 0], [-.10, 0],
+                        [-.10, .40], [-.09, .60], [-.15, .42], [-.21, .45],
+                        [-.14, .71]])
+    ax.add_patch(Polygon(outline * height + [x, floor], fc=SUB, ec="none"))
+
+
+def draw_tractor(ax, x, y, length):
+    """右向きのトラクタを平面で描く。後輪を大きくし、橙の車体に運転席を置く。"""
+    pose = Affine2D().scale(length).translate(x, y) + ax.transData
+    for left, width, outer, inner in [(-.47, .35, .36, .17), (.22, .23, .29, .14)]:
+        for bottom in [-outer, inner]:
+            ax.add_patch(FancyBboxPatch(
+                (left, bottom), width, outer - inner, transform=pose,
+                boxstyle="round,pad=0,rounding_size=0.04", fc=INK, lw=0, zorder=5))
+    ax.add_patch(FancyBboxPatch((-.41, -.19), .88, .38, transform=pose,
+                                boxstyle="round,pad=0,rounding_size=0.06",
+                                fc=TG, lw=0, zorder=6))
+    ax.add_patch(Rectangle((-.33, -.17), .32, .34, transform=pose,
+                           fc="white", ec=TG, lw=MAIN, zorder=7))
+
+
+def draw_bulldozer(ax, x, floor, scale):
+    """右向きの履帯式ブルドーザ。アンテナ上端と刃先の位置を返す。"""
+    pose = Affine2D().scale(scale).translate(x, floor)
+    transform = pose + ax.transData
+    ax.add_patch(FancyBboxPatch((0, 0), 1.72, .38, transform=transform,
+                                boxstyle="round,pad=0,rounding_size=0.19",
+                                fc=INK, lw=0, zorder=5))
+    ax.plot([.21, 1.50], [.19, .19], color="white", lw=MAIN,
+            solid_capstyle="round", transform=transform, zorder=6)
+    body = [(.14, .37), (.14, .76), (.34, .76), (.34, 1.30), (.96, 1.30),
+            (1.08, .81), (1.56, .74), (1.63, .44), (1.52, .37)]
+    ax.add_patch(Polygon(body, transform=transform, fc=INK, lw=0, zorder=5))
+    ax.add_patch(Polygon([(.44, .82), (.44, 1.21), (.88, 1.21), (.98, .82)],
+                         transform=transform, fc="white", lw=0, zorder=6))
+    ax.plot([1.43, 2.02], [.47, .23], color=INK, lw=MAIN * 2,
+            transform=transform, zorder=4)
+    blade = [(1.96, .73), (2.09, .75), (2.06, .36), (2.21, .02), (2.02, .08),
+             (1.91, .33)]
+    ax.add_patch(Polygon(blade, transform=transform, fc=INK, lw=0, zorder=5))
+    ax.plot([.64, .64], [1.30, 1.62], color=TG, lw=MAIN, transform=transform)
+    antenna = pose.transform((.64, 1.69))
+    _antenna(ax, *antenna, .60 * scale, TG)
+    tip = pose.transform((2.21, .02))
+    ax.plot(*tip, "o", ms=8, color=TG, zorder=7)
+    return antenna, tip
+
+
+ succeeded in 0ms:
+"""第9回 GNSS 測量の見本図。図 ID を省略すると 2 枚すべてを再生成する。"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from figlib import (AUX, BOXES, ER, KN, LV, MAIN, SUB, TG, dim_arrow, draw_ground,
+                    label, new_figure, save)
+from parts_gnss import (TROPOSPHERE, draw_clock, draw_layer, draw_receiver,
+                        draw_satellite, draw_signal)
+
+DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
+
+
+def _canvas(box):
+    """1 座標単位を 1 インチとし、四辺に同じ余白を残す。"""
+    fig, ax = new_figure(box, aspect="equal")
+    w, h = BOXES[box]
+    pad = 0.24
+    ax.set_position((pad / w, pad / h, 1 - 2 * pad / w, 1 - 2 * pad / h))
+    ax.set(xlim=(pad, w - pad), ylim=(pad, h - pad))
+    return fig, ax
+
+
+def travel_time():
+    fig, ax = _canvas("half")
+    floor = 0.86
+    draw_ground(ax, [2.75, 5.34], [floor, floor], bottom=0.26)
+    start = draw_satellite(ax, 1.09, 3.78, 1.32, angle=18)
+    end = draw_receiver(ax, 4.19, floor, 0.94)
+    draw_signal(ax, start, end)
+    label(ax, 1.09, 4.40, "衛星", color=KN, size=24)
+    label(ax, 4.19, 0.54, "受信機", color=TG, size=24, halo=0)
+    label(ax, 2.82, 2.90, "$r$", color=LV, size=24)
+
+    draw_clock(ax, 2.47, 3.89, 0.25, -12)
+    label(ax, 2.89, 3.89, "出た時刻", size=24, ha="left")
+    draw_clock(ax, 3.16, 1.38, 0.25, 35)
+    label(ax, 2.74, 1.38, "届いた時刻", size=24, ha="right")
+    return fig
+
+
+def common_error():
+    fig, ax = _canvas("wide")
+    floor = 1.08
+    a, b = 2.04, 10.06
+    draw_ground(ax, ax.get_xlim(), [floor, floor])
+    band_center = 2.56
+    draw_layer(ax, band_center - 0.27, band_center + 0.27, TROPOSPHERE)
+    stations = [draw_receiver(ax, x, floor, 0.86, color, point=True)
+                for x, color in [(a, KN), (b, TG)]]
+    satellites = [draw_satellite(ax, x, 4.18, 1.16, angle=angle)
+                  for x, angle in [(3.06, 12), (9.04, -12)]]
+    for start in satellites:
+        for end in stations:
+            draw_signal(ax, start, end)
+            direction = np.subtract(end, start)
+            middle = start + direction * ((band_center - start[1]) / direction[1])
+            half_mark = 0.105 * direction / np.linalg.norm(direction)
+            ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
+                    lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
+
+    label(ax, 3.84, 4.18, "同じ衛星", color=KN, size=24, ha="left")
+    label(ax, 6.05, band_center, "共通の誤差", color=ER, size=24, halo=0)
+    label(ax, a + 0.50, 1.43, "既知点 A", color=KN, size=24, ha="left")
+    label(ax, b - 0.50, 1.43, "新点 B", color=TG, size=24, ha="right")
+    for x in [a, b]:
+        ax.plot([x, x], [0.35, floor - 0.10], color=SUB, lw=AUX)
+    dim_arrow(ax, (a, 0.42), (b, 0.42), "", SUB)
+    label(ax, (a + b) / 2, 0.72, "基線", color=SUB, size=24, halo=0)
+    return fig
+
+
+FIGURES = {"09-07-fig": travel_time,
+           "09-23-fig": common_error}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
+    selected = parser.parse_args().figure_id
+    for fig_id in ([selected] if selected else FIGURES):
+        figure = FIGURES[fig_id]()
+        try:
+            save(figure, DECK, fig_id)
+        finally:
+            plt.close(figure)
+
+
+ succeeded in 45ms:
+"""水準測量の断面図で共用する部品。座標と高さは各図のデータ座標で指定する。"""
+
+import os
+from pathlib import Path
+
+import matplotlib as mpl
+import matplotlib.patheffects as effects
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import font_manager
+from matplotlib.patches import Arc, FancyArrowPatch, Polygon, Rectangle
+
+KN, TG, LV, ER = "#0B5FA5", "#D9480F", "#2B8A3E", "#C2255C"
+INK, SUB = "#1F2933", "#6B7280"
+GROUND_LINE, GROUND_FILL = "#8D6E63", "#EFE7DD"
+MAIN, AUX = 2.2, 1.4
+BOXES = {
+    "wide": (12.1, 4.9), "side": (7.4, 4.9), "half": (5.6, 4.9),
+    "col2": (5.7, 2.8), "col3": (3.7, 2.4),
+    "cover": (6.4, 7.5), "door": (5.0, 5.0),
+}
+FONT_DIR = Path("C:/Windows/Fonts")
+FONT_CACHE = Path(__file__).resolve().parent / "_fontcache"
+
+
+def _proportional_face(weight):
+    """BIZ-UDGothic{R,B}.ttc から BIZ UDPGothic（字幅が文字ごとに違う書体）を取り出して登録する。
+
+    matplotlib は TTC の先頭の書体（等幅の BIZ UDGothic）しか読めない。等幅だと
+    「1.582」の小数点の後ろが空いて見えるので、同じ TTC に入っている BIZ UDPGothic を
+    TTF にして使う。スライド本文の BIZ UDPゴシックとも字形がそろう。
+    取り出した TTF は _fontcache/ に置く（git には入れない。無ければ作り直す）。
+    """
+    out = FONT_CACHE / f"BIZ-UDPGothic{weight}.ttf"
+    if not out.exists():
+        from fontTools.ttLib import TTCollection
+        FONT_CACHE.mkdir(exist_ok=True)
+        for face in TTCollection(FONT_DIR / f"BIZ-UDGothic{weight}.ttc").fonts:
+            if face["name"].getDebugName(1) == "BIZ UDPGothic":
+                tmp = out.with_suffix(f".{os.getpid()}.tmp")
+                face.save(tmp)
+                os.replace(tmp, out)
+                break
+        else:
+            raise RuntimeError(f"BIZ-UDGothic{weight}.ttc に BIZ UDPGothic がありません")
+    font_manager.fontManager.addfont(out)
+    return out
+
+
+JP_FONT = font_manager.FontProperties(fname=_proportional_face("R")).get_name()
+_proportional_face("B")
+
+
+mpl.rcParams.update({"font.family": JP_FONT, "font.size": 20, "text.color": INK,
+                     "mathtext.fontset": "cm"})
+
+
+def new_figure(box, *, aspect="auto"):
+    """図枠をインチで固定する。データ範囲は各図が指定する。"""
+    with mpl.rc_context({"figure.autolayout": False, "figure.constrained_layout.use": False}):
+        fig = plt.figure(figsize=BOXES[box], facecolor="white")
+        ax = fig.add_axes((0.025, 0.035, 0.95, 0.93), facecolor="white")
+    ax.set_axis_off()
+    ax.set_aspect(aspect)
+    return fig, ax
+
+
+def save(fig, deck_dir, fig_id):
+    """スライドの貼付枠に合わせ、固定寸法・白背景の PNG を作る。"""
+    out = Path(deck_dir) / "assets" / "figures" / f"{fig_id}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with mpl.rc_context({"savefig.bbox": None}):
+        fig.savefig(out, dpi=200, facecolor="white", transparent=False)
+    return out
+
+
+def label(ax, x, y, text, *, color=INK, size=20, ha="center", va="center",
+          offset=(0, 0), weight="normal", halo=2.8, **kwargs):
+    """位置はデータ座標、文字の微調整 offset はポイント単位。記号は $…$ で囲む。"""
+    if size < 18:
+        raise ValueError("図中文字は 18 pt 以上にしてください")
+    with mpl.rc_context({"mathtext.fontset": "cm"}):
+        return ax.annotate(text, (x, y), xytext=offset, textcoords="offset points",
+                           color=color, fontsize=size, fontfamily=JP_FONT,
+                           math_fontfamily="cm", weight=weight, ha=ha, va=va,
+                           path_effects=[effects.withStroke(linewidth=halo, foreground="white")],
+                           zorder=8, **kwargs)
+
+
+def draw_ground(ax, xs, ys, *, bottom=None):
+    """地面を下端まで塗る。通常は呼び出し側で先に ylim を決める。"""
+    if bottom is None:
+        bottom = min(ax.get_ylim()[0], np.min(ys))
+    ax.fill_between(xs, bottom, ys, color=GROUND_FILL, linewidth=0, zorder=0)
+    return ax.plot(xs, ys, color=GROUND_LINE, lw=MAIN, zorder=2)[0]
+
+
+def draw_point(ax, x, y, kind, *, size=11):
+    color = {"known": KN, "target": TG, "tp": SUB}[kind]
+    return ax.plot(x, y, "o", ms=size, mec="white", mew=AUX, mfc=color, zorder=7)[0]
+
+
+def draw_staff(ax, x, y_base, height, *, width=0.12, divisions=16):
+    """目盛の左右を交互にする。幅は図の横座標に合わせて変更できる。"""
+    if divisions < 1 or height <= 0 or width <= 0:
+        raise ValueError("標尺の高さ・幅・目盛数は正にしてください")
+    left = x - width / 2
+    ax.add_patch(Rectangle((left, y_base), width, height, facecolor="white",
+                           edgecolor=INK, lw=AUX, zorder=4))
+    step = height / divisions
+    for i in range(divisions):
+        ax.add_patch(Rectangle((left + (i % 2) * width * 0.4, y_base + i * step),
+                               width * 0.6, step * 0.5, facecolor=INK, lw=0, zorder=4))
+
+
+def _tripod(ax, x, floor, joint, width, terrain=None):
+    for dx in (-width / 2, 0, width / 2):
+        foot = floor if terrain is None else terrain(x + dx)
+        ax.plot([x, x + dx], [joint, foot],
+                color=INK, lw=MAIN + 0.5, solid_capstyle="round", zorder=3)
+
+
+def draw_level(ax, x, y_ground, y_sight, *, width=0.65, terrain=None):
+    """望遠鏡の中心を視準線に合わせる。terrain(x) を渡すと各脚が斜面に接する。"""
+    h = y_sight - y_ground
+    _tripod(ax, x, y_ground, y_sight - h * 0.16, width, terrain)
+    ax.add_patch(Rectangle((x - width * 0.16, y_sight - h * 0.19),
+                           width * 0.32, h * 0.20, fc=SUB, lw=0, zorder=4))
+    ax.add_patch(Rectangle((x - width * 0.45, y_sight - h * 0.06),
+                           width * 0.9, h * 0.12, fc=INK, lw=0, zorder=5))
+    ax.add_patch(Rectangle((x + width * 0.30, y_sight - h * 0.082),
+                           width * 0.15, h * 0.164, fc=SUB, lw=0, zorder=5))
+
+
+def draw_total_station(ax, x, y_ground, height, *, width=0.7):
+    """高さは地面から測距・測角の中心まで。"""
+    center = y_ground + height
+    joint = center - height * 0.20
+    _tripod(ax, x, y_ground, joint, width)
+    ax.add_patch(Rectangle((x - width * 0.28, joint), width * 0.56, height * 0.35,
+                           fc=INK, lw=0, zorder=4))
+    ax.plot(x, center, "o", ms=7, mfc="white", mec=SUB, mew=AUX, zorder=5)
+
+
+def draw_target(ax, x, y_ground, height, *, width=0.28):
+    """プリズムの中心をポールの目標高に置く。"""
+    y = y_ground + height
+    ax.plot([x, x], [y_ground, y], color=INK, lw=MAIN, zorder=3)
+    points = [(x - width / 2, y), (x, y + height * 0.07),
+              (x + width / 2, y), (x, y - height * 0.07)]
+    ax.add_patch(Polygon(points, facecolor="white", edgecolor=INK, lw=MAIN, zorder=4))
+
+
+def sight_line(ax, x0, x1, y, *, y1=None, color=None):
+    """終点の高さを変えると、誤差を表す赤紫の実線になる。"""
+    tilted = y1 is not None and y1 != y
+    return ax.plot([x0, x1], [y, y1 if tilted else y],
+                   color=color or (ER if tilted else LV), lw=MAIN,
+                   linestyle="-" if tilted else (0, (5, 3)), zorder=3)[0]
+
+
+def dim_arrow(ax, p0, p1, text, color=INK, *, offset=(0, 0), style="<->",
+              size=20, ha="center", va="center"):
+    """両端の座標は読み位置に一致させ、文字だけをポイント単位でずらす。"""
+    arrow = FancyArrowPatch(p0, p1, arrowstyle=style, mutation_scale=16, color=color,
+                            lw=MAIN, shrinkA=0, shrinkB=0, zorder=6)
+    ax.add_patch(arrow)
+    if text:
+        label(ax, (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, text,
+              color=color, offset=offset, size=size, ha=ha, va=va)
+    return arrow
+
+
+def angle_arc(ax, center, r, theta0, theta1, text, *, color=INK, label_radius=1.25):
+    """角度は度、反時計回り。真円を使う図は aspect='equal' で作る。"""
+    arc = Arc(center, 2 * r, 2 * r, theta1=theta0, theta2=theta1,
+              lw=MAIN, color=color, zorder=5)
+    ax.add_patch(arc)
+    mid = np.deg2rad(theta0 + ((theta1 - theta0) % 360) / 2)
+    if text:
+        label(ax, center[0] + label_radius * r * np.cos(mid),
+              center[1] + label_radius * r * np.sin(mid), text, color=color)
+    return arc
+
+
+def right_angle(ax, corner, d1, d2, size):
+    """角をはさむ二方向のベクトルから直角記号を描く。"""
+    corner = np.asarray(corner)
+    u = size * np.asarray(d1) / np.linalg.norm(d1)
+    v = size * np.asarray(d2) / np.linalg.norm(d2)
+    pts = np.array([corner + u, corner + u + v, corner + v])
+    return ax.plot(*pts.T, color=SUB, lw=AUX, zorder=5)[0]
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 -Raw 'scripts/deck_v2/figures/fig_gnss_job02.py'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 341ms:
+"""第9回「衛星で測る」「誤差の正体」の図。引数で図 ID を選べる。"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Arc, Circle, Wedge
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from figlib import (AUX, BOXES, ER, INK, KN, LV, MAIN, SUB, TG, angle_arc,
+                    dim_arrow, draw_ground, draw_point, label, new_figure, save)
+from parts_gnss import (IONOSPHERE, TROPOSPHERE, draw_building, draw_clock,
+                        draw_earth_arc, draw_handheld_phone, draw_layer,
+                        draw_receiver, draw_satellite, draw_signal)
+
+DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
+SAT_SIZE = 1.08
+TRIPOD_HEIGHT = 0.74
+BUILDING_WIDTH, BUILDING_HEIGHT = 0.86, 1.75
+DASH = (0, (3, 2))
+
+
+def canvas(box):
+    fig, ax = new_figure(box, aspect="equal")
+    w, h = BOXES[box]
+    pad = 0.24 if box != "col2" else 0.14
+    ax.set_position((pad / w, pad / h, 1 - 2 * pad / w, 1 - 2 * pad / h))
+    ax.set(xlim=(pad, w - pad), ylim=(pad, h - pad))
+    return fig, ax
+
+
+def caption(ax, x, y, text, color=INK, **kwargs):
+    return label(ax, x, y, text, color=color, size=24, halo=0, **kwargs)
+
+
+def leader(ax, start, end):
+    ax.plot(*zip(start, end), color=SUB, lw=AUX, zorder=4)
+
+
+def direction(degrees):
+    angle = np.deg2rad(degrees)
+    return np.array([np.cos(angle), np.sin(angle)])
+
+
+def satellite_at_tip(ax, tip, size=SAT_SIZE, angle=0):
+    """縮尺や入射角で決めた信号の端点に、衛星のアンテナを合わせる。"""
+    body = tip - 0.23 * size * direction(angle - 90)
+    return draw_satellite(ax, *body, size, angle=angle)
+
+
+def earth_distance():
+    fig, ax = canvas("wide")
+    center, radius = np.array([1.42, 0.79]), 2.44
+    radial, normal = direction(18), direction(108)
+    receiver = center + radius * radial
+    satellite = receiver + radius * (20200 / 6370) * radial
+    draw_earth_arc(ax, *center, radius, 0, 360)
+    draw_signal(ax, receiver, satellite)
+    satellite_at_tip(ax, satellite, 1.24, -12)
+    draw_point(ax, *receiver, "target", size=12)
+    dim_arrow(ax, center, receiver - 0.08 * radial, "", SUB)
+    offset = 0.30 * normal
+    dim_arrow(ax, receiver + offset, satellite + offset - 0.18 * radial, "", SUB)
+    midpoint = (receiver + satellite) / 2 + 0.61 * normal
+    caption(ax, *midpoint, "約 20,200 km", SUB, rotation=18)
+    caption(ax, 2.00, 1.48, "半径 約 6,370 km", SUB, rotation=18)
+    caption(ax, 1.10, 2.31, "地球")
+    caption(ax, 4.62, 1.08, "受信機", TG)
+    caption(ax, 10.04, 4.42, "衛星", KN)
+    return fig
+
+
+def broadcast():
+    fig, ax = canvas("side")
+    floor = 0.54
+    draw_ground(ax, ax.get_xlim(), [floor, floor])
+    start = draw_satellite(ax, 3.65, 4.21, SAT_SIZE)
+    ends = [draw_receiver(ax, 1.38, floor, 0.85),
+            draw_handheld_phone(ax, 5.98, 1.15, 0.74)]
+    for end in ends:
+        dim_arrow(ax, start, end, "", LV, style="->")
+    for r in (0.40, 0.69, 0.98):
+        ax.add_patch(Arc(start, 2*r, 2*r, theta1=245, theta2=295,
+                         color=LV, lw=MAIN))
+    caption(ax, 4.36, 4.22, "衛星", KN, ha="left")
+    caption(ax, 3.65, 2.64, "位置と時刻")
+    caption(ax, 2.31, 2.64, "電波", LV, ha="right")
+    caption(ax, 1.91, 0.96, "受信機", TG, ha="left")
+    return fig
+
+
+def intersecting_ranges():
+    fig, ax = canvas("wide")
+    r = 0.80
+    for count, (x, description) in enumerate(zip(
+            (1.99, 6.05, 10.11), ("円の上のどこか", "候補は 2 点", "1 点に決まる")), 1):
+        solution = np.array([x, 2.74])
+        centers = [solution + r * direction(a) for a in (210, 330, 90)]
+        if count == 1:
+            centers = [np.array([x, centers[0][1]])]
+        for center in centers[:count]:
+            ax.add_patch(Circle(center, r, fill=False, ec=LV, lw=MAIN))
+            draw_point(ax, *center, "known", size=10)
+        if count == 1:
+            candidates = [centers[0] + r * direction(a) for a in (35, 146, 238, 310)]
+        elif count == 2:
+            candidates = [solution, solution - [0, r]]
+        else:
+            candidates = [solution]
+        for point in candidates:
+            draw_point(ax, *point, "target", size=14 if count == 3 else 10)
+        caption(ax, x, 0.95, f"距離 {count} つ")
+        caption(ax, x, 0.45, description, TG)
+    return fig
+
+
+def clock_faces():
+    fig, ax = canvas("half")
+    x, r = 2.62, 0.69
+    for y, angle, color, name in [(3.52, 0, KN, "原子時計"),
+                                  (1.36, 20, TG, "水晶時計")]:
+        draw_clock(ax, x, y, r, angle, color)
+        caption(ax, 3.55, y, name, ha="left")
+    draw_satellite(ax, 1.00, 3.54, 1.22, angle=14)
+    draw_receiver(ax, 1.00, 0.80, 1.06)
+    ax.add_patch(Wedge((x, 1.36), 0.65*r, 70, 90, fc=ER, lw=0, zorder=4.5))
+    caption(ax, 3.37, 2.33, "ずれ", ER)
+    leader(ax, (3.10, 2.17), (2.72, 1.86))
+    return fig
+
+
+def lower_intersection(c1, r1, c2, r2):
+    """2 円の交点のうち下側（衛星より受信機に近い側）を返す。"""
+    delta = c2 - c1
+    d = np.linalg.norm(delta)
+    u = delta / d
+    along = (r1**2 - r2**2 + d*d) / (2*d)
+    perp = np.array([-u[1], u[0]])
+    foot = c1 + along * u
+    height = np.sqrt(r1**2 - along**2)
+    return min((foot + height * perp, foot - height * perp), key=lambda p: p[1])
+
+
+def range_arc(center, radius, start, end, extension=0):
+    """指定した2方向の間の短い円弧。両端を弧長 extension だけ延長する。"""
+    a, b = [np.arctan2(*(p - center)[::-1]) for p in (start, end)]
+    span = (b - a + np.pi) % (2*np.pi) - np.pi
+    extra = np.sign(span) * extension / radius
+    t = np.linspace(a - extra, a + span + extra, 100)
+    return center + radius * np.column_stack((np.cos(t), np.sin(t)))
+
+
+def clock_correction():
+    fig, ax = canvas("side")
+    centers = np.array([[-1.26, 2.94], [0, 3.98], [1.26, 2.94]])
+    solution = np.array([0, 2.53])
+    exact = np.linalg.norm(centers - solution, axis=1)
+    bias = 0.50
+    biased = exact + bias
+    vertices = [lower_intersection(centers[i], biased[i], centers[(i+1) % 3],
+                                   biased[(i+1) % 3]) for i in range(3)]
+    left, right = 1.76, 5.62
+    boundary = []
+    for i, center in enumerate(centers):
+        for shift in (left, right):
+            draw_point(ax, *(center + [shift, 0]), "known", size=10)
+        boundary.extend(range_arc(center, biased[i], vertices[i-1], vertices[i]))
+        xy = range_arc(center, biased[i], vertices[i-1], vertices[i], 0.32)
+        ax.plot(xy[:, 0] + left, xy[:, 1], color=ER, lw=MAIN+0.35, ls=DASH)
+        # 補正後は同じ交点を中心として、各円の短い範囲だけを表示。
+        v = solution - center
+        tangent = np.array([-v[1], v[0]]) / exact[i]
+        arm_a = 0.43 if tangent[1] < -0.5 else 0.95
+        arm_b = 0.43 if tangent[1] > 0.5 else 0.95
+        xy = range_arc(center, exact[i], solution - arm_a*tangent, solution + arm_b*tangent)
+        ax.plot(xy[:, 0] + right, xy[:, 1], color=LV, lw=MAIN+0.35)
+    boundary = np.asarray(boundary)
+    ax.fill(boundary[:, 0] + left, boundary[:, 1], color="#F6DBE6", lw=0)
+    draw_point(ax, right, solution[1], "target", size=13)
+    center = centers[1] + [right, 0]
+    before = range_arc(center, biased[1], center + direction(-80), center + direction(-59))
+    ax.plot(*before.T, color=ER, lw=MAIN, ls=DASH)
+    u = direction(-71)
+    dim_arrow(ax, center + exact[1]*u, center + biased[1]*u, "", ER)
+    caption(ax, left, 4.46, "測った距離の円", ER)
+    caption(ax, right, 4.46, "同じ量だけ縮める", LV)
+    caption(ax, left, 1.03, "すき間", ER)
+    leader(ax, (left+0.12, 1.28), (left+0.02, 1.83))
+    caption(ax, right-0.68, 3.25, "位置", TG)
+    leader(ax, (right-0.55, 3.03), (right-0.09, 2.64))
+    caption(ax, right, 1.03, "時計のずれの分", ER)
+    leader(ax, (right+0.69, 1.30), (right+0.67, 2.06))
+    return fig
+
+
+def zenith_satellite():
+    fig, ax = canvas("side")
+    floor, rx = 0.52, 3.08
+    draw_ground(ax, ax.get_xlim(), [floor, floor])
+    draw_building(ax, 1.01, floor, 1.24, 2.15)
+    draw_building(ax, 5.09, floor, 1.00, 2.04)
+    end = np.asarray(draw_receiver(ax, rx, floor, TRIPOD_HEIGHT))
+    high = draw_satellite(ax, rx, 4.22, SAT_SIZE)
+    low = draw_satellite(ax, 6.54, 2.98, 1.02, SUB, angle=-12)
+    draw_signal(ax, high, end)
+    wall_x = 5.59
+    hit = end + (low - end) * ((wall_x-rx) / (low[0]-rx))
+    draw_signal(ax, low, hit, SUB)
+    ax.plot(*hit, marker="x", color=ER, ms=14, mew=MAIN+0.7, zorder=6)
+    caption(ax, 3.83, 4.23, "みちびき", KN, ha="left")
+    caption(ax, 6.15, 3.59, "低い衛星", SUB)
+    caption(ax, 1.03, 3.02, "建物", SUB)
+    caption(ax, rx+0.40, 0.88, "受信機", TG, ha="left")
+    caption(ax, 6.42, 1.60, "遮られる", ER)
+    leader(ax, (6.09, 1.94), hit + [0.10, -0.09])
+    return fig
+
+
+def standalone_fix():
+    fig, ax = canvas("half")
+    center, r = np.array([2.65, 2.57]), 1.49
+    ax.add_patch(Circle(center, r, fill=False, ec=SUB, ls=DASH, lw=MAIN))
+    # 2 本の読み取り線の両脇に余白を取りつつ、円の内外に観測点を配置。
+    rings = [(0.32, (20, 129, 275)), (0.57, (13, 89, 155, 190, 254, 298)),
+             (0.82, (2, 36, 99, 141, 178, 206, 257, 314)),
+             (1.04, (20, 88, 121, 165, 199, 247, 293, 332))]
+    for j, (fraction, angles) in enumerate(rings):
+        for k, angle in enumerate(angles):
+            rho = fraction + 0.065 * np.sin(5*k + 2*j)
+            xy = center + r * rho * direction(angle)
+            draw_point(ax, *xy, "target", size=8.5)
+    for unit in (direction(0), direction(90)):
+        ax.plot(*zip(center-0.18*unit, center+0.18*unit), color=KN, lw=MAIN)
+    u = direction(60)
+    dim_arrow(ax, center + 0.07*u, center + r*u, "", SUB)
+    draw_point(ax, *center, "known", size=10)
+    caption(ax, 3.92, 4.31, "約 10 m", SUB)
+    leader(ax, center + 0.20*direction(225), (1.35, 1.27))
+    caption(ax, 1.34, 0.95, "本当の位置", KN)
+    return fig
+
+
+def atmosphere(ax, x0, x1, lower):
+    """2 層を同じ厚さ・間隔で描く。左側を層名用に空ける。"""
+    xmin, xmax = ax.get_xlim()
+    layers = []
+    for y, color, name in [(lower, TROPOSPHERE, "対流圏"),
+                           (lower + 0.53, IONOSPHERE, "電離層")]:
+        patch = draw_layer(ax, y, y + 0.22, color)
+        patch.set_x((x0 - xmin) / (xmax - xmin))
+        patch.set_width((x1 - x0) / (xmax - xmin))
+        caption(ax, x0 - 0.15, y + 0.11, name, SUB, ha="right")
+        layers.append((y, y + 0.22))
+    return layers
+
+
+def error_locations():
+    fig, ax = canvas("wide")
+    floor = 1.05
+    draw_ground(ax, ax.get_xlim(), [floor, floor])
+    start = draw_satellite(ax, 1.64, 4.00, SAT_SIZE, angle=12)
+    end = draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT)
+    draw_building(ax, 9.66, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
+    atmosphere(ax, 2.09, 8.50, 2.41)
+    draw_signal(ax, start, end)
+    for x, y, r in [(1.64, 4.00, 0.63), (5.13, 2.78, 1.49), (9.37, 1.90, 1.27)]:
+        ax.add_patch(Circle((x, y), r, ec=ER, fill=False, lw=MAIN, zorder=6))
+    caption(ax, 2.45, 4.13, "① 衛星", ER, ha="left")
+    caption(ax, 6.69, 4.12, "② 通り道", ER, ha="left")
+    caption(ax, 9.56, 3.59, "③ 受信機のまわり", ER)
+    return fig
+
+
+def atmospheric_delay():
+    fig, ax = canvas("side")
+    floor, rx = 0.43, 1.90
+    draw_ground(ax, ax.get_xlim(), [floor, floor])
+    end = np.asarray(draw_receiver(ax, rx, floor, TRIPOD_HEIGHT))
+    layers = atmosphere(ax, 1.57, 6.96, 1.40)
+    high = draw_satellite(ax, rx, 4.18, SAT_SIZE)
+    low = satellite_at_tip(ax, end + 4.75*direction(15), angle=-12)
+    for satellite in (high, low):
+        draw_signal(ax, satellite, end)
+        delta = satellite - end
+        for y0, y1 in layers:
+            segment = [end + delta * ((y - end[1]) / delta[1]) for y in (y0, y1)]
+            ax.plot(*zip(*segment), color=ER, lw=MAIN*2.3, solid_capstyle="butt",
+                    zorder=4)
+    # アンテナの高さで地面と平行な基準線を引き、仰角を示す。
+    leader(ax, end + [0.24, 0], end + [1.98, 0])
+    angle_arc(ax, end, 1.62, 0, 15, "", color=SUB)
+    caption(ax, 3.57, 0.88, "15°", SUB)
+    caption(ax, 2.64, 4.19, "高い衛星", KN, ha="left")
+    caption(ax, 6.14, 3.18, "低い衛星", KN)
+    return fig
+
+
+def multipath():
+    fig, ax = canvas("side")
+    floor, wall_x = 0.51, 5.89
+    draw_ground(ax, ax.get_xlim(), [floor, floor])
+    draw_building(ax, wall_x + BUILDING_WIDTH/2, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
+    start = draw_satellite(ax, 1.09, 4.17, SAT_SIZE, angle=12)
+    end = np.array(draw_receiver(ax, 3.83, floor, TRIPOD_HEIGHT))
+    # 受信機を壁の向こうへ鏡映し、等しい入射角・反射角を作る。
+    mirror = np.array([2*wall_x - end[0], end[1]])
+    hit = start + (mirror - start) * ((wall_x - start[0]) / (mirror[0] - start[0]))
+    draw_signal(ax, start, end)
+    draw_signal(ax, start, hit, ER)
+    draw_signal(ax, hit, end, ER)
+    caption(ax, 1.64, 2.48, "直接波", LV)
+    caption(ax, 4.27, 3.37, "反射波", ER)
+    caption(ax, 6.34, 2.62, "建物", SUB)
+    caption(ax, 3.16, 0.87, "受信機", TG, ha="right")
+    return fig
+
+
+def geometry_bands(tilt):
+    fig, ax = canvas("col2")
+    x_mid, y_mid = 2.85, 0.96
+    radius, half_width = 1.67, 0.081
+    xs = np.linspace(0.25, 5.45, 2201)
+    edges = []
+    for sign in (-1, 1):
+        cx, cy = np.array([x_mid, y_mid]) + radius * direction(90 + sign*tilt)
+        draw_point(ax, cx, cy, "known", size=10)
+        # 円環の下側の枝。上限を切り、衛星の点と帯の間に空白を残す。
+        dx = xs - cx
+        def lower_branch(r):
+            return cy - np.sqrt(np.maximum(0, r*r - dx*dx))
+        bottom = lower_branch(radius + half_width)
+        top = np.minimum(lower_branch(radius - half_width), 1.39)
+        edges.append((bottom, top))
+        # 受信機に近い同じ弧長だけを見せ、帯の端を半径方向にそろえる。
+        bearing = -90 + sign*tilt
+        sector = Wedge((cx, cy), radius + half_width, bearing-25, bearing+25,
+                       width=2*half_width, transform=ax.transData)
+        band = ax.fill_between(xs, bottom, top, where=top > bottom, interpolate=True,
+                               color="#CEE6D3", lw=0)
+        band.set_clip_path(sector)
+    lower = np.maximum(edges[0][0], edges[1][0])
+    upper = np.minimum(edges[0][1], edges[1][1])
+    ax.fill_between(xs, lower, upper, where=upper > lower,
+                    interpolate=True, color=ER, lw=0)
+    caption(ax, 0.82, 2.28, "衛星", KN)
+    nearest = np.array([x_mid, y_mid]) + radius * direction(90 + tilt)
+    leader(ax, (1.23, 2.29), nearest + [-0.11, 0])
+    caption(ax, x_mid, 0.30, "あいまいさ", ER)
+    leader(ax, (x_mid, 0.54), (x_mid, y_mid-0.13))
+    return fig
+
+
+def clustered_satellites():
+    return geometry_bands(15)
+
+
+def spread_satellites():
+    return geometry_bands(45)
+
+
+FIGURES = {
+    "09-03-fig": earth_distance, "09-06-fig": broadcast,
+    "09-08-fig": intersecting_ranges, "09-09-fig": clock_faces,
+    "09-10-fig": clock_correction, "09-13-fig": zenith_satellite,
+    "09-14-fig": standalone_fix, "09-16-fig": error_locations,
+    "09-17-fig": atmospheric_delay, "09-19-fig": multipath,
+    "09-20a-fig": clustered_satellites, "09-20b-fig": spread_satellites,
+}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("figure_id", nargs="?", choices=FIGURES)
+    selected = parser.parse_args().figure_id
+    for fig_id in ([selected] if selected else FIGURES):
+        figure = FIGURES[fig_id]()
+        try:
+            save(figure, DECK, fig_id)
+        finally:
+            plt.close(figure)
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden --no-ignore -g AGENTS.md -g '"'!**/.git/**'"'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n 'atmosphere\\(|geometry_bands\\(|draw_handheld_phone' scripts/deck_v2/figures/fig_gnss_job02.py" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 'notes/session09_20261210/outline_09.md' -TotalCount 115" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'python -B -c "import sys, matplotlib; print(sys.version, matplotlib.__version__)"' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ exited 1 in 0ms:
+ succeeded in 0ms:
+15:                        draw_earth_arc, draw_handheld_phone, draw_layer,
+81:            draw_handheld_phone(ax, 5.98, 1.15, 0.74)]
+245:def atmosphere(ax, x0, x1, lower):
+266:    atmosphere(ax, 2.09, 8.50, 2.41)
+281:    layers = atmosphere(ax, 1.57, 6.96, 1.40)
+320:def geometry_bands(tilt):
+356:    return geometry_bands(15)
+360:    return geometry_bands(45)
+
+ succeeded in 0ms:
+# 第9回 GNSS 測量 — 構成案（統括 2026-12-10）
+
+授業計画 `materials/lecture_plan_13.md` の第9回。仕様の書き方は `materials/slides/_guidelines/slide_guidelines_v2.md`（指針 v2）と、この回だけの決まり `notes/session09_20261210/spec_brief.md`。
+ここにある「題・受・渡・面・式・凡例・図」は**そのまま**仕様に写す。「核」は話す原稿（notes）の材料で、面には写さない。
+
+## 1. この回の筋
+
+**中心の問い**: 2 万 km 先の衛星で、なぜ 2 cm が測れるのか。
+
+| 動詞 | 節 | 中身 |
+|---|---|---|
+| 測る | 1 衛星で測る | 衛星までの距離は「電波が届く時間 × 光速」。受信機の時計がずれているので 4 機で解く（擬似距離）。1 台だけだと約 10 m |
+| 消す | 2 誤差の正体 | 10 m のずれは、衛星・通り道（電離層・対流圏）・受信機のまわり（マルチパス）で入る。多くは近くの 2 点で共通 |
+| 消す | 3 差で消す | 2 台で同時に測って差を取る（相対測位）。さらに波長 19 cm の搬送波を物差しにする（干渉測位）。観測方法 5 つ、電子基準点 |
+| 確かめる | 4 確かめる | 固定解（FIX）か。環閉合差は水平 20 mm√n・高さ 30 mm√n の内側か。超えたら再測 |
+| 使う | 5 高さと活用 | GNSS の高さは楕円体高 h。標高 H = h − N。スマートフォン・農機の自動操舵・ICT 施工 |
+
+前回（第7・8回 水準測量）の「測る → 消す → 確かめる → 広げる」と同じ型で進める。前回の最後に残した問い「h を衛星でどう測るのか」から始め、5 節でその問いに戻る。
+
+時間: 導入 5 分（09-01〜04）、講義 55 分（09-05〜46）、演習 25 分（09-47・48）、まとめ 5 分（09-49〜52）。付録（09-53・54）は次回の導入で使う。
+
+## 2. 共通の数値（ここにある値だけを使う。新しい数値を作らない）
+
+| 項目 | 値 | 確かめ先 |
+|---|---|---|
+| GPS 衛星の高度 | 約 20,200 km（6 つの軌道面、基本 24 機、現在は 30 機以上、約 12 時間で 1 周） | gps.gov、ESA Navipedia |
+| 地球の半径 | 約 6,370 km（第8回と同じ） | — |
+| 光速 | c = 299,792,458 m/s（約 30 万 km/s） | NIST |
+| 電波が 20,200 km を進む時間 | 約 0.067 秒 | 計算 |
+| 時計のずれと距離 | 100 万分の 1 秒（1 マイクロ秒）で約 300 m、10 億分の 1 秒（1 ナノ秒）で約 30 cm | 計算、Navipedia |
+| 2 cm ÷ 20,200 km | 10 億分の 1（東京〜大阪 400 km を 0.4 mm の誤差で測る割合） | 計算 |
+| 各国の GNSS | GPS（米国、約 20,200 km）、GLONASS（ロシア、約 19,100 km）、Galileo（欧州連合、約 23,200 km）、BeiDou（中国、約 21,500 km）、みちびき（日本、準天頂軌道） | ESA、NASA、qzss.go.jp |
+| みちびき | 2026 年 12 月時点で 5 機を運用、7 機体制を目指している。1 機が東京から見て仰角 70 度以上に約 8 時間とどまる | qzss.go.jp |
+| 単独測位の精度 | 約 10 m（空の開けた場所のスマートフォンで約 5 m） | 国土地理院、gps.gov |
+| DGNSS の精度 | 約 1 m 〜 数 m | 国土地理院、みちびき |
+| 干渉測位の精度 | 数 mm 〜 数 cm。スタティックは 10 km で 1 cm（100 万分の 1）。RTK は水平 2〜3 cm・高さ 3〜4 cm | 国土地理院、九州地方整備局 |
+| 誤差の大きさ（距離に直した目安） | 衛星の時計 約 1.5 m、軌道情報 約 1 m、電離層 数 m 〜 数十 m、対流圏 真上で約 2.3 m・低い衛星で約 10 m、マルチパス 2〜3 m 未満（コード） | IGS、Navipedia |
+| 搬送波 L1 | 周波数 1575.42 MHz（1 秒間に約 16 億回の振動）、波長 約 19 cm。衛星から受信機まで波は約 1 億個 | Navipedia、計算 |
+| コードの 1 目盛 | 約 300 m（読める細かさ 約 1 m）。搬送波で読める細かさは数 mm | Navipedia |
+| 準則の観測方法 | スタティック 60 分以上（10 km 以上は 120 分以上）・1〜4 級、短縮スタティック 20 分以上・3〜4 級、キネマティック 10 秒以上・3〜4 級、RTK とネットワーク型 RTK は固定解を得てから 10 秒以上・3〜4 級 | 作業規程の準則 第37条（全文で確認） |
+| 衛星の数と高度角 | スタティック 4 機以上、ほかは 5 機以上（GPS・みちびきの場合）。最低高度角 15 度。片寄った配置は避ける | 同上 |
+| 基線解析 | 結果は固定解（FIX）とする。10 km 以上は 2 周波。気象の補正は標準大気 | 準則 第37・38・41条（全文で確認） |
+| 点検の許容範囲 | 環閉合差: 水平 20 mm√n、高さ 30 mm√n（n は辺の数。準則は N と書く）。重複する基線の較差: 水平 20 mm、高さ 30 mm。超えたら再測 | 準則 第42条（全文で確認） |
+| RTK の距離 | 基準局から 10 km 以内が目安 | 準則 第37条 |
+| 電子基準点 | 全国 約 1,300 点、約 20 km 間隔、高さ約 5 m のステンレス製の柱、24 時間連続観測（GEONET、1996 年から） | 国土地理院 |
+| ジオイド 2024 | 「ジオイド 2024 日本とその周辺」。精度 約 3 cm。日本の陸地のジオイド高は約 20〜40 m。2025 年 4 月 1 日から（測地成果 2024） | 国土地理院 |
+| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 ジオイド高計算 |
+| GNSS 標高測量 | 2025 年 4 月から 3 級水準測量に使える（スタティック法で 5 時間以上） | 準則 第2編第4章 |
+| 自動操舵の出荷 | 2008〜2025 年度の累計で全国 約 48,000 台、うち北海道 約 27,000 台 | 北海道庁 |
+
+講義の計算例（4 節、3 辺の環。単位 m）:
+
+| 基線 | ΔN | ΔE | ΔU |
+|---|---|---|---|
+| A→B | +812.346 | +1,254.118 | +12.482 |
+| B→C | −1,530.207 | +310.552 | −27.915 |
+| C→A | +717.873 | −1,564.688 | +15.461 |
+| 環閉合差 | +12 mm | −18 mm | +28 mm |
+
+許容範囲: 水平 20 mm × √3 = 34.6 mm、高さ 30 mm × √3 = 52.0 mm → 3 成分とも内側（合格）。
+
+演習 1（単位 m）: A（h 57.812、N 32.195）→ H 25.617。B（h 44.126、N 31.339）→ H 12.787。C（h 39.404、N 37.098）→ H 2.306。A と B の標高差 12.830 m、楕円体高の差 13.686 m、食い違い 0.856 m（= ジオイド高の差 32.195 − 31.339）。
+
+演習 2（4 辺の環。単位 m）:
+
+| 基線 | ΔN | ΔE | ΔU |
+|---|---|---|---|
+| A→B | +1,204.518 | +356.207 | +8.214 |
+| B→C | −402.133 | +1,518.642 | −15.630 |
+| C→D | −1,310.774 | −211.095 | +21.377 |
+| D→A | +508.412 | −1,663.787 | −13.896 |
+
+環閉合差: w_N = +23 mm、w_E = −33 mm、w_U = +65 mm。許容範囲: 水平 20 mm × √4 = 40 mm、高さ 30 mm × √4 = 60 mm。高さが 65 mm > 60 mm で不合格 → 再測（観測値は書き換えない）。
+
+## 3. 記号・色・用語
+
+色（図・式・表で共通。指針 4.1 の読み替え）:
+
+| 色 | マクロ・タグ | この回の意味 |
+|---|---|---|
+| 青 | `\kn{}` `<k>` | 既知のもの: 衛星の位置、既知点 A、基準局、電子基準点 |
+| 橙 | `\tg{}` `<t>` | 求めるもの: 受信機の位置、新点 B、移動局 |
+| 緑 | `\lv{}` `<l>` | 測る量: 距離 r・擬似距離 ρ、基線ベクトル、電波の経路（直接波） |
+| 赤紫 | `\er{}` `<e>` | 誤差と点検: 時計のずれ δt、遅れ、反射波、あいまいさ、閉合差 w |
+
+5 節の高さの図と式だけは第8回と同じ色にする: 楕円体と h = 青、ジオイドと N = 橙、標高 H = 緑。
+
+記号:
+
+| 量 | 記号 | 備考 |
+|---|---|---|
+| 光速 | c | |
+| 電波が届くまでの時間 | t | |
+| 衛星までの本当の距離 | r = c t | 緑 |
+| 擬似距離（時計のずれを含む） | ρ | 緑 |
+| 受信機の時計のずれ | δt | 赤紫 |
+| 衛星 i の位置 | (X_i, Y_i, Z_i) | 青 |
+| 受信機の位置 | (x, y, z) | 橙 |
+| 基線ベクトル | (ΔX, ΔY, ΔZ)。点検では南北 ΔN・東西 ΔE・高さ ΔU の成分 | 緑 |
+| 波長・端数・波の数 | λ、φ、k（k は整数。教科書では N と書くことが多い「整数値バイアス」） | |
+| 環閉合差 | w_N、w_E、w_U | 赤紫 |
+| 環の辺の数 | n（準則は N。ジオイド高 N と区別するため小文字） | |
+| 楕円体高・ジオイド高・標高 | h、N、H = h − N | 青・橙・緑 |
+
+用語（表記をそろえる）: GNSS・衛星・受信機・電波・原子時計・擬似距離・時計のずれ・単独測位・相対測位・DGNSS・干渉測位・搬送波・コード・波長・整数値バイアス・固定解（FIX）・浮動解（FLOAT）・基線・基線ベクトル・基線解析・スタティック法・短縮スタティック法・キネマティック法・RTK 法・ネットワーク型 RTK 法・基準局・移動局・補正データ・電子基準点・電離層・対流圏・マルチパス・直接波・反射波・高度角・DOP・上空視界・環閉合差・重複する基線・較差・許容範囲・セッション・楕円体高・ジオイド高・標高・ジオイド 2024・測地成果 2024・自動操舵・マシンガイダンス・マシンコントロール。
+
+- 「受信機」: スマートフォンも測量機もまとめて受信機と呼ぶ。測量の機材を言うときは「GNSS 測量機」。
+- 「時計のずれ」: 面でも話す原稿でも「時計誤差」と言わず「時計のずれ」。
+- 「遅れ」: 大気による遅延は「遅れ」。
+- 「固定解（FIX）」「浮動解（FLOAT）」: 初出で両方書き、以後は「固定解」「浮動解」。
+- 「許容範囲を超えたら再測。観測値は書き換えない」は前回までと同じ言い回し。
+- みちびきの正式名（準天頂衛星システム、QZSS）は話す原稿で 1 回だけ言う。
+
+## 4. 枚ごとの構成（全 54 枚）
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git -c safe.directory="$(Resolve-Path ..)" status --short -- .' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ exited 1 in 421ms:
+fatal: detected dubious ownership in repository at 'C:/Users/<user>/Documents/Workplace/MISC/Lecture'
+'C:/Users/<user>/Documents/Workplace/MISC/Lecture' is owned by:
+	'S-1-5-21-388006970-3362472995-347258755-1001'
+but the current user is:
+	'S-1-5-21-388006970-3362472995-347258755-1011'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory C:/Users/<user>/Documents/Workplace/MISC/Lecture
+
+ succeeded in 955ms:
+3.11.3 (tags/v3.11.3:f3909b8, Apr  4 2023, 23:49:59) [MSC v.1934 64 bit (AMD64)] 3.10.8
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git -c safe.directory="*" status --short -- .' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem scripts/deck_v2/_fontcache -Name' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 0ms:
+ D "materials/slides/\347\254\25402\345\233\236_\346\270\254\351\207\217\343\201\256\345\237\272\347\244\216\343\201\250\350\252\244\345\267\256\350\253\226/\350\243\234\350\266\263_\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_20261014/\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_\347\217\276\345\240\264\344\276\213\350\277\275\345\212\240_20261015.pdf"
+ D "materials/slides/\347\254\25402\345\233\236_\346\270\254\351\207\217\343\201\256\345\237\272\347\244\216\343\201\250\350\252\244\345\267\256\350\253\226/\350\243\234\350\266\263_\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_20261014/\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_\347\217\276\345\240\264\344\276\213\350\277\275\345\212\240_20261015.pptx"
+ M "materials/slides/\347\254\25402\345\233\236_\346\270\254\351\207\217\343\201\256\345\237\272\347\244\216\343\201\250\350\252\244\345\267\256\350\253\226/\350\243\234\350\266\263_\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_20261014/\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_\347\217\276\345\240\264\344\276\213\350\277\275\345\212\240_\346\225\260\345\274\217\346\225\264\345\275\242_20261015.pptx"
+ D "materials/slides/\347\254\25402\345\233\236_\346\270\254\351\207\217\343\201\256\345\237\272\347\244\216\343\201\250\350\252\244\345\267\256\350\253\226/\350\243\234\350\266\263_\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_20261014/\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_\350\243\234\350\266\263\343\202\271\343\203\251\343\202\244\343\203\211.pdf"
+ D "materials/slides/\347\254\25402\345\233\236_\346\270\254\351\207\217\343\201\256\345\237\272\347\244\216\343\201\250\350\252\244\345\267\256\350\253\226/\350\243\234\350\266\263_\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_20261014/\345\271\263\345\235\207\343\201\256\350\252\244\345\267\256\344\274\235\346\222\255_\350\243\234\350\266\263\343\202\271\343\203\251\343\202\244\343\203\211.pptx"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/3_\346\270\254\351\207\217\345\255\246_\345\272\247\346\250\231\347\263\273_\346\224\2712.pdf"
+ M "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/3_\346\270\254\351\207\217\345\255\246_\345\272\247\346\250\231\347\263\273_\346\224\2712.pptx"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/illustrations/geoid_earth.png"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/illustrations/globe_cylinder_projection.png"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/illustrations/gnss_observation.png"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/illustrations/orange_peel.png"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/illustrations/sea_level_station.png"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/illustrations/title_hero.png"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/illustrations/ts_observation.png"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/illustrations/\347\224\237\346\210\220\343\203\227\343\203\255\343\203\263\343\203\227\343\203\210.md"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/slides.pdf"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/slides_\350\246\226\350\246\232\343\203\252\343\203\213\343\203\245\343\203\274\343\202\242\343\203\253_20261020.pdf"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/slides_\350\246\226\350\246\232\343\203\252\343\203\213\343\203\245\343\203\274\343\202\242\343\203\253_20261020.pptx"
+ D "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/slides_\350\246\226\350\246\232\343\203\252\343\203\213\343\203\245\343\203\274\343\202\242\343\203\253_20261020_\343\203\200\343\202\246\343\203\263\343\203\255\343\203\274\343\203\211\347\224\250.pptx"
+ D "materials/slides/\347\254\25404\345\233\236_\350\247\222\346\270\254\351\207\217/slides.pdf"
+ D "materials/slides/\347\254\25404\345\233\236_\350\247\222\346\270\254\351\207\217/slides_\345\233\2362.pdf"
+ D "materials/slides/\347\254\25405\345\233\236_\343\203\210\343\203\251\343\203\220\343\203\274\343\202\271\346\270\254\351\207\217I/slides.pdf"
+ D "materials/slides/\347\254\25405\345\233\236_\343\203\210\343\203\251\343\203\220\343\203\274\343\202\271\346\270\254\351\207\217I/slides_\346\224\2712.pdf"
+ D "materials/slides/\347\254\25405\345\233\236_\343\203\210\343\203\251\343\203\220\343\203\274\343\202\271\346\270\254\351\207\217I/\346\224\2713/slides.pdf"
+ M "materials/slides/\347\254\25407-08\345\233\236_\346\260\264\346\272\226\346\270\254\351\207\217_\347\265\261\345\220\21090\345\210\206/slides.pptx"
+ M scripts/deck_v2/build_deck.py
+ M scripts/deck_v2/validate_specs.py
+?? "materials/exercises/\347\254\25409\345\233\236_GNSS\346\270\254\351\207\217/"
+?? "materials/slides/\347\254\25402\345\233\236_\346\270\254\351\207\217\343\201\256\345\237\272\347\244\216\343\201\250\350\252\244\345\267\256\350\253\226/\346\224\271\350\250\202\347\211\210_20261008/\346\270\254\351\207\217\345\255\246_\347\254\25402\345\233\236_\345\276\251\347\277\222_\350\252\244\345\267\256.pptx"
+?? "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/3_\346\270\254\351\207\217\345\255\246_\345\272\247\346\250\231\347\263\273_\346\224\2711.pptx"
+?? "materials/slides/\347\254\25403\345\233\236_\346\270\254\351\207\217\343\201\256\345\272\247\346\250\231/3_\346\270\254\351\207\217\345\255\246_\345\272\247\346\250\231\347\263\273_\346\224\2713.pptx"
+?? "materials/slides/\347\254\25409\345\233\236_GNSS\346\270\254\351\207\217/"
+?? notes/session05_kai2_figures/generation_sources/backsight_rotation_attempt0.png
+?? notes/session05_kai2_figures/generation_sources/backsight_rotation_attempt1.png
+?? notes/session05_kai2_figures/generation_sources/backsight_rotation_attempt2.png
+?? notes/session05_kai2_figures/generation_sources/calculator_quadrants_attempt0.png
+?? notes/session05_kai2_figures/generation_sources/calculator_quadrants_attempt1.png
+?? notes/session05_kai2_figures/generation_sources/calculator_quadrants_attempt2.png
+?? notes/session05_kai2_figures/generation_sources/five_steps_ladder_attempt0.png
+?? notes/session05_kai2_figures/generation_sources/five_steps_ladder_attempt1.png
+?? notes/session05_kai2_figures/generation_sources/three_step_turn_attempt0.png
+?? notes/session05_kai2_figures/generation_sources/tolerance_gate_attempt0.png
+?? notes/session05_kai2_figures/generation_sources/tolerance_gate_attempt1.png
+?? notes/session05_kai2_figures/generation_sources/turn_around_180_attempt0.png
+?? notes/session05_kai2_figures/generation_sources/walk_decompose_attempt0.png
+?? notes/session05_kai2_figures/generation_sources/walk_decompose_attempt1.png
+?? notes/session05_kai2_figures/generation_sources/walk_decompose_attempt2.png
+?? notes/session09_20261210/
+?? scripts/deck_v2/check_session09.py
+?? scripts/deck_v2/figures/fig_gnss_job01.py
+?? scripts/deck_v2/figures/fig_gnss_job02.py
+?? scripts/deck_v2/figures/fig_gnss_job03.py
+?? scripts/deck_v2/figures/fig_gnss_job04.py
+?? scripts/deck_v2/figures/parts_gnss.py
+
+ succeeded in 15ms:
+BIZ-UDPGothicB.ttf
+BIZ-UDPGothicR.ttf
+fontlist-v390.json
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'materials/slides/第09回_GNSS測量/assets/figures/*.png' | Get-FileHash | ForEach-Object { [IO.Path]::GetFileName("'$_.Path) + '"' ' + "'$_.Hash }' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 649ms:
+09-01-fig.png 57B9FA6CFC6D13F30413DCA7358388B201965BB5982A558A5C0466B8B8827628
+09-03-fig.png 7C909B43AC9F3D814FF8C718AE0CBB8D2B5DF48B040B5DE75994C6EEA3A79F91
+09-05-fig.png 1F0EBA51C191E35BB2E29F22D8FF260B2409C79CC964AE8F4D6B8C4B1F662D66
+09-06-fig.png D6B35AAC08547B2E1817D2BAFEA66F05BED29BF61195DBF5711BE4304C83AE16
+09-07-fig.png 68C16E9A1DFC2599041F6AEF5EBF85A0A047A7D854A93BEA2E462EA24D579F04
+09-08-fig.png 2B10D8B997AAA7BFF2F908BDB41AA3EB01ABE4016229FCE2DA87A5A68F09C4F5
+09-09-fig.png ABCB1189A787BD0C5CA3EE7821EF3A0BB5AB01CA402CA9935793855E0E56A596
+09-10-fig.png 8E01667554CE7D22C011022ACA2695C8BFAA9C803BAD3EBB35F4E50C341E2974
+09-13-fig.png 43BA5E96B57928D8CF368137CED788AA092B1FE71706A8E279F746E2F8B56CA1
+09-14-fig.png 1A0138CCF2B87CB6779A09C5F9078D3793225A7ADDC4FB20823829EA9848ACF8
+09-15-fig.png C671DC0205F29C2338924C13E0099BD1A42A3602C58E9EFE967ABF130F240437
+09-16-fig.png A69D1D5D57EC0630292CBCFC707DD7BE6194439E236E83D873BA2338D0AC3557
+09-17-fig.png 10D871C34B0586B871923203876A7CC591A37FF57EF7C8EEEAC0B3B5D0F44EC7
+09-19-fig.png 4B0771C126C6C08C1453F3914BDDEF0ADDE8B14DAED9D91966F3E6746473BE01
+09-20a-fig.png 45237B02733EBD271965FE41E1ACF31EE37C47D08F19A86F650D64D7AA80359A
+09-20b-fig.png A3A62F4C1838DF775DBB7D276109A96C896367D37DABF360DC06F3438B2BB65D
+09-22-fig.png 54CF773B0E8E60633962C0615EF2D79687F9A7DB6EB936CA82574621D724260E
+09-23-fig.png 75C9E73862B62264B89EB9BB6DAB4112B31D365E549AECA43F76F07806411B0C
+09-24-fig.png 8D7216C495D509003FDE684909DB3C7B3ECC4341DAEFA0DB87BDBB5F06BCA864
+09-25a-fig.png 9DF6464E21AA9738FFF21B999C41EFD6D2A4136DD61DAA0BA799BE7A8B2498D3
+09-25b-fig.png 7473AF328BD1492940055BFFD2E8CB208A007D03412D2913B2C6FF5242D1A417
+09-26-fig.png 24D508DCBDC6AE1F5C53DD19E7CC4BE14A7DBE6105D9CC746B8416F20E2D977D
+09-27a-fig.png E6EA3BC0FD5300AD41181ED3DF70856A5542BB1BF34247ACEB2042AB9C336678
+09-27b-fig.png AB2145B24DEFE6C00DDDC10A1666FDF2AD2287F40AF03F94C889BC76485F8BFF
+09-29-fig.png 653E4DCD1DF2C72D4D24DA68E07DECE1BFFE81849FEE3BA0CB8266ACD6D465AB
+09-30-fig.png F82B849B233B6B5F1B4A036D6E14983DBCD909C1C329895E19F9C31F2E03023C
+09-31-fig.png 2B2CC0631A91E295099402E5F314FB41F01AF53FD96E68F230480FBBF43E4D72
+09-32-fig.png 312DB3902958F6BDC781C9C45A0BAE657CA6C7F9208DB130D681885EE90F11D7
+09-34-fig.png 82C2CF529B80A5E13B7CF0B4A767019A412AA4BEEE4BDA73C1E7EF1073E685FF
+09-36-fig.png 005F606D22559E7E6682968E19F7728AC7DA28C0717007350DC399561D7DD01E
+09-40-fig.png 2D5D7B17FFD32BEA855EB1DB81DA4E6C77791C7A2B4CC19F0FC7784831658FB4
+09-41-fig.png 3B1DB82A1C921CA222B6A4DB11682F7C4369A3AD3760693FA7AD1107FC9B6906
+09-42-fig.png BAF97B6448F9F6BE01C97B7D8D56554FF006B6D6D193E69FFEE7757C7D9EE3BC
+09-44a-fig.png 52DCC5E065130470B0B1389031E1B7C34D167450A59B37D555AA0A0FBDF01198
+09-44b-fig.png CFD15525DB03B327670EBB763E1565BD86C7009CECCBC7C9F33690679884C98E
+09-44c-fig.png A54D28DD53A4CEEC745B0A03C00C056B8935A828B8D212F40B52EDF005C31A59
+09-45-fig.png CBA9ED783096DF64D813250342E756DF1A45A9A09469C2661FBFB3C15F901C3C
+09-46-fig.png 3256E8EEEF8BD5CAEBD37A5DDBBA19B4A8491D5407B2A2FE87CE8AF1571D9E23
+
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_gnss_job02.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
+index b2a6d6c21519727b709817625fa223bd679b7735..9389a0ba8f2d8dc6bc0d03e6eff2ede06cf34edc
+--- a/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
+@@ -12,8 +12,8 @@
+ from figlib import (AUX, BOXES, ER, INK, KN, LV, MAIN, SUB, TG, angle_arc,
+                     dim_arrow, draw_ground, draw_point, label, new_figure, save)
+ from parts_gnss import (IONOSPHERE, TROPOSPHERE, draw_building, draw_clock,
+-                        draw_earth_arc, draw_handheld_phone, draw_layer,
+-                        draw_receiver, draw_satellite, draw_signal)
++                        draw_earth_arc, draw_layer, draw_receiver,
++                        draw_satellite, draw_signal, draw_smartphone)
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
+ SAT_SIZE = 1.08
+@@ -77,8 +77,10 @@
+     floor = 0.54
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     start = draw_satellite(ax, 3.65, 4.21, SAT_SIZE)
++    phone = draw_smartphone(ax, 5.98, 1.15, 0.74)
++    phone.set(facecolor="#FBE7DC", edgecolor=TG)
+     ends = [draw_receiver(ax, 1.38, floor, 0.85),
+-            draw_handheld_phone(ax, 5.98, 1.15, 0.74)]
++            (5.98, phone.get_y() + phone.get_height())]
+     for end in ends:
+         dim_arrow(ax, start, end, "", LV, style="->")
+     for r in (0.40, 0.69, 0.98):
+@@ -154,6 +156,8 @@
+ 
+ def clock_correction():
+     fig, ax = canvas("side")
++    ax.set_ylim(np.asarray(ax.get_ylim()) + 0.52)
++    caption(ax, 3.70, 4.99, "平面の例: 衛星 3 機", SUB)
+     centers = np.array([[-1.26, 2.94], [0, 3.98], [1.26, 2.94]])
+     solution = np.array([0, 2.53])
+     exact = np.linalg.norm(centers - solution, axis=1)
+@@ -242,17 +246,17 @@
+     return fig
+ 
+ 
+-def atmosphere(ax, x0, x1, lower):
+-    """2 層を同じ厚さ・間隔で描く。左側を層名用に空ける。"""
++def atmosphere(ax, x0, x1, floor, tropo_top, iono_bottom):
++    """対流圏を地表から描き、上空の電離層との間を空ける。"""
+     xmin, xmax = ax.get_xlim()
+     layers = []
+-    for y, color, name in [(lower, TROPOSPHERE, "対流圏"),
+-                           (lower + 0.53, IONOSPHERE, "電離層")]:
+-        patch = draw_layer(ax, y, y + 0.22, color)
++    for bottom, top, color, name in [(floor, tropo_top, TROPOSPHERE, "対流圏"),
++                                     (iono_bottom, iono_bottom + 0.22, IONOSPHERE, "電離層")]:
++        patch = draw_layer(ax, bottom, top, color)
+         patch.set_x((x0 - xmin) / (xmax - xmin))
+         patch.set_width((x1 - x0) / (xmax - xmin))
+-        caption(ax, x0 - 0.15, y + 0.11, name, SUB, ha="right")
+-        layers.append((y, y + 0.22))
++        caption(ax, x0 - 0.15, (bottom + top) / 2, name, SUB, ha="right")
++        layers.append((bottom, top))
+     return layers
+ 
+ 
+@@ -261,15 +265,18 @@
+     floor = 1.05
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     start = draw_satellite(ax, 1.64, 4.00, SAT_SIZE, angle=12)
+-    end = draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT)
+-    draw_building(ax, 9.66, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
+-    atmosphere(ax, 2.09, 8.50, 2.41)
++    end = np.asarray(draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT))
++    building = draw_building(ax, 10.48, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
++    atmosphere(ax, 2.09, ax.get_xlim()[1], floor, 2.15, 2.94)
+     draw_signal(ax, start, end)
+-    for x, y, r in [(1.64, 4.00, 0.63), (5.13, 2.78, 1.49), (9.37, 1.90, 1.27)]:
+-        ax.add_patch(Circle((x, y), r, ec=ER, fill=False, lw=MAIN, zorder=6))
++    # 壁に関してアンテナを鏡映し、入射角と反射角が等しい経路を描く。
++    wall_x = building.get_x()
++    mirror = np.array([2 * wall_x - end[0], end[1]])
++    hit = start + (mirror - start) * ((wall_x - start[0]) / (mirror[0] - start[0]))
++    ax.plot(*zip(start, hit, end), color=ER, lw=AUX, zorder=3)
+     caption(ax, 2.45, 4.13, "① 衛星", ER, ha="left")
+-    caption(ax, 6.69, 4.12, "② 通り道", ER, ha="left")
+-    caption(ax, 9.56, 3.59, "③ 受信機のまわり", ER)
++    caption(ax, 5.60, 3.30, "② 通り道", ER, ha="left")
++    caption(ax, 8.22, 1.45, "③ 受信機のまわり", ER, ha="right")
+     return fig
+ 
+ 
+@@ -278,14 +285,15 @@
+     floor, rx = 0.43, 1.90
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     end = np.asarray(draw_receiver(ax, rx, floor, TRIPOD_HEIGHT))
+-    layers = atmosphere(ax, 1.57, 6.96, 1.40)
++    layers = atmosphere(ax, 1.57, 6.96, floor, 1.49, 1.93)
+     high = draw_satellite(ax, rx, 4.18, SAT_SIZE)
+     low = satellite_at_tip(ax, end + 4.75*direction(15), angle=-12)
+     for satellite in (high, low):
+         draw_signal(ax, satellite, end)
+         delta = satellite - end
+         for y0, y1 in layers:
+-            segment = [end + delta * ((y - end[1]) / delta[1]) for y in (y0, y1)]
++            segment = [end + delta * ((y - end[1]) / delta[1])
++                       for y in (max(y0, end[1]), y1)]
+             ax.plot(*zip(*segment), color=ER, lw=MAIN*2.3, solid_capstyle="butt",
+                     zorder=4)
+     # アンテナの高さで地面と平行な基準線を引き、仰角を示す。
+@@ -335,6 +343,9 @@
+         edges.append((bottom, top))
+         # 受信機に近い同じ弧長だけを見せ、帯の端を半径方向にそろえる。
+         bearing = -90 + sign*tilt
++        # 重なりの外側で各帯の中心線に届く半径を描く。
++        tip = np.array([cx, cy]) + radius * direction(bearing + sign * 16)
++        ax.plot([cx, tip[0]], [cy, tip[1]], color="#AEB5BD", lw=1.0, zorder=2)
+         sector = Wedge((cx, cy), radius + half_width, bearing-25, bearing+25,
+                        width=2*half_width, transform=ax.transData)
+         band = ax.fill_between(xs, bottom, top, where=top > bottom, interpolate=True,
+
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_gnss_job01.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+index 5f92d262bd37e24fc53db3ae416936772aeca2a9..8f2112b045232bf83b5062e7b9d955a1d4ed818b
+--- a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+@@ -53,19 +53,18 @@
+     draw_layer(ax, band_center - 0.27, band_center + 0.27, TROPOSPHERE)
+     stations = [draw_receiver(ax, x, floor, 0.86, color, point=True)
+                 for x, color in [(a, KN), (b, TG)]]
+-    satellites = [draw_satellite(ax, x, 4.18, 1.16, angle=angle)
+-                  for x, angle in [(3.06, 12), (9.04, -12)]]
+-    for start in satellites:
+-        for end in stations:
+-            draw_signal(ax, start, end)
+-            direction = np.subtract(end, start)
+-            middle = start + direction * ((band_center - start[1]) / direction[1])
+-            half_mark = 0.105 * direction / np.linalg.norm(direction)
+-            ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
+-                    lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
++    center_x = (a + b) / 2
++    start = draw_satellite(ax, center_x, 4.18, 1.16)
++    for end in stations:
++        draw_signal(ax, start, end)
++        direction = np.subtract(end, start)
++        middle = start + direction * ((band_center - start[1]) / direction[1])
++        half_mark = 0.105 * direction / np.linalg.norm(direction)
++        ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
++                lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
+ 
+-    label(ax, 3.84, 4.18, "同じ衛星", color=KN, size=24, ha="left")
+-    label(ax, 6.05, band_center, "共通の誤差", color=ER, size=24, halo=0)
++    label(ax, center_x + 0.78, 4.18, "同じ衛星", color=KN, size=24, ha="left")
++    label(ax, center_x, band_center, "共通の誤差", color=ER, size=24, halo=0)
+     label(ax, a + 0.50, 1.43, "既知点 A", color=KN, size=24, ha="left")
+     label(ax, b - 0.50, 1.43, "新点 B", color=TG, size=24, ha="right")
+     for x in [a, b]:
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
+index b2a6d6c21519727b709817625fa223bd679b7735..9389a0ba8f2d8dc6bc0d03e6eff2ede06cf34edc
+--- a/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
+@@ -12,8 +12,8 @@
+ from figlib import (AUX, BOXES, ER, INK, KN, LV, MAIN, SUB, TG, angle_arc,
+                     dim_arrow, draw_ground, draw_point, label, new_figure, save)
+ from parts_gnss import (IONOSPHERE, TROPOSPHERE, draw_building, draw_clock,
+-                        draw_earth_arc, draw_handheld_phone, draw_layer,
+-                        draw_receiver, draw_satellite, draw_signal)
++                        draw_earth_arc, draw_layer, draw_receiver,
++                        draw_satellite, draw_signal, draw_smartphone)
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
+ SAT_SIZE = 1.08
+@@ -77,8 +77,10 @@
+     floor = 0.54
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     start = draw_satellite(ax, 3.65, 4.21, SAT_SIZE)
++    phone = draw_smartphone(ax, 5.98, 1.15, 0.74)
++    phone.set(facecolor="#FBE7DC", edgecolor=TG)
+     ends = [draw_receiver(ax, 1.38, floor, 0.85),
+-            draw_handheld_phone(ax, 5.98, 1.15, 0.74)]
++            (5.98, phone.get_y() + phone.get_height())]
+     for end in ends:
+         dim_arrow(ax, start, end, "", LV, style="->")
+     for r in (0.40, 0.69, 0.98):
+@@ -154,6 +156,8 @@
+ 
+ def clock_correction():
+     fig, ax = canvas("side")
++    ax.set_ylim(np.asarray(ax.get_ylim()) + 0.52)
++    caption(ax, 3.70, 4.99, "平面の例: 衛星 3 機", SUB)
+     centers = np.array([[-1.26, 2.94], [0, 3.98], [1.26, 2.94]])
+     solution = np.array([0, 2.53])
+     exact = np.linalg.norm(centers - solution, axis=1)
+@@ -242,17 +246,17 @@
+     return fig
+ 
+ 
+-def atmosphere(ax, x0, x1, lower):
+-    """2 層を同じ厚さ・間隔で描く。左側を層名用に空ける。"""
++def atmosphere(ax, x0, x1, floor, tropo_top, iono_bottom):
++    """対流圏を地表から描き、上空の電離層との間を空ける。"""
+     xmin, xmax = ax.get_xlim()
+     layers = []
+-    for y, color, name in [(lower, TROPOSPHERE, "対流圏"),
+-                           (lower + 0.53, IONOSPHERE, "電離層")]:
+-        patch = draw_layer(ax, y, y + 0.22, color)
++    for bottom, top, color, name in [(floor, tropo_top, TROPOSPHERE, "対流圏"),
++                                     (iono_bottom, iono_bottom + 0.22, IONOSPHERE, "電離層")]:
++        patch = draw_layer(ax, bottom, top, color)
+         patch.set_x((x0 - xmin) / (xmax - xmin))
+         patch.set_width((x1 - x0) / (xmax - xmin))
+-        caption(ax, x0 - 0.15, y + 0.11, name, SUB, ha="right")
+-        layers.append((y, y + 0.22))
++        caption(ax, x0 - 0.15, (bottom + top) / 2, name, SUB, ha="right")
++        layers.append((bottom, top))
+     return layers
+ 
+ 
+@@ -261,15 +265,18 @@
+     floor = 1.05
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     start = draw_satellite(ax, 1.64, 4.00, SAT_SIZE, angle=12)
+-    end = draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT)
+-    draw_building(ax, 9.66, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
+-    atmosphere(ax, 2.09, 8.50, 2.41)
++    end = np.asarray(draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT))
++    building = draw_building(ax, 10.48, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
++    atmosphere(ax, 2.09, ax.get_xlim()[1], floor, 2.15, 2.94)
+     draw_signal(ax, start, end)
+-    for x, y, r in [(1.64, 4.00, 0.63), (5.13, 2.78, 1.49), (9.37, 1.90, 1.27)]:
+-        ax.add_patch(Circle((x, y), r, ec=ER, fill=False, lw=MAIN, zorder=6))
++    # 壁に関してアンテナを鏡映し、入射角と反射角が等しい経路を描く。
++    wall_x = building.get_x()
++    mirror = np.array([2 * wall_x - end[0], end[1]])
++    hit = start + (mirror - start) * ((wall_x - start[0]) / (mirror[0] - start[0]))
++    ax.plot(*zip(start, hit, end), color=ER, lw=AUX, zorder=3)
+     caption(ax, 2.45, 4.13, "① 衛星", ER, ha="left")
+-    caption(ax, 6.69, 4.12, "② 通り道", ER, ha="left")
+-    caption(ax, 9.56, 3.59, "③ 受信機のまわり", ER)
++    caption(ax, 5.60, 3.30, "② 通り道", ER, ha="left")
++    caption(ax, 8.22, 1.45, "③ 受信機のまわり", ER, ha="right")
+     return fig
+ 
+ 
+@@ -278,14 +285,15 @@
+     floor, rx = 0.43, 1.90
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     end = np.asarray(draw_receiver(ax, rx, floor, TRIPOD_HEIGHT))
+-    layers = atmosphere(ax, 1.57, 6.96, 1.40)
++    layers = atmosphere(ax, 1.57, 6.96, floor, 1.49, 1.93)
+     high = draw_satellite(ax, rx, 4.18, SAT_SIZE)
+     low = satellite_at_tip(ax, end + 4.75*direction(15), angle=-12)
+     for satellite in (high, low):
+         draw_signal(ax, satellite, end)
+         delta = satellite - end
+         for y0, y1 in layers:
+-            segment = [end + delta * ((y - end[1]) / delta[1]) for y in (y0, y1)]
++            segment = [end + delta * ((y - end[1]) / delta[1])
++                       for y in (max(y0, end[1]), y1)]
+             ax.plot(*zip(*segment), color=ER, lw=MAIN*2.3, solid_capstyle="butt",
+                     zorder=4)
+     # アンテナの高さで地面と平行な基準線を引き、仰角を示す。
+@@ -335,6 +343,9 @@
+         edges.append((bottom, top))
+         # 受信機に近い同じ弧長だけを見せ、帯の端を半径方向にそろえる。
+         bearing = -90 + sign*tilt
++        # 重なりの外側で各帯の中心線に届く半径を描く。
++        tip = np.array([cx, cy]) + radius * direction(bearing + sign * 16)
++        ax.plot([cx, tip[0]], [cy, tip[1]], color="#AEB5BD", lw=1.0, zorder=2)
+         sector = Wedge((cx, cy), radius + half_width, bearing-25, bearing+25,
+                        width=2*half_width, transform=ax.transData)
+         band = ax.fill_between(xs, bottom, top, where=top > bottom, interpolate=True,
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job02.py 09-06-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1479ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job02.py 09-10-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1144ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job02.py 09-16-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1156ms:
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_gnss_job02.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+index 5f92d262bd37e24fc53db3ae416936772aeca2a9..8f2112b045232bf83b5062e7b9d955a1d4ed818b
+--- a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+@@ -53,19 +53,18 @@
+     draw_layer(ax, band_center - 0.27, band_center + 0.27, TROPOSPHERE)
+     stations = [draw_receiver(ax, x, floor, 0.86, color, point=True)
+                 for x, color in [(a, KN), (b, TG)]]
+-    satellites = [draw_satellite(ax, x, 4.18, 1.16, angle=angle)
+-                  for x, angle in [(3.06, 12), (9.04, -12)]]
+-    for start in satellites:
+-        for end in stations:
+-            draw_signal(ax, start, end)
+-            direction = np.subtract(end, start)
+-            middle = start + direction * ((band_center - start[1]) / direction[1])
+-            half_mark = 0.105 * direction / np.linalg.norm(direction)
+-            ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
+-                    lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
++    center_x = (a + b) / 2
++    start = draw_satellite(ax, center_x, 4.18, 1.16)
++    for end in stations:
++        draw_signal(ax, start, end)
++        direction = np.subtract(end, start)
++        middle = start + direction * ((band_center - start[1]) / direction[1])
++        half_mark = 0.105 * direction / np.linalg.norm(direction)
++        ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
++                lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
+ 
+-    label(ax, 3.84, 4.18, "同じ衛星", color=KN, size=24, ha="left")
+-    label(ax, 6.05, band_center, "共通の誤差", color=ER, size=24, halo=0)
++    label(ax, center_x + 0.78, 4.18, "同じ衛星", color=KN, size=24, ha="left")
++    label(ax, center_x, band_center, "共通の誤差", color=ER, size=24, halo=0)
+     label(ax, a + 0.50, 1.43, "既知点 A", color=KN, size=24, ha="left")
+     label(ax, b - 0.50, 1.43, "新点 B", color=TG, size=24, ha="right")
+     for x in [a, b]:
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
+index b2a6d6c21519727b709817625fa223bd679b7735..0f181b2d9a3c9c327e784231a433251b6a4dfb3d
+--- a/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
+@@ -12,8 +12,8 @@
+ from figlib import (AUX, BOXES, ER, INK, KN, LV, MAIN, SUB, TG, angle_arc,
+                     dim_arrow, draw_ground, draw_point, label, new_figure, save)
+ from parts_gnss import (IONOSPHERE, TROPOSPHERE, draw_building, draw_clock,
+-                        draw_earth_arc, draw_handheld_phone, draw_layer,
+-                        draw_receiver, draw_satellite, draw_signal)
++                        draw_earth_arc, draw_layer, draw_receiver,
++                        draw_satellite, draw_signal, draw_smartphone)
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
+ SAT_SIZE = 1.08
+@@ -77,8 +77,10 @@
+     floor = 0.54
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     start = draw_satellite(ax, 3.65, 4.21, SAT_SIZE)
++    phone = draw_smartphone(ax, 5.98, 1.15, 0.74)
++    phone.set(facecolor="#FBE7DC", edgecolor=TG)
+     ends = [draw_receiver(ax, 1.38, floor, 0.85),
+-            draw_handheld_phone(ax, 5.98, 1.15, 0.74)]
++            (5.98, phone.get_y() + phone.get_height())]
+     for end in ends:
+         dim_arrow(ax, start, end, "", LV, style="->")
+     for r in (0.40, 0.69, 0.98):
+@@ -154,6 +156,8 @@
+ 
+ def clock_correction():
+     fig, ax = canvas("side")
++    ax.set_ylim(np.asarray(ax.get_ylim()) + 0.52)
++    caption(ax, 3.70, 4.99, "平面の例: 衛星 3 機", SUB)
+     centers = np.array([[-1.26, 2.94], [0, 3.98], [1.26, 2.94]])
+     solution = np.array([0, 2.53])
+     exact = np.linalg.norm(centers - solution, axis=1)
+@@ -242,17 +246,17 @@
+     return fig
+ 
+ 
+-def atmosphere(ax, x0, x1, lower):
+-    """2 層を同じ厚さ・間隔で描く。左側を層名用に空ける。"""
++def atmosphere(ax, x0, x1, floor, tropo_top, iono_bottom):
++    """対流圏を地表から描き、上空の電離層との間を空ける。"""
+     xmin, xmax = ax.get_xlim()
+     layers = []
+-    for y, color, name in [(lower, TROPOSPHERE, "対流圏"),
+-                           (lower + 0.53, IONOSPHERE, "電離層")]:
+-        patch = draw_layer(ax, y, y + 0.22, color)
++    for bottom, top, color, name in [(floor, tropo_top, TROPOSPHERE, "対流圏"),
++                                     (iono_bottom, iono_bottom + 0.22, IONOSPHERE, "電離層")]:
++        patch = draw_layer(ax, bottom, top, color)
+         patch.set_x((x0 - xmin) / (xmax - xmin))
+         patch.set_width((x1 - x0) / (xmax - xmin))
+-        caption(ax, x0 - 0.15, y + 0.11, name, SUB, ha="right")
+-        layers.append((y, y + 0.22))
++        caption(ax, x0 - 0.15, (bottom + top) / 2, name, SUB, ha="right")
++        layers.append((bottom, top))
+     return layers
+ 
+ 
+@@ -261,15 +265,18 @@
+     floor = 1.05
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     start = draw_satellite(ax, 1.64, 4.00, SAT_SIZE, angle=12)
+-    end = draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT)
+-    draw_building(ax, 9.66, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
+-    atmosphere(ax, 2.09, 8.50, 2.41)
++    end = np.asarray(draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT))
++    building = draw_building(ax, 10.48, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
++    atmosphere(ax, 2.09, ax.get_xlim()[1], floor, 2.15, 2.94)
+     draw_signal(ax, start, end)
+-    for x, y, r in [(1.64, 4.00, 0.63), (5.13, 2.78, 1.49), (9.37, 1.90, 1.27)]:
+-        ax.add_patch(Circle((x, y), r, ec=ER, fill=False, lw=MAIN, zorder=6))
++    # 壁に関してアンテナを鏡映し、入射角と反射角が等しい経路を描く。
++    wall_x = building.get_x()
++    mirror = np.array([2 * wall_x - end[0], end[1]])
++    hit = start + (mirror - start) * ((wall_x - start[0]) / (mirror[0] - start[0]))
++    ax.plot(*zip(start, hit, end), color=ER, lw=AUX, zorder=3)
+     caption(ax, 2.45, 4.13, "① 衛星", ER, ha="left")
+-    caption(ax, 6.69, 4.12, "② 通り道", ER, ha="left")
+-    caption(ax, 9.56, 3.59, "③ 受信機のまわり", ER)
++    caption(ax, 5.54, 2.51, "② 通り道", ER, ha="right")
++    caption(ax, 8.22, 1.45, "③ 受信機のまわり", ER, ha="right")
+     return fig
+ 
+ 
+@@ -278,14 +285,15 @@
+     floor, rx = 0.43, 1.90
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     end = np.asarray(draw_receiver(ax, rx, floor, TRIPOD_HEIGHT))
+-    layers = atmosphere(ax, 1.57, 6.96, 1.40)
++    layers = atmosphere(ax, 1.57, 6.96, floor, 1.49, 1.93)
+     high = draw_satellite(ax, rx, 4.18, SAT_SIZE)
+     low = satellite_at_tip(ax, end + 4.75*direction(15), angle=-12)
+     for satellite in (high, low):
+         draw_signal(ax, satellite, end)
+         delta = satellite - end
+         for y0, y1 in layers:
+-            segment = [end + delta * ((y - end[1]) / delta[1]) for y in (y0, y1)]
++            segment = [end + delta * ((y - end[1]) / delta[1])
++                       for y in (max(y0, end[1]), y1)]
+             ax.plot(*zip(*segment), color=ER, lw=MAIN*2.3, solid_capstyle="butt",
+                     zorder=4)
+     # アンテナの高さで地面と平行な基準線を引き、仰角を示す。
+@@ -335,6 +343,9 @@
+         edges.append((bottom, top))
+         # 受信機に近い同じ弧長だけを見せ、帯の端を半径方向にそろえる。
+         bearing = -90 + sign*tilt
++        # 重なりの外側で各帯の中心線に届く半径を描く。
++        tip = np.array([cx, cy]) + radius * direction(bearing + sign * 16)
++        ax.plot([cx, tip[0]], [cy, tip[1]], color="#AEB5BD", lw=1.0, zorder=2)
+         sector = Wedge((cx, cy), radius + half_width, bearing-25, bearing+25,
+                        width=2*half_width, transform=ax.transData)
+         band = ax.fill_between(xs, bottom, top, where=top > bottom, interpolate=True,
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job02.py 09-16-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1171ms:
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\scripts\deck_v2\figures\fig_gnss_job02.py
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+index 5f92d262bd37e24fc53db3ae416936772aeca2a9..8f2112b045232bf83b5062e7b9d955a1d4ed818b
+--- a/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job01.py
+@@ -53,19 +53,18 @@
+     draw_layer(ax, band_center - 0.27, band_center + 0.27, TROPOSPHERE)
+     stations = [draw_receiver(ax, x, floor, 0.86, color, point=True)
+                 for x, color in [(a, KN), (b, TG)]]
+-    satellites = [draw_satellite(ax, x, 4.18, 1.16, angle=angle)
+-                  for x, angle in [(3.06, 12), (9.04, -12)]]
+-    for start in satellites:
+-        for end in stations:
+-            draw_signal(ax, start, end)
+-            direction = np.subtract(end, start)
+-            middle = start + direction * ((band_center - start[1]) / direction[1])
+-            half_mark = 0.105 * direction / np.linalg.norm(direction)
+-            ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
+-                    lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
++    center_x = (a + b) / 2
++    start = draw_satellite(ax, center_x, 4.18, 1.16)
++    for end in stations:
++        draw_signal(ax, start, end)
++        direction = np.subtract(end, start)
++        middle = start + direction * ((band_center - start[1]) / direction[1])
++        half_mark = 0.105 * direction / np.linalg.norm(direction)
++        ax.plot(*zip(middle - half_mark, middle + half_mark), color=ER,
++                lw=MAIN * 2.5, solid_capstyle="butt", zorder=5)
+ 
+-    label(ax, 3.84, 4.18, "同じ衛星", color=KN, size=24, ha="left")
+-    label(ax, 6.05, band_center, "共通の誤差", color=ER, size=24, halo=0)
++    label(ax, center_x + 0.78, 4.18, "同じ衛星", color=KN, size=24, ha="left")
++    label(ax, center_x, band_center, "共通の誤差", color=ER, size=24, halo=0)
+     label(ax, a + 0.50, 1.43, "既知点 A", color=KN, size=24, ha="left")
+     label(ax, b - 0.50, 1.43, "新点 B", color=TG, size=24, ha="right")
+     for x in [a, b]:
+diff --git a/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py b/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
+index b2a6d6c21519727b709817625fa223bd679b7735..77d15c78f7057ede1011bc5ea6a11f56388cfd3d
+--- a/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
++++ b/Surveying/scripts/deck_v2/figures/fig_gnss_job02.py
+@@ -12,8 +12,8 @@
+ from figlib import (AUX, BOXES, ER, INK, KN, LV, MAIN, SUB, TG, angle_arc,
+                     dim_arrow, draw_ground, draw_point, label, new_figure, save)
+ from parts_gnss import (IONOSPHERE, TROPOSPHERE, draw_building, draw_clock,
+-                        draw_earth_arc, draw_handheld_phone, draw_layer,
+-                        draw_receiver, draw_satellite, draw_signal)
++                        draw_earth_arc, draw_layer, draw_receiver,
++                        draw_satellite, draw_signal, draw_smartphone)
+ 
+ DECK = Path(__file__).resolve().parents[3] / "materials/slides/第09回_GNSS測量"
+ SAT_SIZE = 1.08
+@@ -77,8 +77,10 @@
+     floor = 0.54
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     start = draw_satellite(ax, 3.65, 4.21, SAT_SIZE)
++    phone = draw_smartphone(ax, 5.98, 1.15, 0.74)
++    phone.set(facecolor="#FBE7DC", edgecolor=TG)
+     ends = [draw_receiver(ax, 1.38, floor, 0.85),
+-            draw_handheld_phone(ax, 5.98, 1.15, 0.74)]
++            (5.98, phone.get_y() + phone.get_height())]
+     for end in ends:
+         dim_arrow(ax, start, end, "", LV, style="->")
+     for r in (0.40, 0.69, 0.98):
+@@ -154,6 +156,8 @@
+ 
+ def clock_correction():
+     fig, ax = canvas("side")
++    ax.set_ylim(np.asarray(ax.get_ylim()) + 0.52)
++    caption(ax, 3.70, 4.99, "平面の例: 衛星 3 機", SUB)
+     centers = np.array([[-1.26, 2.94], [0, 3.98], [1.26, 2.94]])
+     solution = np.array([0, 2.53])
+     exact = np.linalg.norm(centers - solution, axis=1)
+@@ -242,17 +246,17 @@
+     return fig
+ 
+ 
+-def atmosphere(ax, x0, x1, lower):
+-    """2 層を同じ厚さ・間隔で描く。左側を層名用に空ける。"""
++def atmosphere(ax, x0, x1, floor, tropo_top, iono_bottom):
++    """対流圏を地表から描き、上空の電離層との間を空ける。"""
+     xmin, xmax = ax.get_xlim()
+     layers = []
+-    for y, color, name in [(lower, TROPOSPHERE, "対流圏"),
+-                           (lower + 0.53, IONOSPHERE, "電離層")]:
+-        patch = draw_layer(ax, y, y + 0.22, color)
++    for bottom, top, color, name in [(floor, tropo_top, TROPOSPHERE, "対流圏"),
++                                     (iono_bottom, iono_bottom + 0.22, IONOSPHERE, "電離層")]:
++        patch = draw_layer(ax, bottom, top, color)
+         patch.set_x((x0 - xmin) / (xmax - xmin))
+         patch.set_width((x1 - x0) / (xmax - xmin))
+-        caption(ax, x0 - 0.15, y + 0.11, name, SUB, ha="right")
+-        layers.append((y, y + 0.22))
++        caption(ax, x0 - 0.15, (bottom + top) / 2, name, SUB, ha="right")
++        layers.append((bottom, top))
+     return layers
+ 
+ 
+@@ -261,15 +265,18 @@
+     floor = 1.05
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     start = draw_satellite(ax, 1.64, 4.00, SAT_SIZE, angle=12)
+-    end = draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT)
+-    draw_building(ax, 9.66, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
+-    atmosphere(ax, 2.09, 8.50, 2.41)
++    end = np.asarray(draw_receiver(ax, 8.65, floor, TRIPOD_HEIGHT))
++    building = draw_building(ax, 10.48, floor, BUILDING_WIDTH, BUILDING_HEIGHT)
++    atmosphere(ax, 2.09, ax.get_xlim()[1], floor, 2.15, 2.94)
+     draw_signal(ax, start, end)
+-    for x, y, r in [(1.64, 4.00, 0.63), (5.13, 2.78, 1.49), (9.37, 1.90, 1.27)]:
+-        ax.add_patch(Circle((x, y), r, ec=ER, fill=False, lw=MAIN, zorder=6))
++    # 壁に関してアンテナを鏡映し、入射角と反射角が等しい経路を描く。
++    wall_x = building.get_x()
++    mirror = np.array([2 * wall_x - end[0], end[1]])
++    hit = start + (mirror - start) * ((wall_x - start[0]) / (mirror[0] - start[0]))
++    ax.plot(*zip(start, hit, end), color=ER, lw=AUX, zorder=3)
+     caption(ax, 2.45, 4.13, "① 衛星", ER, ha="left")
+-    caption(ax, 6.69, 4.12, "② 通り道", ER, ha="left")
+-    caption(ax, 9.56, 3.59, "③ 受信機のまわり", ER)
++    caption(ax, 5.18, 2.48, "② 通り道", ER, ha="right")
++    caption(ax, 8.22, 1.45, "③ 受信機のまわり", ER, ha="right")
+     return fig
+ 
+ 
+@@ -278,14 +285,15 @@
+     floor, rx = 0.43, 1.90
+     draw_ground(ax, ax.get_xlim(), [floor, floor])
+     end = np.asarray(draw_receiver(ax, rx, floor, TRIPOD_HEIGHT))
+-    layers = atmosphere(ax, 1.57, 6.96, 1.40)
++    layers = atmosphere(ax, 1.57, 6.96, floor, 1.49, 1.93)
+     high = draw_satellite(ax, rx, 4.18, SAT_SIZE)
+     low = satellite_at_tip(ax, end + 4.75*direction(15), angle=-12)
+     for satellite in (high, low):
+         draw_signal(ax, satellite, end)
+         delta = satellite - end
+         for y0, y1 in layers:
+-            segment = [end + delta * ((y - end[1]) / delta[1]) for y in (y0, y1)]
++            segment = [end + delta * ((y - end[1]) / delta[1])
++                       for y in (max(y0, end[1]), y1)]
+             ax.plot(*zip(*segment), color=ER, lw=MAIN*2.3, solid_capstyle="butt",
+                     zorder=4)
+     # アンテナの高さで地面と平行な基準線を引き、仰角を示す。
+@@ -335,6 +343,9 @@
+         edges.append((bottom, top))
+         # 受信機に近い同じ弧長だけを見せ、帯の端を半径方向にそろえる。
+         bearing = -90 + sign*tilt
++        # 重なりの外側で各帯の中心線に届く半径を描く。
++        tip = np.array([cx, cy]) + radius * direction(bearing + sign * 16)
++        ax.plot([cx, tip[0]], [cy, tip[1]], color="#AEB5BD", lw=1.0, zorder=2)
+         sector = Wedge((cx, cy), radius + half_width, bearing-25, bearing+25,
+                        width=2*half_width, transform=ax.transData)
+         band = ax.fill_between(xs, bottom, top, where=top > bottom, interpolate=True,
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job02.py 09-16-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1137ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job02.py 09-17-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1179ms:
+codex
+09-16では、緑の直接波と赤紫の反射波を衛星からアンテナまで目で追えることを確認しました。09-17でも、対流圏が地面に接し、15°の経路のほうが帯の中を長く通ることを確認できました。続いて、衛星配置の比較図と2地点の差を示す図を確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job02.py 09-20a-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1136ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job02.py 09-20b-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1228ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$env:MPLCONFIGDIR = (Resolve-Path '"'scripts/deck_v2/_fontcache').Path
+"'$env:MPLBACKEND = '"'Agg'
+python -B scripts/deck_v2/figures/fig_gnss_job01.py 09-23-fig" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1185ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'materials/slides/第09回_GNSS測量/assets/figures/*.png' | Get-FileHash | ForEach-Object { [IO.Path]::GetFileName("'$_.Path) + '"' ' + "'$_.Hash }' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 307ms:
+09-01-fig.png 57B9FA6CFC6D13F30413DCA7358388B201965BB5982A558A5C0466B8B8827628
+09-03-fig.png 7C909B43AC9F3D814FF8C718AE0CBB8D2B5DF48B040B5DE75994C6EEA3A79F91
+09-05-fig.png 1F0EBA51C191E35BB2E29F22D8FF260B2409C79CC964AE8F4D6B8C4B1F662D66
+09-06-fig.png B418F72BBC2DFB8128A7496385789165F19106E3BF5C43D04988CCE39DB2E454
+09-07-fig.png 68C16E9A1DFC2599041F6AEF5EBF85A0A047A7D854A93BEA2E462EA24D579F04
+09-08-fig.png 2B10D8B997AAA7BFF2F908BDB41AA3EB01ABE4016229FCE2DA87A5A68F09C4F5
+09-09-fig.png ABCB1189A787BD0C5CA3EE7821EF3A0BB5AB01CA402CA9935793855E0E56A596
+09-10-fig.png 01D0A2BB7E40FBA4DB11F2C36B1320898DA0618165AF2EA407B55E7A7E3B15B7
+09-13-fig.png 43BA5E96B57928D8CF368137CED788AA092B1FE71706A8E279F746E2F8B56CA1
+09-14-fig.png 1A0138CCF2B87CB6779A09C5F9078D3793225A7ADDC4FB20823829EA9848ACF8
+09-15-fig.png C671DC0205F29C2338924C13E0099BD1A42A3602C58E9EFE967ABF130F240437
+09-16-fig.png C8F0022528DCEA4FC1508B7539F06AFC169467D0008A3B0183B5CBF777CCC932
+09-17-fig.png EF88F975CF3B2D3D5B574004309A92769FBF308764B18AE1CBEA6DDF06104CE2
+09-19-fig.png 4B0771C126C6C08C1453F3914BDDEF0ADDE8B14DAED9D91966F3E6746473BE01
+09-20a-fig.png F131179503DDFAC1B55A069205CE0669787881AADCB3989C2E54C681A9C40AC3
+09-20b-fig.png 4FFCD3F2DE5DD1CF9A9C17D7CE663222E850BDBDA5823E156B83250E0492E91D
+09-22-fig.png 54CF773B0E8E60633962C0615EF2D79687F9A7DB6EB936CA82574621D724260E
+09-23-fig.png 02037C6CB7FBB80C84FCFD06BEB35A8EAFA6914AC2F305F66C95D90DB534A9A2
+09-24-fig.png 8D7216C495D509003FDE684909DB3C7B3ECC4341DAEFA0DB87BDBB5F06BCA864
+09-25a-fig.png 9DF6464E21AA9738FFF21B999C41EFD6D2A4136DD61DAA0BA799BE7A8B2498D3
+09-25b-fig.png 7473AF328BD1492940055BFFD2E8CB208A007D03412D2913B2C6FF5242D1A417
+09-26-fig.png 24D508DCBDC6AE1F5C53DD19E7CC4BE14A7DBE6105D9CC746B8416F20E2D977D
+09-27a-fig.png E6EA3BC0FD5300AD41181ED3DF70856A5542BB1BF34247ACEB2042AB9C336678
+09-27b-fig.png AB2145B24DEFE6C00DDDC10A1666FDF2AD2287F40AF03F94C889BC76485F8BFF
+09-29-fig.png 653E4DCD1DF2C72D4D24DA68E07DECE1BFFE81849FEE3BA0CB8266ACD6D465AB
+09-30-fig.png F82B849B233B6B5F1B4A036D6E14983DBCD909C1C329895E19F9C31F2E03023C
+09-31-fig.png 2B2CC0631A91E295099402E5F314FB41F01AF53FD96E68F230480FBBF43E4D72
+09-32-fig.png 312DB3902958F6BDC781C9C45A0BAE657CA6C7F9208DB130D681885EE90F11D7
+09-34-fig.png 82C2CF529B80A5E13B7CF0B4A767019A412AA4BEEE4BDA73C1E7EF1073E685FF
+09-36-fig.png 005F606D22559E7E6682968E19F7728AC7DA28C0717007350DC399561D7DD01E
+09-40-fig.png 2D5D7B17FFD32BEA855EB1DB81DA4E6C77791C7A2B4CC19F0FC7784831658FB4
+09-41-fig.png 3B1DB82A1C921CA222B6A4DB11682F7C4369A3AD3760693FA7AD1107FC9B6906
+09-42-fig.png BAF97B6448F9F6BE01C97B7D8D56554FF006B6D6D193E69FFEE7757C7D9EE3BC
+09-44a-fig.png 52DCC5E065130470B0B1389031E1B7C34D167450A59B37D555AA0A0FBDF01198
+09-44b-fig.png CFD15525DB03B327670EBB763E1565BD86C7009CECCBC7C9F33690679884C98E
+09-44c-fig.png A54D28DD53A4CEEC745B0A03C00C056B8935A828B8D212F40B52EDF005C31A59
+09-45-fig.png CBA9ED783096DF64D813250342E756DF1A45A9A09469C2661FBFB3C15F901C3C
+09-46-fig.png 3256E8EEEF8BD5CAEBD37A5DDBBA19B4A8491D5407B2A2FE87CE8AF1571D9E23
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+folder = next(Path(\"materials/slides\").glob(\"*09*GNSS*\")) / \"assets/figures\"
+for n in (\"06\", \"10\", \"16\", \"17\", \"20a\", \"20b\", \"23\"):
+    with Image.open(folder / f\"09-{n}-fig.png\") as im:
+        size = (2420,980) if n in (\"16\",\"23\") else (1140,560) if n.startswith(\"20\") else (1480,980)
+        assert im.size == size and all(abs(d - 200) < .01 for d in im.info[\"dpi\"])
+        assert im.convert(\"RGBA\").getpixel((0,0)) == (255,255,255,255)
+        print(n, im.size, \"OK\")
+'@ | python -B -" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 622ms:
+06 (1480, 980) OK
+10 (1480, 980) OK
+16 (2420, 980) OK
+17 (1480, 980) OK
+20a (1140, 560) OK
+20b (1140, 560) OK
+23 (2420, 980) OK
+
+codex
+指定の7枚を描き直し、各PNGを開いて確認しました。全図とも指定寸法・200 dpi・白背景で、ラベルは24 ptです。修正前後のファイル照合でも、更新された図は対象の7枚だけでした。
+
+| 図 | 変更したこと | 目視で確認したこと |
+|---|---|---|
+| [09-06-fig](materials/slides/第09回_GNSS測量/assets/figures/09-06-fig.png) | 手の輪郭を取り、スマートフォンを淡い橙色の角丸長方形にした。 | 端末と地面の間に余白があり、衛星からの矢印が端末の上端を指している。 |
+| [09-10-fig](materials/slides/第09回_GNSS測量/assets/figures/09-10-fig.png) | 左右の図を少し下げ、中央上に灰色で「平面の例: 衛星 3 機」を加えた。 | ラベルは左右共通の見出しとして読める。左の三角形のすき間と、右の橙色の交点も見分けられる。 |
+| [09-16-fig](materials/slides/第09回_GNSS測量/assets/figures/09-16-fig.png) | 大きな丸を外し、①②③を該当箇所のそばに置いた。対流圏を地面まで広げ、壁で折り返す細い反射波を加えた。 | 緑の直接波と赤紫の反射波をそれぞれアンテナまで追える。番号と文字は経路に重なっていない。 |
+| [09-17-fig](materials/slides/第09回_GNSS測量/assets/figures/09-17-fig.png) | アンテナが対流圏に入るよう帯を地面まで広げ、帯内の赤紫の太線を引き直した。 | 15°の弧とラベルが読め、低い衛星からの経路のほうが両方の帯を長く通っている。 |
+| [09-20a-fig](materials/slides/第09回_GNSS測量/assets/figures/09-20a-fig.png) | 近接する各衛星から、対応する緑の帯の幅の中央まで淡い灰色の半径を引いた。 | 半径の先端は赤紫の重なりの外にあり、各衛星に対応する帯と細長い重なりを見分けられる。 |
+| [09-20b-fig](materials/slides/第09回_GNSS測量/assets/figures/09-20b-fig.png) | 離れた各衛星にも、同じ太さ・色で半径を加えた。 | 09-20aと同じ縮尺・帯幅で、赤紫の重なりが小さな四角になる違いを見比べられる。 |
+| [09-23-fig](materials/slides/第09回_GNSS測量/assets/figures/09-23-fig.png) | 中央の衛星1機からA・Bへ緑の線を1本ずつ引き、大気の帯内に同じ大きさの赤紫の印を置いた。 | 「共通の誤差」が2つの印の間に収まり、差を取る2本の経路をそれぞれの受信機まで追える。地面の下の基線寸法線も読める。 |
+tokens used
+75,708

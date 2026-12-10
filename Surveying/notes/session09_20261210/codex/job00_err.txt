@@ -1,0 +1,31 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a25e6e-8442-77d3-9293-0a8619e6f529
+--------
+user
+This is a connectivity test. Run the shell command: python --version . Then reply with exactly one line: OK <the version string>. Do not create or modify any files.
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\<user>\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\<user>\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+I’ll check the Python version.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command 'python --version' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2280ms:
+Python 3.11.3
+
+codex
+OK Python 3.11.3
+tokens used
+8,492

@@ -1,0 +1,2424 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a25eba-7426-7c90-bab6-cc055ce62541
+--------
+user
+# Codex 依頼 9: スライドの批判的な検証（1 回目・その 3）— 第9回 GNSS 測量
+
+あなたは、大学の測量学の講義スライドを、出来上がりの形で**批判的に検証する査読者**です。作業ディレクトリは `Surveying/`。
+**読むだけ**です。スライドも仕様も直しません。見つけた問題を、決まった形で 1 つのファイルに書きます。
+ほめる必要はありません。講師がこのまま教室で使って困る所、学生が分からなくなる所を、遠慮なく探してください。
+
+## 依頼者（講師）の注文 — これに照らして見る
+
+依頼者は、これまでのスライドに次の不満を持っています。今回のスライドが同じことを繰り返していないかを見ます。
+
+1. **小さい字・出典・細かい注記**が面にある。→ 面に小さい字、出典、注記の類があれば挙げる。
+2. **意味のわからない一言**。「これは〜と異なる」のように、何と何が違うのか読んでも分からない文、前後とつながらない文。→ 面でも原稿でも挙げる。
+3. **スライドどうしのつながりが見えない**。→ 前の枚から次の枚へ、なぜ進むのかが分からない所、話が飛ぶ所、同じことを 2 度言う所を挙げる。
+4. **図がギラギラ・ギトギトしている。いろいろ詰め込まれて分からない。図の中の字が小さくて読めない**。→ 図を 1 枚ずつ見る。逆に、図が言いたいことを伝えていない、誤解させる、概念として誤っている場合も挙げる。ひと目で（3 秒で）何の図か分かるか。
+5. **数式が美しくない**。→ 教科書の組版として変な所（空き、かっこ、添え字、単位、等号のそろえ、色、大きさ）を挙げる。式・数値の誤りも。
+6. **話す原稿（発表者ノート）が、箇条書きをつないだだけで意味不明**。→ 原稿は、講師がそのまま声に出して読む。高校生が聞いて分かるか。用語を言い換えているか。文と文がつながっているか。面のどこを見ればよいかを言っているか。面に無いものを「見てください」と言っていないか。面にある大事なものを説明し忘れていないか。図の実際の絵と、原稿の説明（色・位置・数）が合っているか。
+
+このほかに見ること:
+
+7. **事実・数値の誤り**（GNSS の原理、誤差の大きさ、測位方式、作業規程の準則の数値、ジオイド、普及の数字）。自信が無いものは「要確認」と書く。
+8. **講義計画との食い違い**（到達目標「GNSS 測位の原理と誤差要因、測位方式の違いを説明し、標高への換算ができる」、時間配分 講義 55 分・演習 25 分・まとめ 5 分、小レポート、次回の予告）。
+9. **出来上がりの不具合**: 文字のはみ出し・重なり・切れ、図と文字の重なり、余白の偏り、色の意味の取り違え、枚ごとの見た目の不ぞろい。
+
+## 見るもの
+
+- 講義計画: `materials/lecture_plan_13.md` の「第9回」
+- 構成案: `notes/session09_20261210/outline_09.md`（1 章 = 筋、2 章 = 共通の数値、3 章 = 記号と色）
+- 指針: `materials/slides/_guidelines/slide_guidelines_v2.md`
+- **出来上がりの画像**: `materials/slides/第09回_GNSS測量/preview/slide_NNN.png`（1 枚 1 画像。下の表のとおり）。必ず 1 枚ずつ開いて見る。
+- 仕様: `materials/slides/第09回_GNSS測量/spec/slides/<枚ID>.json`（`notes` が話す原稿。`python scripts/deck_v2/dump_specs.py "materials/slides/第09回_GNSS測量" --mode notes --from <枚ID> --to <枚ID>` でも読める）
+- 図: `materials/slides/第09回_GNSS測量/assets/figures/<図ID>.png`（面に貼った元の絵。細部はこちらで見る）
+- 演習と配布資料（その 3 の担当だけ）: `materials/exercises/第09回_GNSS測量/` の 3 ファイル
+
+### この依頼の範囲（09-40 〜 09-54）
+
+| 画像 | 枚 ID | 型 | 題 | 原稿の字数 | |
+|---|---|---|---|---|---|
+| slide_039.png | 09-39 | statement | 超えたときの対応は、どの測量でも同じ | 392 | （範囲の外。つながりを見るためだけに開く） |
+| slide_040.png | 09-40 | section | GNSS の高さは、そのまま標高になるか | 258 |  |
+| slide_041.png | 09-41 | figure_side | GNSS が測るのは、楕円体からの高さ h | 398 |  |
+| slide_042.png | 09-42 | formula | 標高は、楕円体高からジオイド高を引く | 497 |  |
+| slide_043.png | 09-43 | steps | h は測り、N は読み、H は計算する | 520 |  |
+| slide_044.png | 09-44 | compare | 同じ GNSS でも、方式で 10 m にも 2 cm にも | 465 |  |
+| slide_045.png | 09-45 | figure | RTK で、トラクタは 2〜3 cm の精度で直進する | 549 |  |
+| slide_046.png | 09-46 | figure_side | ICT 施工は、建機の刃先を GNSS で導く | 529 |  |
+| slide_047.png | 09-47 | exercise | 演習 1: 楕円体高から標高を求める | 364 |  |
+| slide_048.png | 09-48 | exercise | 演習 2: 環閉合差で観測の良否を判定する | 383 |  |
+| slide_049.png | 09-49 | summary | 今日の 4 点: 測る・消す・確かめる・使う | 483 |  |
+| slide_050.png | 09-50 | summary | 試験で問われる型は、方式・誤差・高さ | 504 |  |
+| slide_051.png | 09-51 | statement | 小レポートは、農業・農村整備と GNSS | 389 |  |
+| slide_052.png | 09-52 | statement | 次回は、点から面へ進む | 379 |  |
+| slide_053.png | 09-53 | answer | 演習 1 の答え: 標高差の食い違いは 0.856 m | 388 |  |
+| slide_054.png | 09-54 | answer | 演習 2 の答え: 高さが許容範囲を超え、再測 | 408 |  |
+
+## すでに決めてあること（これ自体は指摘しなくてよい）
+
+- 面に出典を書かない（出典は README に置く）。
+- どの枚も、原稿の最後の 1 文は、次の枚へ渡す問い（または「続いて〜に進みます」）。次の枚の 1 文目は、その問いを繰り返さずに受ける。
+- 色の意味: 青 = わかっているもの（衛星、既知点、基準局、電子基準点）、橙 = 求めるもの（受信機の位置、新点、移動局）、緑 = 測る量（距離、基線ベクトル、電波の直接波）、赤紫 = 誤差と点検（時計のずれ、遅れ、反射波、あいまいさ、閉合差）。5 節（高さ）だけは前の回に合わせて、楕円体と h = 青、ジオイドと N = 橙、標高 H = 緑。
+- 環の辺の数は小文字の n（準則は N。ジオイド高 N と区別するため）。波の数は k。
+- 網平均の計算と観測時間の細かな規定は、配布資料に回す（講義計画のとおり）。
+- 付録の 2 枚（09-53・09-54）は、次回の冒頭で使う演習の答え。
+- 扉の枚（section）と表紙の絵は、文字のない静かな絵にしてある。
+
+ただし、決めたことが**守られていない**所（色の意味が違う、問いを繰り返している、など）は挙げる。
+
+## 書き方
+
+`notes/session09_20261210/review/round1_part3.md` に、次の形で書く（Markdown の表。1 件 1 行）。
+
+```
+| 枚 | 種別 | 重さ | 問題（どこが、なぜ困るか） | 直し方の案 |
+|---|---|---|---|---|
+| 09-07 | 図 | 高 | 右下の「受信機」の文字が地面の塗りに重なって読みにくい | ラベルを三脚の右へ出す |
+```
+
+- 種別: 面 / 図 / 式 / 原稿 / つながり / 事実 / 計画 / 不具合
+- 重さ: **高** = 誤り・誤解させる・読めない・注文 1〜6 に正面から反する。**中** = 分かりにくい・つまずく。**低** = 好みに近い。
+- 場所を書く（左上の図、表の 2 行目、原稿の 2 段落目、など）。原稿の文は、該当の文を短く引く。
+- 推測で書かない。画像と仕様を開いて確かめたことだけを書く。
+- 「高」「中」を優先する。「低」は 1 枚につき 1 件まで。問題の無い枚は「問題なし」と 1 行書く。
+- 表のあとに、この範囲の全体について書く: (a) 筋のつながりで弱い所、(b) 原稿の長さは時間に合うか（1 分に 300〜340 字で読む）、(c) 高校生がつまずきそうな所 上位 5 つと、その理由。
+
+## 守ること
+
+- 作ってよいファイルは `notes/session09_20261210/review/round1_part3.md` の 1 つだけ。ほかのファイルは変えない。git の操作、PowerPoint の操作はしない。
+- このリポジトリは公開です。個人名・ユーザー名・ホームディレクトリの絶対経路を書かない。
+- メモリが少ない機械です。画像は 1 枚ずつ開く。重い処理を同時に走らせない。
+
+## 報告
+
+最後のメッセージで、件数（高・中・低）と、いちばん重い問題 5 件を、日本語で簡潔に挙げてください。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\<user>\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\<user>\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+39枚目から順に完成画像を1枚ずつ開き、原稿が指す色・位置・数値を照合します。スライド査読のスキルも参照し、講義計画と配布資料を確認したうえで、指摘は指定の1ファイルにまとめます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force -Name; rg --files -g AGENTS.md -g '"'!**/assets/**'"'; Get-ChildItem -Name 'materials/exercises/第09回_GNSS測量'; Get-ChildItem -Name notes/session09_20261210/review" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding utf8 C:/Users/<user>/.agents/skills/antislop-decks/SKILL.md' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding utf8 notes/session09_20261210/outline_09.md; rg -n -A 27 '第9回' materials/lecture_plan_13.md" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1357ms:
+---
+name: antislop-decks
+description: "Use when designing or reviewing any presentation (pptx, Google Slides, HTML/reveal) so it does NOT look AI-generated. A bias-correction engine for decks: kills bullet soup with an assertion-evidence structure, sets DENSITY/MOTION/VARIANCE dials, bans the tells of a generated deck, requires one signature element, and generates a DECK.md per project. Pairs with antislop-web for shared visual discipline."
+license: MIT
+tags: [design, presentations, decks, pptx, google-slides, anti-slop]
+---
+
+# Anti-Slop Decks — so no presentation looks AI-generated
+
+Single goal: **remove the "AI tells" of a generated deck**. An AI-made presentation gives
+itself away: every slide is a title + four bullets, a cover with a blue gradient and a giant
+centered title, the same layout twenty times, emoji bullets, charts in Excel's rainbow
+palette, an empty "Thank you / Questions?" slide. It works, but it screams "template". This
+skill forces deterministic, premium decisions BEFORE you generate, and verifies them at the
+end.
+
+Same philosophy as `antislop-web`, translated to the language of the slide. Zero MCP, zero
+external service.
+
+## When to use it
+
+- At the start of any deck (pitch, proposal, report, keynote, onboarding): generate the
+  `DECK.md` (Part A) before touching a slide.
+- While building or refactoring slides: apply the directives (Part B) as generation rules,
+  whether the engine is pptx, Google Slides or HTML.
+- In your quality gate before delivery: run the pre-flight (Part C).
+
+## When NOT to use it
+
+- It does not replace the client's brand. The `DECK.md` is re-tokenized to the client's
+  palette/typography (if a web `DESIGN.md` exists, INHERIT from it: the deck is the same
+  brand in another medium, not a new identity).
+- It does not replace content. A deck with impeccable structure and no substance is still
+  bad. This skill gives the FORM that does not get in the message's way, not the message.
+- A "document read aloud" deck (lots of text per slide, made to be sent and not presented) is
+  a separate anti-pattern: if the deliverable is to be READ, it is a document; use
+  `antislop-docs`.
+
+## Engine integration (how it runs)
+
+- **pptx (default for a .pptx deliverable):** an html2pptx workflow for exact positioning
+  (e.g. a `pptx` skill), or `python-pptx`, or OOXML/unpack when editing a client template.
+- **Google Slides:** a Slides automation/API when the client lives in Google Workspace and
+  wants to edit/collaborate.
+- **HTML/scrollytelling (deck as a page, not a file):** reveal.js, or your web stack if it is
+  a deck-as-page. Also apply `antislop-web` and, for a cinematic hero, your scroll techniques.
+- **Base discipline:** inherit ALL of `antislop-web` for palette, typography, color, motion
+  and credible data. What follows are only the deck-SPECIFIC rules.
+
+---
+
+# PART A — DECK.md generator (per-presentation source of truth)
+
+Generate a `DECK.md` in the project folder. Single source of truth for the deck's identity
+and bans. Every slide is generated against this file.
+
+## A.1 Dials (translate "make it nice" into rules)
+
+Set three values 1-10. Suggested deck baseline: **DENSITY 3, MOTION 4, VARIANCE 6**. A deck
+is AIRIER than the web (one idea per slide), with less motion (the transition must not compete
+with the speaker) and medium-high variance (break the single template).
+
+- **DENSITY** (one idea per slide 1 <-> data cockpit 10): in a presented deck, almost always
+  <= 4. >6 only in a read-along deck (and there, question whether it is a document). Governs
+  the word ceiling (A.4).
+- **MOTION** (static 1 <-> cinematic build 10): >5 enables per-fragment builds (revealing
+  point by point) and continuity transitions. Never vendor transitions (cube, free morph,
+  page-curl). Always respects `prefers-reduced-motion` in HTML.
+- **VARIANCE** (one template 1 <-> every slide different 10): >4 BANS the single repeated
+  layout; forces rotating through the A.5 archetypes. >7 starts to cost coherence: raise only
+  in editorial/keynote decks.
+
+## A.2 Narrative structure (the deck's #1 lever, the one the web does not have)
+
+The biggest tell is NOT visual, it is structural: **generic title + bullet list**. Kill it
+with an architecture decision, not a color one.
+
+- **Assertion-evidence (Alley), mandatory:** the slide title is a COMPLETE SENTENCE that
+  states the point ("Sales fell 18% after the inventory outage"), not a label ("Sales"). The
+  body is the VISUAL EVIDENCE of that sentence (a chart, an image, a big number), not the same
+  sentence chopped into bullets.
+- **One idea per slide.** If a slide has two assertions, it is two slides.
+- **Arc, not stack:** the deck tells something (situation -> tension -> resolution / question
+  -> answer -> implication). It is not a dump of sections. The sequence of titles, read alone,
+  should already tell the story (the "titles-only" test).
+- **BAN bullet soup:** bullet lists as the primary content of a slide. A bullet is allowed
+  only when items are GENUINELY parallel and scannable (3-5 max), never as a chopped paragraph
+  or filler.
+- **BAN shell slides:** an "Agenda" that only lists what is coming, an empty
+  "Thank you/Questions?", an "Introduction" that asserts nothing. The close carries ONE
+  concrete action (A.5).
+
+## A.3 Color, typography, materiality (inherited, with deck nuances)
+
+- **Inherits `antislop-web`:** one accent (sat < 80%), neutral bases, no purple/neon, never
+  pure `#000`, no emojis, no `Inter` in premium contexts, hierarchy by weight and color. If a
+  client `DESIGN.md` exists, the deck uses THAT palette and typography.
+- **Deck scale:** text is read from 3 meters. Slide title genuinely large; body minimum
+  generous (never 12pt filler). Hierarchy by SIZE is legitimate here (unlike the web): title
+  >> subtitle >> note.
+- **AA contrast over the real projection background.** Text over a full-bleed photo only with
+  a solid scrim/veil that guarantees contrast; never light text floating over an image with
+  light areas.
+- **Icons:** one consistent stroke set, or none. Never emojis as bullets. Never clipart or the
+  vendor's default icon set.
+
+## A.4 Content ceiling per slide (hard rule)
+
+- DENSITY <= 4: at most ~1 assertion (title) + 1 evidence element. If the title runs past ~15
+  words, it is two ideas.
+- No paragraphs on the presented slide. Detail goes to the SPEAKER NOTES, not the slide.
+  Engines support notes: use them.
+- Numbers as the protagonist: one big number (`mono`, high contrast) beats a sentence that
+  describes it. Organic, real figures (inherited: no 99.9%).
+
+## A.5 Slide archetypes (break the single template)
+
+Define a system of 5-8 archetypes and ROTATE through them. A single-mold deck is the tell of
+VARIANCE 1. Base archetypes:
+
+- **Cover:** assertive title + one real sub-line (not a generic "Presented by"), one owned
+  visual anchor. No vendor gradient.
+- **Section divider:** a color/slide change that marks a chapter; short, it breathes.
+- **Assertion-evidence:** title-sentence + 1 chart/image/diagram. The workhorse.
+- **Big number / stat:** one dominant number full-screen, with its source in a small footer.
+- **Quote / testimonial:** a real quote attributed to a real person. No giant decorative quotes.
+- **Comparison:** before/after, A vs B, in two clean zones (not "three identical cards").
+- **Diagram / flow:** hand-built with owned boxes and connectors; NEVER SmartArt.
+- **Close with action:** ONE concrete next action (what the audience does now), not "Thanks".
+  Real contact details if relevant.
+
+## A.6 Charts and tables (data-ink, the deck's technical tell)
+
+- **No chartjunk:** no 3D, shadows, 3D pie, bar gradients, thick gridlines, legends when you
+  can label the series directly.
+- **Data palette = the deck's** (sequential/categorical derived from the accent), NOT the
+  default Excel/Sheets/Chart.js rainbow.
+- **Direct labeling** on the series/bar; the eye should not jump to a legend.
+- **One chart says one thing:** the slide title already says WHAT to see in the chart.
+- **Tables:** no box-borders per cell; use `border-t`/dividers, right-align numbers in mono,
+  highlight only the row/cell that matters.
+
+## A.7 Motion (under the right tier)
+
+- Default transition: cut or short fade. Per-fragment builds only to reveal in the order of
+  the speech (the point appears when the speaker says it), never as decoration.
+- No vendor transitions (cube, automatic morph, page-curl, "sparkle").
+- In an HTML deck: inherit A.7 from `antislop-web` (only `transform`/`opacity`,
+  `prefers-reduced-motion`, lightest tier).
+
+## A.8 Anti-patterns (the deck's AI tells — encode as "NEVER" in DECK.md)
+
+No title + four bullets as a mold. No bullet soup. No same slide repeated. No blue-gradient
+cover with a giant centered title. No empty "Agenda"/"Thanks"/"Questions?". No emoji bullets.
+No SmartArt or clipart. No 3D charts or rainbow palette. No generic stock photo with unreadable
+text on top. No paragraphs on the slide (they go to notes). No `Inter`/Calibri/Arial default.
+No fake round numbers. No AI copy cliches ("Elevate", "Seamless", "Unlock", "Next-Gen", "In
+today's world"). No untouched vendor template. No "Team" slide with stock avatars and "John Doe".
+
+## A.9 Signature element (the one AFFIRMATIVE rule — mandatory)
+
+As on the web: passing every ban stops the deck from looking generated, but does not make it
+memorable. **Each deck declares ONE signature element**: the device it is remembered for. Just
+one. Two signatures = none.
+
+Criteria (all three): **memorable** (describable from memory a week later), **owned** (comes
+from the content/business, not a catalog of effects) and **sustained** (coherent across the
+deck, not one firework on the cover).
+
+It can live in any layer:
+- **Data:** one real business figure presented as nobody in the sector presents it (the best
+  kind: it cannot be copied without the business).
+- **Visual system:** a slide treatment, a graphic motif or an owned grid that threads the deck.
+- **Typography:** a display face with character used structurally on every divider.
+- **Sequence:** a narrative device that returns (a counter, a map that completes, a "before"
+  that resolves slide by slide).
+
+Guard: declared in `DECK.md` BEFORE building and verified in the pre-flight. If you cannot name
+it in one sentence, it does not exist.
+
+## A.10 Output template (DECK.md)
+
+```markdown
+# Deck: [Title] — Client [X] — [purpose: pitch/proposal/report]
+
+## 0. Dials
+DENSITY: n | MOTION: n | VARIANCE: n   (deck baseline 3/4/6)
+
+## 1. Format and engine
+Aspect: 16:9 | Engine: pptx (html2pptx) / Google Slides / HTML(reveal)
+Inherits brand from: [client DESIGN.md | new identity declared below]
+
+## 2. Narrative arc (titles-only test)
+[The sequence of title-sentences, read alone, tells the story. List the titles.]
+
+## 3. Signature element (mandatory, exactly one)
+**[Name in one sentence]** — [what it is, which layer, why it comes from this content.]
+Sustained in: [where it recurs across the deck].
+
+## 4. Palette and typography
+- Accent (#XXXXXX) + neutrals | Display: [font] | Body: [font] | Mono: [font]
+- Data palette derived from the accent (not rainbow)
+
+## 5. Archetype system
+[The 5-8 archetypes to use and when; rotation rule]
+
+## 6. Charts
+[Type per data, direct labeling, no chartjunk, data palette]
+
+## 7. Anti-patterns (BANNED)
+[List from A.8 adapted to this deck]
+```
+
+---
+
+# PART B — Production directives (by engine)
+
+Rules for generating the real deck. Pick the engine by the requested deliverable.
+
+1. **pptx from scratch -> html2pptx.** Lay out each slide in HTML with exact positioning and
+   convert. State the design approach BEFORE coding. 16:9, safe margins, content inside the
+   usable area.
+2. **pptx over a client template -> OOXML/unpack.** Read the theme (colors/fonts) and respect
+   the brand; never a foreign theme on top. Edit the XML, do not rebuild.
+3. **Google Slides -> Slides automation/API.** When the client collaborates in Workspace. Same
+   A.2-A.9 rules; make sure the font exists in Google Fonts.
+4. **HTML/reveal -> reveal.js + antislop-web.** Deck-as-page or to project from a browser. Only
+   `transform`/`opacity`, `prefers-reduced-motion`.
+5. **Speaker notes ALWAYS:** detail that does not fit on the slide goes to speaker notes, not
+   the slide. All three engines support it.
+6. **Verify fonts/deps before use:** if the font is not embedded or available in the engine, it
+   falls back to a system font and breaks the brand. Confirm availability.
+7. **Credible data:** organic figures, real names, sources cited in the footer.
+8. **Re-tokenization:** if a client `DESIGN.md` exists, the deck uses that palette, typography
+   and signature element in deck form. The client must not be able to trace the deck to a
+   template or a recognizable vendor default.
+
+---
+
+# PART C — Pre-flight (quality gate before delivery)
+
+Any failure = not shippable until fixed.
+
+- [ ] **Titles-only test:** read in a row, the title-sentences tell the story (A.2).
+- [ ] No title + bullets as a mold; no bullet soup; one idea per slide.
+- [ ] No shell slides (empty Agenda, Thanks/Questions, Intro that asserts nothing).
+- [ ] **Signature element (A.9) present, single, sustained.** Name it in one sentence.
+- [ ] VARIANCE met: archetypes rotate, no single repeated template.
+- [ ] Per-slide content ceiling respected; detail is in speaker notes.
+- [ ] Charts without chartjunk, with the deck's data palette and direct labeling (A.6).
+- [ ] AA contrast over the real background; text over a photo with a scrim; never unreadable.
+- [ ] Zero A.8 AI tells (cover, icons, SmartArt, copy, stock, numbers).
+- [ ] Close with ONE concrete action, not "Thanks".
+- [ ] Everything re-tokenized to the client brand (no vendor default).
+
+## Limitations
+
+- It gives form discipline, not a guarantee the argument convinces: content rules.
+- One idea per slide can raise the slide count; that is fine, a deck that is dense to read is
+  not a good deck to present. If the deliverable is to be READ, it is a document.
+- The defaults (archetypes, tiers) are 2026; check them against the brand and a11y before
+  locking them in.
+
+
+ succeeded in 1388ms:
+.claude
+data
+materials
+notes
+ondemand
+scripts
+.gitignore
+README.md
+exercise.md
+exercise_answers.md
+handout_観測方法と網平均.md
+report_assignment.md
+round1_part1.md
+round1_part2.md
+
+ exited 1 in 529ms:
+# 第9回 GNSS 測量 — 構成案（統括 2026-12-10）
+
+授業計画 `materials/lecture_plan_13.md` の第9回。仕様の書き方は `materials/slides/_guidelines/slide_guidelines_v2.md`（指針 v2）と、この回だけの決まり `notes/session09_20261210/spec_brief.md`。
+ここにある「題・受・渡・面・式・凡例・図」は**そのまま**仕様に写す。「核」は話す原稿（notes）の材料で、面には写さない。
+
+## 1. この回の筋
+
+**中心の問い**: 2 万 km 先の衛星で、なぜ 2 cm が測れるのか。
+
+| 動詞 | 節 | 中身 |
+|---|---|---|
+| 測る | 1 衛星で測る | 衛星までの距離は「電波が届く時間 × 光速」。受信機の時計がずれているので 4 機で解く（擬似距離）。1 台だけだと約 10 m |
+| 消す | 2 誤差の正体 | 10 m のずれは、衛星・通り道（電離層・対流圏）・受信機のまわり（マルチパス）で入る。多くは近くの 2 点で共通 |
+| 消す | 3 差で消す | 2 台で同時に測って差を取る（相対測位）。さらに波長 19 cm の搬送波を物差しにする（干渉測位）。観測方法 5 つ、電子基準点 |
+| 確かめる | 4 確かめる | 固定解（FIX）か。環閉合差は水平 20 mm√n・高さ 30 mm√n の内側か。超えたら再測 |
+| 使う | 5 高さと活用 | GNSS の高さは楕円体高 h。標高 H = h − N。スマートフォン・農機の自動操舵・ICT 施工 |
+
+前回（第7・8回 水準測量）の「測る → 消す → 確かめる → 広げる」と同じ型で進める。前回の最後に残した問い「h を衛星でどう測るのか」から始め、5 節でその問いに戻る。
+
+時間: 導入 5 分（09-01〜04）、講義 55 分（09-05〜46）、演習 25 分（09-47・48）、まとめ 5 分（09-49〜52）。付録（09-53・54）は次回の導入で使う。
+
+## 2. 共通の数値（ここにある値だけを使う。新しい数値を作らない）
+
+| 項目 | 値 | 確かめ先 |
+|---|---|---|
+| GPS 衛星の高度 | 約 20,200 km（6 つの軌道面、基本 24 機、現在は 30 機以上、約 12 時間で 1 周） | gps.gov、ESA Navipedia |
+| 地球の半径 | 約 6,370 km（第8回と同じ） | — |
+| 光速 | c = 299,792,458 m/s（約 30 万 km/s） | NIST |
+| 電波が 20,200 km を進む時間 | 約 0.067 秒 | 計算 |
+| 時計のずれと距離 | 100 万分の 1 秒（1 マイクロ秒）で約 300 m、10 億分の 1 秒（1 ナノ秒）で約 30 cm | 計算、Navipedia |
+| 2 cm ÷ 20,200 km | 10 億分の 1（東京〜大阪 400 km を 0.4 mm の誤差で測る割合） | 計算 |
+| 各国の GNSS | GPS（米国、約 20,200 km）、GLONASS（ロシア、約 19,100 km）、Galileo（欧州連合、約 23,200 km）、BeiDou（中国、約 21,500 km）、みちびき（日本、準天頂軌道） | ESA、NASA、qzss.go.jp |
+| みちびき | 2026 年 12 月時点で 5 機を運用、7 機体制を目指している。1 機が東京から見て仰角 70 度以上に約 8 時間とどまる | qzss.go.jp |
+| 単独測位の精度 | 約 10 m（空の開けた場所のスマートフォンで約 5 m） | 国土地理院、gps.gov |
+| DGNSS の精度 | 約 1 m 〜 数 m | 国土地理院、みちびき |
+| 干渉測位の精度 | 数 mm 〜 数 cm。スタティックは 10 km で 1 cm（100 万分の 1）。RTK は水平 2〜3 cm・高さ 3〜4 cm | 国土地理院、九州地方整備局 |
+| 誤差の大きさ（距離に直した目安） | 衛星の時計 約 1.5 m、軌道情報 約 1 m、電離層 数 m 〜 数十 m、対流圏 真上で約 2.3 m・低い衛星で約 10 m、マルチパス 2〜3 m 未満（コード） | IGS、Navipedia |
+| 搬送波 L1 | 周波数 1575.42 MHz（1 秒間に約 16 億回の振動）、波長 約 19 cm。衛星から受信機まで波は約 1 億個 | Navipedia、計算 |
+| コードの 1 目盛 | 約 300 m（読める細かさ 約 1 m）。搬送波で読める細かさは数 mm | Navipedia |
+| 準則の観測方法 | スタティック 60 分以上（10 km 以上は 120 分以上）・1〜4 級、短縮スタティック 20 分以上・3〜4 級、キネマティック 10 秒以上・3〜4 級、RTK とネットワーク型 RTK は固定解を得てから 10 秒以上・3〜4 級 | 作業規程の準則 第37条（全文で確認） |
+| 衛星の数と高度角 | スタティック 4 機以上、ほかは 5 機以上（GPS・みちびきの場合）。最低高度角 15 度。片寄った配置は避ける | 同上 |
+| 基線解析 | 結果は固定解（FIX）とする。10 km 以上は 2 周波。気象の補正は標準大気 | 準則 第37・38・41条（全文で確認） |
+| 点検の許容範囲 | 環閉合差: 水平 20 mm√n、高さ 30 mm√n（n は辺の数。準則は N と書く）。重複する基線の較差: 水平 20 mm、高さ 30 mm。超えたら再測 | 準則 第42条（全文で確認） |
+| RTK の距離 | 基準局から 10 km 以内が目安 | 準則 第37条 |
+| 電子基準点 | 全国 約 1,300 点、約 20 km 間隔、高さ約 5 m のステンレス製の柱、24 時間連続観測（GEONET、1996 年から） | 国土地理院 |
+| ジオイド 2024 | 「ジオイド 2024 日本とその周辺」。精度 約 3 cm。日本の陸地のジオイド高は約 20〜40 m。2025 年 4 月 1 日から（測地成果 2024） | 国土地理院 |
+| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 ジオイド高計算 |
+| GNSS 標高測量 | 2025 年 4 月から 3 級水準測量に使える（スタティック法で 5 時間以上） | 準則 第2編第4章 |
+| 自動操舵の出荷 | 2008〜2025 年度の累計で全国 約 48,000 台、うち北海道 約 27,000 台 | 北海道庁 |
+
+講義の計算例（4 節、3 辺の環。単位 m）:
+
+| 基線 | ΔN | ΔE | ΔU |
+|---|---|---|---|
+| A→B | +812.346 | +1,254.118 | +12.482 |
+| B→C | −1,530.207 | +310.552 | −27.915 |
+| C→A | +717.873 | −1,564.688 | +15.461 |
+| 環閉合差 | +12 mm | −18 mm | +28 mm |
+
+許容範囲: 水平 20 mm × √3 = 34.6 mm、高さ 30 mm × √3 = 52.0 mm → 3 成分とも内側（合格）。
+
+演習 1（単位 m）: A（h 57.812、N 32.195）→ H 25.617。B（h 44.126、N 31.339）→ H 12.787。C（h 39.404、N 37.098）→ H 2.306。A と B の標高差 12.830 m、楕円体高の差 13.686 m、食い違い 0.856 m（= ジオイド高の差 32.195 − 31.339）。
+
+演習 2（4 辺の環。単位 m）:
+
+| 基線 | ΔN | ΔE | ΔU |
+|---|---|---|---|
+| A→B | +1,204.518 | +356.207 | +8.214 |
+| B→C | −402.133 | +1,518.642 | −15.630 |
+| C→D | −1,310.774 | −211.095 | +21.377 |
+| D→A | +508.412 | −1,663.787 | −13.896 |
+
+環閉合差: w_N = +23 mm、w_E = −33 mm、w_U = +65 mm。許容範囲: 水平 20 mm × √4 = 40 mm、高さ 30 mm × √4 = 60 mm。高さが 65 mm > 60 mm で不合格 → 再測（観測値は書き換えない）。
+
+## 3. 記号・色・用語
+
+色（図・式・表で共通。指針 4.1 の読み替え）:
+
+| 色 | マクロ・タグ | この回の意味 |
+|---|---|---|
+| 青 | `\kn{}` `<k>` | 既知のもの: 衛星の位置、既知点 A、基準局、電子基準点 |
+| 橙 | `\tg{}` `<t>` | 求めるもの: 受信機の位置、新点 B、移動局 |
+| 緑 | `\lv{}` `<l>` | 測る量: 距離 r・擬似距離 ρ、基線ベクトル、電波の経路（直接波） |
+| 赤紫 | `\er{}` `<e>` | 誤差と点検: 時計のずれ δt、遅れ、反射波、あいまいさ、閉合差 w |
+
+5 節の高さの図と式だけは第8回と同じ色にする: 楕円体と h = 青、ジオイドと N = 橙、標高 H = 緑。
+
+記号:
+
+| 量 | 記号 | 備考 |
+|---|---|---|
+| 光速 | c | |
+| 電波が届くまでの時間 | t | |
+| 衛星までの本当の距離 | r = c t | 緑 |
+| 擬似距離（時計のずれを含む） | ρ | 緑 |
+| 受信機の時計のずれ | δt | 赤紫 |
+| 衛星 i の位置 | (X_i, Y_i, Z_i) | 青 |
+| 受信機の位置 | (x, y, z) | 橙 |
+| 基線ベクトル | (ΔX, ΔY, ΔZ)。点検では南北 ΔN・東西 ΔE・高さ ΔU の成分 | 緑 |
+| 波長・端数・波の数 | λ、φ、k（k は整数。教科書では N と書くことが多い「整数値バイアス」） | |
+| 環閉合差 | w_N、w_E、w_U | 赤紫 |
+| 環の辺の数 | n（準則は N。ジオイド高 N と区別するため小文字） | |
+| 楕円体高・ジオイド高・標高 | h、N、H = h − N | 青・橙・緑 |
+
+用語（表記をそろえる）: GNSS・衛星・受信機・電波・原子時計・擬似距離・時計のずれ・単独測位・相対測位・DGNSS・干渉測位・搬送波・コード・波長・整数値バイアス・固定解（FIX）・浮動解（FLOAT）・基線・基線ベクトル・基線解析・スタティック法・短縮スタティック法・キネマティック法・RTK 法・ネットワーク型 RTK 法・基準局・移動局・補正データ・電子基準点・電離層・対流圏・マルチパス・直接波・反射波・高度角・DOP・上空視界・環閉合差・重複する基線・較差・許容範囲・セッション・楕円体高・ジオイド高・標高・ジオイド 2024・測地成果 2024・自動操舵・マシンガイダンス・マシンコントロール。
+
+- 「受信機」: スマートフォンも測量機もまとめて受信機と呼ぶ。測量の機材を言うときは「GNSS 測量機」。
+- 「時計のずれ」: 面でも話す原稿でも「時計誤差」と言わず「時計のずれ」。
+- 「遅れ」: 大気による遅延は「遅れ」。
+- 「固定解（FIX）」「浮動解（FLOAT）」: 初出で両方書き、以後は「固定解」「浮動解」。
+- 「許容範囲を超えたら再測。観測値は書き換えない」は前回までと同じ言い回し。
+- みちびきの正式名（準天頂衛星システム、QZSS）は話す原稿で 1 回だけ言う。
+
+## 4. 枚ごとの構成（全 54 枚）
+
+deck.json の節: 0 導入、1 衛星で測る、2 誤差の正体、3 差で消す、4 確かめる、5 高さと活用、90 演習、91 まとめ、99 付録。
+
+---
+
+### 09-01｜cover｜節 0
+- 題: GNSS 測量（副題の 1 行目に「衛星から位置を決める」、2 行目に「測量学 第9回」。題が 2 行に割れて「衛／星」で折れたため、2026-12-10 に題と副題へ分けた）
+- subtitle: 測量学 第9回
+- 受: （なし）
+- 渡: 前回の式で、まだ測り方を知らない量はどれか
+- 図: 09-01-fig｜cover｜illustration｜brief: 縦長の絵。下 3 分の 1 に、ゆるやかな地平線のある畑と、三脚に載った円盤形の GNSS アンテナ 1 台。上 3 分の 2 の空に、太陽電池の板を左右に広げた衛星 4 機が弧を描いて並び、それぞれからアンテナへ細い破線が 1 本ずつ伸びる。平らな塗りのやさしい絵。色は淡い青・橙・緑・灰だけ。文字や数字は入れない。
+- 核: 今日のテーマの紹介。スマートフォンの地図の現在地、カーナビ、畑をまっすぐ走るトラクタは、どれも同じ仕組み（衛星からの電波で位置を決める）で動いている。今日はその仕組みを最初から順に説明し、測量ではなぜ cm まで測れるのかを理解する。前回の式を思い出すところから始める。
+
+### 09-02｜formula｜節 0
+- 題: 標高の式の <i>h</i> は、まだ測り方を知らない
+- 受: 前回の式で、まだ測り方を知らない量はどれか
+- 渡: その衛星は、どれほど遠くにあるのか
+- 式: L `\lv{H} = \kn{h} - \tg{N}`
+- 凡例: `\lv{H}` 標高（求めたい高さ）／ `\tg{N}` ジオイド高（モデルから読む）／ `\kn{h}` 楕円体高（衛星で測る）
+- 図: 09-42-fig｜half｜reuse
+- 核: 前回の最後に出てきた式。標高 H は、楕円体高 h からジオイド高 N を引くと求まる。N は国土地理院のモデルから読めると説明した。しかし h は「衛星で測る」と言っただけで、どう測るのかは説明していない。今日はこの h を、高さだけでなく水平の位置も含めて、衛星でどう測るのかを学ぶ。図の見方も簡単に復習する（青い線が楕円体、橙の線がジオイド、h・N・H の矢印）。
+
+### 09-03｜figure｜節 0
+- 題: 2 万 km 先の衛星で、2 cm を測る
+- lead: 距離の 10 億分の 1 を見分ける測量
+- 受: その衛星は、どれほど遠くにあるのか
+- 渡: この精度を、どんな順番で手に入れるのか
+- 図: 09-03-fig｜wide｜diagram｜brief: 地球と衛星の距離を同じ縮尺で描く。左下に地球（淡い青緑の円の一部、半径 6,370 km）。地表の 1 点に小さな受信機（橙の丸印）。そこから右上へ緑の直線を引き、先に衛星（青、太陽電池の板つき）。直線の長さは地球の半径の約 3.2 倍（20,200 km）。直線に沿って寸法線「約 20,200 km」。地球の中心から地表へ灰色の寸法線「半径 約 6,370 km」。ほかは何も描かない。｜labels: ["衛星", "受信機", "約 20,200 km", "地球", "半径 約 6,370 km"]
+- 核: GPS 衛星は地上から約 20,200 km の高さを飛んでいる。地球の直径（約 12,700 km）の 1.6 倍も離れていて、時速 300 km の新幹線で走り続けても 3 日近くかかる。ところが測量では、この衛星を使って 2 cm ほどの精度で位置を決める。2 cm は 20,200 km の 10 億分の 1。東京から大阪までの 400 km を、0.4 mm の誤差で測るのと同じ割合。巻尺もトータルステーションも届かない相手を使って、なぜそんなことができるのか。これが今日の中心の問い。
+
+### 09-04｜steps｜節 0
+- 題: 今日の道筋: 測る・消す・確かめる・使う
+- 受: この精度を、どんな順番で手に入れるのか
+- 渡: 衛星は、何を測らせてくれるのか
+- 面（steps）: ① head「測る」body「衛星までの距離から位置を決める」／ ② head「消す」body「誤差の正体を知り、差を取って消す」／ ③ head「確かめる」body「固定解と閉合差で点検する」／ ④ head「使う」body「標高に直し、現場で使う」
+- 核: 今日は 4 つの動詞の順に進む。前回の水準測量と同じ型。「測る」で原理、「消す」で誤差とその消し方、「確かめる」で点検、「使う」で標高への直し方と現場での利用。今日の到達目標は 3 つ: GNSS で位置が決まる原理と誤差の原因を説明できる、測位方式の違いを説明できる、楕円体高から標高を計算できる。講義 55 分のあと、演習 2 問を 25 分で解く。関数電卓を出しておく。
+
+---
+
+### 09-05｜section｜節 1
+- 題: 衛星は、何を測らせてくれるのか
+- 受: 衛星は、何を測らせてくれるのか
+- 渡: 衛星は、地上に何を送っているのか
+- 図: 09-05-fig｜door｜illustration｜brief: 正方形の絵。上に衛星 1 機、下に三脚に載った円盤形のアンテナ 1 台。2 つを 1 本の破線が結ぶ。背景は白、地面は淡い緑の帯だけ。平らな塗りで、色は淡い青・橙・緑・灰だけ。文字や数字は入れない。
+- 核: 1 つ目の動詞「測る」。測量の基本は、位置のわかっている点（既知点）から距離や角度を測って、新しい点の位置を決めること。トラバース測量では、地上の既知点からトータルステーションで距離と角度を測った。GNSS 測量では、その既知点が宇宙にある。では衛星は、私たちに何を測らせてくれるのか。先に答えを言うと、測れるのは衛星までの「距離」だけで、角度は測らない。
+
+### 09-06｜figure_side｜節 1
+- 題: 衛星は位置と時刻を放送し、受信機は聞くだけ
+- 受: 衛星は、地上に何を送っているのか
+- 渡: 聞くだけで、なぜ衛星までの距離がわかるのか
+- 面（bullets）: 「衛星: 自分の位置と時刻を放送」／「受信機: 電波を受けて計算するだけ」／「受信機から衛星へは何も送らない」
+- 図: 09-06-fig｜side｜diagram｜brief: 上に衛星 1 機（青）。衛星から下向きに、放送を表す同心の円弧を 3 本（緑）。下の地面（茶の線）に受信機を 2 台: 左に三脚つきのアンテナ、右に手に持ったスマートフォンの簡単な形（どちらも橙）。衛星から各受信機へ緑の矢印（下向きだけ。上向きの矢印は描かない）。衛星の横に吹き出しの枠を置かず、ラベル「位置と時刻」を円弧の横に置く。｜labels: ["衛星", "位置と時刻", "電波", "受信機"]
+- 核: 衛星はラジオの放送局に似ている。「私は今ここにいます。今の時刻は何時何分何秒です」という内容を、電波に乗せて地上へ放送し続けている。受信機はラジオと同じで、聞くだけ。受信機から衛星へ電波を送り返すことはない。だから世界中で何億台が同時に使っても混み合わない。「衛星が私のスマートフォンの場所を見ている」と思われがちだが、位置を計算しているのは受信機自身。衛星は位置のわかっている点なので、国土地理院は衛星を「動く基準点」と呼んでいる。
+
+### 09-07｜formula｜節 1
+- 題: 距離は、電波が届くまでの時間 × 光速
+- 受: 聞くだけで、なぜ衛星までの距離がわかるのか
+- 渡: 距離が 1 つわかると、位置はどこまで絞れるか
+- 式: L `\lv{r} = c\,t` ／ M `t = \dfrac{20{,}200\U{km}}{299{,}792\U{km/s}} \approx 0.067\U{s}`
+- 凡例: `\lv{r}` 衛星から受信機までの距離 ／ `c` 光速 299,792,458 m/s ／ `t` 電波が届くまでの時間
+- 図: 09-07-fig｜half｜diagram｜brief: 左上に衛星（青）、右下の地面に受信機（橙、三脚つきアンテナ）。2 つを緑の直線で結び、直線の中ほどにラベル r。衛星の横に時計の文字盤の簡単な絵とラベル「出た時刻」、受信機の横にも時計の文字盤とラベル「届いた時刻」。2 つの時計の針の位置を少し変えて、時間の差があることを見せる。｜labels: ["衛星", "受信機", "出た時刻", "届いた時刻", "r"]
+- 核: 雷が光ってから音が聞こえるまでの秒数で、雷までの距離がわかる。音は 1 秒に約 340 m 進むので、3 秒なら約 1 km。衛星までの距離も同じ考え方で測る。衛星の電波には「何時何分何秒に出ました」という時刻が入っている。受信機は届いた時刻との差を取って、電波が旅した時間 t を知る。それに電波の速さ、つまり光速 c を掛ければ距離 r になる。光は 1 秒に約 30 万 km、地球を 7 周半する速さ。2 万 km の旅は 0.067 秒、まばたきより短い時間で終わる。
+
+### 09-08｜figure｜節 1
+- 題: 距離が 3 つあれば、位置は 1 点に決まる
+- 受: 距離が 1 つわかると、位置はどこまで絞れるか
+- 渡: その距離は、どれほど正確な時計で測るのか
+- 図: 09-08-fig｜wide｜diagram｜brief: 横に 3 つの小さな図を並べる（平面で考えた図）。左: 衛星 1 つ（青の点）を中心とする緑の円 1 つ。円周の上ならどこでもよいことを、円周上の橙の点 3〜4 個で示す。中: 衛星 2 つと緑の円 2 つ。交点 2 つを橙の点で示す。右: 衛星 3 つと緑の円 3 つが 1 点で交わり、その点を大きめの橙の点で示す。各図の下にラベル「距離 1 つ」「距離 2 つ」「距離 3 つ」。3 つの図の縮尺と円の線の太さをそろえる。｜labels: ["距離 1 つ", "距離 2 つ", "距離 3 つ", "円の上のどこか", "候補は 2 点", "1 点に決まる"]
+- 核: 紙の上で考える。衛星 1 からの距離がわかると、自分は衛星 1 を中心とする円の上のどこかにいる。コンパスで円を描くのと同じ。衛星 2 からの距離もわかれば、2 つの円が交わる 2 点のどちらか。3 つ目の距離で 1 点に決まる。本当は立体なので円ではなく球になるが、考え方は変わらない。角度を使わず、距離だけで位置を決めるので、三角測量ではなく三辺測量と呼ぶ。3 本のロープを 3 か所の杭に結び、全部がぴんと張る場所は 1 つしかない、と考えてもよい。
+
+### 09-09｜number｜節 1
+- 題: 時計が 100 万分の 1 秒ずれると 300 m
+- 受: その距離は、どれほど正確な時計で測るのか
+- 渡: ずれた時計のまま、どうやって位置を決めるのか
+- 面（big）: value「300」unit「m」caption「時計のずれ 100 万分の 1 秒あたりの距離の誤差」color「e」
+- 面（bullets）: 「衛星: 原子時計を積む」／「受信機: ふつうの水晶時計」
+- 図: 09-09-fig｜half｜diagram｜brief: 上下に 2 つの時計の文字盤を並べる。上の時計（青の縁）は衛星の絵の横に置き、針がぴったり 12 時を指す。下の時計（橙の縁）は受信機（三脚つきアンテナ）の絵の横に置き、針が 12 時からわずかにずれている。ずれた角度を赤紫の小さな扇形で塗る。｜labels: ["原子時計", "水晶時計", "ずれ"]
+- 核: 光はあまりに速いので、時計のわずかなずれが大きな距離の誤差になる。光速は 1 秒に約 30 万 km だから、100 万分の 1 秒で 300 m 進む。時計が 100 万分の 1 秒ずれているだけで、距離は 300 m も狂う。cm で測りたければ、10 億分の 1 秒（これで 30 cm）より細かく時刻を合わせなければならない。衛星は原子時計という非常に正確な時計を積んでいる。しかし受信機、たとえばスマートフォンに原子時計は入れられない。入っているのは腕時計と同じ水晶時計で、いつも少しずれている。
+
+### 09-10｜figure_side｜節 1
+- 題: 未知数は 4 つ。だから衛星は 4 機要る
+- 受: ずれた時計のまま、どうやって位置を決めるのか
+- 渡: この考えを式で書くと、どうなるか
+- 面（bullets）: 「未知数: 位置の 3 つと時計のずれ」／「衛星 1 機につき式が 1 本」／「衛星 4 機で式が 4 本そろう」
+- 図: 09-10-fig｜side｜diagram｜brief: 平面で考えた図を、左右に 2 つ並べる。どちらも上の方に衛星 3 つ（青の点）を離して置き、円は受信機の近くを通る短い円弧だけを描く（円の全周は描かない）。左の図: 測った距離の円弧 3 本（赤紫の破線）が 1 点で交わらず、まん中に小さな三角形のすき間ができる。すき間を淡い赤紫で塗る。右の図: 3 本を同じ量だけ縮めた円弧（緑の実線）が 1 点で交わり、そこに橙の点。右の図にだけ、縮める前の破線の円弧を 1 本残し、実線との間隔を赤紫の両矢印で示す。｜labels: ["測った距離の円", "すき間", "同じ量だけ縮める", "位置", "時計のずれの分"]
+- 核: 受信機の時計が 100 万分の 1 秒進んでいたとする。すると、どの衛星までの距離も同じ 300 m だけ長く測られる。図の破線の円がそれで、3 つの円は 1 点で交わらず、すき間ができる。ここで大事なのは「どの円も同じ量だけずれている」こと。そこで、3 つの円を同じ量だけ縮めていき、ちょうど 1 点で交わる所を探す。そのときの縮めた量が時計のずれにあたる。つまり知りたいものが、位置の 3 つ（立体なので 3 つ）に時計のずれを加えた 4 つになった。連立方程式は未知数の数だけ式が要る。衛星 1 機から式が 1 本できるので、衛星は 4 機要る。
+
+### 09-11｜formula｜節 1
+- 題: 測った距離は、時計のずれを含む擬似距離
+- 受: この考えを式で書くと、どうなるか
+- 渡: その衛星は、どの国が何機飛ばしているのか
+- 式: L `\lv{\rho_i} = \sqrt{(\kn{X_i} - \tg{x})^2 + (\kn{Y_i} - \tg{y})^2 + (\kn{Z_i} - \tg{z})^2} + c\,\er{\delta t}` ／ M `i = 1, 2, 3, 4`
+- 凡例: `\lv{\rho_i}` 衛星 i までの擬似距離（測る）／ `(\kn{X_i},\kn{Y_i},\kn{Z_i})` 衛星 i の位置（放送される）／ `(\tg{x},\tg{y},\tg{z})` 受信機の位置（求める）／ `\er{\delta t}` 受信機の時計のずれ（求める）
+- 核: 式の読み方を順に説明する。ルートの中は、三平方の定理を立体に広げたもので、衛星と受信機の間の本当の距離を表す。青い X・Y・Z は衛星の位置で、衛星が放送してくれるのでわかっている。橙の x・y・z が受信機の位置で、これが知りたい。ルートの後ろの項は、光速に時計のずれを掛けたもの。時計がずれている分だけ距離が長く、または短く測られる。本当の距離ではなく、時計のずれを含んだ見かけの距離なので、擬似距離と呼ぶ。この式が衛星 4 機について 4 本でき、未知数は橙の 3 つと赤紫の 1 つで 4 つ。計算は受信機の中のコンピュータが一瞬で解く。5 機以上見えていれば、余った式で精度を上げる。
+
+### 09-12｜table｜節 1
+- 題: GNSS は、各国の測位衛星の総称
+- 受: その衛星は、どの国が何機飛ばしているのか
+- 渡: 日本のみちびきは、何が得意なのか
+- 面（table）: columns「名前」「運用」「軌道の高さ」／ rows: 「GPS」「米国」「約 20,200 km」／「GLONASS」「ロシア」「約 19,100 km」／「Galileo」「欧州連合」「約 23,200 km」／「BeiDou」「中国」「約 21,500 km」／「みちびき」「日本」「準天頂軌道」／ align: l, l, r ／ highlight_rows: [4]
+- 核: GPS は米国のシステムの名前で、同じ仕組みの衛星をロシア、欧州連合、中国、日本も飛ばしている。これらをまとめて GNSS、日本語で全球測位衛星システムと呼ぶ。この講義の題が GPS 測量ではなく GNSS 測量なのはそのため。GPS は基本 24 機で、今は 30 機以上が約 12 時間で地球を 1 周している。受信機は複数の国の衛星を同時に使える。使える衛星が増えるほど、ビルや山に隠れても 4 機以上を確保しやすくなる。表の BeiDou の高さは主な衛星の値。
+
+### 09-13｜figure_side｜節 1
+- 題: みちびきは、日本の真上に長くとどまる
+- 受: 日本のみちびきは、何が得意なのか
+- 渡: 受信機 1 台で測ると、精度はどれほどか
+- 面（bullets）: 「準天頂軌道: 日本の真上付近を通る」／「高い角度から届き、遮られにくい」／「GPS と同じ形の信号を送る」
+- 図: 09-13-fig｜side｜diagram｜brief: 横から見た街の図。左右に背の高い建物（灰色の長方形）を 2 つ、その谷間の地面に受信機（橙、三脚つきアンテナ）。真上の高い位置にみちびき（青の衛星）、そこから受信機へ緑の実線がまっすぐ届く。右上の低い位置に別の衛星（灰色）、そこからの線は建物の壁で止まり、止まった所に赤紫の×印。線は建物の中を通さない。｜labels: ["みちびき", "低い衛星", "建物", "受信機", "遮られる"]
+- 核: 街の中や山あいでは、低い空にいる衛星は建物や山に隠れてしまう。日本の衛星みちびき（正式には準天頂衛星システム）は、日本のほぼ真上に長くとどまる特別な軌道を回っている。真上から届く電波は遮られにくい。地上から見ると 8 の字を描くように動き、1 機が東京の空の高い所（見上げる角度が 70 度以上）に約 8 時間とどまる。何機かが交代して、いつも 1 機は真上の近くにいるようにしている。2026 年 12 月の時点で 5 機が働いていて、7 機にする計画が進んでいる。GPS と同じ形の信号を送るので、GPS の仲間が増えたのと同じ効果がある。
+
+### 09-14｜number｜節 1
+- 題: 受信機 1 台の単独測位は、約 10 m の精度
+- 受: 受信機 1 台で測ると、精度はどれほどか
+- 渡: この 10 m のずれは、どこから来るのか
+- 面（big）: value「約 10」unit「m」caption「単独測位の誤差の目安」color「e」
+- 面（bullets）: 「スマートフォンやカーナビの方式」／「測量には足りない精度」
+- 図: 09-14-fig｜half｜diagram｜brief: 上から見た的の図。中心に十字と青の点（本当の位置）。中心から半径 10 m を表す灰色の破線の円。円の中と少し外に、測位の結果を表す橙の小さな点を 25 個ほど散らす（中心に寄りすぎず、円いっぱいに広がる）。円の半径に沿って寸法線。｜labels: ["本当の位置", "約 10 m"]
+- 核: ここまでの方法、つまり受信機 1 台で 4 機以上の衛星から擬似距離を測って位置を出す方法を、単独測位と呼ぶ。スマートフォンやカーナビはこの方式。精度は約 10 m で、空の開けた場所のスマートフォンでも 5 m ほどずれる。道案内には十分だが、土地の境界や水路の位置を cm で決める測量には使えない。電波の時間を測って距離にする原理は正しいのに、なぜ 10 m もずれるのか。ここから 2 つ目の動詞「消す」に入る。
+
+---
+
+### 09-15｜section｜節 2
+- 題: 10 m のずれは、どこから来るのか
+- 受: この 10 m のずれは、どこから来るのか
+- 渡: 電波の旅のどこで、誤差が入るのか
+- 図: 09-15-fig｜door｜illustration｜brief: 正方形の絵。上に衛星 1 機、下に三脚に載ったアンテナ 1 台。2 つを結ぶ破線が、途中にある淡い灰色の雲のような帯を通る所で、ゆるく波打つ。背景は白。平らな塗りで、色は淡い青・橙・緑・灰だけ。文字や数字は入れない。
+- 核: 2 つ目の動詞「消す」。誤差を消すには、まず誤差の正体を知らなければならない。水準測量でも、視準線が傾いているという正体を知ってから、前後の距離を等しくして消した。GNSS でも同じ順番で進む。電波は衛星を出て、大気を通り、受信機のまわりに届く。この旅のどこで、どんな誤差が入るのかを順に見ていく。
+
+### 09-16｜figure｜節 2
+- 題: 誤差は、衛星・通り道・受信機のまわりで入る
+- 受: 電波の旅のどこで、誤差が入るのか
+- 渡: 大気を通ると、電波はどうなるのか
+- 図: 09-16-fig｜wide｜diagram｜brief: 左上に衛星（青）、右下の地面に受信機（橙、三脚つきアンテナ）と、その右に建物（灰色の長方形）。衛星から受信機へ緑の線。線の途中を横切るように、上に電離層（淡い紫の横の帯）、下に対流圏（淡い水色の横の帯）。誤差が入る 3 か所を赤紫の丸で囲む: 衛星のまわり、2 つの帯を通る部分、受信機と建物のまわり。3 つの丸の横に番号つきのラベル。｜labels: ["① 衛星", "② 通り道", "③ 受信機のまわり", "電離層", "対流圏"]
+- 核: 誤差が入る場所は 3 か所ある。1 つ目は衛星。衛星が放送している自分の位置と時刻が、ほんの少しずれている。距離に直すと、それぞれ 1 m 前後。2 つ目は通り道。電波は電離層と対流圏という 2 つの空気の層を通るときに遅れる。3 つ目は受信機のまわり。建物などで跳ね返った電波が混ざる。これに加えて、衛星の並び方も精度を左右する。通り道、受信機のまわり、衛星の並び方の順に、1 枚ずつ見ていく。
+
+### 09-17｜figure_side｜節 2
+- 題: 大気を通ると電波が遅れ、距離は長く出る
+- 受: 大気を通ると、電波はどうなるのか
+- 渡: この遅れは、どうやって取り除くのか
+- 面（bullets）: 「電離層: 数 m 〜 数十 m の遅れ」／「対流圏: 真上で約 2.3 m の遅れ」／「低い衛星ほど大気を長く通る」
+- 図: 09-17-fig｜side｜diagram｜brief: 横から見た図。下に地面（茶の線）と受信機（橙）。地面のすぐ上に対流圏（淡い水色の薄い帯）、その上に離して電離層（淡い紫の帯）。真上に衛星 1 つ（青）、右の低い位置に衛星 1 つ（青）。各衛星から受信機へ緑の線。線が 2 つの帯の中を通る部分だけ赤紫の太い線にして、低い衛星の方が帯の中を長く通ることを見せる。地面と低い衛星への線の間に角度の弧と「15°」。｜labels: ["電離層", "対流圏", "高い衛星", "低い衛星", "15°"]
+- 核: 光速の 299,792,458 m/s は、空気のない真空での速さ。大気の中では電波がわずかに遅くなる。水の中を歩くと遅くなるのに似ている。届くまでの時間が延びるので、距離は実際より長く出る。電離層は地上数百 km にある、太陽の光で空気が電気を帯びた層で、遅れは数 m から数十 m になる。対流圏は雲や雨のある地上約 10 km までの層で、真上の衛星で約 2.3 m。低い空の衛星からの電波は大気を斜めに長く通るので、遅れは約 10 m にもなる。そのため測量では、地平線から 15 度より上にいる衛星だけを使う決まりになっている。
+
+### 09-18｜compare｜節 2
+- 題: 電離層は 2 周波で消し、対流圏はモデルで補正
+- 受: この遅れは、どうやって取り除くのか
+- 渡: 受信機のまわりでは、何が起きるのか
+- 面（compare）: 列 1 head「電離層の遅れ」color「e」items「周波数で遅れが変わる」「2 つの周波数で測る」「差から遅れを求めて消す」／ 列 2 head「対流圏の遅れ」color「e」items「周波数によらず同じ」「2 周波でも消せない」「標準の大気モデルで補正」
+- 核: 2 つの層は、遅れの性質が違う。電離層の遅れは、電波の周波数によって大きさが変わる。衛星は周波数の違う電波を 2 種類以上出しているので、2 つの届き方の差を比べると、電離層でどれだけ遅れたかを逆算して消せる。対流圏の遅れは、周波数が違っても同じ。2 つを比べても差が出ないので、この方法では消せない。そこで、気温や気圧が標準的な大気だとして遅れを計算し、引き算する。「2 周波で消せるのは電離層。対流圏は消せない」は測量士補試験の定番。10 km 以上離れた 2 点を測るときは、2 周波で観測する決まりになっている。
+
+### 09-19｜figure_side｜節 2
+- 題: 反射した電波が混ざると、距離が長く出る
+- 受: 受信機のまわりでは、何が起きるのか
+- 渡: 衛星の並び方は、精度に関係するのか
+- 面（bullets）: 「マルチパス: 反射波が混ざる現象」／「建物や金属の壁の近くで起きる」／「対策: 上空の開けた場所を選ぶ」
+- 図: 09-19-fig｜side｜diagram｜brief: 横から見た図。左上に衛星（青）。右に背の高い建物（灰色の長方形）、その左の地面に受信機（橙、三脚つきアンテナ）。衛星から受信機へまっすぐ届く緑の実線（直接波）。もう 1 本、衛星から建物の壁に当たり、跳ね返って受信機に届く赤紫の線（反射波）。跳ね返る点で入る角度と出る角度をそろえる。2 本の線は同じ衛星の 1 点から出す。｜labels: ["直接波", "反射波", "建物", "受信機"]
+- 核: 山に向かって叫ぶと、声が跳ね返って遅れて聞こえる。電波でも同じことが起きる。衛星からまっすぐ届く電波を直接波、建物などで跳ね返ってから届く電波を反射波と呼ぶ。反射波は遠回りした分だけ遅れて届き、直接波に混ざると距離が長く測られる。道が複数あるという意味で、マルチパスと呼ぶ。この誤差は計算では消しにくいので、場所選びで避ける。建物、看板、金属のフェンス、停めた車の近くを避け、空が広く見える場所にアンテナを据える。低い角度から来る電波ほど反射しやすいので、ここでも 15 度より上の衛星だけを使うことが効く。
+
+### 09-20｜compare｜節 2
+- 題: 衛星が空に散らばるほど、位置はよく決まる
+- 受: 衛星の並び方は、精度に関係するのか
+- 渡: それぞれの誤差は、どれほどの大きさか
+- 面（compare）: 列 1 head「かたまった配置」color「g」figure_id「09-20a-fig」items「交わりが細長くのびる」「DOP が大きい」／ 列 2 head「散らばった配置」color「g」figure_id「09-20b-fig」items「交わりが小さくまとまる」「DOP が小さい」
+- 図（figures）:
+  - 09-20a-fig｜col2｜diagram｜brief: 平面で考えた図。上の方に衛星 2 つ（青の点）を近づけて置く。各衛星を中心とする円弧を、幅のある淡い緑の帯として描く（距離の誤差の幅）。2 本の帯は浅い角度で交わり、重なった部分が細長いひし形になる。重なりを赤紫で塗る。帯は図の下半分だけを描き、衛星と帯の間は空ける。｜labels: ["衛星", "あいまいさ"]
+  - 09-20b-fig｜col2｜diagram｜brief: 09-20a-fig と同じ描き方・同じ帯の幅・同じ縮尺。衛星 2 つ（青の点）を左上と右上に大きく離して置く。2 本の帯は直角に近い角度で交わり、重なった部分が小さな四角になる。重なりを赤紫で塗る。｜labels: ["衛星", "あいまいさ"]
+- 核: 測った距離には必ず少しの誤差があるので、円は細い線ではなく、幅のある帯になる。左の図のように衛星が同じ方向にかたまっていると、2 本の帯は浅い角度で交わり、重なった部分が細長くのびる。位置があいまいになる。右のように衛星が空に散らばっていると、帯は直角に近い角度で交わり、重なりは小さくまとまる。距離の誤差が同じでも、衛星の並び方で位置の誤差が変わる。この倍率を DOP と呼び、小さいほど良い。測量の決まりでも、片寄った配置の衛星を使うことは避けるとされている。観測の前に、衛星がいつどこに見えるかの予測を調べておく。
+
+### 09-21｜table｜節 2
+- 題: 誤差の多くは、近くの 2 点で共通に入る
+- 受: それぞれの誤差は、どれほどの大きさか
+- 渡: 共通に入る誤差は、どうすれば消せるか
+- 面（table）: columns「誤差の原因」「大きさの目安」「近くの 2 点で」／ rows: 「衛星の時計」「約 1.5 m」「共通」／「衛星の軌道情報」「約 1 m」「共通」／「電離層」「数 m 〜数十 m」「ほぼ共通」／「対流圏」「約 2.3 m 以上」「ほぼ共通」／「マルチパス」「2〜3 m 未満」「場所ごとに別」／ align: l, r, c ／ highlight_cells: [[0,2],[1,2],[2,2],[3,2]]
+- 核: 表の「大きさの目安」は、距離に直した値。これらが重なって約 10 m になる。右の列に注目する。衛星の時計と軌道情報の誤差は、その衛星を見ている受信機すべてに同じだけ入る。大気の遅れも、数 km から十数 km しか離れていない 2 点なら、電波はほとんど同じ空気の中を通るので、ほぼ同じだけ入る。場所ごとに違うのは、まわりの建物で決まるマルチパスだけ。つまり誤差の大部分は、近くの 2 点に共通して入っている。共通に入る誤差なら、消す方法がある。
+
+---
+
+### 09-22｜section｜節 3
+- 題: 共通の誤差は、どうすれば消せるか
+- 受: 共通に入る誤差は、どうすれば消せるか
+- 渡: GNSS では、何と何の差を取るのか
+- 図: 09-22-fig｜door｜illustration｜brief: 正方形の絵。左右に三脚に載ったアンテナを 1 台ずつ、同じ大きさで並べる。上の中央に衛星 1 機。衛星から左右のアンテナへ破線が 1 本ずつ。地面は淡い緑の帯だけ。背景は白。平らな塗りで、色は淡い青・橙・緑・灰だけ。文字や数字は入れない。
+- 核: 体重計が 2 kg 重く出るとする。それでも、2 人が同じ体重計で量って差を取れば、2 kg は引き算で消えて、差は正しく出る。前回の水準測量でも、前と後ろに同じだけ入る誤差は、後視から前視を引くと消えた。両方に同じだけ入る誤差は、差を取れば消える。GNSS でも同じことをする。
+
+### 09-23｜figure｜節 3
+- 題: 2 台で同時に測り、差を取ると誤差が消える
+- 受: GNSS では、何と何の差を取るのか
+- 渡: 差を取ると、何が求まるのか
+- 図: 09-23-fig｜wide｜diagram｜brief: 横から見た図。地面（茶の線）の左に既知点 A（青の丸印と、三脚つきアンテナ）、右に新点 B（橙の丸印と、三脚つきアンテナ）。上空に衛星 2 つ（青）。各衛星から A と B の両方へ緑の線（計 4 本）。線が通る高さに、大気を表す淡い水色の横の帯を 1 本。帯の中の A への線と B への線に、同じ大きさの赤紫の印（短い太線）を付けて、同じ誤差が入ることを見せる。A と B を地面の下で結ぶ灰色の寸法線にラベル「基線」。｜labels: ["既知点 A", "新点 B", "同じ衛星", "共通の誤差", "基線"]
+- 核: 位置のわかっている既知点 A と、これから位置を求めたい新点 B の両方に受信機を置き、同じ時刻に、同じ衛星を観測する。衛星の時計や軌道の誤差、大気の遅れは、A と B にほぼ同じだけ入る。そこで A の観測と B の観測の差を取ると、共通の誤差が引き算で消える。これを相対測位と呼ぶ。受信機 1 台の単独測位に対して、2 台を使う。この工夫だけで、約 10 m だった誤差が 1 m から数 m まで小さくなる。この段階の方式を DGNSS と呼ぶ。2 点を結ぶ線を基線と呼ぶ。
+
+### 09-24｜formula｜節 3
+- 題: 求まるのは、2 点を結ぶ基線ベクトル
+- 受: 差を取ると、何が求まるのか
+- 渡: その基線を cm で測るには、何を物差しにするか
+- 式: L `\begin{aligned} \tg{X_B} &= \kn{X_A} + \lv{\Delta X} \\ \tg{Y_B} &= \kn{Y_A} + \lv{\Delta Y} \\ \tg{Z_B} &= \kn{Z_A} + \lv{\Delta Z} \end{aligned}`
+- 凡例: `(\kn{X_A},\kn{Y_A},\kn{Z_A})` 既知点 A の座標 ／ `(\lv{\Delta X},\lv{\Delta Y},\lv{\Delta Z})` 基線ベクトル（測る）／ `(\tg{X_B},\tg{Y_B},\tg{Z_B})` 新点 B の座標（求める）
+- 図: 09-24-fig｜half｜diagram｜brief: 斜め上から見た立体の図。左下に既知点 A（青の丸印）、右上の奥に新点 B（橙の丸印）。A から B へ太い緑の矢印（基線ベクトル）。矢印を対角線とする直方体を灰色の細い破線で描き、その 3 つの辺に沿って成分を示す。成分のラベルは入れない（式にあるため）。｜labels: ["既知点 A", "新点 B", "基線ベクトル"]
+- 核: 相対測位で直接求まるのは、B の位置そのものではない。「A から見て、B はどの向きに何 m 離れているか」という、向きと長さを持った量が求まる。これを基線ベクトルと呼び、3 つの成分で表す。既知点 A の座標に基線ベクトルを足せば、新点 B の座標になる。トラバース測量で、既知点の座標に緯距と経距を足して次の点の座標を出したのと同じ形。違いは 2 つある。トータルステーションは距離と角を測ってから座標の差を計算したが、GNSS は座標の差を直接求める。そして 2 点の間に山や建物があって見通せなくても測れる。座標は地球の中心を原点とする X・Y・Z で、あとで緯度・経度や平面直角座標に直す。
+
+### 09-25｜compare｜節 3
+- 題: 波長 19 cm の波を物差しにすると mm が読める
+- 受: その基線を cm で測るには、何を物差しにするか
+- 渡: 波を物差しにすると、何が困るのか
+- 面（compare）: 列 1 head「コードで測る」color「g」figure_id「09-25a-fig」items「1 目盛 約 300 m」「読める細かさ 約 1 m」／ 列 2 head「搬送波で測る」color「g」figure_id「09-25b-fig」items「1 目盛 約 19 cm」「読める細かさ 数 mm」
+- 図（figures）:
+  - 09-25a-fig｜col2｜diagram｜brief: 横長の物差しの絵。白い細長い長方形に、間隔の広い目盛の線を 4 本だけ引く。物差しの上に、0 と 1 の並びを表す角ばった波（矩形波、灰色）を目盛に合わせて描く。目盛 1 つ分の間隔に両矢印の寸法線。数字の列は描かない。｜labels: ["約 300 m"]
+  - 09-25b-fig｜col2｜diagram｜brief: 09-25a-fig と同じ大きさの横長の物差しの絵。白い細長い長方形に、間隔の細かい目盛の線を 30 本ほど引く。物差しの上に、なめらかな波（正弦波、緑）を目盛に合わせて描く。波 1 つ分の間隔に両矢印の寸法線。｜labels: ["約 19 cm"]
+- 核: ここまでの距離は、電波に乗せた「コード」という 0 と 1 の模様を使って測っていた。この模様の 1 目盛は、距離に直すと約 300 m ある。目盛の間を細かく読んでも、約 1 m までしか読めない。もっと細かい物差しはないか。ある。電波そのものの波で、搬送波と呼ぶ。GPS の L1 という電波は、1 秒間に約 16 億回振動していて、波 1 つの長さ（波長）は光速を振動の回数で割った約 19 cm。波の位置を細かく読めば、数 mm まで読める。1 m 刻みの巻尺を、mm 目盛の巻尺に持ち替えるようなもの。搬送波を使う相対測位を干渉測位と呼ぶ。
+
+### 09-26｜figure_side｜節 3
+- 題: 波の端数は読めるが、波の数はわからない
+- 受: 波を物差しにすると、何が困るのか
+- 渡: 波の数は、どうやって決めるのか
+- 式: M `\lv{\rho} = (k + \varphi)\,\lambda`
+- 凡例: `k` 波の数（整数。わからない）／ `\varphi` 波の端数（測れる）／ `\lambda` 波長 約 19 cm
+- 図: 09-26-fig｜side｜diagram｜brief: 左に衛星（青）、右に受信機（橙、三脚つきアンテナ）。2 つの間を、同じ形の波（正弦波、灰色）が横に連なる。まん中あたりは波を省略して「…」の点 3 つにする。受信機に届く最後の 1 つ未満の波だけを緑の太線にして、端数であることを見せる。波 1 つ分の長さに寸法線。連なった波全体の上に、長い波かっこと「波の数 k = ?」。｜labels: ["衛星", "受信機", "波長 λ", "端数 φ", "波の数 k = ?"]
+- 核: 波には困った性質がある。どの波も同じ形で、番号が付いていない。受信機にわかるのは、今ちょうど波のどの位置が届いているか、という端数だけ。衛星から受信機まで、波がまるごと何個並んでいるのかはわからない。衛星までは約 2 万 km、波長は約 19 cm なので、波は約 1 億個も並んでいる。目盛は細かいのに数字が書かれていない巻尺を想像するとよい。端数は読めるが、今読んでいるのが何 m 目なのかがわからない。このわからない整数を、整数値バイアスと呼ぶ。1 個数え違えると、距離が 19 cm ずれる。教科書では N と書くことが多いが、今日はジオイド高の N と区別するために k と書く。
+
+### 09-27｜compare｜節 3
+- 題: 波の数が整数に決まった解が、固定解 FIX
+- 受: 波の数は、どうやって決めるのか
+- 渡: ここまでの方式を整理すると、どうなるか
+- 面（compare）: 列 1 head「浮動解 FLOAT」color「g」figure_id「09-27a-fig」items「波の数が小数のまま」「精度は数十 cm」「成果には使えない」／ 列 2 head「固定解 FIX」color「g」figure_id「09-27b-fig」items「波の数が整数に決定」「精度は数 cm より良い」「成果に使うのはこちら」
+- 図（figures）:
+  - 09-27a-fig｜col2｜diagram｜brief: 上から見た的の図。中心に十字と青の点（本当の位置）。測位の結果を表す橙の小さな点 25 個ほどを、中心のまわりに広く散らす。散らばりの広がりを灰色の破線の円で囲み、半径に寸法線。｜labels: ["数十 cm"]
+  - 09-27b-fig｜col2｜diagram｜brief: 09-27a-fig と同じ大きさ・同じ縮尺の的の図。中心に十字と青の点。橙の小さな点 25 個ほどを、中心のすぐ近くに小さく集める。集まりを灰色の破線の小さな円で囲み、寸法線の引き出し線で示す。｜labels: ["数 cm"]
+- 核: 波の数は、4 機より多くの衛星を、しばらく観測し続けると決められる。時間がたつと衛星が動いて並び方が変わる。どの並び方でもつじつまが合う整数の組み合わせは、1 つしかないからである。計算は 2 段階で進む。まず波の数を小数として大まかに求める。この段階の答えを浮動解、英語で FLOAT と呼び、精度は数十 cm。次に、波の数を整数に確定する。この答えを固定解、英語で FIX と呼び、ここで初めて cm の精度になる。測量機の画面には FIX か FLOAT かが表示される。測量の成果に使えるのは固定解だけ。浮動解のままなら、観測をやり直す。途中で電波が途切れると、波の数は数え直しになる。
+
+### 09-28｜table｜節 3
+- 題: 方式は、受信機の台数と物差しで分かれる
+- 受: ここまでの方式を整理すると、どうなるか
+- 渡: いちばん精度の高い観測は、どう行うのか
+- 面（table）: columns「方式」「受信機」「物差し」「精度の目安」／ rows: 「単独測位」「1 台」「コード」「約 10 m」／「DGNSS」「2 台」「コード」「約 1 m 〜数 m」／「干渉測位」「2 台」「搬送波」「数 mm 〜数 cm」／ align: l, c, c, r ／ highlight_rows: [2]
+- 面（bullets）: 「測量に使うのは干渉測位」
+- 核: ここまでを 1 枚の表に整理する。分かれ目は 2 つ。受信機が 1 台か 2 台か。物差しがコードか搬送波か。1 台でコードを使うのが単独測位で、約 10 m。2 台で差を取るが、物差しはコードのままなのが DGNSS で、1 m から数 m。2 台で差を取り、さらに搬送波を物差しにするのが干渉測位で、数 mm から数 cm。土地の境界や基準点を決める測量に使うのは、干渉測位だけ。その干渉測位の中に、観測のしかたの違いで、スタティック法、キネマティック法、RTK 法などがある。次の枚から順に見る。
+
+### 09-29｜figure_side｜節 3
+- 題: スタティック法は、据えたまま 60 分以上測る
+- 受: いちばん精度の高い観測は、どう行うのか
+- 渡: 現場でその場で cm を知るには、どうするか
+- 面（bullets）: 「複数の点で同時に、長く観測する」／「観測のあとで基線解析を行う」／「1 級から 4 級の基準点測量に使う」
+- 図: 09-29-fig｜side｜diagram｜brief: 横から見た図。地面（茶の線）の左に既知点（青の丸印）、右に新点（橙の丸印）。どちらにも三脚つきアンテナを据える。上空に衛星 1 つ（青）と、その衛星が空を動いた道すじを表す灰色の弧の矢印（左から右へ）。弧の始めと終わりの位置から両方のアンテナへ細い緑の線。図の上の中央に時計の文字盤の簡単な絵とラベル「60 分以上」。｜labels: ["既知点", "新点", "同時に観測", "60 分以上"]
+- 核: スタティックは「静止した」という意味。複数の点に三脚でアンテナを据え、動かさずに、同時に長い時間観測する。2 点の間が 10 km 未満なら 60 分以上、10 km 以上なら 120 分以上と決められている。長く測る理由は 2 つ。衛星が空を動いて並び方が変わるので、波の数を確実に決められる。そして誤差が平均されて小さくなる。観測したデータは持ち帰り、コンピュータで基線ベクトルを計算する。この計算を基線解析と呼ぶ。精度は最も高く、10 km で 1 cm、つまり 100 万分の 1。いちばん精度の要る 1 級・2 級の基準点測量は、この方法だけで行う。時間を 20 分以上に縮めた短縮スタティック法もある。
+
+### 09-30｜figure_side｜節 3
+- 題: RTK 法は、補正を受けてその場で cm を得る
+- 受: 現場でその場で cm を知るには、どうするか
+- 渡: 基準局を、自分で置かずに済ませられないか
+- 面（bullets）: 「基準局の観測データを無線で送る」／「移動局がその場で基線解析」／「固定解を得てから 10 秒以上観測」
+- 図: 09-30-fig｜side｜diagram｜brief: 横から見た図。地面（茶の線）の左に基準局（既知点の青の丸印と、三脚つきアンテナ）。右に移動局（橙の丸印と、まっすぐなポールの先にアンテナ。ポールを支える人は描かない）。上空に衛星 2 つ（青）、各衛星から両方へ細い緑の線。基準局から移動局へ、無線を表す赤紫でない灰色の破線の矢印と、その上に電波の小さな円弧 3 本。矢印の横にラベル「観測データ」。｜labels: ["基準局", "移動局", "観測データ", "同じ衛星"]
+- 核: スタティック法は精度が高いが、結果は持ち帰って計算するまでわからない。杭を打つ位置をその場で知りたいときは RTK 法を使う。RTK はリアルタイム・キネマティックの略で、キネマティックは「動く」という意味。既知点に据えた受信機を基準局と呼ぶ。基準局は、今観測したデータを無線や携帯電話の回線で送り続ける。持ち歩く側の受信機を移動局と呼ぶ。移動局は、自分の観測と基準局のデータの差をその場で取り、数秒で固定解を出す。固定解が出てから 10 秒ほど測れば、次の点へ移れる。精度は水平 2〜3 cm、高さ 3〜4 cm。基準局から離れすぎると大気の遅れが共通でなくなるので、10 km 以内で使う。同じように動きながら観測して、計算をあとで行う方法がキネマティック法。
+
+### 09-31｜number｜節 3
+- 題: 電子基準点は、全国 約 1,300 点の観測網
+- 受: 基準局を、自分で置かずに済ませられないか
+- 渡: 電子基準点を、基準局の代わりにできないか
+- 面（big）: value「約 1,300」unit「点」caption「約 20 km 間隔で全国に配置」color「k」
+- 面（bullets）: 「GNSS を 24 時間連続で観測」／「位置が正確にわかっている既知点」
+- 図: 09-31-fig｜half｜diagram｜brief: 横から見た電子基準点の絵。地面（茶の線）に、細長い銀色（淡い灰色）の柱がまっすぐ立ち、てっぺんに丸いドーム形のアンテナ（青）。柱の右に、大きさを比べるための人の簡単な形（灰色、身長は柱の 3 分の 1 ほど）。柱の左に、地面からてっぺんまでの高さの寸法線。｜labels: ["アンテナ", "約 5 m"]
+- 核: 基準局を自分で用意するのは手間がかかる。位置のわかっている点を探し、機械をもう 1 台据え、見張りも要る。実は日本には、国が置いた基準局がすでにある。国土地理院の電子基準点で、全国に約 1,300 点、約 20 km おきに置かれている。高さ約 5 m のステンレスの柱で、てっぺんにアンテナが付いている。学校や公園の隅に立っているので、見たことがあるかもしれない。24 時間休まず GNSS を観測していて、位置は正確にわかっている。もともとは地震や火山による地面の動きを見張るための網で、1996 年から動いている。この観測データを測量に使うことができる。
+
+### 09-32｜figure_side｜節 3
+- 題: ネットワーク型 RTK は、受信機 1 台で測れる
+- 受: 電子基準点を、基準局の代わりにできないか
+- 渡: 5 つの観測方法を並べると、どう違うか
+- 面（bullets）: 「まわりの電子基準点のデータを使う」／「補正データを携帯回線で受け取る」／「自分で基準局を置かなくてよい」
+- 図: 09-32-fig｜side｜diagram｜brief: 上から見た図。大きな三角形の 3 つの頂点に電子基準点（青の丸印）。三角形の中に移動局（橙の丸印）。移動局のすぐ近くに、仮想の基準局を表す青の破線の丸印。図の右上に、配信事業者を表す角の丸い四角（灰色）。3 つの電子基準点から四角へ灰色の細い線、四角から移動局へ灰色の破線の矢印（補正データ）。衛星は描かない。｜labels: ["電子基準点", "配信事業者", "補正データ", "移動局", "仮想の基準局"]
+- 核: 電子基準点の観測データは、配信事業者という会社に集められている。配信事業者は、利用者のまわりにある 3 点以上の電子基準点のデータから、「利用者のすぐそばに基準局があったら、こう観測されるはず」というデータを計算でつくる。これを携帯電話の回線で送ってくれる。利用者は、すぐそばに仮想の基準局があるつもりで RTK 法と同じように測ればよい。これがネットワーク型 RTK 法。自分で基準局を置かなくてよいので、受信機 1 台と通信の契約だけで cm の測量ができる。基準局から遠くなって精度が落ちる心配もない。農業機械の自動操舵でも広く使われている。
+
+### 09-33｜table｜節 3
+- 題: 長く測る方式ほど精密、短い方式ほど手早い
+- lead: 10 km 以上のスタティック法は 120 分以上
+- 受: 5 つの観測方法を並べると、どう違うか
+- 渡: 出てきた座標を、そのまま信じてよいか
+- 面（table）: columns「観測方法」「観測時間」「解析」「使う等級」／ rows: 「スタティック」「60 分以上」「観測のあと」「1〜4 級」／「短縮スタティック」「20 分以上」「観測のあと」「3〜4 級」／「キネマティック」「10 秒以上」「観測のあと」「3〜4 級」／「RTK」「10 秒以上」「その場」「3〜4 級」／「ネットワーク型 RTK」「10 秒以上」「その場」「3〜4 級」／ align: l, r, c, c
+- 核: 測量の決まり（作業規程の準則）にある表を、簡単にしたもの。上から下へ、観測時間が短くなる。60 分以上のスタティック法は、精度の高い 1 級・2 級の基準点にも使える。下の 4 つは 3 級・4 級の基準点と、細かい測量に使う。解析の列は、基線ベクトルの計算をいつ行うか。上の 3 つは観測のあとで計算し、RTK の 2 つはその場で答えが出る。RTK とネットワーク型 RTK の 10 秒は、固定解が出てからの時間。どれが優れているかではなく、必要な精度と手間で使い分ける。観測方法の名前と特徴の組み合わせは、試験でよく問われる。使う衛星は、スタティック法で 4 機以上、ほかは 5 機以上。
+
+---
+
+### 09-34｜section｜節 4
+- 題: 出てきた cm の座標を、信じてよいか
+- 受: 出てきた座標を、そのまま信じてよいか
+- 渡: GNSS では、何を点検するのか
+- 図: 09-34-fig｜door｜illustration｜brief: 正方形の絵。三角形に並んだ 3 台の三脚つきアンテナを、細い線で三角形に結ぶ。その三角形の一部に、大きな虫めがねを重ねる。地面は淡い緑の帯だけ。背景は白。平らな塗りで、色は淡い青・橙・緑・灰だけ。文字や数字、チェックの印は入れない。
+- 核: 3 つ目の動詞「確かめる」。機械の画面に cm の数字が並ぶと、正しいと信じたくなる。しかし測量では、測った値を必ず自分で点検する。水準測量では往復の較差と環閉合差を調べた。トラバース測量では閉合比を調べた。GNSS 測量でも同じで、点検を通った値だけが成果になる。
+
+### 09-35｜steps｜節 4
+- 題: 点検するのは、解の種類と基線の食い違い
+- 受: GNSS では、何を点検するのか
+- 渡: 環閉合差は、どう計算するのか
+- 面（steps）: ① head「解の種類」body「すべての基線が固定解か」／ ② head「環閉合差」body「基線を一周足して 0 に近いか」／ ③ head「重複する基線」body「2 回測った同じ基線の差は小さいか」
+- 核: 点検は 3 つ。1 つ目は解の種類。すべての基線が固定解になっているかを見る。浮動解が 1 本でもあれば、その基線は使えない。2 つ目は環閉合差。三角形のように一周する形に基線を組み、基線ベクトルを順に足して、出発点に戻るかを調べる。3 つ目は重複する基線の較差。同じ基線を、時間帯を変えてもう一度観測し、2 回の結果を比べる。同時に観測する 1 回分をセッションと呼ぶ。2 つ目と 3 つ目は、異なるセッションの結果を組み合わせて行う。同じセッションの中だけで比べても、同じ誤差が入っているので点検にならないからである。
+
+### 09-36｜formula｜節 4
+- 題: 基線ベクトルを一周足すと、0 になるはず
+- 受: 環閉合差は、どう計算するのか
+- 渡: 残った閉合差は、どこまで許されるか
+- 式: L `\er{w_N} = \lv{\Delta N_{AB}} + \lv{\Delta N_{BC}} + \lv{\Delta N_{CA}}`
+- 凡例: `\er{w_N}` 南北成分の環閉合差 ／ `\lv{\Delta N_{AB}}` 基線 A→B の南北成分 ／ `\er{w_E}, \er{w_U}` 東西・高さも同じ形
+- 図: 09-36-fig｜half｜diagram｜brief: 上から見た図。3 点 A・B・C（黒の丸印）を三角形に置く。A→B、B→C、C→A の順に緑の矢印（基線ベクトル）。最後の矢印 C→A の先は、A の丸印からわずかに外れた所で止まる。その先端と A を結ぶ短い赤紫の太線が環閉合差。ずれは見やすいように大きく描く。｜labels: ["A", "B", "C", "基線ベクトル", "環閉合差 w"]
+- 核: A から B へ、B から C へ、C から A へと進めば、出発点の A に戻る。だから 3 本の基線ベクトルを足すと、誤差がなければ 0 になる。実際には観測の誤差があるので、数 mm から数 cm のずれが残る。これが環閉合差。水準測量で、一周した高低差の合計が 0 になるかを調べたのと同じ考え方。トラバース測量の閉合差とも同じ。計算は成分ごとに行う。南北の成分どうし、東西の成分どうし、高さの成分どうしを足す。式は南北成分のもので、東西と高さも同じ形になる。図の赤紫の線は、わかりやすいように大きく描いてある。
+
+### 09-37｜formula｜節 4
+- 題: 許容範囲は、水平 20 mm√<i>n</i>・高さ 30 mm√<i>n</i>
+- 受: 残った閉合差は、どこまで許されるか
+- 渡: 実際の数値で判定すると、どうなるか
+- 式: L `\lvert\er{w_N}\rvert, \lvert\er{w_E}\rvert \le 20\U{mm}\,\sqrt{n} \qquad \lvert\er{w_U}\rvert \le 30\U{mm}\,\sqrt{n}` ／ M `n = 3{:}\; 20\U{mm}\times\sqrt{3} = 34.6\U{mm} \quad 30\U{mm}\times\sqrt{3} = 52.0\U{mm}`
+- 凡例: `n` 環をつくる辺の数 ／ `\er{w_N}, \er{w_E}` 水平（南北・東西）の環閉合差 ／ `\er{w_U}` 高さの環閉合差
+- 面（bullets）: 「重複する基線の較差: 水平 20 mm・高さ 30 mm」
+- 核: 環閉合差がどこまで許されるかは、測量の決まりで定められている。水平の成分は 20 mm にルート n を掛けた値まで、高さの成分は 30 mm にルート n を掛けた値まで。n は環をつくる辺の数。辺が増えるほど誤差が積み重なるので、許す幅も広げる。ただし辺の数に比例させるのではなく、その平方根に比例させる。水準測量の許容範囲が距離の平方根だったのと同じ理由。三角形なら n は 3 で、水平 34.6 mm、高さ 52.0 mm。高さの方がゆるいのは、GNSS は高さの精度が水平より落ちるから。衛星は頭の上にしかなく、足の下にはないためである。準則ではこの辺の数を大文字の N と書くが、今日はジオイド高と区別して小文字の n を使う。同じ基線を 2 回測った較差は、水平 20 mm、高さ 30 mm まで。
+
+### 09-38｜table｜節 4
+- 題: 例: 3 辺の環は、3 成分とも許容範囲の内側
+- 受: 実際の数値で判定すると、どうなるか
+- 渡: 許容範囲を超えたら、どうするか
+- 面（table）: columns「基線」「ΔN (m)」「ΔE (m)」「ΔU (m)」／ rows: 「A→B」「+812.346」「+1,254.118」「+12.482」／「B→C」「−1,530.207」「+310.552」「−27.915」／「C→A」「+717.873」「−1,564.688」「+15.461」／「環閉合差」「+12 mm」「−18 mm」「+28 mm」／ align: c, r, r, r ／ total_row: true ／ 環閉合差の行の 3 つの値は {"text": …, "color": "e"}
+- 面（bullets）: 「許容範囲: 水平 34.6 mm、高さ 52.0 mm」／「3 成分とも内側なので合格」
+- 核: 三角形 A・B・C の例で計算する。表の 3 行が 3 本の基線ベクトルで、どれも固定解。まず南北の列を縦に足す。プラス 812.346、マイナス 1530.207、プラス 717.873 で、合計はプラス 0.012 m、つまり 12 mm。同じように東西はマイナス 18 mm、高さはプラス 28 mm。これが環閉合差。次に許容範囲と比べる。符号を外した大きさで比べる。水平は 12 mm と 18 mm で、どちらも 34.6 mm より小さい。高さは 28 mm で、52.0 mm より小さい。3 つの成分がすべて内側なので、この観測は合格。1 つでも外に出れば不合格になる。
+
+### 09-39｜statement｜節 4
+- 題: 超えたときの対応は、どの測量でも同じ
+- lead: 許容範囲を超えたら再測。観測値は書き換えない
+- 受: 許容範囲を超えたら、どうするか
+- 渡: 点検を通った GNSS の高さは、そのまま標高になるか
+- 面（bullets）: 「固定解にならない基線も再測」／「原因を探す: 上空視界・反射・アンテナ高」
+- 核: 許容範囲を超えたときにすることは、水準測量でもトラバース測量でも同じだった。再測する。観測値は書き換えない。GNSS は数字が機械からきれいに出てくるので、少しだけ直して合格にしたくなるかもしれない。しかしそれをすると、その点を使うすべての工事と測量が狂う。超えたら、まず原因を探す。空が十分に開けていたか。近くに電波を跳ね返すものはなかったか。観測時間は足りていたか。アンテナの高さを測り間違えたり、入力し間違えたりしていないか。アンテナの高さは mm まで測る決まりになっている。原因の見当をつけて、観測をやり直す。
+
+---
+
+### 09-40｜section｜節 5
+- 題: GNSS の高さは、そのまま標高になるか
+- 受: 点検を通った GNSS の高さは、そのまま標高になるか
+- 渡: GNSS が測る高さは、どこからの高さか
+- 図: 09-40-fig｜door｜illustration｜brief: 正方形の絵。左に淡い青の海、右へ向かって高くなる陸地の断面（淡い茶）。陸地の上に三脚に載ったアンテナ 1 台。空に衛星 1 機。背景は白。平らな塗りで、色は淡い青・橙・緑・灰・淡い茶だけ。文字や数字は入れない。
+- 核: 最後の動詞「使う」。点検を通った基線ベクトルから、新点の座標が求まる。水平の位置は、緯度・経度や平面直角座標に直せばそのまま使える。しかし高さには注意が要る。ここで、今日の最初に見た式に戻る。
+
+### 09-41｜figure_side｜節 5
+- 題: GNSS が測るのは、楕円体からの高さ <i>h</i>
+- 受: GNSS が測る高さは、どこからの高さか
+- 渡: 楕円体高から標高へは、どう直すのか
+- 面（bullets）: 「楕円体: 計算用のなめらかな地球の形」／「標高の基準はジオイド（平均海面）」／「日本ではジオイドが 20〜40 m 上」
+- 図: 09-41-fig｜side｜diagram｜brief: 地面の断面の図。上に地表（茶の線、ゆるい山の形、下を淡い茶で塗る）。地表の上の点 P（黒の丸印）に三脚つきアンテナ。図の下の方に楕円体（青の、ごくゆるく上に凸の曲線）。地表と楕円体の間にジオイド（橙の、ゆるく波打つ曲線）。楕円体から点 P まで、青の上向きの矢印 h。N と H の矢印はこの図では描かない。｜labels: ["点 P", "楕円体", "ジオイド", "h"]
+- 核: 衛星の位置は、地球の中心を原点とする座標で表されている。そこから計算した高さは、地球の形を卵のようになめらかな立体で近似した「楕円体」という面からの高さになる。これを楕円体高と呼び、h と書く。図の青い矢印。一方、私たちが使う標高は、東京湾の平均海面を陸地の下まで延ばした「ジオイド」という面からの高さ。図の橙の線。ジオイドは、地下の岩石が重い所と軽い所ででこぼこしていて、楕円体とは重ならない。日本ではジオイドが楕円体より 20 m から 40 m 上にある。水はジオイドに沿って低い方へ流れるので、用水路や排水路の設計に必要なのは、楕円体高ではなく標高。
+
+### 09-42｜formula｜節 5
+- 題: 標高は、楕円体高からジオイド高を引く
+- 受: 楕円体高から標高へは、どう直すのか
+- 渡: ジオイド高 <i>N</i> は、どこから手に入れるのか
+- 式: L `\lv{H} = \kn{h} - \tg{N}` ／ M `\lv{H} = 48.352 - 32.195 = 16.157\U{m}`
+- 凡例: `\lv{H}` 標高 ／ `\kn{h}` 楕円体高（GNSS で測る）／ `\tg{N}` ジオイド高（モデルから読む）
+- 図: 09-42-fig｜half｜diagram｜brief: 09-41-fig と同じ構図（地表、点 P、楕円体の青い曲線、ジオイドの橙の曲線）を、狭い枠に合わせて描く。点 P の真下に 3 本の矢印を、重ならないよう少し横にずらして描く: 楕円体から点 P まで青の矢印 h、楕円体からジオイドまで橙の矢印 N、ジオイドから点 P まで緑の矢印 H。N と H を縦に並べた長さが h と同じになることが見えるようにする。アンテナと三脚は描かない。｜labels: ["点 P", "楕円体", "ジオイド", "h", "N", "H"]
+- 核: 図で確かめる。青い矢印 h は、楕円体から点 P まで。橙の矢印 N は、楕円体からジオイドまでで、ジオイド高と呼ぶ。緑の矢印 H は、ジオイドから点 P までで、これが標高。N と H を足すと h になるので、標高 H は h から N を引けば求まる。札幌市内のある点で計算する。GNSS で測った楕円体高が 48.352 m、その場所のジオイド高が 32.195 m。引き算して、標高は 16.157 m。もし引くのを忘れて楕円体高をそのまま標高だと思うと、32 m も違う。10 階建ての建物ほどの高さの違いになる。この式と 3 つの高さの名前は、試験で必ず問われる。
+
+### 09-43｜steps｜節 5
+- 題: <i>h</i> は測り、<i>N</i> は読み、<i>H</i> は計算する
+- 受: ジオイド高 <i>N</i> は、どこから手に入れるのか
+- 渡: 身の回りの GNSS は、どの方式を使っているのか
+- 面（steps）: ① head「<i>h</i> を測る」body「GNSS の観測と基線解析」／ ② head「<i>N</i> を読む」body「ジオイド 2024 に緯度・経度を入れる」／ ③ head「<i>H</i> を計算」tex `\lv{H} = \kn{h} - \tg{N}`
+- 核: 3 つの高さは、手に入れ方が違う。h は GNSS で測る。N は現場では測らない。国土地理院が全国の重力の観測からつくった「ジオイド 2024 日本とその周辺」というモデルがあり、国土地理院の計算サイトに緯度と経度を入れると、その場所の N が読める。精度は約 3 cm。そして H は引き算で計算する。2025 年 4 月からは、国の標高そのものが、この方法で決められるようになった。電子基準点で測った楕円体高から、ジオイド 2024 のジオイド高を引いて標高とする。水準測量のかわりに GNSS で標高を決める GNSS 標高測量も、3 級水準測量に使えるようになった。これで、今日の最初の問いに答えが出た。
+
+### 09-44｜compare｜節 5
+- 題: 同じ GNSS でも、方式で 10 m にも 2 cm にも
+- 受: 身の回りの GNSS は、どの方式を使っているのか
+- 渡: 農業の現場で、RTK は何を変えたのか
+- 面（compare）: 列 1 head「スマートフォン」color「g」figure_id「09-44a-fig」items「単独測位」「約 5〜10 m」／ 列 2 head「農機の自動操舵」color「g」figure_id「09-44b-fig」items「RTK」「2〜3 cm」／ 列 3 head「ICT 施工の建機」color「g」figure_id「09-44c-fig」items「RTK」「数 cm」
+- 図（figures）:
+  - 09-44a-fig｜col3｜illustration｜brief: 横長の絵。スマートフォンを持つ片手。画面には道を表す数本の淡い線と、現在地を表す青い丸 1 つ。背景は白。平らな塗りで、色は淡い青・橙・緑・灰だけ。文字や数字は入れない。
+  - 09-44b-fig｜col3｜illustration｜brief: 横長の絵。横から見た畑を走るトラクタ 1 台。屋根の上に小さな円盤形のアンテナ。地面は淡い茶の帯、まっすぐな畝を表す数本の線。背景は白。平らな塗りで、色は淡い青・橙・緑・灰・淡い茶だけ。文字や数字は入れない。
+  - 09-44c-fig｜col3｜illustration｜brief: 横長の絵。横から見たブルドーザ 1 台。屋根の上に細い柱が 2 本立ち、先に小さな円盤形のアンテナ。前の排土板が土をならしている。地面は淡い茶の帯。背景は白。平らな塗りで、色は淡い青・橙・緑・灰・淡い茶だけ。文字や数字は入れない。
+- 核: 今日学んだ方式を、身の回りの機械に当てはめる。スマートフォンは受信機 1 台の単独測位。空の開けた場所で 5 m、建物の多い街では反射波のせいで 10 m 以上ずれることもある。畑を自動で走るトラクタと、工事現場の建設機械は RTK 法を使う。基準局を置くか、ネットワーク型 RTK で補正データを受け取り、2〜3 cm の精度で自分の位置を知る。使っている衛星は同じなのに、方式が違うだけで精度は数百倍も違う。その差を生むのが、今日学んだ「2 台の差を取る」ことと「搬送波で測る」ことだった。
+
+### 09-45｜figure｜節 5
+- 題: RTK で、トラクタは 2〜3 cm の精度で直進する
+- 受: 農業の現場で、RTK は何を変えたのか
+- 渡: 工事の現場では、どう使われているか
+- 図: 09-45-fig｜wide｜diagram｜brief: 上から見た畑の図。横長の長方形の畑（淡い茶）。畑の中に、横方向の走行線を等間隔に 5 本（緑の細い線）。上から 3 本目の線の上にトラクタ（上から見た簡単な形、橙）、進む向きの矢印。畑の左下の隅の外に基準局（青の丸印と小さなアンテナの形）。基準局からトラクタへ灰色の破線の矢印（補正データ）。隣り合う 2 本の走行線の間隔に寸法線を 1 つだけ入れ、ラベル「ずれ 2〜3 cm」を添える。｜labels: ["基準局", "補正データ", "トラクタ", "走行線", "ずれ 2〜3 cm"]
+- 核: 自動操舵のトラクタは、屋根の GNSS アンテナで RTK 測位をしながら、あらかじめ決めた線の上を走るようにハンドルを自動で切る。人が運転すると、隣の列との間に数十 cm の重なりやすき間ができる。自動操舵なら、ずれは 2〜3 cm で済む。種や肥料や燃料の無駄が減り、長い時間の作業でも疲れにくく、夜でも霧の中でもまっすぐ走れる。経験の浅い人でも熟練者と同じ作業ができる。北海道はその普及の中心で、2008 年度から 2025 年度までに全国で出荷された約 48,000 台のうち、約 27,000 台が北海道向け。基準局は農協や市町村が整備している地域が多い。大きな区画に整える圃場整備と組み合わせると、効果がさらに大きくなる。小レポートの手がかりにしてほしい。
+
+### 09-46｜figure_side｜節 5
+- 題: ICT 施工は、建機の刃先を GNSS で導く
+- 受: 工事の現場では、どう使われているか
+- 渡: 演習 1 は標高の計算
+- 面（bullets）: 「3 次元の設計データと位置を比べる」／「マシンガイダンス: 差を画面に表示」／「マシンコントロール: 刃先を自動制御」
+- 図: 09-46-fig｜side｜diagram｜brief: 横から見た図。でこぼこした今の地面（茶の線、下を淡い茶で塗る）の上に、ブルドーザの簡単な形（濃い灰）。屋根に細い柱とアンテナ（橙）。前の排土板の下の端（刃先）に橙の点。地面の少し下に、設計の面を表す緑の破線（まっすぐで、ゆるい勾配）。刃先から設計の面まで、赤紫の短い縦の寸法線（残りの高さ）。｜labels: ["GNSS アンテナ", "刃先", "今の地面", "設計の面"]
+- 核: 工事の現場では、ブルドーザやバックホウに GNSS アンテナを付け、RTK 法で刃先の位置を cm の精度で求める。その位置を、コンピュータに入れた 3 次元の設計データと比べる。「あと 5 cm 削る」といった差を運転席の画面に表示して、人の操作を助けるのがマシンガイダンス。油圧を自動で動かして、刃先を設計どおりの高さに合わせるのがマシンコントロール。以前は、高さの目印になる杭と板を現場にたくさん立て、それを見ながら人が削っていた。その目印がほとんど要らなくなった。圃場整備や水路の工事でも使われている。3 次元の設計データは第 13 回でもう一度扱う。ここから演習に入る。
+
+---
+
+### 09-47｜exercise｜節 90
+- 題: 演習 1: 楕円体高から標高を求める
+- lead: GNSS 観測で 3 点の楕円体高 <i>h</i> を得た。ジオイド 2024 から読んだジオイド高 <i>N</i> は表のとおりである。
+- 受: 楕円体高から標高へは、どう直すのか
+- 渡: 演習 2 は環閉合差の判定
+- 面（table）: columns「点」「<i>h</i> (m)」「<i>N</i> (m)」／ rows: 「A」「57.812」「32.195」／「B」「44.126」「31.339」／「C」「39.404」「37.098」／ align: c, r, r
+- 面（questions）: 「3 点の標高 <i>H</i> を 0.001 m まで求めよ」／「A と B の標高差と、楕円体高の差を求めよ」／「2 つの差の食い違いは何 m か。その理由を述べよ」
+- 核: 演習は 2 問、合わせて 25 分。1 問目は 10 分。使う式は今日の H = h − N だけ。3 点とも同じ引き算をする。2 つ目の問いは、A から B を引く。標高の差と楕円体高の差の両方を求める。3 つ目の問いは、その 2 つの差がなぜ一致しないのかを、自分の言葉で書く。ヒントは「ジオイド高は場所によって違う」。答え合わせは次回の最初に行う。計算用紙に途中の式も残しておく。
+
+### 09-48｜exercise｜節 90
+- 題: 演習 2: 環閉合差で観測の良否を判定する
+- lead: 4 点 A・B・C・D を結ぶ 4 辺の環を、異なるセッションの基線で組んだ。解はすべて固定解である。
+- 受: 残った閉合差は、どこまで許されるか
+- 渡: 今日の 4 つの動詞を振り返る
+- 面（table）: columns「基線」「ΔN (m)」「ΔE (m)」「ΔU (m)」／ rows: 「A→B」「+1,204.518」「+356.207」「+8.214」／「B→C」「−402.133」「+1,518.642」「−15.630」／「C→D」「−1,310.774」「−211.095」「+21.377」／「D→A」「+508.412」「−1,663.787」「−13.896」／ align: c, r, r, r
+- 面（questions）: 「3 成分の環閉合差を mm で求めよ」／「水平と高さの許容範囲を求めよ」／「合否を判定し、次に行うことを述べよ」
+- 核: 2 問目は 15 分。講義の例は三角形だったが、今度は四角形で、辺の数 n は 4。まず 3 つの列をそれぞれ縦に足して、環閉合差を mm で出す。符号に気をつける。次に、水平は 20 mm にルート n、高さは 30 mm にルート n を掛けて、許容範囲を出す。最後に、3 つの成分を 1 つずつ許容範囲と比べて合否を決め、そのあと何をするかを書く。電卓のメモリーを使うと、足し算の打ち間違いを減らせる。書けた人から提出する。
+
+---
+
+### 09-49｜summary｜節 91
+- 題: 今日の 4 点: 測る・消す・確かめる・使う
+- 受: 今日の 4 つの動詞を振り返る
+- 渡: 試験では、どこが問われるか
+- 面（points）: ① head「測る」body「4 機の衛星までの擬似距離で位置を決める」／ ② head「消す」body「2 台の差で共通の誤差を消し、搬送波で測る」／ ③ head「確かめる」body「固定解と環閉合差で点検。超えたら再測」／ ④ head「使う」body「標高は楕円体高 − ジオイド高」tex `H = h - N`
+- 核: 今日の中心の問いは「2 万 km 先の衛星で、なぜ 2 cm が測れるのか」だった。答えを 4 つの動詞で振り返る。測る: 電波が届く時間に光速を掛けて距離を出し、4 機の衛星で位置と時計のずれを解く。ただしこれだけでは約 10 m。消す: 誤差の多くは近くの 2 点に共通なので、2 台で同時に測って差を取る。さらに波長 19 cm の搬送波を物差しにして、波の数を整数に決める。ここで cm になる。確かめる: 固定解になっているか、環閉合差が許容範囲の内側かを調べ、超えたら再測する。使う: GNSS の高さは楕円体高なので、ジオイド高を引いて標高にする。
+
+### 09-50｜summary｜節 91
+- 題: 試験で問われる型は、方式・誤差・高さ
+- 受: 試験では、どこが問われるか
+- 渡: 小レポートでは、何を書くか
+- 面（points）: ① head「測位方式の特徴」body「観測時間、解析の時期、基準局の要否」／ ② head「誤差の原因と対策」body「電離層は 2 周波、マルチパスは場所選び」／ ③ head「高さの関係」body「標高 = 楕円体高 − ジオイド高」
+- 核: 試験で問われる型は 3 つ。1 つ目は測位方式の特徴。スタティック法、RTK 法、ネットワーク型 RTK 法などの名前と、観測時間、解析を行う時期、基準局が要るかどうかの組み合わせを問う。2 つ目は誤差の原因と対策の組み合わせ。電離層は 2 周波で消す、対流圏は 2 周波では消せない、マルチパスは場所選びで避ける、衛星は片寄らない配置を選ぶ。組み合わせを入れ替えた誤りの文がよく出る。3 つ目は高さの関係で、今日の演習 1 がそのまま出る。測量士補試験では、GNSS は毎年のように出題されている。
+
+### 09-51｜statement｜節 91
+- 題: 小レポートは、農業・農村整備と GNSS
+- lead: 農業・農村整備で GNSS がどう使われているか
+- 受: 小レポートでは、何を書くか
+- 渡: 次回は、何を学ぶのか
+- 面（bullets）: 「A4 用紙 1 枚」／「提出は第 11 回の授業」／「今日学んだ方式の名前を使って書く」
+- 核: 小レポートを 1 つ出す。題は「農業・農村整備で GNSS がどう使われているか」。A4 用紙 1 枚にまとめ、第 11 回の授業で提出する。今日紹介したトラクタの自動操舵や ICT 施工のほかにも、圃場の均平、ドローンによる測量、水路や農道の管理など、使われている場面は多い。1 つ選んで調べ、どの測位方式が使われているのか、なぜその精度が必要なのかを、今日学んだ言葉を使って説明する。国や県、農業の研究機関の資料を探すとよい。調べた資料の名前も書いておく。
+
+### 09-52｜statement｜節 91
+- 題: 次回は、点から面へ進む
+- lead: 測った点の集まりから、地形をどう図にするか
+- 受: 次回は、何を学ぶのか
+- 渡: 第 10 回 地形測量・地図編集・GIS
+- 面（bullets）: 「第 10 回 地形測量・地図編集・GIS」／「演習の答え合わせは次回の最初」
+- 核: 今日までで、1 つ 1 つの点の位置を、水平も高さも求められるようになった。トータルステーションでも、レベルでも、GNSS でも測れる。次回は、そうして測ったたくさんの点から、土地の起伏を 1 枚の図に表す方法を学ぶ。等高線の読み方と描き方が中心になる。今日の演習 2 問の答え合わせは、次回の最初に行う。関数電卓と三角定規を忘れずに持ってくること。
+
+---
+
+### 09-53｜answer｜節 99
+- 題: 演習 1 の答え: 標高差の食い違いは 0.856 m
+- 受: 演習 1 の答えは何か
+- 渡: 演習 2 の答えへ
+- 面（result）: text「<i>H</i><sub>A</sub> = 25.617 m、<i>H</i><sub>B</sub> = 12.787 m、<i>H</i><sub>C</sub> = 2.306 m」
+- 式（すべて M）: `\begin{aligned} H_A &= 57.812 - 32.195 = 25.617\U{m} \\ H_B &= 44.126 - 31.339 = 12.787\U{m} \\ H_C &= 39.404 - 37.098 = \phantom{0}2.306\U{m} \end{aligned}` ／ `H_A - H_B = 12.830\U{m} \qquad h_A - h_B = 13.686\U{m}` ／ `13.686 - 12.830 = 0.856\U{m} = N_A - N_B`
+- 核: 演習 1 の答え。3 点とも、楕円体高からジオイド高を引く。A は 25.617 m、B は 12.787 m、C は 2.306 m。A と B の標高差は 12.830 m。楕円体高の差は 13.686 m。食い違いは 0.856 m で、これは A と B のジオイド高の差 32.195 − 31.339 に等しい。ジオイド高は場所によって違うので、楕円体高の差はそのまま標高差にはならない。水は標高の高い方から低い方へ流れる。離れた 2 点の高さを比べるときは、必ず標高に直してから比べる。
+
+### 09-54｜answer｜節 99
+- 題: 演習 2 の答え: 高さが許容範囲を超え、再測
+- 受: 演習 2 の答えは何か
+- 渡: 第 10 回の講義へ
+- 面（result）: text「高さ 65 mm が許容範囲 60 mm を超える。不合格、再測」
+- 式（すべて M）: `w_N = +23\U{mm} \qquad w_E = -33\U{mm} \qquad w_U = +65\U{mm}` ／ `20\U{mm}\times\sqrt{4} = 40\U{mm} \qquad 30\U{mm}\times\sqrt{4} = 60\U{mm}` ／ `23 \le 40 \qquad 33 \le 40 \qquad 65 > 60`
+- 核: 演習 2 の答え。3 つの列を縦に足すと、南北がプラス 23 mm、東西がマイナス 33 mm、高さがプラス 65 mm。辺の数は 4 なので、ルート 4 は 2。許容範囲は水平 40 mm、高さ 60 mm。南北の 23 mm と東西の 33 mm は内側にある。しかし高さの 65 mm は 60 mm を超えている。1 つでも超えれば不合格なので、再測する。観測値は書き換えない。水平は合格なのに高さだけ外れるのは、GNSS では珍しくない。アンテナの高さの測り間違いや入力の間違いも疑う。
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -Encoding utf8 materials/slides/_guidelines/slide_guidelines_v2.md' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 308ms:
+# スライド作成指針 v2（第7回・第8回 水準測量から適用）
+
+作成 2026-12-03。これまでのスライドへの反省を、守れるか機械的に確かめられる規則に直したものです。
+スライド 1 枚は「仕様 JSON 1 ファイル」で書き、組み立て（pptx 化）・数式・図は別の担当が JSON から作ります。
+書き手は **この指針** と **回ごとの構成案（outline）** の 2 つだけを見て JSON を書きます。
+
+## 0. 反省点と、それに対する規則
+
+| これまでの反省 | この指針での規則 |
+|---|---|
+| 小さい文字の羅列が多い | 1 枚 1 メッセージ。箇条書きは最大 3 行、1 行 24 字以内。話す内容はノートへ |
+| 意味のない文が入る（出典の断り、ひとこと、掛け声） | スライド面に置けるのは「題・図・式・表・数値・短い名詞句」だけ。禁止語は 2.3 |
+| 「A と B は違う」とだけ書かれても分からない | 違いは「どこが・どれだけ」を図か数値の並置で示す。違うと書くだけの文は禁止 |
+| つながりが分からない | 各枚は前の枚が残した問いに答え、次の問いを残す（bridge_in / bridge_out）。節の扉は問いの形 |
+| 数式がダサい | 数式は TeX で書き、画像として大きく 1 枚 1 本。数式に日本語を混ぜない。記号は凡例で説明 |
+
+## 1. 1 枚の作り方
+
+1. **題（title）は主張文**。「〜について」「〜の概要」のような話題だけの題は不可。題だけを順に読めば講義の筋が通ること。
+2. **1 枚 1 メッセージ**。題で言ったことを、図・式・表・数値のどれか 1 つで裏づける。2 つ言いたくなったら 2 枚に分ける。
+3. **スライド面の文字は最小限**。説明の文章は `notes`（話す原稿）へ書く。
+4. **つながり**。`bridge_in` に「前の枚が残した問い」、`bridge_out` に「この枚が残す問い」を 1 文ずつ書く。`notes` の最初の 1 文は、前の枚からの橋渡しにする。
+   `bridge_out` は「〜か」で終わる問いにし、次の枚の題がその答えになるようにする。画面の下の帯「次の問い ▶」に出るのは、問いの形のものだけ。
+   「問 2 は標尺補正」「第8回へ」のような進行の合図は帯に出さず、発表者ノートにだけ残る（演習・まとめ・付録の枚）。「最初の問い。」のような前置きは付けない。
+5. **数値は構成案の値だけ**を使う。新しい数値例を作らない。桁・符号・単位は構成案のとおり。
+6. **記号と色は 4 章の表のとおり**。同じ量に別の記号を使わない。
+
+## 2. 文字の規則
+
+### 2.1 字数（全角 1 字 = 1、半角英数 = 0.5 で数える）
+
+| 要素 | 上限 |
+|---|---|
+| title | 24 字（どうしても必要なとき 28 字まで） |
+| lead（題を補う 1 文。なくてよい） | 40 字 |
+| bullets | 3 行まで、各 24 字 |
+| legend（記号の説明） | 4 行まで、text は各 20 字 |
+| steps | 2〜4 個、head 12 字・body 28 字 |
+| compare | 2〜3 列、head 12 字、items は各列 3 行まで・各 18 字 |
+| points（summary） | 4 個まで、head 14 字・body 30 字 |
+| table | 見出し行を除き 8 行まで・7 列まで、セル 10 字 |
+| exercise の lead（問題文） | 110 字 |
+| notes | 150〜350 字 |
+
+### 2.2 書き方
+
+- スライド面は常体・体言止め。「です・ます」は notes だけ。
+- 箇条書きは「事実」か「手順」。感想・呼びかけは書かない。
+- 数値には単位を付ける。数と単位の間は半角スペース（`24.3900 m`、`4 mm`）。
+- 文中の簡単な記号は次のタグで書ける（title, lead, bullets, steps, compare, points, table のセル、legend の text）。
+  `<i>H</i>`（斜体）、`<sub>A</sub>`、`<sup>2</sup>`、`<b>太字</b>`、色 `<k>青</k>` `<t>橙</t>` `<l>緑</l>` `<e>赤紫</e>`。
+  ただし式らしい式（等号を含むもの、分数、根号）は必ず `formulas` に TeX で書く。
+
+### 2.3 スライド面に書かないもの（検査スクリプトが機械的に落とす）
+
+- 出典・引用元・参考文献の断り書き（「出典」「引用」「参考」「〜より」）。
+- 掛け声・評価語:「重要」「大切」「注意」「ポイント」「覚えよう」「〜しましょう」「〜ですね」。
+- つなぎ・前置き:「ちなみに」「なお」「実は」「さて」「いよいよ」「まとめると」「以上」。
+- 中身のない対比:「A と B は違う」「異なる」「別物」だけの文。違いは図・数値・並置で示す。
+- 話題だけの題:「〜について」「〜とは」「〜の概要」「〜の種類」。
+- 感嘆符（！）、絵文字、（笑）、※ 注記。
+
+notes（話す原稿）にはこの制限はないが、出典の読み上げは不要。
+
+## 3. レイアウトと仕様 JSON
+
+### 3.1 共通の項目
+
+```json
+{
+  "id": "07-14",
+  "session": 7,
+  "section_no": 2,
+  "layout": "formula",
+  "title": "高低差は 後視 − 前視",
+  "bridge_in": "2 本の標尺の読みから、高低差はどう出るか",
+  "bridge_out": "符号が + のとき、どちらの点が高いのか",
+  "notes": "（話す原稿 150〜350 字。最初の 1 文は前の枚からの橋渡し）"
+}
+```
+
+`section_no`: 0 = 導入、1〜5 = 節、90 = 演習、91 = まとめ、99 = 付録。
+統合版（session 78、第7・8回を 1 回にまとめた版）では 1〜6 = 節、90・92 = 演習、93 = 宿題も使う（決まりは notes/session07_08_merged_20261203/outline_78.md の 3 章）。
+
+### 3.2 部品（レイアウトごとに使えるものが決まっている）
+
+| 部品 | 形 | 説明 |
+|---|---|---|
+| `lead` | 文字列 | 題を補う 1 文 |
+| `bullets` | 文字列の配列 | 最大 3 行 |
+| `figure` | `{"id","box","kind","brief","labels"}` | 図 1 枚。5 章を参照。構成案が `[=図ID]` と書いた枚は `{"id": "...", "box": "...", "reuse": true}` だけを書く |
+| `formulas` | `[{"tex","size"}]` | 数式。size は `"L"`（主役・1 枚 1 本）か `"M"`（計算の行）。6 章を参照 |
+| `legend` | `[{"tex","text"}]` | 記号の説明。tex は記号だけ |
+| `table` | `{"columns","rows","align","highlight_rows","highlight_cells","total_row"}` | セルは文字列、または `{"tex": "..."}`、または `{"text": "...", "color": "k/t/l/e"}`。align は列ごとに `"l" "c" "r"`。highlight_cells は `[行, 列]`（0 始まり、見出し行を除く）。total_row が true なら最終行を合計行として罫線で区切る |
+| `big` | `{"value","unit","caption","color"}` | 大きな数値 1 つ。color は任意で `k/t/l/e`（量の意味に合う色だけ。省くと文字色） |
+| `steps` | `[{"head","body","tex"}]` | 手順・道筋。tex は任意 |
+| `compare` | `[{"head","color","items","tex","figure_id"}]` | 並置。color は `k/t/l/e/g`（g = 灰）。tex, figure_id は任意 |
+| `figures` | figure と同じ形の配列 | compare の列ごとに図を置くときだけ使う。各列の `figure_id` がここの `id` を指す（box は 2 列なら col2、3 列なら col3） |
+| `points` | `[{"head","body","tex"}]` | まとめの要点。tex は任意（式 1 本を添える） |
+| `given` | `[{"label","value"}]` | 演習の与件。value の代わりに `tex` も書ける |
+| `questions` | 文字列の配列 | 演習の設問（最大 3） |
+| `result` | `{"text","tex"}` | 答えの最終値（どちらか一方でよい） |
+| `subtitle` | 文字列 | cover 用 |
+
+### 3.3 レイアウト一覧
+
+| layout | 必須 | 任意 | 使いどころ |
+|---|---|---|---|
+| `cover` | title, subtitle | figure（kind: illustration, box: cover） | 表紙 |
+| `section` | title（問いの形） | lead, figure（box: door） | 節の扉。道筋のチップは自動で入る |
+| `statement` | title, lead（大きく見せる 1 文） | bullets, formulas（1 本） | 原則・次回の問い |
+| `figure` | title, figure（box: wide） | lead | 図が主役 |
+| `figure_side` | title, figure（box: side） | bullets, legend, formulas（M、2 本まで） | 図＋短い説明 |
+| `formula` | title, formulas（1〜3） | legend, figure（box: half）, lead, bullets（2 行まで） | 式が主役。計算例もここ |
+| `table` | title, table | lead, bullets（2 行まで）, formulas（1 本） | 野帳・比較表 |
+| `steps` | title, steps | lead | 手順・道筋 |
+| `compare` | title, compare | lead, figures | 2〜3 つの並置 |
+| `number` | title, big | figure（box: half）, bullets（2 行まで） | 数値 1 つを見せる |
+| `exercise` | title, lead, questions | given, table, figure（box: half）, formulas（M、1 本） | 演習の問題 |
+| `answer` | title, result | formulas（M、4 本まで）, table | 演習の答え |
+| `summary` | title, points | — | 到達目標・まとめ |
+
+### 3.4 記入例
+
+```json
+{
+  "id": "07-14",
+  "session": 7,
+  "section_no": 2,
+  "layout": "formula",
+  "title": "高低差は 後視 − 前視",
+  "formulas": [
+    {"tex": "\\Delta H = \\BS - \\FS", "size": "L"},
+    {"tex": "\\Delta H = 1.582 - 0.947 = +0.635\\U{m}", "size": "M"}
+  ],
+  "legend": [
+    {"tex": "\\BS", "text": "後視: 既知点 A の標尺の読み"},
+    {"tex": "\\FS", "text": "前視: 求点 B の標尺の読み"}
+  ],
+  "figure": {"id": "07-13-fig", "box": "half", "reuse": true},
+  "bridge_in": "2 本の標尺の読みから、高低差はどう出るか",
+  "bridge_out": "符号が + のとき、どちらの点が高いのか",
+  "notes": "読みが 2 つ取れました。では高低差はどう出すか。視線は水平ですから、…"
+}
+```
+
+```json
+{
+  "id": "07-27",
+  "session": 7,
+  "section_no": 3,
+  "layout": "table",
+  "title": "昇降式は 1 区間ごとに昇り・降りを書く",
+  "table": {
+    "columns": ["測点", "BS", "FS", "昇 (+)", "降 (−)", "標高 (m)"],
+    "align": ["c", "r", "r", "r", "r", "r"],
+    "rows": [
+      ["A", "1.582", "", "", "", "10.000"],
+      ["TP1", "1.763", "0.947", "0.635", "", "10.635"]
+    ],
+    "highlight_cells": [[1, 3]],
+    "total_row": false
+  },
+  "bridge_in": "…",
+  "bridge_out": "…",
+  "notes": "…"
+}
+```
+
+## 4. 記号・用語・色（両回共通）
+
+### 4.1 色の意味（図・式・表で共通）
+
+| 色 | コード | TeX | 文字タグ | 意味 |
+|---|---|---|---|---|
+| 青 | #0B5FA5 | `\kn{...}` | `<k>` | 既知の側: 既知点 A、後視 BS、既知点の標高 |
+| 橙 | #D9480F | `\tg{...}` | `<t>` | 求める側: 求点 B、前視 FS、中間点 IS、求点の標高 |
+| 緑 | #2B8A3E | `\lv{...}` | `<l>` | 水平な基準: 視準線、器高 HI、水準面 |
+| 赤紫 | #C2255C | `\er{...}` | `<e>` | 誤差と補正: ε、標尺補正、閉合差 w、両差 c |
+| 文字 | #1F2933 | — | — | 本文・その他の記号 |
+| 補助 | #6B7280 | — | — | 目盛・補助線・ページ番号 |
+
+色を付けるのは、上の表の意味に当てはまる量だけ。式の中の同じ量は、図のない枚でも、凡例でも、まとめの枚でも同じ色にする（構成案が色を指定した式はそのとおりに書く）。意味のない飾りの色は付けない。迷ったら黒のまま。
+式に代入した数値と、表の中の数値は黒のまま。色を付けるのは記号と、その枚の結論になる 1 か所だけ（表は構成案の強調指定に従う）。
+compare の列の色も同じ意味で使う: 既知の側と求める側の対なら `k` と `t`、水平な基準（器高・標高）なら `l`、誤差と補正なら `e`。意味に当てはまらない並置（器械の種類、方式の比較、前後の比較など）は、全列を `g`（灰）にする。
+図の中の読み値は、後視なら青、前視なら橙。どちらでもない読み値（標尺の読み方の説明など）は黒。
+`\BS` は青、`\FS` と `\IS` は橙、`\HI` は緑で自動的に描かれる（マクロに色が入っている）。
+
+第8回 5 節（標高・楕円体高・ジオイド高）だけは面の色で使う: 楕円体と h = 青、ジオイドと N = 橙、地表の点の標高 H = 緑。
+
+### 4.2 記号
+
+| 量 | 記号（TeX） | 備考 |
+|---|---|---|
+| 標高 | `H`、点 A の標高 `H_A` | 単位 m。野帳は 0.001 m まで |
+| 高低差 | `\Delta H` | 両回とも ΔH。h は楕円体高に使うので高低差には使わない |
+| 後視・前視・中間点の読み | `\BS` `\FS` `\IS` | 立体。b, f は使わない |
+| 器高（視準線の標高） | `\HI` | `\HI = H_A + \BS`。第8回の器械高 i とは別の量 |
+| 総和 | `\sum\BS`、`\sum\FS` | |
+| 視準線の傾き（視準線誤差） | `\varepsilon` | 赤紫。角度（秒）で与え、計算では 206265″ で割る |
+| 視準距離 | `d`、後視側 `d_1`、前視側 `d_2` | m |
+| 杭打ち法の読み | `a_1, b_1`（中央）、`a_2, b_2`（端） | a は標尺 A、b は標尺 B |
+| 杭打ち法の誤差量 | `e = (a_1 - b_1) - (a_2 - b_2)` | 30 m 分の視準線誤差 |
+| 標尺補正 | `\Delta C = \{C_0 + (T - T_0)\,\alpha\}\,\Delta H` | C_0 標尺改正数（20 ℃ での 1 m あたりの値）、T 観測時の温度、T_0 = 20 ℃、α 膨張係数 |
+| 観測距離 | `S`（km、片道） | 許容範囲 `m\sqrt{S}` の S |
+| 閉合差 | `w` | 赤紫。観測値の合計 − あるべき値 |
+| 区間の補正量 | `v_i = -w\,\dfrac{S_i}{\sum S}` | |
+| 水平距離・地球半径・屈折係数 | `d`、`R = 6370 km`、`k = 0.13` | |
+| 両差 | `c = (1-k)\,\dfrac{d^2}{2R}` | 赤紫。球差 `d^2/2R`、気差 `k\,d^2/2R` |
+| 斜距離・高低角 | `s`、`\alpha`（仰角を +、俯角を −） | 第4回の α = 90° − Z と同じ |
+| 器械高・目標高 | `i`、`t` | 地面の点から器械中心・目標までの高さ |
+| 三角水準 | `\Delta H = s\sin\alpha + i - t + c`、`d = s\cos\alpha` | |
+| 楕円体高・ジオイド高・標高 | `h`、`N`、`H = h - N` | |
+
+### 4.3 用語（表記をそろえる）
+
+後視（BS）・前視（FS）・中間点（IS）・もりかえ点（TP）・器高（HI）・視準線・視準距離・等視距・杭打ち法・標尺・標尺補正・標尺改正数・零点誤差・往復観測・較差・許容範囲・閉合差・環閉合差・配分・球差・気差・両差・三角水準測量・器械高・目標高・高低角・相互観測・楕円体高・ジオイド高・標高・水準点・日本水準原点・東京湾平均海面・測地成果2024・ジオイド2024 日本とその周辺・GNSS 標高測量。
+
+- 「視線」と「視準線」: 題と問いでは日常の言葉「視線」を使ってよい（「水平な視線」）。図のラベルと誤差の名前は用語の「視準線」（「視準線誤差」）。
+- 「据付」: レベルを 1 回据えること。「据付 1」「据付回数」。
+- 「昇」「降」: 昇降式の欄名。
+- 器械の名前: ティルティングレベル・自動レベル・電子レベル。
+- 「許容範囲を超えたら再測。観測値は書き換えない」は両回で同じ言い回しにする。
+
+## 5. 図（figure）の書き方 — 図は Codex（GPT-6.2 Astra）が描く
+
+仕様には「何を見せる図か」を言葉で書く。描くのは別担当なので、brief だけで描けるように具体的に書く。
+
+```json
+"figure": {
+  "id": "07-13-fig",
+  "box": "wide",
+  "kind": "diagram",
+  "brief": "地面の断面。左に既知点 A（低い）、右に求点 B（A より 0.635 m 高い）。両点に標尺を鉛直に立て、中央にレベル。レベルから左右へ水平な視準線（緑の破線）。A の標尺の読み 1.582、B の標尺の読み 0.947 を、視準線と標尺の交点から標尺の下端まで寸法線で示す。",
+  "labels": ["既知点 A", "求点 B", "レベル", "水平な視準線", "1.582", "0.947"]
+}
+```
+
+- `id`: 構成案が指定した図 ID をそのまま使う。
+- `box`（図の置き場の大きさ、インチ）: `wide` 12.1×4.9、`side` 7.4×4.9、`half` 5.6×4.9、`col2` 5.7×2.8、`col3` 3.7×2.4、`cover` 6.4×7.5、`door` 5.0×5.0。レイアウトで決まる（3.3）。
+- `kind`: `diagram`（線画。matplotlib で描く）、`chart`（グラフ）、`illustration`（情景の絵。画像生成で描く。文字なし）。
+- `brief`: 何が・どこに・どの色で・どの値で描かれるか。120〜300 字。図の中の値は構成案の値だけ。
+- `labels`: 図に入れる文字の一覧（最大 8 個、各 10 字以内）。式の記号と同じ表記にする。添字は `H_A`、`d_1` でも `d₁` でもよい（描く側が、数式と同じ斜体・下付きで描く）。
+- 図の中に文章を入れない。図の題も入れない（スライドの題が題）。
+
+### 5.1 図の部品と色（描く側の規約。brief もこの言葉で書く）
+
+| 部品 | 描き方 |
+|---|---|
+| 地面 | 茶の線 #8D6E63、下側を淡い茶 #EFE7DD で塗る |
+| 既知点・求点 | 地面の上の丸印。既知点は青、求点は橙、もりかえ点は灰 |
+| 標尺 | 細長い縦の長方形、目盛つき。点の真上に鉛直に立てる |
+| レベル | 三脚＋望遠鏡の簡単な形（濃い灰） |
+| 視準線 | 緑の破線。水平。傾いた視準線は赤紫の実線。大気で曲がった実際の視線は黒の実線 |
+| 読み・寸法 | 両矢印の寸法線＋数値。後視側は青、前視側は橙。どちらでもない寸法（距離・器械高など）は黒 |
+| 誤差・ずれ | 赤紫 |
+| 水準面・ジオイド・楕円体 | 曲線。水準面は緑、ジオイドは橙、楕円体は青 |
+| 第8回 5 節の地表の点 P | 黒の丸印（既知・求点の区別をしない）。海は淡い水色 |
+| 同じ構図の図 | 節の中で同じ場面を続けて見せる図は、点の位置・縦横の誇張・部品の大きさを変えない |
+| 文字 | 日本語・点名（A、B、P、TP1、BM）・略号（BS、FS、IS、HI、GNSS）・数値と単位は BIZ UDPGothic の立体（スライド本文と同じ書体。等幅の BIZ UDGothic は「1.582」の小数点の後ろが空くので使わない）。量の記号（<i>H</i>、<i>h</i>、<i>N</i>、<i>s</i>、<i>α</i>、<i>i</i>、<i>t</i>、<i>c</i>、<i>w</i>、Δ<i>H</i> と添え字）だけ数式と同じ斜体。スライド上で 18 pt 以上 |
+
+## 6. 数式（formulas）の書き方 — 数式の整形と画像化は Codex が行う
+
+- TeX で書く。JSON の中ではバックスラッシュを 2 つ重ねる（`"\\Delta H"`）。
+- **数式に日本語を入れない**。量の名前は legend か題で言う。
+- 主役の式は 1 枚に 1 本（size `"L"`）。数値を代入した計算は size `"M"` で 1〜2 行。
+- 複数行の計算は 1 つの tex に `\begin{aligned} … &= … \\ &= … \end{aligned}` で等号をそろえる。
+- 使えるマクロ:
+  - `\BS` `\FS` `\IS` `\HI` … 立体・色つき。
+  - `\kn{…}` `\tg{…}` `\lv{…}` `\er{…}` … 青・橙・緑・赤紫。
+  - `\U{m}` … 単位（前に細い空白が入り立体になる）。例: `+0.635\U{m}`、`4.8\U{mm}`、`6370\U{km}`。
+- 分数は `\dfrac`、掛け算は `\times`（文字どうしは並べるだけ）、度分秒は `2^\circ 00' 00''`、温度は `25\,{}^\circ\mathrm{C}`。
+- 符号つきの結果は `+` を付ける（`+0.635`）。
+- 総和の範囲は書かない（`\sum\BS`）。
+
+## 7. notes（話す原稿）の書き方
+
+- 150〜350 字。話し言葉（です・ます）。
+- 1 文目は前の枚からの橋渡し（bridge_in を話し言葉にしたもの）。最後の 1 文で次の問い（bridge_out）を投げる。
+- スライド面にない説明・理由・現場の話はここに書く。数値は構成案の値だけ。
+- 個人名・連絡先は書かない。
+
+## 8. 出来上がりの確かめ方（書き手が自分で行う）
+
+```
+python scripts/deck_v2/validate_specs.py <書いた JSON のパス>
+```
+
+ERROR が 0 になるまで直す。WARN は理由があれば残してよい。
+字数は上限を超えると WARN、上限の 1.2 倍を超えると ERROR になる。
+
+## 9. 組み立て側の決まり（builder・図・数式の担当向け）
+
+- スライド 16:9（13.333×7.5 in）、白背景。日本語 BIZ UDPGothic。題 34 pt 太字、本文 28 pt、最小 20 pt（節名タグとページ番号だけ 12〜14 pt）。
+- 数式画像は `assets/formulas/<sha1(tex) の先頭 16 桁>.png`、寸法は `assets/formulas/manifest.json`（ex 単位）。size L = 38 pt、M = 30 pt、凡例・表・手順の中 = 24 pt。枠に収まらないときだけ縮める。
+- 図は `assets/figures/<図ID>.png`。box と同じ縦横比で、枠内に収める（切り抜かない）。
+- 仕様の置き場: `spec/deck.json`（回の題・節・枚順）、`spec/slides/<id>.json`。
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Name materials; rg -n 'GNSS|地形測量' materials/lecture_plan_13.md | Select-Object -First 55; Get-Content -Encoding utf8 notes/session09_20261210/outline_09.md -TotalCount 84 | Select-Object -Skip 32" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem 'materials/slides/第09回_GNSS測量/spec/slides/09-*.json' | Where-Object {"'$_.BaseName -ge '"'09-39'} | ForEach-Object { "'$s = Get-Content -Encoding utf8 -Raw -LiteralPath $_.FullName | ConvertFrom-Json; $s.id; $s.notes; if($s.figure){$s.figure.id}; if($s.figures){$s.figures.id} }' in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 1199ms:
+exam
+exercises
+slides
+.gitkeep
+lecture_plan_13.md
+5:- 関連科目: 測量学実習（学内実習: 杭打ち・三脚設置・整準・角観測、協力企業による TS・GNSS・UAV 実習）。本講義は実習で扱う機器の原理と計算を先行して与える。
+11:2. **最新技術は原理で教える。** GNSS、トータルステーション（TS）、UAV 写真測量（SfM）、レーザ点群、i-Construction は「何を観測し、どう座標・標高に変換しているか」に焦点を当て、古典的手法との対応を毎回示す。網羅的な紹介は第 1 回の事例紹介と任意教材に置き、本編の各回では詰め込まない。
+46:| 8 | 水準測量 II と間接水準 | 閉合差の配分、三角水準（両差補正） | GNSS 水準、ジオイド 2024 |
+47:| 9 | GNSS 測量 | 楕円体高→標高、測位方式の比較 | RTK、ネットワーク型 RTK、みちびき |
+48:| 10 | 地形測量・地図編集・GIS | 等高線の内挿、縦断図・横断図 | DEM、地理院地図、QGIS |
+59:- 前提知識をそろえる: 測量の分類（基準点測量・地形測量・応用測量、公共測量）、測量法と測量士・測量士補制度の入口、測量計画機関と作業機関、地球の形（ジオイド・準拠楕円体・GRS80）、測地成果 2024、座標北・真北・磁北、単位と度分秒。
+61:- 最新技術の事例紹介（10 分）: TS、GNSS、UAV、レーザ点群、i-Construction、衛星 SAR、3D 都市モデル。「これらを理解するには第 2 回以降の基礎が要る」と動機付ける。
+69:- 最新技術との接続: TS・GNSS が表示する「標準偏差」「精度 ±(a mm + b ppm)」の読み方。
+77:- 最新技術との接続: TS の測距精度。GNSS の観測結果は緯度・経度・楕円体高などで表され、平面直角座標へ投影して使うこと。
+101:- 最新技術との接続: 任意点設置とワンマン測量、GNSS による与点設置。
+117:- 最新技術との接続: GNSS 水準測量（第 9 回へ橋渡し）。
+120:### 第 9 回 GNSS 測量
+122:- 到達目標: GNSS 測位の原理と誤差要因、測位方式の違いを説明し、標高への換算ができる。
+123:- 講義: 衛星測位の原理（擬似距離、搬送波位相、4 衛星の必要性）、誤差要因（衛星軌道・時計、電離層・対流圏、マルチパス、DOP、上空視界）、測位方式の比較（単独測位・DGNSS・スタティック・短縮スタティック・キネマティック・RTK・ネットワーク型 RTK）、電子基準点、GPS・GLONASS・Galileo・みちびき（QZSS）、基線解析の結果の見方（固定解・浮動解、閉合差）。網平均の計算と観測時間の細かな規定は配布資料で参照。
+126:- 小レポート: 「農業・農村整備で GNSS がどう使われているか」（A4 1 枚、第 11 回提出）。
+129:### 第 10 回 地形測量・地図編集・GIS
+132:- 講義: 地形測量の方法（TS による放射法、後方交会法による器械点設置、GNSS、UAV）、等高線の性質（交わらない、傾斜と間隔、尾根と谷、主曲線・計曲線・補助曲線）、縦断図・横断図の作り方（第 12 回の土量計算で使う）、縮尺と図式、地図投影（正角・正積・正距の違い、UTM と平面直角座標系）、地図編集（基図の選択、取捨選択、総描、転位、注記）、地形図（地理院地図）の記号と座標、GIS の基礎（ベクタ・ラスタ、DEM、座標参照系、基盤地図情報）。
+165:- 模擬試験の構成: 計算問題（誤差論・トラバース・水準・面積体積・写真測量から各 1 問、関数電卓可）に加え、地図編集・GNSS・法規・倫理の正誤問題と、電卓を使わない概算問題（測量士補試験は電卓使用不可。関数表・筆算・選択肢による概算）。
+170:- 90 分、関数電卓持込可。計算問題 6〜8 問（誤差論、距離・角、トラバース、水準、面積・体積、GNSS または写真測量）と、最新技術・制度・倫理に関する正誤・短答。
+184:| GNSS 測量 | 9 |
+185:| 地形測量・地図編集・GIS | 10 |
+| みちびき | 2026 年 12 月時点で 5 機を運用、7 機体制を目指している。1 機が東京から見て仰角 70 度以上に約 8 時間とどまる | qzss.go.jp |
+| 単独測位の精度 | 約 10 m（空の開けた場所のスマートフォンで約 5 m） | 国土地理院、gps.gov |
+| DGNSS の精度 | 約 1 m 〜 数 m | 国土地理院、みちびき |
+| 干渉測位の精度 | 数 mm 〜 数 cm。スタティックは 10 km で 1 cm（100 万分の 1）。RTK は水平 2〜3 cm・高さ 3〜4 cm | 国土地理院、九州地方整備局 |
+| 誤差の大きさ（距離に直した目安） | 衛星の時計 約 1.5 m、軌道情報 約 1 m、電離層 数 m 〜 数十 m、対流圏 真上で約 2.3 m・低い衛星で約 10 m、マルチパス 2〜3 m 未満（コード） | IGS、Navipedia |
+| 搬送波 L1 | 周波数 1575.42 MHz（1 秒間に約 16 億回の振動）、波長 約 19 cm。衛星から受信機まで波は約 1 億個 | Navipedia、計算 |
+| コードの 1 目盛 | 約 300 m（読める細かさ 約 1 m）。搬送波で読める細かさは数 mm | Navipedia |
+| 準則の観測方法 | スタティック 60 分以上（10 km 以上は 120 分以上）・1〜4 級、短縮スタティック 20 分以上・3〜4 級、キネマティック 10 秒以上・3〜4 級、RTK とネットワーク型 RTK は固定解を得てから 10 秒以上・3〜4 級 | 作業規程の準則 第37条（全文で確認） |
+| 衛星の数と高度角 | スタティック 4 機以上、ほかは 5 機以上（GPS・みちびきの場合）。最低高度角 15 度。片寄った配置は避ける | 同上 |
+| 基線解析 | 結果は固定解（FIX）とする。10 km 以上は 2 周波。気象の補正は標準大気 | 準則 第37・38・41条（全文で確認） |
+| 点検の許容範囲 | 環閉合差: 水平 20 mm√n、高さ 30 mm√n（n は辺の数。準則は N と書く）。重複する基線の較差: 水平 20 mm、高さ 30 mm。超えたら再測 | 準則 第42条（全文で確認） |
+| RTK の距離 | 基準局から 10 km 以内が目安 | 準則 第37条 |
+| 電子基準点 | 全国 約 1,300 点、約 20 km 間隔、高さ約 5 m のステンレス製の柱、24 時間連続観測（GEONET、1996 年から） | 国土地理院 |
+| ジオイド 2024 | 「ジオイド 2024 日本とその周辺」。精度 約 3 cm。日本の陸地のジオイド高は約 20〜40 m。2025 年 4 月 1 日から（測地成果 2024） | 国土地理院 |
+| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 ジオイド高計算 |
+| GNSS 標高測量 | 2025 年 4 月から 3 級水準測量に使える（スタティック法で 5 時間以上） | 準則 第2編第4章 |
+| 自動操舵の出荷 | 2008〜2025 年度の累計で全国 約 48,000 台、うち北海道 約 27,000 台 | 北海道庁 |
+
+講義の計算例（4 節、3 辺の環。単位 m）:
+
+| 基線 | ΔN | ΔE | ΔU |
+|---|---|---|---|
+| A→B | +812.346 | +1,254.118 | +12.482 |
+| B→C | −1,530.207 | +310.552 | −27.915 |
+| C→A | +717.873 | −1,564.688 | +15.461 |
+| 環閉合差 | +12 mm | −18 mm | +28 mm |
+
+許容範囲: 水平 20 mm × √3 = 34.6 mm、高さ 30 mm × √3 = 52.0 mm → 3 成分とも内側（合格）。
+
+演習 1（単位 m）: A（h 57.812、N 32.195）→ H 25.617。B（h 44.126、N 31.339）→ H 12.787。C（h 39.404、N 37.098）→ H 2.306。A と B の標高差 12.830 m、楕円体高の差 13.686 m、食い違い 0.856 m（= ジオイド高の差 32.195 − 31.339）。
+
+演習 2（4 辺の環。単位 m）:
+
+| 基線 | ΔN | ΔE | ΔU |
+|---|---|---|---|
+| A→B | +1,204.518 | +356.207 | +8.214 |
+| B→C | −402.133 | +1,518.642 | −15.630 |
+| C→D | −1,310.774 | −211.095 | +21.377 |
+| D→A | +508.412 | −1,663.787 | −13.896 |
+
+環閉合差: w_N = +23 mm、w_E = −33 mm、w_U = +65 mm。許容範囲: 水平 20 mm × √4 = 40 mm、高さ 30 mm × √4 = 60 mm。高さが 65 mm > 60 mm で不合格 → 再測（観測値は書き換えない）。
+
+## 3. 記号・色・用語
+
+色（図・式・表で共通。指針 4.1 の読み替え）:
+
+| 色 | マクロ・タグ | この回の意味 |
+|---|---|---|
+| 青 | `\kn{}` `<k>` | 既知のもの: 衛星の位置、既知点 A、基準局、電子基準点 |
+| 橙 | `\tg{}` `<t>` | 求めるもの: 受信機の位置、新点 B、移動局 |
+| 緑 | `\lv{}` `<l>` | 測る量: 距離 r・擬似距離 ρ、基線ベクトル、電波の経路（直接波） |
+| 赤紫 | `\er{}` `<e>` | 誤差と点検: 時計のずれ δt、遅れ、反射波、あいまいさ、閉合差 w |
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding utf8 'materials/exercises/第09回_GNSS測量/*.md'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 923ms:
+09-39
+答えは、再測、つまり測り直しです。画面の大きな一文のとおり、観測値は書き換えません。これは水準測量でもトラバース測量でも、まったく同じ答えでした。
+GNSS は数字が機械からきれいに出てくるので、少しだけ直して合格にしたくなるかもしれません。ところが、それをすると、その点を使うすべての工事と測量が狂ってしまいます。だから書き換えずに、まず原因を探します。下の 2 行を見てください。浮動解のままで固定解にならない基線も、同じように測り直します。
+確かめることは 4 つあります。空が十分に開けていたか。近くに電波を跳ね返すものはなかったか。観測時間は足りていたか。アンテナの高さを測り間違えたり、入力し間違えたりしていないか。アンテナの高さは mm まで測る決まりです。原因の見当をつけて、観測をやり直します。では、点検を通った GNSS の高さは、そのまま標高になるのでしょうか。
+09-40
+その高さを考えるために、絵を見てください。左に淡い青の海があり、右へ向かって陸地が高くなり、その上に三脚に載ったアンテナが立っています。空には衛星が 1 機います。
+ここから、最後の動詞「使う」に入ります。点検を通った基線ベクトル、つまり 2 点を結ぶ向きと長さから、新点の座標が求まります。水平の位置は、緯度・経度や、地図の上で平らに扱える平面直角座標に直せば、そのまま使えます。ところが、高さには注意が要ります。今日の最初に見た式に戻って考えましょう。では、GNSS が測る高さは、どこからの高さなのでしょうか。
+09-40-fig
+09-41
+GNSS が測るのは、楕円体からの高さです。図の青い矢印 h（小文字のエイチ）が、その高さを表しています。衛星の位置は、地球の中心を原点、つまり出発点とする座標で表されています。だから、そこから計算した高さは、地球の形を卵のようになめらかな立体に見立てた、楕円体という面からの高さになります。これを楕円体高と呼びます。
+一方、私たちが使う標高、つまり海面からの高さは、東京湾の平均海面を陸地の下まで延ばした、ジオイドという面から測ります。図の橙の線がジオイドです。ところがジオイドは、地下の岩石が重い所と軽い所があるせいででこぼこしていて、楕円体とは重なりません。日本では、ジオイドが楕円体より 20 m から 40 m も上にあります。
+水はジオイドに沿って低い方へ流れます。だから、用水路や排水路の設計に必要なのは、楕円体高ではなく標高です。では、楕円体高から標高へは、どう直すのでしょうか。
+09-41-fig
+09-42
+直し方は、引き算ひとつです。図の 3 本の矢印を見てください。青い矢印の h（小文字のエイチ）は、楕円体から点 P までの高さで、GNSS が測る値です。橙の矢印の N（大文字のエヌ）は、楕円体からジオイドまでの高さで、ジオイド高と呼びます。緑の矢印の H（大文字のエイチ）は、ジオイドから点 P までの高さで、これが私たちの使う標高です。
+次に、N と H を縦に並べてみてください。2 本を足すと、ちょうど青い h と同じ長さになります。だから、標高 H は、h から N を引けば求まります。大きな式の緑の H は、青い h から橙の N を引いたものだ、ということです。
+札幌市内のある点で計算します。GNSS で測った楕円体高が 48.352 m、その場所のジオイド高が 32.195 m です。引き算すると、標高は 16.157 m になります。もし引くのを忘れて、楕円体高をそのまま標高だと思うと、32 m も違います。10 階建ての建物ほどの高さの違いです。この式と 3 つの高さの名前は、試験で必ず問われます。では、ジオイド高 N は、いったいどこから手に入れるのでしょうか。
+09-42-fig
+09-43
+3 つの高さは、手に入れ方がそれぞれ違います。スライドの 3 つの枠を、左から順に見てください。1 つ目は、h（小文字のエイチ）を測ることです。GNSS の観測と、基線解析、つまり 2 点の間の位置の差を計算する作業で、楕円体高 h が出ます。
+2 つ目の N（大文字のエヌ）は、現場では測りません。国土地理院が、全国の重力の観測からつくった「ジオイド 2024 日本とその周辺」というモデルがあるからです。その計算サイトに緯度と経度を入れると、その場所の N が読めます。精度は約 3 cm です。3 つ目の枠の式のとおり、標高 H は、青い h から橙の N を引いて計算します。
+2025 年 4 月からは、国の標高そのものが、この方法で決められるようになりました。電子基準点、つまり全国に置かれた観測点で測った楕円体高から、ジオイド 2024 のジオイド高を引いて、標高とするのです。水準測量のかわりに GNSS で標高を決める GNSS 標高測量も、3 級水準測量に使えるようになりました。これで、今日の最初に残した、h をどう測るのかという問いに答えが出ました。では、身の回りの GNSS は、どの方式を使っているのでしょうか。
+09-44
+使っている方式は、機械によって違います。今日学んだ方式を、3 つの機械に当てはめてみます。左の列のスマートフォンは、受信機 1 台だけで位置を決める単独測位です。空の開けた場所で 5 m くらいですが、建物の多い街では、建物に跳ね返った反射波が混ざるため、10 m 以上ずれることもあります。
+一方、真ん中の列の畑を走るトラクタと、右の列の工事現場の建設機械は、RTK 法を使います。位置のわかっている基準局と同時に測って差を取り、搬送波を物差しにして、その場で位置を出す方法でした。基準局は自分で置くこともあれば、ネットワーク型 RTK で補正データ、つまり誤差を消すための情報を受け取ることもあります。こうして、機械が自分の位置を 2〜3 cm の精度で知ります。
+3 つの絵を見比べてください。どの機械も、使っている衛星は同じです。ところが、方式が違うだけで、精度は数百倍も変わります。その差を生んだのが、今日学んだ「2 台の差を取る」ことと「搬送波で測る」ことでした。では、農業の現場で、RTK は何を変えたのでしょうか。
+09-44a-fig
+09-44b-fig
+09-44c-fig
+09-45
+RTK のおかげで、トラクタは 2〜3 cm の精度で直進できるようになりました。RTK は、基準局の補正データ、つまり誤差を消すためのデータで、cm の精度を出す方法でした。図は上から見た畑です。緑の細い線が、あらかじめ決めた走行線で、3 本目の線の上に橙のトラクタがいます。左下の青い基準局から、灰色の破線で補正データが届いています。トラクタは屋根の GNSS アンテナで位置を知り、線の上を走るようにハンドルを自動で切ります。
+人が運転すると、隣の列との間に、数十 cm の重なりやすき間ができます。ところが自動操舵なら、図の寸法線のとおり、ずれは 2〜3 cm で済みます。だから、種や肥料や燃料の無駄が減ります。長い時間の作業でも疲れにくく、夜でも霧の中でもまっすぐ走れます。経験の浅い人でも熟練者と同じ作業ができます。
+北海道は、この普及の中心です。2008 年度から 2025 年度までに全国で出荷された約 48,000 台のうち、約 27,000 台が北海道向けでした。基準局は、農協や市町村が整備している地域が多いです。大きな区画に整える圃場整備と組み合わせると、効果はさらに大きくなります。小レポートの手がかりにしてください。では、工事の現場では、どう使われているのでしょうか。
+09-45-fig
+09-46
+工事の現場では、建機の刃先を GNSS で導いています。図は、ICT 施工、つまり情報の技術を使った工事の様子です。濃い灰色のブルドーザの屋根に柱が立ち、先に橙のアンテナが付いています。前の板の下の端、つまり土に当たる刃先にも、橙の点があります。
+ブルドーザやバックホウ、つまり穴を掘る重機に GNSS アンテナを付け、RTK 法で刃先の位置を数 cm の精度で求めます。この位置を、コンピュータに入れた 3 次元の設計データと比べます。緑の破線が設計の面で、今の地面より少し下にあります。刃先から破線までの赤紫の短い縦線が、あと削る高さです。たとえば「あと 5 cm 削る」という差を運転席の画面に表示し、人の操作を助けるのが、マシンガイダンスです。油の力で動く油圧の部分を自動で動かし、刃先を設計どおりの高さに合わせるのが、マシンコントロールです。
+以前は、高さの目印になる杭と板を現場にたくさん立て、それを見ながら人が削っていました。その目印が、ほとんど要らなくなったのです。田畑を大きな区画に整える圃場整備や、水路の工事でも使われています。3 次元の設計データは、第 13 回でもう一度扱います。ここから演習に入り、演習 1 では標高の計算をします。
+09-46-fig
+09-47
+演習 1 は、楕円体高から標高を求める問題です。表を見てください。真ん中の列が GNSS で得た楕円体高 h（小文字のエイチ）、右の列がジオイド高 N（大文字のエヌ）です。標高 H、つまり海面を基準にした高さは、h から N を引いて求めます。使う式はこの 1 本だけで、3 点とも同じ引き算をします。
+演習は 2 問で、合わせて 25 分です。この演習 1 は 10 分で解きます。2 つ目の設問は、A から B を引いて、標高の差と楕円体高の差の両方を求めます。3 つ目は、2 つの差がなぜ一致しないのかを、自分の言葉で書きます。ヒントは、ジオイド高は場所によって違う、ということです。計算用紙に途中の式も残してください。答え合わせは次回の最初に行います。演習 1 が終わったら、続けて演習 2 の環閉合差の判定に進みます。
+09-48
+続いて演習 2 です。環閉合差で、観測の良否を判定します。A から B、B から C、C から D、D から A と回ると元の点に戻るので、本当なら各列の合計はゼロになるはずです。ところが観測の誤差が残り、その残りが環閉合差です。講義の例は三角形でしたが、今度は四角形で、辺の数 n は 4 です。
+まず、ΔN、ΔE、ΔU（デルタ エヌ、イー、ユー）の 3 つの列を、それぞれ縦に足して、環閉合差を mm で出します。符号に気をつけ、電卓のメモリーを使うと、打ち間違いを減らせます。
+次に、水平は 20 mm に、高さは 30 mm に、それぞれルート n を掛けて許容範囲を出します。最後に、3 成分を 1 つずつ許容範囲と比べて合否を決め、そのあと何をするかを書いてください。時間は 15 分です。書けた人から提出し、そのあと今日の 4 つの動詞を振り返ります。
+09-49
+では、今日の 4 つの動詞を振り返りましょう。最初の問いは、2 万 km 先の衛星で、なぜ 2 cm が測れるのか、でした。その答えが、スライドに上から順に並んだ 4 つの項目です。
+1 つ目は測るです。電波が届くまでの時間に光速を掛けると、衛星までの距離が出ます。受信機の時計はずれているので、衛星 4 機を使って、位置と時計のずれを一緒に解きました。ところが、これだけでは約 10 m もずれてしまいます。2 つ目は消すです。誤差の多くは近くの 2 点に共通して入るので、2 台で同時に測って差を取ると消えます。さらに、波長 19 cm の搬送波を物差しにして、波の数を整数に決めました。ここで初めて cm の精度になります。
+3 つ目は確かめるです。波の数が整数にぴたりと決まった固定解か、一周測ったときの食い違いである環閉合差が許容範囲の内側かを調べ、超えたら再測します。4 つ目は使うです。GNSS の高さは楕円体高 h（小文字のエイチ）なので、ジオイド高 N（大文字のエヌ）を引いて標高にします。では、この 4 点は、試験ではどこが問われるのでしょうか。
+09-50
+問われるのは、3 つの型です。画面の見出しを上から順に見てください。1 つ目は測位方式の特徴です。スタティック法、RTK 法、ネットワーク型 RTK 法などの名前が出ます。それを、観測時間、解析を行う時期、基準局が要るかどうかと組み合わせて問われます。
+次に、2 つ目は誤差の原因と対策の組み合わせです。電離層、つまり上空で電波が遅れる原因は、周波数の違う 2 つの電波を使う 2 周波で消せます。ところが、対流圏の遅れは 2 周波では消せません。マルチパス、つまり反射した電波が混ざる誤差は、場所選びで避けます。衛星は、片寄らない配置を選びます。試験では、この組み合わせを入れ替えた誤りの文がよく出ます。たとえば「対流圏は 2 周波で消せる」と書かれていたら誤りです。
+最後の 3 つ目は高さの関係で、今日の演習 1 がそのまま出ます。h（小文字のエイチ）の楕円体高から N（大文字のエヌ）のジオイド高を引くと、標高の H が出る関係です。測量士補試験では、GNSS は毎年のように出題されています。つまり、演習 1 を解けるようにしておけば、この型は取れます。では、小レポートでは、何を書くのでしょうか。
+09-51
+書くのは、画面の大きな一文のことです。それが、そのまま題になります。下の 3 行を見てください。A4 用紙 1 枚にまとめて、第 11 回の授業で提出します。
+GNSS が使われている場面は、今日紹介したトラクタの自動操舵や ICT 施工のほかにも、たくさんあります。たとえば、圃場、つまり田んぼや畑の地面を平らにならす均平があります。ドローンによる測量や、水路や農道の管理にも使われています。この中から 1 つ選んで調べてください。
+調べたら、どの測位方式が使われているのかを書きます。それから、なぜその精度が必要なのかを書きます。そのとき、今日学んだ言葉を使って説明してください。たとえば、単独測位や RTK 法といった名前です。国や県、農業の研究機関の資料を探すと、信頼できる情報が見つかります。調べた資料の名前も、書いておきましょう。では、次回は、何を学ぶのでしょうか。
+09-52
+次回の問いは、大きな文字の「測った点の集まりから、地形をどう図にするか」です。今日までで、1 つ 1 つの点の位置を、水平も高さも求められるようになりました。トータルステーションでも、レベルでも、GNSS でも測れます。ところが、点が何個あっても、点だけでは土地の起伏は見えてきません。
+そこで次回は、測ったたくさんの点から、土地の起伏を 1 枚の図に表す方法を学びます。題の「点から面へ」は、ばらばらの点から、広がりのある土地の形へ進むという意味です。中心になるのは、等高線の読み方と描き方です。等高線とは、同じ高さの点をつないだ線のことです。
+下の 2 行目にあるとおり、今日の演習 2 問の答え合わせは、次回の最初に行います。ですから、関数電卓と三角定規を忘れずに持ってきてください。では、次は第 10 回、地形測量・地図編集・GIS に進みましょう。
+09-53
+前回の演習 1 の答え合わせをします。3 点とも、楕円体高 h からジオイド高 N を引くだけです。A は 57.812 から 32.195 を引いて、標高は 25.617 m です。同じように、B は 12.787 m、C は 2.306 m になります。
+次に、A と B の差を見ます。標高の差は 12.830 m です。ところが、楕円体高の差は 13.686 m で、一致しません。食い違いは 0.856 m です。この 0.856 m は、A と B のジオイド高の差、32.195 引く 31.339 に等しくなっています。ジオイド高は場所によって違うので、楕円体高の差は、そのままでは標高の差になりません。水は、標高の高い方から低い方へ流れます。ですから、離れた 2 点の高さを比べるときは、必ず標高に直してから比べてください。続いて、演習 2 の答えを見ます。
+09-54
+続いて、演習 2 の答えです。上の段の w（ダブリュー）は環閉合差、つまり、1 周して戻っても残るずれです。3 つの列を縦に足すと、南北がプラス 23 mm、東西がマイナス 33 mm、高さがプラス 65 mm になります。
+真ん中の段で許容範囲を出します。辺の数は 4 なので、ルート 4、つまり 2 乗して 4 になる数は 2 です。だから水平は 20 mm の 2 倍で 40 mm、高さは 30 mm の 2 倍で 60 mm になります。
+下の段で比べると、南北の 23 mm も東西の 33 mm も、40 mm の内側です。ところが、高さの 65 mm は 60 mm を超えています。1 つでも超えたら不合格ですから、再測します。観測値は書き換えません。水平は合格でも高さだけ外れることは、GNSS では珍しくありません。アンテナの高さや入力の間違いも疑います。続いて、第 10 回の講義に入ります。
+
+ succeeded in 410ms:
+# 第09回 GNSS 測量 — 演習
+
+制限時間 25 分・2 問（問 1 は 10 分、問 2 は 15 分）。関数電卓使用可。
+
+標高と標高差は m で小数第 3 位まで、環閉合差は mm で、符号（＋・−）もつけて書く。途中式を残す。
+
+## 使う式
+
+- 標高：$H = h - N$　（$h$ は楕円体高、$N$ はジオイド高）
+- 環閉合差：南北・東西・高さの 3 成分を、それぞれ基線ベクトルの成分を一周足して求める。$w_N = \sum \Delta N$、$w_E = \sum \Delta E$、$w_U = \sum \Delta U$
+- 許容範囲：$|w_N|,\ |w_E| \le 20\,\mathrm{mm}\sqrt{n}$、$|w_U| \le 30\,\mathrm{mm}\sqrt{n}$　（$n$ は環の辺の数。準則は $N$ と書くが、ジオイド高 $N$ と区別して小文字にする）
+
+## 問 1　楕円体高から標高を求める（10 分）
+
+GNSS 観測で 3 点の楕円体高 $h$ を得た。ジオイド 2024 から読んだジオイド高 $N$ は表のとおりである。
+
+| 点 | $h$ (m) | $N$ (m) | $H$ (m) |
+| :---: | ---: | ---: | ---: |
+| A | 57.812 | 32.195 | |
+| B | 44.126 | 31.339 | |
+| C | 39.404 | 37.098 | |
+
+(1) 3 点の標高 $H$ を求め、表の空欄を埋めよ。
+
+$H_A =$ ______________________ $=$ ____________ m
+
+$H_B =$ ______________________ $=$ ____________ m
+
+$H_C =$ ______________________ $=$ ____________ m
+
+(2) A と B の標高差と、楕円体高の差を求めよ（A から B を引く）。
+
+標高差　$H_A - H_B =$ ______________________ $=$ ____________ m
+
+楕円体高の差　$h_A - h_B =$ ______________________ $=$ ____________ m
+
+(3) 2 つの差の食い違いは何 m か。その理由を述べよ。
+
+食い違い $=$ ______________________ $=$ ____________ m
+
+理由：______________________________________________________________
+
+____________________________________________________________________
+
+## 問 2　環閉合差で観測の良否を判定する（15 分）
+
+4 点 A・B・C・D を結ぶ 4 辺の環を、異なるセッションの基線で組んだ。解はすべて固定解である。
+
+| 基線 | ΔN (m) | ΔE (m) | ΔU (m) |
+| :---: | ---: | ---: | ---: |
+| A→B | +1,204.518 | +356.207 | +8.214 |
+| B→C | −402.133 | +1,518.642 | −15.630 |
+| C→D | −1,310.774 | −211.095 | +21.377 |
+| D→A | +508.412 | −1,663.787 | −13.896 |
+| 環閉合差 (mm) | | | |
+
+(1) 3 成分の環閉合差を mm で求め、表の最下行を埋めよ。
+
+$w_N =$ ____________ mm、　$w_E =$ ____________ mm、　$w_U =$ ____________ mm
+
+(2) 水平と高さの許容範囲を求めよ。
+
+$n =$ ________
+
+水平：$20\,\mathrm{mm}\sqrt{n} =$ ______________________ $=$ ____________ mm
+
+高さ：$30\,\mathrm{mm}\sqrt{n} =$ ______________________ $=$ ____________ mm
+
+(3) 3 つの成分を 1 つずつ許容範囲と比べて合否を判定し、次に行うことを述べよ。
+
+$w_N$：許容範囲の　（ 内側 ・ 外側 ）
+
+$w_E$：許容範囲の　（ 内側 ・ 外側 ）
+
+$w_U$：許容範囲の　（ 内側 ・ 外側 ）
+
+合否：（ 合格 ・ 不合格 ）
+
+次に行うこと：______________________________________________________
+
+____________________________________________________________________
+
+# 第09回 GNSS 測量 — 演習 解答と採点で見るところ
+
+- 数値は `scripts/deck_v2/check_session09.py` で検算する。
+- $N$ はジオイド高。環の辺の数は小文字の $n$ と書く（準則は $N$ と書く）。
+
+## 問 1　楕円体高から標高を求める
+
+### (1) 3 点の標高
+
+使う式は $H = h - N$。3 点とも同じ引き算をする。
+
+$$
+\begin{aligned}
+H_A &= 57.812 - 32.195 = 25.617\,\mathrm{m} \\
+H_B &= 44.126 - 31.339 = 12.787\,\mathrm{m} \\
+H_C &= 39.404 - 37.098 = 2.306\,\mathrm{m}
+\end{aligned}
+$$
+
+| 点 | $h$ (m) | $N$ (m) | $H$ (m) |
+| :---: | ---: | ---: | ---: |
+| A | 57.812 | 32.195 | 25.617 |
+| B | 44.126 | 31.339 | 12.787 |
+| C | 39.404 | 37.098 | 2.306 |
+
+答：$H_A = 25.617\,\mathrm{m}$、$H_B = 12.787\,\mathrm{m}$、$H_C = 2.306\,\mathrm{m}$
+
+### (2) 標高差と楕円体高の差
+
+A から B を引く。
+
+$$
+\begin{aligned}
+H_A - H_B &= 25.617 - 12.787 = 12.830\,\mathrm{m} \\
+h_A - h_B &= 57.812 - 44.126 = 13.686\,\mathrm{m}
+\end{aligned}
+$$
+
+答：標高差 $12.830\,\mathrm{m}$、楕円体高の差 $13.686\,\mathrm{m}$
+
+### (3) 食い違いと理由
+
+$$
+13.686 - 12.830 = 0.856\,\mathrm{m}
+$$
+
+この $0.856\,\mathrm{m}$ は、A と B のジオイド高の差に等しい。
+
+$$
+N_A - N_B = 32.195 - 31.339 = 0.856\,\mathrm{m}
+$$
+
+式で確かめる。$H = h - N$ を A と B で引き算すると、次のようになる。
+
+$$
+H_A - H_B = (h_A - N_A) - (h_B - N_B) = (h_A - h_B) - (N_A - N_B)
+$$
+
+移項すると $(h_A - h_B) - (H_A - H_B) = N_A - N_B$。楕円体高の差から標高差を引いた食い違いが、ジオイド高の差になる。
+
+答：食い違い $0.856\,\mathrm{m}$
+
+模範の文：ジオイド高が場所によって違うので、楕円体高の差はそのまま標高差にならない。食い違い $0.856\,\mathrm{m}$ は 2 点のジオイド高の差に等しい。
+
+### 採点で見るところ
+
+- 単位は m で、小数第 3 位まで書けているか。$H_A = 25.617\,\mathrm{m}$ を $25.62\,\mathrm{m}$ や $25.6\,\mathrm{m}$ に丸めていないか。
+- $H = h - N$ と引いているか。$H = h + N$ と足していないか。足すと標高が楕円体高より大きくなる。日本ではジオイド高は正の値で、標高は楕円体高より小さい。
+- (2) は 2 つの差で引く向きをそろえているか。A から B でも B から A でもよい。そろえていれば、符号が逆になるだけで食い違いの大きさは同じ。
+- (3) は「ジオイド高が場所によって違う」と理由を書けているか。数値だけで終わっていないか。食い違いが 2 点のジオイド高の差に等しいことまで書けていれば、さらによい。
+
+## 問 2　環閉合差で観測の良否を判定する
+
+### (1) 3 成分の環閉合差
+
+基線ベクトルを一周足す。成分ごとに、南北どうし、東西どうし、高さどうしを足す。足し算の途中を 1 行ずつ示す。
+
+南北 $w_N$：
+
+$$
+\begin{aligned}
+(+1{,}204.518) + (-402.133) &= +802.385 \\
+(+802.385) + (-1{,}310.774) &= -508.389 \\
+(-508.389) + (+508.412) &= +0.023\,\mathrm{m} = +23\,\mathrm{mm}
+\end{aligned}
+$$
+
+東西 $w_E$：
+
+$$
+\begin{aligned}
+(+356.207) + (+1{,}518.642) &= +1{,}874.849 \\
+(+1{,}874.849) + (-211.095) &= +1{,}663.754 \\
+(+1{,}663.754) + (-1{,}663.787) &= -0.033\,\mathrm{m} = -33\,\mathrm{mm}
+\end{aligned}
+$$
+
+高さ $w_U$：
+
+$$
+\begin{aligned}
+(+8.214) + (-15.630) &= -7.416 \\
+(-7.416) + (+21.377) &= +13.961 \\
+(+13.961) + (-13.896) &= +0.065\,\mathrm{m} = +65\,\mathrm{mm}
+\end{aligned}
+$$
+
+答：$w_N = +23\,\mathrm{mm}$、$w_E = -33\,\mathrm{mm}$、$w_U = +65\,\mathrm{mm}$
+
+### (2) 許容範囲
+
+環は 4 辺なので $n = 4$、$\sqrt{4} = 2$。
+
+$$
+\begin{aligned}
+\text{水平：}\quad 20\,\mathrm{mm}\times\sqrt{4} &= 40\,\mathrm{mm} \\
+\text{高さ：}\quad 30\,\mathrm{mm}\times\sqrt{4} &= 60\,\mathrm{mm}
+\end{aligned}
+$$
+
+答：水平 $40\,\mathrm{mm}$、高さ $60\,\mathrm{mm}$
+
+### (3) 判定と次にすること
+
+符号を外した大きさで、3 成分を 1 つずつ許容範囲と比べる。
+
+| 成分 | 環閉合差 | 大きさ | 許容範囲 | 判定 |
+| :---: | ---: | ---: | ---: | :---: |
+| 南北 $w_N$ | $+23\,\mathrm{mm}$ | $23\,\mathrm{mm}$ | $40\,\mathrm{mm}$ | 内側 |
+| 東西 $w_E$ | $-33\,\mathrm{mm}$ | $33\,\mathrm{mm}$ | $40\,\mathrm{mm}$ | 内側 |
+| 高さ $w_U$ | $+65\,\mathrm{mm}$ | $65\,\mathrm{mm}$ | $60\,\mathrm{mm}$ | 外側 |
+
+$$
+23 \le 40 \qquad 33 \le 40 \qquad 65 > 60
+$$
+
+高さが許容範囲の外側。1 つでも超えたら不合格。
+
+答：不合格。許容範囲を超えたので再測する。
+
+模範の文：高さの成分 $65\,\mathrm{mm}$ が許容範囲 $60\,\mathrm{mm}$ を超えるので不合格。再測する。観測値は書き換えない。アンテナ高の測り間違い・入力の間違い、上空視界、反射（マルチパス）を疑う。
+
+### 採点で見るところ
+
+- 単位をそろえているか。足し算は m、比べるときは mm。$+0.065\,\mathrm{m}$ を $+65\,\mathrm{mm}$ に直してから $60\,\mathrm{mm}$ と比べているか。m のまま $0.065$ と $60$ を比べていないか。
+- 符号を落としていないか。$w_E = -33\,\mathrm{mm}$ はマイナス。許容範囲と比べるときは大きさ $33\,\mathrm{mm}$ を使う。
+- 足し算の途中で打ち間違いがないか。結果が $+0.023$、$-0.033$、$+0.065\,\mathrm{m}$ と小数第 3 位まで出ているか。
+- $\sqrt{n}$ の $n$ は辺の数で、この環では 4 か。講義の例の 3 を使っていないか。$\sqrt{4} = 2$ で、水平 $40\,\mathrm{mm}$、高さ $60\,\mathrm{mm}$ になっているか。
+- 水平は $20\,\mathrm{mm}\sqrt{n}$、高さは $30\,\mathrm{mm}\sqrt{n}$ と使い分けているか。3 成分を 1 つずつ比べているか。
+- 「1 つでも超えたら不合格」と書けているか。水平 2 成分が内側でも、高さが外側なら不合格。
+- 次にすることは再測か。観測値を書き換えて合格にしていないか。原因の見当（アンテナ高の測り間違い・入力の間違い、上空視界、反射）が 1 つでも書けているか。
+
+# 第09回 GNSS 測量 — 配布資料: 観測方法の決まりと、基線解析から網平均まで
+
+講義で省いた細かな規定を、あとで引くための資料。講義スライドの表は、ここにある表を簡単にしたもの。
+
+## 1　観測方法と観測時間（準則 第37条）
+
+| 観測方法 | 観測時間 | データ取得間隔 | 使う測量 |
+| --- | --- | --- | --- |
+| スタティック法 | 120 分以上 | 30 秒以下 | 1〜3 級基準点測量（10 km 以上） |
+| スタティック法 | 60 分以上 | 30 秒以下 | 1〜3 級基準点測量（10 km 未満）、4 級基準点測量 |
+| 短縮スタティック法 | 20 分以上 | 15 秒以下 | 3〜4 級基準点測量 |
+| キネマティック法 | 10 秒以上 | 5 秒以下 | 3〜4 級基準点測量 |
+| RTK 法 | 10 秒以上 | 1 秒 | 3〜4 級基準点測量 |
+| ネットワーク型 RTK 法 | 10 秒以上 | 1 秒 | 3〜4 級基準点測量 |
+
+- エポックは、データを 1 回記録する時刻のこと。
+- キネマティック法の 10 秒以上は、10 エポック以上のデータが取れる時間。
+- RTK 法とネットワーク型 RTK 法の 10 秒以上は、固定解（FIX）を得てから 10 エポック以上。
+- 短縮スタティック法は、電子基準点だけを既知点とする場合には使わない。
+
+## 2　衛星の数と受信の条件（準則 第37条）
+
+| 使う衛星 | スタティック法 | そのほかの方法 |
+| --- | --- | --- |
+| GPS・準天頂衛星 | 4 機以上 | 5 機以上 |
+| GPS・準天頂衛星と GLONASS | 5 機以上 | 6 機以上 |
+
+- 10 km 以上のスタティック法は、それぞれ 5 機以上・6 機以上。
+- GLONASS を使うときは、GPS・準天頂衛星と GLONASS をそれぞれ 2 機以上。
+- 最低高度角は 15 度が標準。片寄った配置の衛星は使わない。
+- アンテナ高は mm まで測る。
+- 10 km 以上の観測は 2 周波で行う。
+
+## 3　基線解析の決まり（準則 第37条・第38条・第41条）
+
+- 結果は固定解（FIX）とする。
+- 衛星の軌道情報は、放送暦が標準。
+- 気象の補正は、標準大気による。
+- スタティック法と短縮スタティック法では、原則としてアンテナの位相特性の補正（PCV 補正）を行う。
+- 基線ベクトルの成分は、0.001 m まで表示する。
+- RTK 法の観測距離は、直接観測法で 500 m 以内。間接観測法は、固定局と移動局の間が 10 km 以内。
+
+## 4　点検計算の許容範囲（準則 第42条）
+
+| 項目 | 水平（$\Delta N$、$\Delta E$） | 高さ（$\Delta U$） |
+| --- | --- | --- |
+| 基線ベクトルの環閉合差 | $20\,\mathrm{mm}\sqrt{n}$ | $30\,\mathrm{mm}\sqrt{n}$ |
+| 重複する基線ベクトルの較差 | $20\,\mathrm{mm}$ | $30\,\mathrm{mm}$ |
+
+- $n$ は環の辺の数。準則は $N$ と書くが、ジオイド高 $N$ と区別するため、この資料では小文字の $n$ とする。
+- 点検は、異なるセッションの組み合わせで行う。
+- 許容範囲を超えたら再測。観測値は書き換えない。
+
+## 5　基線解析から網平均まで
+
+1. **観測**: 複数の点で同時に衛星の電波を受ける。1 回の同時観測がセッション。
+2. **基線解析**: 2 点の観測の差から、波の数を整数に決め（固定解）、基線ベクトル（$\Delta X$、$\Delta Y$、$\Delta Z$）と、その確からしさ（分散・共分散）を求める。
+3. **点検**: 環閉合差と、重複する基線の較差を、許容範囲と比べる。
+4. **三次元網平均**: 既知点の座標を固定し、すべての基線ベクトルを、確からしさに応じた重みを付けてまとめて調整する。出てくるのは、新点の座標（緯度・経度・楕円体高）、その標準偏差、基線ごとの残差。水準測量で閉合差を距離に比例して配分したのと同じ考え方を、3 次元で、重みを付けて行うもの。
+
+最後に、標高は、網平均で求めた楕円体高 $h$ からジオイド高 $N$ を引いて求める。$H = h - N$。網平均の計算そのものは、専用のソフトウェアが行う。この講義では、入力と出力が何かを説明できればよい。
+
+数値と条文は『作業規程の準則』（国土交通省告示、2025 年 4 月 1 日施行の改正を含む版）第 37 条・第 38 条・第 41 条・第 42 条による。
+
+# 第09回 GNSS 測量 — 小レポート課題
+
+## 題
+
+**農業・農村整備で GNSS がどう使われているか**
+
+## 出すもの
+
+- A4 用紙 1 枚（表だけ。図や写真を入れてもよい）
+- 提出は第 11 回の授業。提出の方法は授業で指示する
+- 成績では、小レポートが全体の 10 % にあたる（授業計画のとおり）
+
+## 書くこと
+
+農業や農村整備の現場で GNSS が使われている場面を **1 つ**選び、次の 4 つを自分の言葉で書く。
+
+1. **どんな場面か**: 何の作業で、何の位置を知るために使っているか。
+2. **どの測位方式か**: 単独測位、DGNSS、スタティック法、RTK 法、ネットワーク型 RTK 法のどれか。授業で学んだ名前を使う。
+3. **なぜその精度が要るか**: その作業に必要な精度は何 m か、何 cm か。精度が足りないと、何が困るか。
+4. **調べた資料**: 資料の名前、出している機関、見た日付。
+
+## 場面の例
+
+次の中から選んでもよいし、自分で探してもよい。
+
+- トラクタや田植機の自動操舵
+- 圃場の均平（田や畑の地面を平らにならす作業）
+- ICT 施工（圃場整備や水路の工事で、建設機械を GNSS で導く）
+- ドローンによる測量や農薬の散布
+- 水路・農道・ため池などの施設の位置の管理
+- 区画整理や用地の測量
+
+## 書くときの手がかり
+
+- 授業のスライド 44〜46 枚目（方式による精度の違い、自動操舵、ICT 施工）が出発点になる。
+- 国、都道府県、農業の研究機関、国土地理院の資料を探すと、確かな情報が見つかる。
+- 資料の文をそのまま写さない。写した部分は「」でくくり、どの資料かを書く。
+
+## 見るところ
+
+| 観点 | 内容 |
+|---|---|
+| 方式 | 測位方式の名前が正しく、その場面に合っている |
+| 精度 | 必要な精度を数値で書き、理由を説明している |
+| 言葉 | 基準局、補正データ、固定解など、授業の言葉を正しく使っている |
+| 資料 | 調べた資料が書いてあり、自分の言葉でまとめている |
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Encoding utf8 materials/lecture_plan_13.md | Select-Object -Skip 119 -First 15
+47..51 | ForEach-Object { $s=Get-Content -Raw -Encoding utf8 "materials/slides/第09回_GNSS測量/spec/slides/09-$_.json" | ConvertFrom-Json; $s.id; $s.notes }
+rg -n '"'48,000|27,000|自動操舵|ジオイド|準則|施工' 'materials/slides/第09回_GNSS測量/README.md'
+Get-Content -Encoding utf8 notes/session09_20261210/outline_09.md | Select-Object -Skip 82 -First 17" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 581ms:
+### 第 9 回 GNSS 測量
+
+- 到達目標: GNSS 測位の原理と誤差要因、測位方式の違いを説明し、標高への換算ができる。
+- 講義: 衛星測位の原理（擬似距離、搬送波位相、4 衛星の必要性）、誤差要因（衛星軌道・時計、電離層・対流圏、マルチパス、DOP、上空視界）、測位方式の比較（単独測位・DGNSS・スタティック・短縮スタティック・キネマティック・RTK・ネットワーク型 RTK）、電子基準点、GPS・GLONASS・Galileo・みちびき（QZSS）、基線解析の結果の見方（固定解・浮動解、閉合差）。網平均の計算と観測時間の細かな規定は配布資料で参照。
+- 演習（25 分）: 楕円体高とジオイド高から標高（第 8 回の関係を使う）。基線解析結果の精度判定。
+- 最新技術との接続: スマートフォンの測位、農業機械の自動操舵（RTK）、ICT 施工での利用。
+- 小レポート: 「農業・農村整備で GNSS がどう使われているか」（A4 1 枚、第 11 回提出）。
+- 試験で問われる型: 測位方式の特徴、誤差要因、楕円体高・ジオイド高・標高の関係。
+
+### 第 10 回 地形測量・地図編集・GIS
+
+- 到達目標: 等高線の性質と地形図の読図ができ、地図編集の原則と GIS データの基本構造を説明できる。
+- 講義: 地形測量の方法（TS による放射法、後方交会法による器械点設置、GNSS、UAV）、等高線の性質（交わらない、傾斜と間隔、尾根と谷、主曲線・計曲線・補助曲線）、縦断図・横断図の作り方（第 12 回の土量計算で使う）、縮尺と図式、地図投影（正角・正積・正距の違い、UTM と平面直角座標系）、地図編集（基図の選択、取捨選択、総描、転位、注記）、地形図（地理院地図）の記号と座標、GIS の基礎（ベクタ・ラスタ、DEM、座標参照系、基盤地図情報）。
+- 演習（25 分）: 2 点間の標高内挿から等高線位置を求める。等高線図から縦断図を作り勾配を求める。地図編集の正誤問題（短時間）。
+- 最新技術との接続: 基盤地図情報の DEM（5 m・10 m）、QGIS での表示、UAV 点群からの等高線作成。
+09-47
+演習 1 は、楕円体高から標高を求める問題です。表を見てください。真ん中の列が GNSS で得た楕円体高 h（小文字のエイチ）、右の列がジオイド高 N（大文字のエヌ）です。標高 H、つまり海面を基準にした高さは、h から N を引いて求めます。使う式はこの 1 本だけで、3 点とも同じ引き算をします。
+演習は 2 問で、合わせて 25 分です。この演習 1 は 10 分で解きます。2 つ目の設問は、A から B を引いて、標高の差と楕円体高の差の両方を求めます。3 つ目は、2 つの差がなぜ一致しないのかを、自分の言葉で書きます。ヒントは、ジオイド高は場所によって違う、ということです。計算用紙に途中の式も残してください。答え合わせは次回の最初に行います。演習 1 が終わったら、続けて演習 2 の環閉合差の判定に進みます。
+09-48
+続いて演習 2 です。環閉合差で、観測の良否を判定します。A から B、B から C、C から D、D から A と回ると元の点に戻るので、本当なら各列の合計はゼロになるはずです。ところが観測の誤差が残り、その残りが環閉合差です。講義の例は三角形でしたが、今度は四角形で、辺の数 n は 4 です。
+まず、ΔN、ΔE、ΔU（デルタ エヌ、イー、ユー）の 3 つの列を、それぞれ縦に足して、環閉合差を mm で出します。符号に気をつけ、電卓のメモリーを使うと、打ち間違いを減らせます。
+次に、水平は 20 mm に、高さは 30 mm に、それぞれルート n を掛けて許容範囲を出します。最後に、3 成分を 1 つずつ許容範囲と比べて合否を決め、そのあと何をするかを書いてください。時間は 15 分です。書けた人から提出し、そのあと今日の 4 つの動詞を振り返ります。
+09-49
+では、今日の 4 つの動詞を振り返りましょう。最初の問いは、2 万 km 先の衛星で、なぜ 2 cm が測れるのか、でした。その答えが、スライドに上から順に並んだ 4 つの項目です。
+1 つ目は測るです。電波が届くまでの時間に光速を掛けると、衛星までの距離が出ます。受信機の時計はずれているので、衛星 4 機を使って、位置と時計のずれを一緒に解きました。ところが、これだけでは約 10 m もずれてしまいます。2 つ目は消すです。誤差の多くは近くの 2 点に共通して入るので、2 台で同時に測って差を取ると消えます。さらに、波長 19 cm の搬送波を物差しにして、波の数を整数に決めました。ここで初めて cm の精度になります。
+3 つ目は確かめるです。波の数が整数にぴたりと決まった固定解か、一周測ったときの食い違いである環閉合差が許容範囲の内側かを調べ、超えたら再測します。4 つ目は使うです。GNSS の高さは楕円体高 h（小文字のエイチ）なので、ジオイド高 N（大文字のエヌ）を引いて標高にします。では、この 4 点は、試験ではどこが問われるのでしょうか。
+09-50
+問われるのは、3 つの型です。画面の見出しを上から順に見てください。1 つ目は測位方式の特徴です。スタティック法、RTK 法、ネットワーク型 RTK 法などの名前が出ます。それを、観測時間、解析を行う時期、基準局が要るかどうかと組み合わせて問われます。
+次に、2 つ目は誤差の原因と対策の組み合わせです。電離層、つまり上空で電波が遅れる原因は、周波数の違う 2 つの電波を使う 2 周波で消せます。ところが、対流圏の遅れは 2 周波では消せません。マルチパス、つまり反射した電波が混ざる誤差は、場所選びで避けます。衛星は、片寄らない配置を選びます。試験では、この組み合わせを入れ替えた誤りの文がよく出ます。たとえば「対流圏は 2 周波で消せる」と書かれていたら誤りです。
+最後の 3 つ目は高さの関係で、今日の演習 1 がそのまま出ます。h（小文字のエイチ）の楕円体高から N（大文字のエヌ）のジオイド高を引くと、標高の H が出る関係です。測量士補試験では、GNSS は毎年のように出題されています。つまり、演習 1 を解けるようにしておけば、この型は取れます。では、小レポートでは、何を書くのでしょうか。
+09-51
+書くのは、画面の大きな一文のことです。それが、そのまま題になります。下の 3 行を見てください。A4 用紙 1 枚にまとめて、第 11 回の授業で提出します。
+GNSS が使われている場面は、今日紹介したトラクタの自動操舵や ICT 施工のほかにも、たくさんあります。たとえば、圃場、つまり田んぼや畑の地面を平らにならす均平があります。ドローンによる測量や、水路や農道の管理にも使われています。この中から 1 つ選んで調べてください。
+調べたら、どの測位方式が使われているのかを書きます。それから、なぜその精度が必要なのかを書きます。そのとき、今日学んだ言葉を使って説明してください。たとえば、単独測位や RTK 法といった名前です。国や県、農業の研究機関の資料を探すと、信頼できる情報が見つかります。調べた資料の名前も、書いておきましょう。では、次回は、何を学ぶのでしょうか。
+rg: materials/slides/第09回_GNSS測量/README.md: IO error for operation on materials/slides/第09回_GNSS測量/README.md: 指定されたファイルが見つかりません。 (os error 2)
+| 緑 | `\lv{}` `<l>` | 測る量: 距離 r・擬似距離 ρ、基線ベクトル、電波の経路（直接波） |
+| 赤紫 | `\er{}` `<e>` | 誤差と点検: 時計のずれ δt、遅れ、反射波、あいまいさ、閉合差 w |
+
+5 節の高さの図と式だけは第8回と同じ色にする: 楕円体と h = 青、ジオイドと N = 橙、標高 H = 緑。
+
+記号:
+
+| 量 | 記号 | 備考 |
+|---|---|---|
+| 光速 | c | |
+| 電波が届くまでの時間 | t | |
+| 衛星までの本当の距離 | r = c t | 緑 |
+| 擬似距離（時計のずれを含む） | ρ | 緑 |
+| 受信機の時計のずれ | δt | 赤紫 |
+| 衛星 i の位置 | (X_i, Y_i, Z_i) | 青 |
+| 受信機の位置 | (x, y, z) | 橙 |
+| 基線ベクトル | (ΔX, ΔY, ΔZ)。点検では南北 ΔN・東西 ΔE・高さ ΔU の成分 | 緑 |
+
+web search: 
+web search: site:gsi.go.jp ジオイド 等ポテンシャル面 日本 15 45 m 3cm 標高 2025 GNSS標高測量 3級 水準測量 ...
+codex
+演習2問の計算結果は配布解答と一致しました。一方、ジオイドに沿って水が流れるという説明と、トラクタの測位精度を走行のずれとして示す図には、授業で誤解を招く箇所があります。原稿の読み時間も、演習の手を動かす時間と分けて集計しています。
+web search: 
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$rows = Get-ChildItem '"'materials/slides/第09回_GNSS測量/spec/slides/*.json' | ForEach-Object { "'$s=Get-Content -Encoding utf8 -Raw -LiteralPath $_.FullName | ConvertFrom-Json; [PSCustomObject]@{id=[int]($s.id.Split('"'-')[-1]); chars=("'$s.notes -replace '"'[\\r\\n]','').Length; raw="'$s.notes.Length} }
+foreach ($range in @(@(1,4),@(5,39),@(5,46),@(40,46),@(47,48),@(49,52),@(53,54),@(40,54))){$selected=$rows | Where-Object {$_.id -ge $range[0] -and $_.id -le $range[1]}; $sum=($selected|Measure-Object chars -Sum).Sum; '"'{0}..{1} {2} chars, {3:n2}..{4:n2} min' -f "'$range[0],$range[1],$sum,($sum/340),($sum/300)}
+$rows | Select-Object -Last 15 | Format-Table
+rg -n '"'原稿|字数|分' notes/session09_20261210/spec_brief.md | Select-Object -First 18
+Get-ChildItem -Name 'materials/slides/第09回_GNSS測量'" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+web search: site:gsi.go.jp 日本 ジオイド高 15m 45m 日本で 低い 高い 北海道 40m ...
+ succeeded in 1052ms:
+1..4 1599 chars, 4.70..5.33 min
+5..39 15135 chars, 44.51..50.45 min
+5..46 18338 chars, 53.94..61.13 min
+40..46 3203 chars, 9.42..10.68 min
+47..48 744 chars, 2.19..2.48 min
+49..52 1747 chars, 5.14..5.82 min
+53..54 793 chars, 2.33..2.64 min
+40..54 6487 chars, 19.08..21.62 min
+
+id chars raw
+-- ----- ---
+40   257 258
+41   396 398
+42   495 497
+43   518 520
+44   463 465
+45   547 549
+46   527 529
+47   363 364
+48   381 383
+49   481 483
+50   502 504
+51   387 389
+52   377 379
+53   387 388
+54   406 408
+
+
+10:2. `notes/session09_20261210/outline_09.md` の 1〜3 章（筋、共通の数値、記号・色・用語）と、4 章の**自分の枚・1 つ前の枚・1 つ後の枚**
+25:- `"notes"`: 話す原稿。**あなたの仕事の中心はここ**（3 章）。
+27:## 3. notes（話す原稿）の書き方
+29:講師がそのまま声に出して読む原稿です。聞き手は大学 2 年生ですが、**高校生が初めて聞いてもわかる**ように書きます。
+47:- です・ます。話し言葉。1 文は 60 字くらいまで。長い文は 2 つに分ける。
+48:- **箇条書きにしない**。行の頭に「・」「①」「1.」「-」を置かない。段落は 2〜3 個まで（改行で分ける。空行は入れない）。
+55:- 面の文字を順に読み上げるだけの原稿にしない。面に書いていない理由・たとえ・現場の話を話す。
+69:> 光は速いので時計のずれが距離の誤差になります。100 万分の 1 秒で 300 m です。衛星は原子時計です。受信機は水晶時計です。
+73:> では、その時間は、どれほど正確な時計で測らなければならないのでしょうか。大きな数字の 300 m を見てください。光は 1 秒間に約 30 万 km も進みます。あまりに速いので、時計がほんの少しずれただけで、距離は大きく狂ってしまいます。計算してみると、100 万分の 1 秒のずれで、光は 300 m も先へ進みます。つまり、時計が 100 万分の 1 秒ずれているだけで、衛星までの距離を 300 m も間違えることになるのです。
+84:- 構成案から写した部分（題・面・式・図）で ERROR が出たら、**自分で言い換えずに**、そのまま残して返答で知らせる。字数の WARN はそのままでよい。
+assets
+preview
+spec
+slides.pdf
+slides.pptx
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$rows= Get-ChildItem '"'materials/slides/第09回_GNSS測量/spec/slides/*.json' | ForEach-Object {"'$s=Get-Content -Raw -Encoding utf8 -LiteralPath $_.FullName | ConvertFrom-Json; [PSCustomObject]@{id=[int]($s.id.Split('"'-')[-1]);len="'$s.notes.Length}}
+foreach($r in @(@(5,46),@(40,46),@(47,48),@(49,52),@(53,54),@(40,54))){$sum=($rows | Where-Object {$_.id -ge $r[0] -and $_.id -le $r[1]}|Measure-Object len -Sum).Sum; '"'{0}..{1} {2}' -f "'$r[0],$r[1],$sum}
+Get-Content -Encoding utf8 notes/session09_20261210/spec_brief.md | Select-Object -Skip 27 -First 22
+Get-Content -Raw -Encoding utf8 '"'materials/slides/第09回_GNSS測量/spec/slides/09-45.json'
+Get-Content -Encoding utf8 notes/session09_20261210/outline_09.md | Select-Object -Skip 507 -First 14" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 637ms:
+5..46 18416
+40..46 3216
+47..48 747
+49..52 1755
+53..54 796
+40..54 6514
+
+講師がそのまま声に出して読む原稿です。聞き手は大学 2 年生ですが、**高校生が初めて聞いてもわかる**ように書きます。
+
+### 3.1 中身
+
+- 構成案の「核」に書かれた事実・数値・たとえ話は**全部入れる**。削らない。順番は、話しやすいように入れ替えてよい。
+- 核にない事実・数値・固有名詞は**足さない**。足してよいのは、言い換え、理由をつなぐ言葉、図や式のどこを見るかの案内、聞き手への問いかけ。
+- 数値は構成案 2 章と核にある値だけ。たとえ話のために新しい数値を作らない。
+
+### 3.2 組み立て（この順に）
+
+1. **1 文目は前の枚からの橋渡し**。受の問いを話し言葉にする。（例: 「では、この 10 m のずれはどこから来るのでしょうか。」）
+2. **面のどこを見るかを言う**。「図の左上の青い衛星を見てください」「式の右はしの赤紫の項が」「表のいちばん右の列に」のように、色・位置で指す。
+3. **説明する**。1 文に 1 つのことだけを言う。文と文は「だから」「ところが」「つまり」「たとえば」「というのは」でつなぎ、なぜそうなるのかを省かない。
+4. **専門用語は、初めて出るときに言い換える**。「擬似距離、つまり時計のずれを含んだままの見かけの距離」のように、言葉のすぐ後ろで中身を言う。前の枚までに出た言葉でも、この枚の主役なら短く言い直す。
+5. **最後の 1 文で次の問いを投げる**。渡の問いを話し言葉にする。（渡が問いでない演習・まとめ・付録の枚は、次にすることを 1 文で言う。）
+
+### 3.3 文体
+
+- です・ます。話し言葉。1 文は 60 字くらいまで。長い文は 2 つに分ける。
+- **箇条書きにしない**。行の頭に「・」「①」「1.」「-」を置かない。段落は 2〜3 個まで（改行で分ける。空行は入れない）。
+- 体言止めを続けない。「〜です。〜です。」が 3 回以上続いたら、「〜します」「〜になります」「〜からです」に変える。
+{
+  "id": "09-45",
+  "session": 9,
+  "section_no": 5,
+  "layout": "figure",
+  "title": "RTK で、トラクタは 2〜3 cm の精度で直進する",
+  "figure": {
+    "id": "09-45-fig",
+    "box": "wide",
+    "kind": "diagram",
+    "brief": "上から見た畑の図。横長の長方形の畑（淡い茶）。畑の中に、横方向の走行線を等間隔に 5 本（緑の細い線）。上から 3 本目の線の上にトラクタ（上から見た簡単な形、橙）、進む向きの矢印。畑の左下の隅の外に基準局（青の丸印と小さなアンテナの形）。基準局からトラクタへ灰色の破線の矢印（補正データ）。隣り合う 2 本の走行線の間隔に寸法線を 1 つだけ入れ、ラベル「ずれ 2〜3 cm」を添える。",
+    "labels": [
+      "基準局",
+      "補正データ",
+      "トラクタ",
+      "走行線",
+      "ずれ 2〜3 cm"
+    ]
+  },
+  "bridge_in": "農業の現場で、RTK は何を変えたのか",
+  "bridge_out": "工事の現場では、どう使われているか",
+  "notes": "RTK のおかげで、トラクタは 2〜3 cm の精度で直進できるようになりました。RTK は、基準局の補正データ、つまり誤差を消すためのデータで、cm の精度を出す方法でした。図は上から見た畑です。緑の細い線が、あらかじめ決めた走行線で、3 本目の線の上に橙のトラクタがいます。左下の青い基準局から、灰色の破線で補正データが届いています。トラクタは屋根の GNSS アンテナで位置を知り、線の上を走るようにハンドルを自動で切ります。\n人が運転すると、隣の列との間に、数十 cm の重なりやすき間ができます。ところが自動操舵なら、図の寸法線のとおり、ずれは 2〜3 cm で済みます。だから、種や肥料や燃料の無駄が減ります。長い時間の作業でも疲れにくく、夜でも霧の中でもまっすぐ走れます。経験の浅い人でも熟練者と同じ作業ができます。\n北海道は、この普及の中心です。2008 年度から 2025 年度までに全国で出荷された約 48,000 台のうち、約 27,000 台が北海道向けでした。基準局は、農協や市町村が整備している地域が多いです。大きな区画に整える圃場整備と組み合わせると、効果はさらに大きくなります。小レポートの手がかりにしてください。では、工事の現場では、どう使われているのでしょうか。"
+}
+
+- 渡: 演習 2 は環閉合差の判定
+- 面（table）: columns「点」「<i>h</i> (m)」「<i>N</i> (m)」／ rows: 「A」「57.812」「32.195」／「B」「44.126」「31.339」／「C」「39.404」「37.098」／ align: c, r, r
+- 面（questions）: 「3 点の標高 <i>H</i> を 0.001 m まで求めよ」／「A と B の標高差と、楕円体高の差を求めよ」／「2 つの差の食い違いは何 m か。その理由を述べよ」
+- 核: 演習は 2 問、合わせて 25 分。1 問目は 10 分。使う式は今日の H = h − N だけ。3 点とも同じ引き算をする。2 つ目の問いは、A から B を引く。標高の差と楕円体高の差の両方を求める。3 つ目の問いは、その 2 つの差がなぜ一致しないのかを、自分の言葉で書く。ヒントは「ジオイド高は場所によって違う」。答え合わせは次回の最初に行う。計算用紙に途中の式も残しておく。
+
+### 09-48｜exercise｜節 90
+- 題: 演習 2: 環閉合差で観測の良否を判定する
+- lead: 4 点 A・B・C・D を結ぶ 4 辺の環を、異なるセッションの基線で組んだ。解はすべて固定解である。
+- 受: 残った閉合差は、どこまで許されるか
+- 渡: 今日の 4 つの動詞を振り返る
+- 面（table）: columns「基線」「ΔN (m)」「ΔE (m)」「ΔU (m)」／ rows: 「A→B」「+1,204.518」「+356.207」「+8.214」／「B→C」「−402.133」「+1,518.642」「−15.630」／「C→D」「−1,310.774」「−211.095」「+21.377」／「D→A」「+508.412」「−1,663.787」「−13.896」／ align: c, r, r, r
+- 面（questions）: 「3 成分の環閉合差を mm で求めよ」／「水平と高さの許容範囲を求めよ」／「合否を判定し、次に行うことを述べよ」
+- 核: 2 問目は 15 分。講義の例は三角形だったが、今度は四角形で、辺の数 n は 4。まず 3 つの列をそれぞれ縦に足して、環閉合差を mm で出す。符号に気をつける。次に、水平は 20 mm にルート n、高さは 30 mm にルート n を掛けて、許容範囲を出す。最後に、3 つの成分を 1 つずつ許容範囲と比べて合否を決め、そのあと何をするかを書く。電卓のメモリーを使うと、足し算の打ち間違いを減らせる。書けた人から提出する。
+
+
+web search: 
+web search: site:psgsv2.gsi.go.jp koukyou jyunsoku R7 基線ベクトルの環閉合差 20mm√N 第42条 PDF ...
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '40..54 | ForEach-Object { $s=Get-Content -Raw -Encoding utf8 "materials/slides/第09回_GNSS測量/spec/slides/09-$_.json" | ConvertFrom-Json; $s.PSObject.Properties.Remove('"'notes'); "'$s | ConvertTo-Json -Depth 9 -Compress }
+rg -n '"'48\\.352|32\\.195|48,000' notes/session09_20261210 -g '"'!review/*'"' | Select-Object -First 8" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ exited 1 in 590ms:
+{"id":"09-40","session":9,"section_no":5,"layout":"section","title":"GNSS の高さは、そのまま標高になるか","figure":{"id":"09-40-fig","box":"door","kind":"illustration","brief":"正方形の絵。左に淡い青の海、右へ向かって高くなる陸地の断面（淡い茶）。陸地の上に三脚に載ったアンテナ 1 台。空に衛星 1 機。背景は白。平らな塗りで、色は淡い青・橙・緑・灰・淡い茶だけ。文字や数字は入れない。"},"bridge_in":"点検を通った GNSS の高さは、そのまま標高になるか","bridge_out":"GNSS が測る高さは、どこからの高さか"}
+{"id":"09-41","session":9,"section_no":5,"layout":"figure_side","title":"GNSS が測るのは、楕円体からの高さ \u003ci\u003eh\u003c/i\u003e","bullets":["楕円体: 計算用のなめらかな地球の形","標高の基準はジオイド（平均海面）","日本ではジオイドが 20〜40 m 上"],"figure":{"id":"09-41-fig","box":"side","kind":"diagram","brief":"地面の断面の図。上に地表（茶の線、ゆるい山の形、下を淡い茶で塗る）。地表の上の点 P（黒の丸印）に三脚つきアンテナ。図の下の方に楕円体（青の、ごくゆるく上に凸の曲線）。地表と楕円体の間にジオイド（橙の、ゆるく波打つ曲線）。楕円体から点 P まで、青の上向きの矢印 h。N と H の矢印はこの図では描かない。","labels":["点 P","楕円体","ジオイド","h"]},"bridge_in":"GNSS が測る高さは、どこからの高さか","bridge_out":"楕円体高から標高へは、どう直すのか"}
+{"id":"09-42","session":9,"section_no":5,"layout":"formula","title":"標高は、楕円体高からジオイド高を引く","formulas":[{"tex":"\\lv{H} = \\kn{h} - \\tg{N}","size":"L"},{"tex":"\\lv{H} = 48.352 - 32.195 = 16.157\\U{m}","size":"M"}],"legend":[{"tex":"\\lv{H}","text":"標高"},{"tex":"\\kn{h}","text":"楕円体高（GNSS で測る）"},{"tex":"\\tg{N}","text":"ジオイド高（モデルから読む）"}],"figure":{"id":"09-42-fig","box":"half","kind":"diagram","brief":"09-41-fig と同じ構図（地表、点 P、楕円体の青い曲線、ジオイドの橙の曲線）を、狭い枠に合わせて描く。点 P の真下に 3 本の矢印を、重ならないよう少し横にずらして描く: 楕円体から点 P まで青の矢印 h、楕円体からジオイドまで橙の矢印 N、ジオイドから点 P まで緑の矢印 H。N と H を縦に並べた長さが h と同じになることが見えるようにする。アンテナと三脚は描かない。","labels":["点 P","楕円体","ジオイド","h","N","H"]},"bridge_in":"楕円体高から標高へは、どう直すのか","bridge_out":"ジオイド高 \u003ci\u003eN\u003c/i\u003e は、どこから手に入れるのか"}
+{"id":"09-43","session":9,"section_no":5,"layout":"steps","title":"\u003ci\u003eh\u003c/i\u003e は測り、\u003ci\u003eN\u003c/i\u003e は読み、\u003ci\u003eH\u003c/i\u003e は計算する","steps":[{"head":"\u003ci\u003eh\u003c/i\u003e を測る","body":"GNSS の観測と基線解析"},{"head":"\u003ci\u003eN\u003c/i\u003e を読む","body":"ジオイド 2024 に緯度・経度を入れる"},{"head":"\u003ci\u003eH\u003c/i\u003e を計算","tex":"\\lv{H} = \\kn{h} - \\tg{N}"}],"bridge_in":"ジオイド高 \u003ci\u003eN\u003c/i\u003e は、どこから手に入れるのか","bridge_out":"身の回りの GNSS は、どの方式を使っているのか"}
+{"id":"09-44","session":9,"section_no":5,"layout":"compare","title":"同じ GNSS でも、方式で 10 m にも 2 cm にも","compare":[{"head":"スマートフォン","color":"g","items":["単独測位","約 5〜10 m"],"figure_id":"09-44a-fig"},{"head":"農機の自動操舵","color":"g","items":["RTK","2〜3 cm"],"figure_id":"09-44b-fig"},{"head":"ICT 施工の建機","color":"g","items":["RTK","数 cm"],"figure_id":"09-44c-fig"}],"figures":[{"id":"09-44a-fig","box":"col3","kind":"illustration","brief":"横長の絵。スマートフォンを持つ片手。画面には道を表す数本の淡い線と、現在地を表す青い丸 1 つ。背景は白。平らな塗りで、色は淡い青・橙・緑・灰だけ。文字や数字は入れない。"},{"id":"09-44b-fig","box":"col3","kind":"illustration","brief":"横長の絵。横から見た畑を走るトラクタ 1 台。屋根の上に小さな円盤形のアンテナ。地面は淡い茶の帯、まっすぐな畝を表す数本の線。背景は白。平らな塗りで、色は淡い青・橙・緑・灰・淡い茶だけ。文字や数字は入れない。"},{"id":"09-44c-fig","box":"col3","kind":"illustration","brief":"横長の絵。横から見たブルドーザ 1 台。屋根の上に細い柱が 2 本立ち、先に小さな円盤形のアンテナ。前の排土板が土をならしている。地面は淡い茶の帯。背景は白。平らな塗りで、色は淡い青・橙・緑・灰・淡い茶だけ。文字や数字は入れない。"}],"bridge_in":"身の回りの GNSS は、どの方式を使っているのか","bridge_out":"農業の現場で、RTK は何を変えたのか"}
+{"id":"09-45","session":9,"section_no":5,"layout":"figure","title":"RTK で、トラクタは 2〜3 cm の精度で直進する","figure":{"id":"09-45-fig","box":"wide","kind":"diagram","brief":"上から見た畑の図。横長の長方形の畑（淡い茶）。畑の中に、横方向の走行線を等間隔に 5 本（緑の細い線）。上から 3 本目の線の上にトラクタ（上から見た簡単な形、橙）、進む向きの矢印。畑の左下の隅の外に基準局（青の丸印と小さなアンテナの形）。基準局からトラクタへ灰色の破線の矢印（補正データ）。隣り合う 2 本の走行線の間隔に寸法線を 1 つだけ入れ、ラベル「ずれ 2〜3 cm」を添える。","labels":["基準局","補正データ","トラクタ","走行線","ずれ 2〜3 cm"]},"bridge_in":"農業の現場で、RTK は何を変えたのか","bridge_out":"工事の現場では、どう使われているか"}
+{"id":"09-46","session":9,"section_no":5,"layout":"figure_side","title":"ICT 施工は、建機の刃先を GNSS で導く","bullets":["3 次元の設計データと位置を比べる","マシンガイダンス: 差を画面に表示","マシンコントロール: 刃先を自動制御"],"figure":{"id":"09-46-fig","box":"side","kind":"diagram","brief":"横から見た図。でこぼこした今の地面（茶の線、下を淡い茶で塗る）の上に、ブルドーザの簡単な形（濃い灰）。屋根に細い柱とアンテナ（橙）。前の排土板の下の端（刃先）に橙の点。地面の少し下に、設計の面を表す緑の破線（まっすぐで、ゆるい勾配）。刃先から設計の面まで、赤紫の短い縦の寸法線（残りの高さ）。","labels":["GNSS アンテナ","刃先","今の地面","設計の面"]},"bridge_in":"工事の現場では、どう使われているか","bridge_out":"演習 1 は標高の計算"}
+{"id":"09-47","session":9,"section_no":90,"layout":"exercise","title":"演習 1: 楕円体高から標高を求める","lead":"GNSS 観測で 3 点の楕円体高 \u003ci\u003eh\u003c/i\u003e を得た。ジオイド 2024 から読んだジオイド高 \u003ci\u003eN\u003c/i\u003e は表のとおりである。","table":{"columns":["点","\u003ci\u003eh\u003c/i\u003e (m)","\u003ci\u003eN\u003c/i\u003e (m)"],"align":["c","r","r"],"rows":[["A","57.812","32.195"],["B","44.126","31.339"],["C","39.404","37.098"]],"total_row":false},"questions":["3 点の標高 \u003ci\u003eH\u003c/i\u003e を 0.001 m まで求めよ","A と B の標高差と、楕円体高の差を求めよ","2 つの差の食い違いは何 m か。その理由を述べよ"],"bridge_in":"楕円体高から標高へは、どう直すのか","bridge_out":"演習 2 は環閉合差の判定"}
+{"id":"09-48","session":9,"section_no":90,"layout":"exercise","title":"演習 2: 環閉合差で観測の良否を判定する","lead":"4 点 A・B・C・D を結ぶ 4 辺の環を、異なるセッションの基線で組んだ。解はすべて固定解である。","table":{"columns":["基線","ΔN (m)","ΔE (m)","ΔU (m)"],"align":["c","r","r","r"],"rows":[["A→B","+1,204.518","+356.207","+8.214"],["B→C","−402.133","+1,518.642","−15.630"],["C→D","−1,310.774","−211.095","+21.377"],["D→A","+508.412","−1,663.787","−13.896"]]},"questions":["3 成分の環閉合差を mm で求めよ","水平と高さの許容範囲を求めよ","合否を判定し、次に行うことを述べよ"],"bridge_in":"残った閉合差は、どこまで許されるか","bridge_out":"今日の 4 つの動詞を振り返る"}
+{"id":"09-49","session":9,"section_no":91,"layout":"summary","title":"今日の 4 点: 測る・消す・確かめる・使う","points":[{"head":"測る","body":"4 機の衛星までの擬似距離で位置を決める"},{"head":"消す","body":"2 台の差で共通の誤差を消し、搬送波で測る"},{"head":"確かめる","body":"固定解と環閉合差で点検。超えたら再測"},{"head":"使う","body":"標高は楕円体高 − ジオイド高","tex":"H = h - N"}],"bridge_in":"今日の 4 つの動詞を振り返る","bridge_out":"試験では、どこが問われるか"}
+{"id":"09-50","session":9,"section_no":91,"layout":"summary","title":"試験で問われる型は、方式・誤差・高さ","points":[{"head":"測位方式の特徴","body":"観測時間、解析の時期、基準局の要否"},{"head":"誤差の原因と対策","body":"電離層は 2 周波、マルチパスは場所選び"},{"head":"高さの関係","body":"標高 = 楕円体高 − ジオイド高"}],"bridge_in":"試験では、どこが問われるか","bridge_out":"小レポートでは、何を書くか"}
+{"id":"09-51","session":9,"section_no":91,"layout":"statement","title":"小レポートは、農業・農村整備と GNSS","lead":"農業・農村整備で GNSS がどう使われているか","bullets":["A4 用紙 1 枚","提出は第 11 回の授業","今日学んだ方式の名前を使って書く"],"bridge_in":"小レポートでは、何を書くか","bridge_out":"次回は、何を学ぶのか"}
+{"id":"09-52","session":9,"section_no":91,"layout":"statement","title":"次回は、点から面へ進む","lead":"測った点の集まりから、地形をどう図にするか","bullets":["第 10 回 地形測量・地図編集・GIS","演習の答え合わせは次回の最初"],"bridge_in":"次回は、何を学ぶのか","bridge_out":"第 10 回 地形測量・地図編集・GIS"}
+{"id":"09-53","session":9,"section_no":99,"layout":"answer","title":"演習 1 の答え: 標高差の食い違いは 0.856 m","result":{"text":"\u003ci\u003eH\u003c/i\u003e\u003csub\u003eA\u003c/sub\u003e = 25.617 m、\u003ci\u003eH\u003c/i\u003e\u003csub\u003eB\u003c/sub\u003e = 12.787 m、\u003ci\u003eH\u003c/i\u003e\u003csub\u003eC\u003c/sub\u003e = 2.306 m"},"formulas":[{"tex":"\\begin{aligned} H_A \u0026= 57.812 - 32.195 = 25.617\\U{m} \\\\ H_B \u0026= 44.126 - 31.339 = 12.787\\U{m} \\\\ H_C \u0026= 39.404 - 37.098 = \\phantom{0}2.306\\U{m} \\end{aligned}","size":"M"},{"tex":"H_A - H_B = 12.830\\U{m} \\qquad h_A - h_B = 13.686\\U{m}","size":"M"},{"tex":"13.686 - 12.830 = 0.856\\U{m} = N_A - N_B","size":"M"}],"bridge_in":"演習 1 の答えは何か","bridge_out":"演習 2 の答えへ"}
+{"id":"09-54","session":9,"section_no":99,"layout":"answer","title":"演習 2 の答え: 高さが許容範囲を超え、再測","result":{"text":"高さ 65 mm が許容範囲 60 mm を超える。不合格、再測"},"formulas":[{"tex":"w_N = +23\\U{mm} \\qquad w_E = -33\\U{mm} \\qquad w_U = +65\\U{mm}","size":"M"},{"tex":"20\\U{mm}\\times\\sqrt{4} = 40\\U{mm} \\qquad 30\\U{mm}\\times\\sqrt{4} = 60\\U{mm}","size":"M"},{"tex":"23 \\le 40 \\qquad 33 \\le 40 \\qquad 65 \u003e 60","size":"M"}],"bridge_in":"演習 2 の答えは何か","bridge_out":"第 10 回の講義へ"}
+notes/session09_20261210\outline_09.md:47:| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 ジオイド高計算 |
+notes/session09_20261210\outline_09.md:49:| 自動操舵の出荷 | 2008〜2025 年度の累計で全国 約 48,000 台、うち北海道 約 27,000 台 | 北海道庁 |
+notes/session09_20261210\outline_09.md:62:演習 1（単位 m）: A（h 57.812、N 32.195）→ H 25.617。B（h 44.126、N 31.339）→ H 12.787。C（h 39.404、N 37.098）→ H 2.306。A と B の標高差 12.830 m、楕円体高の差 13.686 m、食い違い 0.856 m（= ジオイド高の差 32.195 − 31.339）。
+notes/session09_20261210\outline_09.md:464:- 式: L `\lv{H} = \kn{h} - \tg{N}` ／ M `\lv{H} = 48.352 - 32.195 = 16.157\U{m}`
+notes/session09_20261210\outline_09.md:467:- 核: 図で確かめる。青い矢印 h は、楕円体から点 P まで。橙の矢印 N は、楕円体からジオイドまでで、ジオイド高と呼ぶ。緑の矢印 H は、ジオイドから点 P までで、これが標高。N と H を足すと h になるので、標高 H は h から N を引けば求まる。札幌市内のある点で計算する。GNSS で測った楕円体高が 48.352 m、その場所のジオイド高が 32.195 m。引き算して、標高は 16.157 m。もし引くのを忘れて楕円体高をそのまま標高だと思うと、32 m も違う。10 階建ての建物ほどの高さの違いになる。この式と 3 つの高さの名前は、試験で必ず問われる。
+notes/session09_20261210\outline_09.md:492:- 核: 自動操舵のトラクタは、屋根の GNSS アンテナで RTK 測位をしながら、あらかじめ決めた線の上を走るようにハンドルを自動で切る。人が運転すると、隣の列との間に数十 cm の重なりやすき間ができる。自動操舵なら、ずれは 2〜3 cm で済む。種や肥料や燃料の無駄が減り、長い時間の作業でも疲れにくく、夜でも霧の中でもまっすぐ走れる。経験の浅い人でも熟練者と同じ作業ができる。北海道はその普及の中心で、2008 年度から 2025 年度までに全国で出荷された約 48,000 台のうち、約 27,000 台が北海道向け。基準局は農協や市町村が整備している地域が多い。大きな区画に整える圃場整備と組み合わせると、効果がさらに大きくなる。小レポートの手がかりにしてほしい。
+notes/session09_20261210\outline_09.md:509:- 面（table）: columns「点」「<i>h</i> (m)」「<i>N</i> (m)」／ rows: 「A」「57.812」「32.195」／「B」「44.126」「31.339」／「C」「39.404」「37.098」／ align: c, r, r
+notes/session09_20261210\outline_09.md:561:- 式（すべて M）: `\begin{aligned} H_A &= 57.812 - 32.195 = 25.617\U{m} \\ H_B &= 44.126 - 31.339 = 12.787\U{m} \\ H_C &= 39.404 - 37.098 = \phantom{0}2.306\U{m} \end{aligned}` ／ `H_A - H_B = 12.830\U{m} \qquad h_A - h_B = 13.686\U{m}` ／ `13.686 - 12.830 = 0.856\U{m} = N_A - N_B`
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files notes/session09_20261210 | Select-Object -First 55; rg -n '札幌|32\\.195' notes/session09_20261210 -g '"'!**/review/**'"' -g '"'!outline_09.md'"' | Select-Object -First 12; Get-Content -Encoding utf8 materials/lecture_plan_13.md | Select-Object -Skip 143 -First 24" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 569ms:
+notes/session09_20261210\sync_outline_job06.py
+notes/session09_20261210\spec_brief.md
+notes/session09_20261210\sources.md
+notes/session09_20261210\fix_pass0b.py
+notes/session09_20261210\fix_pass0.py
+notes/session09_20261210\exercise_brief.md
+notes/session09_20261210\outline_09.md
+notes/session09_20261210\notes_fix_brief.md
+notes/session09_20261210\review\round1_part2.md
+notes/session09_20261210\review\round1_part1.md
+notes/session09_20261210\research\F17.md
+notes/session09_20261210\research\F16.md
+notes/session09_20261210\research\F15.md
+notes/session09_20261210\research\F14.md
+notes/session09_20261210\research\F13.md
+notes/session09_20261210\research\F12.md
+notes/session09_20261210\research\F11.md
+notes/session09_20261210\research\F10.md
+notes/session09_20261210\research\F09.md
+notes/session09_20261210\research\F08.md
+notes/session09_20261210\research\F07.md
+notes/session09_20261210\research\F06.md
+notes/session09_20261210\research\F05.md
+notes/session09_20261210\research\F04.md
+notes/session09_20261210\research\F03.md
+notes/session09_20261210\research\F02.md
+notes/session09_20261210\research\F01.md
+notes/session09_20261210\research\F26.md
+notes/session09_20261210\research\F25.md
+notes/session09_20261210\research\F24.md
+notes/session09_20261210\research\F23.md
+notes/session09_20261210\research\F22.md
+notes/session09_20261210\research\F21.md
+notes/session09_20261210\research\F20.md
+notes/session09_20261210\research\F19.md
+notes/session09_20261210\research\F18.md
+notes/session09_20261210\research\questions.md
+notes/session09_20261210\research\F30.md
+notes/session09_20261210\research\F29.md
+notes/session09_20261210\research\F28.md
+notes/session09_20261210\research\F27.md
+notes/session09_20261210\research\S02.md
+notes/session09_20261210\research\S01.md
+notes/session09_20261210\research\S03.md
+notes/session09_20261210\research\S04.md
+notes/session09_20261210\codex\job03_prompt.md
+notes/session09_20261210\codex\job03_log.txt
+notes/session09_20261210\codex\job03_head.md
+notes/session09_20261210\codex\job03_err.txt
+notes/session09_20261210\codex\job02_report.md
+notes/session09_20261210\codex\job02_prompt.md
+notes/session09_20261210\codex\job02_log.txt
+notes/session09_20261210\codex\job02_head.md
+notes/session09_20261210\codex\job02_err.txt
+notes/session09_20261210\codex\job01_report.md
+notes/session09_20261210\sources.md:35:| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 測量計算サイト「ジオイド高計算」（札幌の概略座標で N = 32.1950 m）／国土地理院「標高成果の改定」（標高 = 楕円体高 − ジオイド高） | https://vldb.gsi.go.jp/sokuchi/surveycalc/geoid/calcgh/cgi/geoidcalc.pl?outputType=json&latitude=43.0620&longitude=141.3544<br>https://www.gsi.go.jp/sokuchikijun/hyoko2024rev.html | F26（h の値に当たるメモなし） |
+notes/session09_20261210\sources.md:84:18. 講義の計算例（5 節）: N = 32.195 m は札幌の概略座標（43.0620, 141.3544）で計算サービスを呼んだ値で、公式の代表点ではない（F26 29行目、31行目）。h = 48.352 m に当たるメモはない（F26 19行目の計算例は別の値）。
+notes/session09_20261210\codex\job01_err.txt:197:| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 ジオイド高計算 |
+notes/session09_20261210\codex\job01_err.txt:212:演習 1（単位 m）: A（h 57.812、N 32.195）→ H 25.617。B（h 44.126、N 31.339）→ H 12.787。C（h 39.404、N 37.098）→ H 2.306。A と B の標高差 12.830 m、楕円体高の差 13.686 m、食い違い 0.856 m（= ジオイド高の差 32.195 − 31.339）。
+notes/session09_20261210\research\F08.md:9:  - 宗谷岬付近 27.6、札幌付近 32.2、東京駅付近 36.8、名古屋付近 38.1、福岡付近 32.6、那覇付近 30.8、与那国付近 22.6、南鳥島付近 26.2、遠州灘・渥美半島沖の海上 38.8
+notes/session09_20261210\codex\job02_err.txt:670:| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 ジオイド高計算 |
+notes/session09_20261210\codex\job02_err.txt:685:演習 1（単位 m）: A（h 57.812、N 32.195）→ H 25.617。B（h 44.126、N 31.339）→ H 12.787。C（h 39.404、N 37.098）→ H 2.306。A と B の標高差 12.830 m、楕円体高の差 13.686 m、食い違い 0.856 m（= ジオイド高の差 32.195 − 31.339）。
+notes/session09_20261210\codex\job02_err.txt:1087:- 式: L `\lv{H} = \kn{h} - \tg{N}` ／ M `\lv{H} = 48.352 - 32.195 = 16.157\U{m}`
+notes/session09_20261210\codex\job02_err.txt:1090:- 核: 図で確かめる。青い矢印 h は、楕円体から点 P まで。橙の矢印 N は、楕円体からジオイドまでで、ジオイド高と呼ぶ。緑の矢印 H は、ジオイドから点 P までで、これが標高。N と H を足すと h になるので、標高 H は h から N を引けば求まる。札幌市内のある点で計算する。GNSS で測った楕円体高が 48.352 m、その場所のジオイド高が 32.195 m。引き算して、標高は 16.157 m。もし引くのを忘れて楕円体高をそのまま標高だと思うと、32 m も違う。10 階建ての建物ほどの高さの違いになる。この式と 3 つの高さの名前は、試験で必ず問われる。
+notes/session09_20261210\codex\job02_err.txt:1132:- 面（table）: columns「点」「<i>h</i> (m)」「<i>N</i> (m)」／ rows: 「A」「57.812」「32.195」／「B」「44.126」「31.339」／「C」「39.404」「37.098」／ align: c, r, r
+notes/session09_20261210\codex\job02_err.txt:1184:- 式（すべて M）: `\begin{aligned} H_A &= 57.812 - 32.195 = 25.617\U{m} \\ H_B &= 44.126 - 31.339 = 12.787\U{m} \\ H_C &= 39.404 - 37.098 = 2.306\U{m} \end{aligned}` ／ `H_A - H_B = 12.830\U{m} \qquad h_A - h_B = 13.686\U{m}` ／ `13.686 - 12.830 = 0.856\U{m} = N_A - N_B`
+notes/session09_20261210\codex\job02_err.txt:1185:- 核: 演習 1 の答え。3 点とも、楕円体高からジオイド高を引く。A は 25.617 m、B は 12.787 m、C は 2.306 m。A と B の標高差は 12.830 m。楕円体高の差は 13.686 m。食い違いは 0.856 m で、これは A と B のジオイド高の差 32.195 − 31.339 に等しい。ジオイド高は場所によって違うので、楕円体高の差はそのまま標高差にはならない。水は標高の高い方から低い方へ流れる。離れた 2 点の高さを比べるときは、必ず標高に直してから比べる。
+
+### 第 12 回 面積・体積計算
+
+- 到達目標: 座標法で面積を、点高法・両端断面平均法で体積を計算し、指定面積の分割点を求められる。
+- 講義: 座標法（符号と公式、誤差伝播）、点高法（等面積の四角形格子で 1 区画の面積 a、各点の高低差 h_i、その点を共有する区画数 n_i として V = (a/4) Σ n_i h_i。係数は暗記ではなく共有区画数。三角形分割では各要素 A(h_1+h_2+h_3)/3 で係数表は使えない。切土・盛土が混在する場合は境界で分割し、絶対標高をそのまま入れない）、両端断面平均法（角柱公式との比較のみ）、土量変化率（L・C）、用地測量（指定面積となる分割点の座標）。三斜法・三辺法（ヘロン）・倍横距法・プラニメータ・等高線法・台形公式・シンプソン公式は補足資料と宿題。
+- 演習（25 分）: 座標法による多角形の面積 1 問。格子点標高からの点高法体積、または縦横断からの両端断面平均法土量 1 問（分割点の小問を付ける）。
+- 最新技術との接続: 点群・DEM からの土量計算（ICT 施工の出来形管理）、圃場整備の切盛計算。
+- 試験で問われる型: 座標法、点高法、両端断面平均法、分割点の座標。共通基礎として重点的に扱う。
+
+### 第 13 回 路線測量・河川測量・用地測量
+
+- 到達目標: 単曲線の要素と中心杭の位置を計算し、河川・用地・農地整備の測量の流れを説明できる。
+- 講義: 路線測量の流れ（線形決定・中心線・縦断・横断・用地幅杭）、単曲線の要素（R、I、TL = R tan(I/2)、CL、SL、M）、BC・EC の追加距離と端数区間を含む中心杭の位置、偏角法による設置、クロソイドと縦断曲線は概念のみ、河川測量（水準基標、距離標、縦横断、深浅測量: 水位と水深から河床高、横断面積と流速から流量）、用地測量と境界、農業農村整備における測量（圃場整備の計画・水路勾配・暗渠）。
+- 演習（25 分）: 単曲線の要素計算と BC・EC の追加距離、中心杭の偏角 1 問。河川断面図の読取り（河床高・流量の小問）または水路勾配からの縦断計画高 1 問。
+- 最新技術との接続: 3 次元設計データ、BIM/CIM、マシンガイダンス。
+- 試験で問われる型: 単曲線の要素と追加距離、偏角、深浅測量、縦断計画。
+
+### 第 14 回 総復習・模擬試験
+
+- 到達目標: 本講義の計算問題を制限時間内に解け、測量の法制度・作業規程・倫理の正誤判断ができる。
+- 配分（標準から変更）: 弱点確認 10 分（演習提出の集計から誤答の多い型を提示）、解法整理 30 分（各回の公式と手順をまとめた 1 枚の表を配布し、測量法・作業規程・技術者倫理の要点を正誤形式で確認）、模擬試験 30 分、解説 20 分。
+- 模擬試験の構成: 計算問題（誤差論・トラバース・水準・面積体積・写真測量から各 1 問、関数電卓可）に加え、地図編集・GNSS・法規・倫理の正誤問題と、電卓を使わない概算問題（測量士補試験は電卓使用不可。関数表・筆算・選択肢による概算）。
+- 新規の技術紹介は行わない（第 1 回の事例紹介と任意教材に置く）。
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 notes/session09_20261210/sources.md | Select-Object -Skip 68 -First 28
+Get-Content -Encoding utf8 notes/session09_20261210/research/F26.md | Select-Object -Last 25
+rg -n '32.195|31.339|37.098|2〜3 cm|2～3cm' notes/session09_20261210/sources.md" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 498ms:
+3. 各国の GNSS: BeiDou の公式サイトは開けず、約 21,500 km は ESA eoPortal と二次資料による（F02 24行目）。GLONASS の公称高度は 19,100 km と 19,140 km の 2 通りあり、公式の現況表は取得できていない（F02 26行目）。Galileo の運用主体（欧州連合・EUSPA・ESA の役割分担）を書いたページは未確認（F02 27行目）。
+4. みちびきの機数: 2026 年 12 月時点の機数を示す公式の一覧は見つからず、7 号機が運用に入ったかは 2026-11-13 の告知（サービス開始は 2027 年 2 月下旬の予定）までしか確認できていない（F03 28行目）。運用中 5 機の内訳は引き算による推定（F03 3行目）。
+5. 単独測位の精度: 国土地理院は約 10 m、gps.gov は開けた空のスマートフォンで 4.9 m、高品質な単一周波受信機で 1.82 m（95 %）と書き、条件と確率の取り方が違う（F10 27行目）。
+6. DGNSS「約 1 m」: 国土地理院は「数 m」。約 1 m は みちびき SLAS の値で、方式が違う（F10 26行目）。
+7. 干渉測位の精度: RTK「水平 2〜3 cm・高さ 3〜4 cm」は九州地方整備局のページ 1 つだけが出典で、年の記載がない（F18 6行目、26行目）。国土地理院の記載は「数 cm」（F10 28行目）。「5 mm + 1 ppm」の形のスタティック精度は公的資料で確認できていない（F10 24行目。outline の「10 km で 1 cm」は国土地理院の記載）。
+8. 誤差の大きさ: 国土地理院・みちびき・gps.gov の資料だけで 6 要因そろった m 単位の表は読めず、IGS と ESA Navipedia に頼っている（F09 23行目）。衛星の時計（IGS 約 1.5 m、教科書的な表 2 m）と軌道（IGS 約 1 m、教科書的な表 2.5 m）で出典間に差がある（F09 25行目）。電離層は Navipedia が「十数 m〜数十 m」（補正なしの 1 周波）と書くのに対し、outline は「数 m 〜 数十 m」（F09 26行目）。原文の "several teens of meters" を「数十 m」と読み替えている（F28 25行目）。
+9. 搬送波とコード: 信号仕様書（IS-GPS-200）は 404 で開けず、周波数とチップレートは ESA と gps.gov の解説ページで確認した（F11 24行目）。1 チップ 約 293 m を直接書いた資料は F11 では Wikipedia のみ（F11 25行目。F12 27行目・F23 20行目にみちびきのコラムの記載がある）。「位相は波長の 1/100 程度」の一次資料はなく、Navipedia の「約 2 桁」「数 mm」が近い（F11 26行目）。コードの「読める細かさ 約 1 m」を機関の資料で確かめたメモはない（F14 10行目に Wikipedia 日本語版の記述があるのみ）。
+10. 準則 第37条（観測方法・衛星数・高度角）: F05 は数値をすべて未確認と書く（F05 3行目、15〜16行目）。F27 の値は新旧対照表（令和6年度改正の案と「現行」欄。現行は令和5年3月31日一部改正）で読んだもので、現在施行中の版の第37条そのものは未確認（F27 23行目）。outline の「全文で確認」に当たる記録は、第37・38・41条についてはメモにない（第42条は F06、第74〜76条などは F07 が全文で確認している）。
+11. スタティックの使用衛星数: F27 17行目は「スタティック法 4 衛星以上」で 10 km による区別を書いていない。F19 11行目は、測量士補試験 令和8年 No.8 で「スタティック法 10 km 以上で GPS のみなら 5 衛星以上」が正しい文として扱われているように読める。この 2 つが合うかは未確認。
+12. 「片寄った配置は避ける」: 検索結果の要約だけで本文は未開封、裏が取れていない（F13 25行目）。測量士補試験 令和7年 No.8 の正しい選択肢に同じ文言がある（F19 10行目）。
+13. 基線解析（第38・41条）: 「気象の補正は標準大気」（第41条）に当たるメモはない。F21 14行目は準則の文言（FIX 解、10 km 以上は 2 周波）を検索結果の引用として【未確認】とするが、同じ内容を F27 15行目・17行目が新旧対照表で確認している。
+14. 点検の許容範囲（第42条）: 全文 PDF から文字を取り出せず、ブラウザで目で読んで転記した（F06 18行目）。令和7年3月31日以前の版との比較はしていない（F06 19行目）。N の数え方の解説書での確認もない（F06 20行目）。F21 14行目の検索要約「水平 20 mm、高さ 40 mm」は F06 の高さ 30 mm と合わず、原本は未確認（F07 10行目の GNSS 標高測量の基線ベクトル較差 ΔU 40 mm と同じ値）。
+15. RTK の距離: F14 26行目は「国内の公的な上限値は未確認」と書く。その後 F27 16行目が新旧対照表（第37条）で「固定局と移動局の間 10 km 以内」を確認したが、施行中の全文では未確認（F27 23行目）。
+16. 電子基準点の間隔: 「約 20 km」は中部地方測量部の解説（F04 4行目）と国土地理院の英語ページ（F15 6行目）にある。F04 27行目は「平均 20〜25 km」を開いた国土地理院のページで見つけられなかったと書く。一方 F20 7行目は、国土地理院の semidyna.html が電子基準点間の平均間隔を約 25 km としており、20 km と食い違う。正確な点数（1,3xx 点）はどのページにも書かれていない（F04 30行目）。
+17. ジオイド 2024: 日本全国のジオイド高の最小・最大の公式な数値はなく、「約 20〜40 m」は代表地点の計算結果からの丸め（F08 10行目、23行目）。式「標高 = 楕円体高 − ジオイド高」は、F08 24行目では取得したページの本文から直接確認できないとされ、F26 3行目は同じ標高改定ページに明記されているとする。メモ間で食い違う。
+18. 講義の計算例（5 節）: N = 32.195 m は札幌の概略座標（43.0620, 141.3544）で計算サービスを呼んだ値で、公式の代表点ではない（F26 29行目、31行目）。h = 48.352 m に当たるメモはない（F26 19行目の計算例は別の値）。
+19. GNSS 標高測量: 令和8年12月3日改正の新旧対照表（第1編のみ掲載）では第2編第4章の変更が見当たらないが、第2編以降の対照表が別にあるかは未確認。令和7年4月施行時点の本文との字句比較もしていない（F07 26行目）。
+20. 自動操舵の出荷台数: 出荷台数は調査対象の取扱業者の販売実績で、稼働台数や普及率ではない（F17 23行目）。農林水産省・農研機構の資料は読めておらず、農林水産省の出典はない（F17 21行目）。
+
+## 統括による追記（2026-12-10）: 準則の全文で確かめ直したこと
+
+上の「確かめきれていないこと」のうち 10〜15 番は、調査メモの段階では未確認だったが、統括が国土地理院の公開している『作業規程の準則（全文）』の PDF（189 ページ。https://www.gsi.go.jp/common/000258734.pdf ）から文字を取り出し、条文を読んで確かめた。
+
+| 番号 | 確かめた内容（条文の文言） |
+|---|---|
+| 10 | 第37条の表: スタティック法 120 分以上・30 秒以下（1〜3 級、10 km 以上）、60 分以上・30 秒以下（1〜3 級 10 km 未満、4 級）。短縮スタティック法 20 分以上・15 秒以下（3〜4 級。電子基準点のみを既知点とする場合には適用しない）。キネマティック法 10 秒以上（10 エポック以上）・5 秒以下。RTK 法とネットワーク型 RTK 法 10 秒以上（FIX 解を得てから 10 エポック以上）・1 秒。最低高度角は 15 度を標準 |
+| 11 | 使用衛星数: GPS・準天頂衛星はスタティック法 4 衛星以上・そのほか 5 衛星以上。GLONASS を併用する場合は 5 衛星以上・6 衛星以上。スタティック法でも 10 km 以上の観測は 5 衛星以上（併用は 6 衛星以上）。F27 と F19 は食い違っていない（10 km で分かれる） |
+| 12 | 「GNSS 衛星の稼働状態、飛来情報等を考慮し、片寄った配置の使用は避けるものとする」（第37条） |
+|---|---|---|
+| 札幌 | 43.0620, 141.3544 | 32.1950 m |
+| 岩見沢 | 43.1964, 141.7758 | 31.3393 m |
+| 東京 | 35.6895, 139.6917 | 37.0983 m |
+| 名古屋 | 35.1815, 136.9067 | 38.2106 m |
+| 大阪 | 34.6937, 135.5023 | 37.6315 m |
+| 福岡 | 33.5904, 130.4019 | 32.5870 m |
+| 那覇 | 26.2124, 127.6810 | 30.8469 m（別に基準面補正量 0.6840 m） |
+
+- 札幌・東京・大阪は座標を 0.0001 度ずらして再取得し、差は 1 mm 未満（32.1948 / 37.0989 / 37.6313 m）。日本の主要都市ではおおむね 31〜38 m。
+- 離島の例外: 東京湾平均海面とは別の平均海面を基準とする離島（トカラ列島以南、八丈島以南）は 楕円体高 = 標高 + ジオイド高 + 基準面補正量。那覇はこの区域で、出力に補正量 0.6840 m が付く。本州・北海道は補正量 0.0000 m。
+- 計算例（私の算術。公式資料の例ではない）: 札幌で楕円体高 50.000 m なら 標高 = 50.000 − 32.195 = 17.805 m。
+- 標高の改定は 2025-04-01 に実施。電子基準点の楕円体高とジオイド 2024 のジオイド高から標高を決める体系に移った。旧モデル「日本のジオイド2011」の計算サービスは移行用に暫定公開。
+## 出典
+- https://www.gsi.go.jp/sokuchikijun/hyoko2024rev.html — 標高 = 楕円体高 − ジオイド高、離島の式、計算サービスの URL、2011 版の暫定公開
+- https://vldb.gsi.go.jp/sokuchi/surveycalc/geoid/calcgh/cgi/geoidcalc.pl?outputType=json&latitude=43.0620&longitude=141.3544 — 上表の値の取得元（latitude, longitude を変えて各地点を取得）
+- https://vldb.gsi.go.jp/sokuchi/surveycalc/geoid/calcgh/calcframe.html — ジオイド 2024 用の計算サービス入口（開いたが本文はタイトルのみ）
+- https://www.gsi.go.jp/buturisokuchi/grageo_faq.html — 計算できる範囲（北緯 15〜50 度、東経 120〜160 度）
+- https://www.gsi.go.jp/REPORT/JIHO/vol140-abst-03.html — モデルの正式名称・英語名、構築データ、2025-04-01 の標高体系移行
+- https://www.gsi.go.jp/buturisokuchi/grageo_geoidmodeling.html — ジオイド高計算サービスへのリンク
+## 確かめられなかったこと・食い違い
+- 国土地理院が地点ごとのジオイド高を一覧にしたページは見つからなかった。上表は計算サービスを直接呼んだ結果で、座標は私が選んだ概略値。スライドに載せるなら「座標は概略」と書くか、授業中に計算サービスで実演する。
+- JSON 出力にモデル名の項目は無い。ジオイド 2024 の値だと判断した根拠は、calcframe.html が 2024 用の入口で、2011 用は別 URL（calcgh2011）と上記ページに書かれていること。
+- 札幌・東京・大阪の公式な代表地点は未確認。同じ都市でも場所によって数 cm〜数十 cm 変わる。
+- 図解つきの公式説明ページ（PDF の 000276720.pdf など）は本文を読み出せず、図の内容は未確認。
+24:| 干渉測位の精度 | 数 mm 〜 数 cm。スタティックは 10 km で 1 cm（100 万分の 1）。RTK は水平 2〜3 cm・高さ 3〜4 cm | 国土地理院「GNSS測位とは」（相対測位は 100 万分の 1、10 km で 1 cm。RTK は数 cm）／国土交通省 九州地方整備局（RTK-GNSS は水平 2〜3 cm・鉛直 3〜4 cm）／ESA Navipedia「Carrier Phase Ambiguity Fixing」（整数値バイアスを決めたあとは数 mm） | https://www.gsi.go.jp/denshi/denshi_aboutGNSS.html<br>https://www.qsr.mlit.go.jp/ict/technology/jitsugen_3.html<br>https://gssc.esa.int/navipedia/index.php/Carrier_Phase_Ambiguity_Fixing | F10、F18、F11 |
+35:| 講義の計算例（5 節） | h = 48.352 m、N = 32.195 m（札幌市内）→ H = 16.157 m | 国土地理院 測量計算サイト「ジオイド高計算」（札幌の概略座標で N = 32.1950 m）／国土地理院「標高成果の改定」（標高 = 楕円体高 − ジオイド高） | https://vldb.gsi.go.jp/sokuchi/surveycalc/geoid/calcgh/cgi/geoidcalc.pl?outputType=json&latitude=43.0620&longitude=141.3544<br>https://www.gsi.go.jp/sokuchikijun/hyoko2024rev.html | F26（h の値に当たるメモなし） |
+59:| 国土交通省 九州地方整備局「ICT 施工」のページ | https://www.qsr.mlit.go.jp/ict/technology/jitsugen_3.html<br>https://www.qsr.mlit.go.jp/ict/technology/shiken_2.html | RTK-GNSS の精度（水平 2〜3 cm・鉛直 3〜4 cm）、マシンガイダンス・マシンコントロールの定義 |
+73:7. 干渉測位の精度: RTK「水平 2〜3 cm・高さ 3〜4 cm」は九州地方整備局のページ 1 つだけが出典で、年の記載がない（F18 6行目、26行目）。国土地理院の記載は「数 cm」（F10 28行目）。「5 mm + 1 ppm」の形のスタティック精度は公的資料で確認できていない（F10 24行目。outline の「10 km で 1 cm」は国土地理院の記載）。
+84:18. 講義の計算例（5 節）: N = 32.195 m は札幌の概略座標（43.0620, 141.3544）で計算サービスを呼んだ値で、公式の代表点ではない（F26 29行目、31行目）。h = 48.352 m に当たるメモはない（F26 19行目の計算例は別の値）。
+
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\notes\session09_20261210\review\round1_part3.md
+diff --git a/Surveying/notes/session09_20261210/review/round1_part3.md b/Surveying/notes/session09_20261210/review/round1_part3.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..f56531828e8321698ac99df277e7e531d8470b6e
+--- /dev/null
++++ b/Surveying/notes/session09_20261210/review/round1_part3.md
+@@ -0,0 +1,65 @@
++# 第9回 GNSS測量　初回査読（09-40〜09-54）
++
++| 枚 | 種別 | 重さ | 問題（どこが、なぜ困るか） | 直し方の案 |
++|---|---|---|---|---|
++| 09-40 | 原稿 | 中 | 第2段落「基線ベクトル、つまり 2 点を結ぶ向きと長さから、新点の座標が求まります」には出発点の座標がない。同じ向きと長さの矢印はどこにでも置ける。 | 「座標が分かっている基準局を出発点にして、測った矢印の先に新点を置きます」と言う。 |
++| 09-40 | 面 | 低 | 範囲全体で、下端の講義名と頁番号が小さな薄灰色。特にこの扉では「5 高さと活用」と進行表示があり、下端にも講義名を読む必要がない。 | 教室投影用では共通フッターを頁番号に絞る。以下の枚では同じ指摘を重ねない。 |
++| 09-41 | 事実 | 高 | 原稿末段「水はジオイドに沿って低い方へ流れます」は、図の橙の線に水を流す下り勾配があるという説明になる。ジオイド上では重力の位置エネルギーが等しく、線の紙面上の起伏から流向は読めない。 | 「橙の線は、静かな水面を陸の下まで延ばした基準です。用水路では、この基準から測った水面の高さが下流へ下がるようにします」と、基準面と水路を指し分ける。[国土地理院・ジオイドの定義](https://www.gsi.go.jp/buturisokuchi/grageo_geoidseika.html) |
++| 09-41 | 事実 | 中 | 右下「日本ではジオイドが 20〜40 m 上」は何より上かを省き、全国の上下限にも読める。国土地理院の説明には北海道・えりも岬周辺で約15 mの例がある。 | 「楕円体からの高さは場所で変わる」とし、次の計算に使う札幌の点を一例にする。[国土地理院・日本周辺のジオイド高](https://web1.gsi.go.jp/common/000213099.pdf#page=10) |
++| 09-41 | 原稿 | 中 | 第1段落「地球の中心を原点」「だから、そこから計算した高さは」では、なぜ図の青矢印が地球中心から始まらないのか説明できない。 | 「計算した点の位置を緯度・経度・高さに表し直します。そのとき青い楕円体面を高さゼロと決めます」と図に戻す。 |
++| 09-42 | 原稿 | 中 | 第2段落「N と H を縦に並べてみてください」。右図では橙と緑は既に縦に並ぶ。何を動かせばよいか分からず、直後にも同じ引き算を言い直す。 | 「右の橙を下からたどり、続いて緑をたどると、左の青と同じ高さに着きます」と一度だけ指す。 |
++| 09-42 | 事実 | 中 | 第3段落「札幌市内のある点」「GNSS で測った楕円体高が 48.352 m」は実測例として聞こえる。出典メモで位置に対応するのはジオイド高32.195 mで、楕円体高の観測記録は要確認。 | 「札幌のこの地点で、仮に楕円体高が48.352 mなら」とする。計算結果16.157 mはそのまま使える。 |
++| 09-43 | 事実 | 高 | 左枠「GNSS の観測と基線解析」、原稿第1段落「2 点の間の位置の差を計算する作業で、楕円体高 h が出ます」は、相対的な位置の差を新点の高さそのものにしている。配布資料第5節では、基線解析の出力はベクトルで、新点の座標・楕円体高は既知点に結び付けて求める。 | 左枠を「既知点と新点の位置の差を測る」とし、口頭で「既知点の座標を使って新点の位置を決め、そこから h を得ます」とつなぐ。網平均の計算は配布資料に任せられる。 |
++| 09-43 | 事実 | 中 | 原稿第3段落は「国の標高そのもの」と全国に話を広げるが、右枠の式には適用範囲がない。一部離島の地域の標高には基準面補正量も使う。札幌の例から全国一律の手順に一般化される。 | 数式に注記を足す代わりに、口頭で「ここでは東京湾平均海面を基準にする地点を扱います」と範囲を示す。[国土地理院・標高成果の改定](https://www.gsi.go.jp/sokuchikijun/hyoko2024rev.html) |
++| 09-43 | つながり | 中 | 09-42末尾で「N は、いったいどこから」と聞いた直後、原稿は「3 つの高さは、手に入れ方がそれぞれ違います」と左枠の h に戻る。答えの中央枠が第2段落まで出てこない。 | 最初に中央を指して「今測った点の緯度・経度をモデルに入れると、その場所の N が返ります」と答え、左右を結ぶ。 |
++| 09-44 | 原稿 | 中 | 冒頭「使っている方式は、機械によって違います」と末段「方式が違うだけで」が、機械の種類と精度を一対一に結び付ける。左列は空の開け方、中央・右列は補正の受け方も説明しており、比較条件がそろっていない。 | 「補正を使わないスマホと、補正を受ける農機・建機の例」と導入し、数値は条件付きの目安、2〜3 cmは水平位置の目安と明示する。 |
++| 09-44 | 図 | 中 | 左のスマホ画面で現在地が青い点。講義で「求める受信機の位置」に割り当てた橙と逆で、既知点の図記号に見える。 | 現在地の点だけを橙にする。 |
++| 09-45 | 事実 | 高 | 題と第2段落「ずれは 2〜3 cm で済みます」が、RTKでアンテナの水平位置を知る精度を、実際の車体・作業機が目標線を保つ精度に読み替えている。操舵の追従や地面の条件も関わる。 | 2〜3 cmには「水平測位の目安」と付ける。走行については「測った位置と目標線との横ずれを小さくする」と説明し、走行誤差を数値で示す場合だけ条件付きの実測値を使う。[農研機構・直進作業の精度測定例](https://www.naro.go.jp/project/results/laboratory/harc/2005/cryo05-16.html) |
++| 09-45 | 図 | 高 | 図右端「ずれ」の寸法線は上端が3本目の予定線、下端が宙に浮いた短い横棒。車体は予定線の真上で実軌跡がない。仕様の「隣り合う 2 本の走行線の間隔」も作業幅を指し、横ずれとは別の量になる。 | 予定線と、そこから少し外れた実際の車体中心の軌跡を描く。同じ進行位置で両者を赤紫の短い両矢印で結ぶ。 |
++| 09-45 | 原稿 | 中 | 第2段落「経験の浅い人でも熟練者と同じ作業」が、図で扱った直線追従から農作業全体の同等性に広がる。次段の出荷台数も何を数えたか主語がなく、トラクタの台数に聞こえる。 | 効果は「経験が浅くても直線を保ちやすい」に絞り、次段を「自動操舵システムの累計出荷は」で始める。全国約48,000台、北海道向け約27,000台という丸めは統計と合う。[北海道・自動操舵システム出荷統計](https://www.pref.hokkaido.lg.jp/ns/gjf/a0007/b0003/smart_guidance.html) |
++| 09-46 | 事実 | 高 | 左図では屋根のアンテナと地面の刃先が離れているのに、原稿第2段落は「RTK 法で刃先の位置を数 cm の精度で求めます」と飛ぶ。屋根が同じ位置でも刃を上げ下げすれば刃先の高さは変わる。 | 屋根と刃先を順に指し、「屋根の位置をGNSSで測り、車体の傾きや刃の動きを使って刃先の位置を計算します」と一文入れる。[国土交通省・ブルドーザの機器構成例](https://www.cgr.mlit.go.jp/icon/pdf/dokou_shoshin_ver30.pdf#page=74) |
++| 09-46 | つながり | 中 | 第2段落は赤紫の矢印を「あと削る高さ」と説明するが、GNSS側と設計データ側の高さの基準をそろえる手順に触れない。末尾は「演習 1 では標高の計算」とだけ告げるため、直前の現場と演習が切れる。 | 「この差を出すには、刃先と設計面を同じ標高で比べます。まず測った点を標高に直してみましょう」で演習に渡す。 |
++| 09-47 | 面 | 中 | 下枠(2)「A と B の標高差」は引く順序を指定しない。原稿と演習用紙はA−Bを指定する一方、配布解答の採点欄は逆順も認める。投影だけを見た学生は自分の負の答えを誤答と思う。 | 面の(2)に「ともに A−B」と入れ、逆順で一貫した解答をどう扱うかを解答欄でもそろえる。 |
++| 09-47 | 計画 | 中 | 原稿第2段落「なぜ一致しないのかを、自分の言葉で」の直後に「ジオイド高は場所によって違う」と、配布解答が採点する理由をそのまま読み上げる。計算できても理由を説明できるかを確かめにくい。 | 最初のヒントは「A と B で、どの列の値が変わりましたか」にとどめ、理由の文は次回の答え合わせに回す。 |
++| 09-48 | 原稿 | 中 | 表見出しの ΔN・ΔE・ΔU を第2段落では「デルタ エヌ、イー、ユー」と読むだけ。直前の演習で N はジオイド高だったため、ΔN をジオイド高の差と読みやすい。 | 表を左から指して「この表の N は北、E は東、U は上。同じ向きの移動量だけを一周分足します」と言う。 |
++| 09-48 | 原稿 | 中 | 第2段落「縦に足して、環閉合差を mm で出します」では、表の単位 m から判定の単位 mm に切り替える操作が抜ける。高さの列の合計0.065を、そのまま60と比べると合否が逆になる。 | 「表は m のまま足す。最後に各合計を1,000倍して mm にそろえる」と、足す手順と判定する手順を分ける。 |
++| 09-49 | 面 | 中 | 3行目「固定解と環閉合差で点検。超えたら再測」は、何が何を超えるのかを落としている。固定解かどうかの確認と、数値の大小を比べる確認を区別できない。 | 「固定解か。各成分の閉合差の大きさは許容内か」と二つの質問にする。 |
++| 09-49 | つながり | 中 | 09-48末尾「今日の 4 つの動詞を振り返ります」の直後が「では、今日の 4 つの動詞を振り返りましょう」。直前の演習が4点のどこに当たるかを言わず、進行の合図を2回読む。 | 「いま行った環の判定が、画面の3番『確かめる』です」と受けて、測位の原理に戻す。 |
++| 09-50 | 事実 | 高 | 原稿第1段落と上段「基準局の要否」は、通常のRTKとネットワーク型RTKの違いを「基準局が要る／要らない」で覚えさせる。ネットワーク型にも基準局網があり、利用者が現場に固定局を置く必要性とは別の問い。 | 比較軸を「利用者が固定局を設けるか」「補正をどこから受けるか」とし、ネットワーク型では既設の基準局網を利用すると答える。 |
++| 09-50 | 原稿 | 中 | 第2段落「電離層、つまり上空で電波が遅れる原因」「2 周波で消せます」では、電離層という領域と信号の遅れが同じものになり、補正できる範囲も広すぎる。 | 「上空の電離層を通ると信号が遅れます。遅れ方が周波数によって違うので、2つを組み合わせて主な遅れを取り除けます」とする。 |
++| 09-50 | 計画 | 中 | 第3段落「今日の演習 1 がそのまま出ます」、09-42末段「試験で必ず問われます」は、講義計画の「試験で問われる型」を特定問題の出題確約に変える。続けて測量士補試験にも言及し、どの試験の予告かも曖昧。 | 「標高に直す問題は、今日の演習と同じ考え方で解けます」とし、学内の評価と資格試験の出題例を区別する。 |
++| 09-51 | 計画 | 中 | 下から1行目「方式の名前を使って書く」と原稿末段「資料の名前も」だけでは、配布課題の採点条件がそろわない。必要精度を数値で書くこと、資料の発行機関と閲覧日を記すことが伝わらない。 | 中央の題の繰り返しを減らし、「1事例・方式・必要な精度と理由」を残す。口頭で課題用紙の「書くこと」4項目と資料欄を指す。 |
++| 09-52 | 事実 | 高 | 原稿第1段落「水平も高さも求められる」「トータルステーションでも、レベルでも、GNSS でも測れます」は、レベルでも単独で各点の平面位置が決まるという説明になっている。 | 「レベルで点どうしの高低差を測りました。平面位置が分かっている点に、その標高を記入すると、次回の等高線の材料がそろいます」とつなぐ。 |
++| 09-53 | 面 | 中 | 題「標高差の食い違いは 0.856 m」だけでは、二つの標高差の測定が食い違ったように見える。答え帯は3点の標高を中央の3式と重複して示し、比較する2種類の差が下段に埋もれる。 | 帯には「楕円体高の差 13.686 m／標高差 12.830 m」を並べる。題で「二つの差の開きはジオイド高の差」と理由を言う。 |
++| 09-53 | 式 | 中 | 最下段「13.686 − 12.830 = 0.856 m = N_A − N_B」は結果から記号へ逆にたどる形で、0.856 mがなぜ場所による補正の差と分かるかを検算できない。原稿にある二つの N の数値はこの行にない。 | 上段の反復を省いた分で「楕円体高の差 − 標高差」と「32.195 m − 31.339 m」を上下に置き、どちらも0.856 mになる等号をそろえる。 |
++| 09-53 | 面 | 低 | 左上の小さな灰字「付録（次回の導入で使う答え）」は授業運営用の注記。次回に実際に投影すると、現在の答え合わせを「次回」と案内する。09-54も同じ。 | 投影用のタグは「前回の演習」にし、使用時期はノートで管理する。 |
++| 09-54 | 式 | 高 | 上段は東西 −33 mm、下段は突然「33 ≤ 40」。絶対値の記号も単位もなく、原稿も「東西の 33 mm」と符号を変えて読む。符号付きのまま比較する誤った方法でも、この例では正答になってしまう。 | 東西の列に「絶対値（−33 mm）＝33 mm ≤ 40 mm」を示す。3成分とも閉合差の大きさで判定することを口に出す。 |
++| 09-54 | 不具合 | 中 | 上段は3成分、中段は2本の許容値、下段は3つの不等式をそれぞれ中央配置している。左端の23と右端の65は、対応する判定の真上に来ない。閉合差も超過した成分も黒一色。 | 空いている下半分を使い、南北・東西・高さを同じ3列に固定する。各列に符号付き閉合差、許容値、判定を置き、閉合差・超過を点検色の赤紫と「超過」の語で示す。 |
++| 09-54 | 原稿 | 中 | 冒頭「3 つの列を縦に足すと」と言うが、次回冒頭に映るこの面に元の4本の基線はない。また09-48で答案は「書けた人から提出」。何を足したかを1週間後に画面だけで追えない。 | 配布解答の高さの1列だけを使い、「8.214 − 15.630 + 21.377 − 13.896 = 0.065 m」と65 mmの出所を見せる。 |
++
++## (a) 筋のつながり
++
++09-39の再測から09-40へ移る意味は、「点検に通っても、高さをどこから測ったかは変わらない」の一言で伝わる。09-42→43では、札幌の計算で使った32.195 mを中央枠のモデルから得たと示せば、同じ引き算を三度説明せずに済む。09-44→45→46で共通する問いは「位置を知ったあと、機械は何と比べて動くか」。トラクタは目標線、建機は設計面、と順に答えると、09-47の標高換算に用途が生まれる。
++
++09-48→49→50は、演習を提出したあとに進行の合図と高さの式を繰り返し、方式の違いを学生自身が説明する場面がない。09-50の冒頭を「補正データを誰から受け取るか」とするだけでも、計画の到達目標をその場で確かめられる。09-52で第9回を終え、09-53・54を第10回冒頭で使う順序は計画どおり。翌週に持ち越すため、解答の面だけで比較対象と元データが追えることが大切になる。
++
++## (b) 原稿の読み時間
++
++依頼表と同じく、仕様の notes の文字数（空白・改行を含む）を毎分340字と300字で割った。図を指す間、学生の応答、配布・回収は別に時間がかかる。
++
++| 場面 | 字数 | 読み時間 | 授業で使える時間 |
++|---|---:|---:|---|
++| 講義末尾 09-40〜46 | 3,216字 | 9分28秒〜10分43秒 | 講義55分の内数。09-45・46の2枚だけで約3分10秒〜3分36秒。 |
++| 演習説明 09-47・48 | 747字 | 2分12秒〜2分29秒 | 説明込みで25分なら、学生が解けるのは合計22分31秒〜22分48秒。各問の10分・15分を丸々解答時間にすると超過する。 |
++| まとめ 09-49〜52 | 1,755字 | 5分10秒〜5分51秒 | 5分枠を速い側でも超える。毎分300字なら少なくとも255字を削り、さらに課題と持ち物を控える時間を取る。 |
++| 次回用付録 09-53・54 | 796字 | 2分20秒〜2分39秒 | 第10回冒頭に別計上。途中式を追う時間はこのほかに必要。 |
++
++参考に、講義枠全体（09-05〜46）は18,416字、54分10秒〜61分23秒。55分に収めるには平均約335字/分が必要で、340字/分でも間は合計約50秒しかない。この範囲では09-42の式の言い直し、09-45の効果の列挙、09-50の出題予告を先に縮めると、図と答案を見る時間を戻せる。
++
++## (c) 高校生がつまずきそうな所　上位5つ
++
++1. **ジオイドの起伏と水の流れ（09-41）**　橙の線は紙の上で右下がりに見える。原稿まで「沿って流れる」と言うと、水路の標高を何のために求めるのかが逆転する。
++2. **既知点からの差と新点の高さ（09-40・43）**　矢印の向きと長さだけを知っても、その先が海面より何m上かは決まらない。既知点の役割が抜けると h は受信機から直接出る数値としてしか残らない。
++3. **GNSSが位置を求める箇所と、機械が制御する箇所（09-44〜46）**　農機ではアンテナの位置と走行線からの横ずれ、建機では屋根の位置と刃先の高さが別々にある。図を見てもその間の計算が分からず、「RTKなら全部2 cm」と覚えやすい。
++4. **Nの読み替えと判定の単位・符号（09-47・48・54）**　Nがジオイド高から北方向に替わり、表はm、判定はmm、東西の符号は途中で消える。一度の計算で三つの読み替えが要る。
++5. **二つの高さの差が一致しない理由（09-47・53）**　どちらもAとBを引くので同じ値を期待しやすい。点ごとに引いたNが異なり、その差が0.856 m残ると数値で結べれば、計算ミスと区別できる。
+
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\notes\session09_20261210\review\round1_part3.md
+diff --git a/Surveying/notes/session09_20261210/review/round1_part3.md b/Surveying/notes/session09_20261210/review/round1_part3.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..0b35844c69f3614fec80c1441a1344098ee1a86e
+--- /dev/null
++++ b/Surveying/notes/session09_20261210/review/round1_part3.md
+@@ -0,0 +1,66 @@
++# 第9回 GNSS測量　初回査読（09-40〜09-54）
++
++| 枚 | 種別 | 重さ | 問題（どこが、なぜ困るか） | 直し方の案 |
++|---|---|---|---|---|
++| 09-40 | 原稿 | 中 | 第2段落「基線ベクトル、つまり 2 点を結ぶ向きと長さから、新点の座標が求まります」には出発点の座標がない。同じ向きと長さの矢印はどこにでも置ける。 | 「座標が分かっている基準局を出発点にして、測った矢印の先に新点を置きます」と言う。 |
++| 09-40 | 面 | 低 | 範囲全体で、下端の講義名と頁番号が小さな薄灰色。特にこの扉では「5 高さと活用」と進行表示があり、下端にも講義名を読む必要がない。 | 教室投影用では共通フッターを頁番号に絞る。以下の枚では同じ指摘を重ねない。 |
++| 09-41 | 事実 | 高 | 原稿末段「水はジオイドに沿って低い方へ流れます」は、図の橙の線に水を流す下り勾配があるという説明になる。ジオイド上では重力の位置エネルギーが等しく、線の紙面上の起伏から流向は読めない。 | 「橙の線は、静かな水面を陸の下まで延ばした基準です。用水路では、この基準から測った水面の高さが下流へ下がるようにします」と、基準面と水路を指し分ける。[国土地理院・ジオイドの定義](https://www.gsi.go.jp/buturisokuchi/grageo_geoidseika.html) |
++| 09-41 | 事実 | 中 | 右下「日本ではジオイドが 20〜40 m 上」は何より上かを省き、全国の上下限にも読める。国土地理院の説明には北海道・えりも岬周辺で約15 mの例がある。 | 「楕円体からの高さは場所で変わる」とし、次の計算に使う札幌の点を一例にする。[国土地理院・日本周辺のジオイド高](https://web1.gsi.go.jp/common/000213099.pdf#page=10) |
++| 09-41 | 原稿 | 中 | 第1段落「地球の中心を原点」「だから、そこから計算した高さは」では、なぜ図の青矢印が地球中心から始まらないのか説明できない。 | 「計算した点の位置を緯度・経度・高さに表し直します。そのとき青い楕円体面を高さゼロと決めます」と図に戻す。 |
++| 09-42 | 原稿 | 中 | 第2段落「N と H を縦に並べてみてください」。右図では橙と緑は既に縦に並ぶ。何を動かせばよいか分からず、直後にも同じ引き算を言い直す。 | 「右の橙を下からたどり、続いて緑をたどると、左の青と同じ高さに着きます」と一度だけ指す。 |
++| 09-42 | 事実 | 中 | 第3段落「札幌市内のある点」「GNSS で測った楕円体高が 48.352 m」は実測例として聞こえる。出典メモで位置に対応するのはジオイド高32.195 mで、楕円体高の観測記録は要確認。 | 「札幌のこの地点で、仮に楕円体高が48.352 mなら」とする。計算結果16.157 mはそのまま使える。 |
++| 09-43 | 事実 | 高 | 左枠「GNSS の観測と基線解析」、原稿第1段落「2 点の間の位置の差を計算する作業で、楕円体高 h が出ます」は、相対的な位置の差を新点の高さそのものにしている。配布資料第5節では、基線解析の出力はベクトルで、新点の座標・楕円体高は既知点に結び付けて求める。 | 左枠を「既知点と新点の位置の差を測る」とし、口頭で「既知点の座標を使って新点の位置を決め、そこから h を得ます」とつなぐ。網平均の計算は配布資料に任せられる。 |
++| 09-43 | 事実 | 中 | 原稿第3段落は「国の標高そのもの」と全国に話を広げるが、右枠の式には適用範囲がない。一部離島の地域の標高には基準面補正量も使う。札幌の例から全国一律の手順に一般化される。 | 数式に注記を足す代わりに、口頭で「ここでは東京湾平均海面を基準にする地点を扱います」と範囲を示す。[国土地理院・標高成果の改定](https://www.gsi.go.jp/sokuchikijun/hyoko2024rev.html) |
++| 09-43 | つながり | 中 | 09-42末尾で「N は、いったいどこから」と聞いた直後、原稿は「3 つの高さは、手に入れ方がそれぞれ違います」と左枠の h に戻る。答えの中央枠が第2段落まで出てこない。 | 最初に中央を指して「今測った点の緯度・経度をモデルに入れると、その場所の N が返ります」と答え、左右を結ぶ。 |
++| 09-44 | 原稿 | 中 | 冒頭「使っている方式は、機械によって違います」と末段「方式が違うだけで」が、機械の種類と精度を一対一に結び付ける。左列は空の開け方、中央・右列は補正の受け方も説明しており、比較条件がそろっていない。 | 「補正を使わないスマホと、補正を受ける農機・建機の例」と導入し、数値は条件付きの目安、2〜3 cmは水平位置の目安と明示する。 |
++| 09-44 | 図 | 中 | 左のスマホ画面で現在地が青い点。講義で「求める受信機の位置」に割り当てた橙と逆で、既知点の図記号に見える。 | 現在地の点だけを橙にする。 |
++| 09-45 | 事実 | 高 | 題と第2段落「ずれは 2〜3 cm で済みます」が、RTKでアンテナの水平位置を知る精度を、実際の車体・作業機が目標線を保つ精度に読み替えている。操舵の追従や地面の条件も関わる。 | 2〜3 cmには「水平測位の目安」と付ける。走行については「測った位置と目標線との横ずれを小さくする」と説明し、走行誤差を数値で示す場合だけ条件付きの実測値を使う。[農研機構・直進作業の精度測定例](https://www.naro.go.jp/project/results/laboratory/harc/2005/cryo05-16.html) |
++| 09-45 | 図 | 高 | 図右端「ずれ」の寸法線は上端が3本目の予定線、下端が宙に浮いた短い横棒。車体は予定線の真上で実軌跡がない。仕様の「隣り合う 2 本の走行線の間隔」も作業幅を指し、横ずれとは別の量になる。 | 予定線と、そこから少し外れた実際の車体中心の軌跡を描く。同じ進行位置で両者を赤紫の短い両矢印で結ぶ。 |
++| 09-45 | 原稿 | 中 | 第2段落「経験の浅い人でも熟練者と同じ作業」が、図で扱った直線追従から農作業全体の同等性に広がる。 | 効果は「経験が浅くても直線を保ちやすい」に絞り、隣の列との重なりが減る理由につなぐ。 |
++| 09-45 | 原稿 | 中 | 第3段落「全国で出荷された約 48,000 台」は何を数えたか主語がなく、トラクタの台数に聞こえる。北海道の統計が数えているのは自動操舵システム。 | 「自動操舵システムの累計出荷は」で始める。全国約48,000台、北海道向け約27,000台という丸めは統計と合う。[北海道・自動操舵システム出荷統計](https://www.pref.hokkaido.lg.jp/ns/gjf/a0007/b0003/smart_guidance.html) |
++| 09-46 | 事実 | 高 | 左図では屋根のアンテナと地面の刃先が離れているのに、原稿第2段落は「RTK 法で刃先の位置を数 cm の精度で求めます」と飛ぶ。屋根が同じ位置でも刃を上げ下げすれば刃先の高さは変わる。 | 屋根と刃先を順に指し、「屋根の位置をGNSSで測り、車体の傾きや刃の動きを使って刃先の位置を計算します」と一文入れる。[国土交通省・ブルドーザの機器構成例](https://www.cgr.mlit.go.jp/icon/pdf/dokou_shoshin_ver30.pdf#page=74) |
++| 09-46 | つながり | 中 | 第2段落は赤紫の矢印を「あと削る高さ」と説明するが、GNSS側と設計データ側の高さの基準をそろえる手順に触れない。末尾は「演習 1 では標高の計算」とだけ告げるため、直前の現場と演習が切れる。 | 「この差を出すには、刃先と設計面を同じ標高で比べます。まず測った点を標高に直してみましょう」で演習に渡す。 |
++| 09-47 | 面 | 中 | 下枠(2)「A と B の標高差」は引く順序を指定しない。原稿と演習用紙はA−Bを指定する一方、配布解答の採点欄は逆順も認める。投影だけを見た学生は自分の負の答えを誤答と思う。 | 面の(2)に「ともに A−B」と入れ、逆順で一貫した解答をどう扱うかを解答欄でもそろえる。 |
++| 09-47 | 計画 | 中 | 原稿第2段落「なぜ一致しないのかを、自分の言葉で」の直後に「ジオイド高は場所によって違う」と、配布解答が採点する理由をそのまま読み上げる。計算できても理由を説明できるかを確かめにくい。 | 最初のヒントは「A と B で、どの列の値が変わりましたか」にとどめ、理由の文は次回の答え合わせに回す。 |
++| 09-48 | 原稿 | 中 | 表見出しの ΔN・ΔE・ΔU を第2段落では「デルタ エヌ、イー、ユー」と読むだけ。直前の演習で N はジオイド高だったため、ΔN をジオイド高の差と読みやすい。 | 表を左から指して「この表の N は北、E は東、U は上。同じ向きの移動量だけを一周分足します」と言う。 |
++| 09-48 | 原稿 | 中 | 第2段落「縦に足して、環閉合差を mm で出します」では、表の単位 m から判定の単位 mm に切り替える操作が抜ける。高さの列の合計0.065を、そのまま60と比べると合否が逆になる。 | 「表は m のまま足す。最後に各合計を1,000倍して mm にそろえる」と、足す手順と判定する手順を分ける。 |
++| 09-49 | 面 | 中 | 3行目「固定解と環閉合差で点検。超えたら再測」は、何が何を超えるのかを落としている。固定解かどうかの確認と、数値の大小を比べる確認を区別できない。 | 「固定解か。各成分の閉合差の大きさは許容内か」と二つの質問にする。 |
++| 09-49 | つながり | 中 | 09-48末尾「今日の 4 つの動詞を振り返ります」の直後が「では、今日の 4 つの動詞を振り返りましょう」。直前の演習が4点のどこに当たるかを言わず、進行の合図を2回読む。 | 「いま行った環の判定が、画面の3番『確かめる』です」と受けて、測位の原理に戻す。 |
++| 09-50 | 事実 | 高 | 原稿第1段落と上段「基準局の要否」は、通常のRTKとネットワーク型RTKの違いを「基準局が要る／要らない」で覚えさせる。ネットワーク型にも基準局網があり、利用者が現場に固定局を置く必要性とは別の問い。 | 比較軸を「利用者が固定局を設けるか」「補正をどこから受けるか」とし、ネットワーク型では既設の基準局網を利用すると答える。 |
++| 09-50 | 原稿 | 中 | 第2段落「電離層、つまり上空で電波が遅れる原因」「2 周波で消せます」では、電離層という領域と信号の遅れが同じものになり、補正できる範囲も広すぎる。 | 「上空の電離層を通ると信号が遅れます。遅れ方が周波数によって違うので、2つを組み合わせて主な遅れを取り除けます」とする。 |
++| 09-50 | 計画 | 中 | 第3段落「今日の演習 1 がそのまま出ます」、09-42末段「試験で必ず問われます」は、講義計画の「試験で問われる型」を特定問題の出題確約に変える。続けて測量士補試験にも言及し、どの試験の予告かも曖昧。 | 「標高に直す問題は、今日の演習と同じ考え方で解けます」とし、学内の評価と資格試験の出題例を区別する。 |
++| 09-51 | 計画 | 中 | 下から1行目「方式の名前を使って書く」と原稿末段「資料の名前も」だけでは、配布課題の採点条件がそろわない。必要精度を数値で書くこと、資料の発行機関と閲覧日を記すことが伝わらない。 | 中央の題の繰り返しを減らし、「1事例・方式・必要な精度と理由」を残す。口頭で課題用紙の「書くこと」4項目と資料欄を指す。 |
++| 09-52 | 事実 | 高 | 原稿第1段落「水平も高さも求められる」「トータルステーションでも、レベルでも、GNSS でも測れます」は、レベルでも単独で各点の平面位置が決まるという説明になっている。 | 「レベルで点どうしの高低差を測りました。平面位置が分かっている点に、その標高を記入すると、次回の等高線の材料がそろいます」とつなぐ。 |
++| 09-53 | 面 | 中 | 題「標高差の食い違いは 0.856 m」だけでは、二つの標高差の測定が食い違ったように見える。答え帯は3点の標高を中央の3式と重複して示し、比較する2種類の差が下段に埋もれる。 | 帯には「楕円体高の差 13.686 m／標高差 12.830 m」を並べる。題で「二つの差の開きはジオイド高の差」と理由を言う。 |
++| 09-53 | 式 | 中 | 最下段「13.686 − 12.830 = 0.856 m = N_A − N_B」は結果から記号へ逆にたどる形で、0.856 mがなぜ場所による補正の差と分かるかを検算できない。原稿にある二つの N の数値はこの行にない。 | 上段の反復を省いた分で「楕円体高の差 − 標高差」と「32.195 m − 31.339 m」を上下に置き、どちらも0.856 mになる等号をそろえる。 |
++| 09-53 | 面 | 低 | 左上の小さな灰字「付録（次回の導入で使う答え）」は授業運営用の注記。次回に実際に投影すると、現在の答え合わせを「次回」と案内する。09-54も同じ。 | 投影用のタグは「前回の演習」にし、使用時期はノートで管理する。 |
++| 09-54 | 式 | 高 | 上段は東西 −33 mm、下段は突然「33 ≤ 40」。絶対値の記号も単位もなく、原稿も「東西の 33 mm」と符号を変えて読む。符号付きのまま比較する誤った方法でも、この例では正答になってしまう。 | 東西の列を $\lvert -33\,\mathrm{mm}\rvert = 33\,\mathrm{mm} \le 40\,\mathrm{mm}$ と組む。3成分とも閉合差の大きさで判定することを口に出す。 |
++| 09-54 | 不具合 | 中 | 上段は3成分、中段は2本の許容値、下段は3つの不等式をそれぞれ中央配置している。左端の23と右端の65は、対応する判定の真上に来ない。閉合差も超過した成分も黒一色。 | 空いている下半分を使い、南北・東西・高さを同じ3列に固定する。各列に符号付き閉合差、許容値、判定を置き、閉合差・超過を点検色の赤紫と「超過」の語で示す。 |
++| 09-54 | 原稿 | 中 | 冒頭「3 つの列を縦に足すと」と言うが、次回冒頭に映るこの面に元の4本の基線はない。また09-48で答案は「書けた人から提出」。何を足したかを次回の画面だけで追えない。 | 配布解答の高さの1列だけを使い、「8.214 − 15.630 + 21.377 − 13.896 = 0.065 m」と65 mmの出所を見せる。 |
++
++## (a) 筋のつながり
++
++09-39の再測から09-40へ移る意味は、「点検に通っても、高さをどこから測ったかは変わらない」の一言で伝わる。09-42→43では、札幌の計算で使った32.195 mを中央枠のモデルから得たと示せば、同じ引き算を三度説明せずに済む。09-44→45→46で共通する問いは「位置を知ったあと、機械は何と比べて動くか」。トラクタは目標線、建機は設計面、と順に答えると、09-47の標高換算に用途が生まれる。
++
++09-48→49→50は、演習を提出したあとに進行の合図と高さの式を繰り返し、方式の違いを学生自身が説明する場面がない。09-50の冒頭を「補正データを誰から受け取るか」とするだけでも、計画の到達目標をその場で確かめられる。09-52で第9回を終え、09-53・54を第10回冒頭で使う順序は計画どおり。翌週に持ち越すため、解答の面だけで比較対象と元データが追えることが大切になる。
++
++## (b) 原稿の読み時間
++
++依頼表と同じく、仕様の notes の文字数（空白・改行を含む）を毎分340字と300字で割った。図を指す間、学生の応答、配布・回収は別に時間がかかる。
++
++| 場面 | 字数 | 読み時間 | 授業で使える時間 |
++|---|---:|---:|---|
++| 講義末尾 09-40〜46 | 3,216字 | 9分28秒〜10分43秒 | 講義55分の内数。09-45・46の2枚だけで約3分10秒〜3分36秒。 |
++| 演習説明 09-47・48 | 747字 | 2分12秒〜2分29秒 | 説明込みで25分なら、学生が解けるのは合計22分31秒〜22分48秒。各問の10分・15分を丸々解答時間にすると超過する。 |
++| まとめ 09-49〜52 | 1,755字 | 5分10秒〜5分51秒 | 5分枠を速い側でも超える。毎分300字なら少なくとも255字を削り、さらに課題と持ち物を控える時間を取る。 |
++| 次回用付録 09-53・54 | 796字 | 2分20秒〜2分39秒 | 第10回冒頭に別計上。途中式を追う時間はこのほかに必要。 |
++
++参考に、講義枠全体（09-05〜46）は18,416字、54分10秒〜61分23秒。55分に収めるには平均約335字/分が必要で、340字/分でも間は合計約50秒しかない。この範囲では09-42の式の言い直し、09-45の効果の列挙、09-50の出題予告を先に縮めると、図と答案を見る時間を戻せる。
++
++## (c) 高校生がつまずきそうな所　上位5つ
++
++1. **ジオイドの起伏と水の流れ（09-41）**　橙の線は紙の上で右下がりに見える。原稿まで「沿って流れる」と言うと、水路の標高を何のために求めるのかが逆転する。
++2. **既知点からの差と新点の高さ（09-40・43）**　矢印の向きと長さだけを知っても、その先が海面より何m上かは決まらない。既知点の役割が抜けると h は受信機から直接出る数値としてしか残らない。
++3. **GNSSが位置を求める箇所と、機械が制御する箇所（09-44〜46）**　農機ではアンテナの位置と走行線からの横ずれ、建機では屋根の位置と刃先の高さが別々にある。図を見てもその間の計算が分からず、「RTKなら全部2 cm」と覚えやすい。
++4. **Nの読み替えと判定の単位・符号（09-47・48・54）**　Nがジオイド高から北方向に替わり、表はm、判定はmm、東西の符号は途中で消える。一度の計算で三つの読み替えが要る。
++5. **二つの高さの差が一致しない理由（09-47・53）**　どちらもAとBを引くので同じ値を期待しやすい。点ごとに引いたNが異なり、その差が0.856 m残ると数値で結べれば、計算ミスと区別できる。
+
+apply patch
+patch: completed
+C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying\notes\session09_20261210\review\round1_part3.md
+diff --git a/Surveying/notes/session09_20261210/review/round1_part3.md b/Surveying/notes/session09_20261210/review/round1_part3.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f049308d292bb9c47ba063cd2a9441bfd641191
+--- /dev/null
++++ b/Surveying/notes/session09_20261210/review/round1_part3.md
+@@ -0,0 +1,68 @@
++# 第9回 GNSS測量　初回査読（09-40〜09-54）
++
++| 枚 | 種別 | 重さ | 問題（どこが、なぜ困るか） | 直し方の案 |
++|---|---|---|---|---|
++| 09-40 | 原稿 | 中 | 第2段落「基線ベクトル、つまり 2 点を結ぶ向きと長さから、新点の座標が求まります」には出発点の座標がない。同じ向きと長さの矢印はどこにでも置ける。 | 「座標が分かっている基準局を出発点にして、測った矢印の先に新点を置きます」と言う。 |
++| 09-40 | 面 | 低 | 範囲全体で、下端の講義名と頁番号が小さな薄灰色。特にこの扉では「5 高さと活用」と進行表示があり、下端にも講義名を読む必要がない。 | 教室投影用では共通フッターを頁番号に絞る。以下の枚では同じ指摘を重ねない。 |
++| 09-41 | 事実 | 高 | 原稿末段「水はジオイドに沿って低い方へ流れます」は、図の橙の線に水を流す下り勾配があるという説明になる。ジオイド上では重力の位置エネルギーが等しく、線の紙面上の起伏から流向は読めない。 | 「橙の線は、静かな水面を陸の下まで延ばした基準です。用水路では、この基準から測った水面の高さが下流へ下がるようにします」と、基準面と水路を指し分ける。[国土地理院・ジオイドの定義](https://www.gsi.go.jp/buturisokuchi/grageo_geoidseika.html) |
++| 09-41 | 事実 | 中 | 右下「日本ではジオイドが 20〜40 m 上」は何より上かを省き、全国の上下限にも読める。国土地理院の説明には北海道・えりも岬周辺で約15 mの例がある。 | 「楕円体からの高さは場所で変わる」とし、次の計算に使う札幌の点を一例にする。[国土地理院・日本周辺のジオイド高](https://web1.gsi.go.jp/common/000213099.pdf#page=10) |
++| 09-41 | 原稿 | 中 | 第1段落「地球の中心を原点」「だから、そこから計算した高さは」では、なぜ図の青矢印が地球中心から始まらないのか説明できない。 | 「計算した点の位置を緯度・経度・高さに表し直します。そのとき青い楕円体面を高さゼロと決めます」と図に戻す。 |
++| 09-42 | 原稿 | 中 | 第2段落「N と H を縦に並べてみてください」。右図では橙と緑は既に縦に並ぶ。何を動かせばよいか分からず、直後にも同じ引き算を言い直す。 | 「右の橙を下からたどり、続いて緑をたどると、左の青と同じ高さに着きます」と一度だけ指す。 |
++| 09-42 | 事実 | 中 | 第3段落「札幌市内のある点」「GNSS で測った楕円体高が 48.352 m」は実測例として聞こえる。出典メモで位置に対応するのはジオイド高32.195 mで、楕円体高の観測記録は要確認。 | 「札幌のこの地点で、仮に楕円体高が48.352 mなら」とする。計算結果16.157 mはそのまま使える。 |
++| 09-43 | 事実 | 高 | 左枠「GNSS の観測と基線解析」、原稿第1段落「2 点の間の位置の差を計算する作業で、楕円体高 h が出ます」は、相対的な位置の差を新点の高さそのものにしている。配布資料第5節では、基線解析の出力はベクトルで、新点の座標・楕円体高は既知点に結び付けて求める。 | 左枠を「既知点と新点の位置の差を測る」とし、口頭で「既知点の座標を使って新点の位置を決め、そこから h を得ます」とつなぐ。網平均の計算は配布資料に任せられる。 |
++| 09-43 | 事実 | 中 | 原稿第3段落は「国の標高そのもの」と全国に話を広げるが、右枠の式には適用範囲がない。一部離島の地域の標高には基準面補正量も使う。札幌の例から全国一律の手順に一般化される。 | 数式に注記を足す代わりに、口頭で「ここでは東京湾平均海面を基準にする地点を扱います」と範囲を示す。[国土地理院・標高成果の改定](https://www.gsi.go.jp/sokuchikijun/hyoko2024rev.html) |
++| 09-43 | つながり | 中 | 09-42末尾で「N は、いったいどこから」と聞いた直後、原稿は「3 つの高さは、手に入れ方がそれぞれ違います」と左枠の h に戻る。答えの中央枠が第2段落まで出てこない。 | 最初に中央を指して「今測った点の緯度・経度をモデルに入れると、その場所の N が返ります」と答え、左右を結ぶ。 |
++| 09-44 | 原稿 | 中 | 冒頭「使っている方式は、機械によって違います」と末段「方式が違うだけで」が、機械の種類と精度を一対一に結び付ける。左列は空の開け方、中央・右列は補正の受け方も説明しており、比較条件がそろっていない。 | 「補正を使わないスマホと、補正を受ける農機・建機の例」と導入し、数値は条件付きの目安、2〜3 cmは水平位置の目安と明示する。 |
++| 09-44 | 図 | 中 | 左のスマホ画面で現在地が青い点。講義で「求める受信機の位置」に割り当てた橙と逆で、既知点の図記号に見える。 | 現在地の点だけを橙にする。 |
++| 09-45 | 事実 | 高 | 題と第2段落「ずれは 2〜3 cm で済みます」が、RTKでアンテナの水平位置を知る精度を、実際の車体・作業機が目標線を保つ精度に読み替えている。操舵の追従や地面の条件も関わる。 | 2〜3 cmには「水平測位の目安」と付ける。走行については「測った位置と目標線との横ずれを小さくする」と説明し、走行誤差を数値で示す場合だけ条件付きの実測値を使う。[農研機構・直進作業の精度測定例](https://www.naro.go.jp/project/results/laboratory/harc/2005/cryo05-16.html) |
++| 09-45 | 図 | 高 | 図右端「ずれ」の寸法線は上端が3本目の予定線、下端が宙に浮いた短い横棒。車体は予定線の真上で実軌跡がない。仕様の「隣り合う 2 本の走行線の間隔」も作業幅を指し、横ずれとは別の量になる。 | 予定線と、そこから少し外れた実際の車体中心の軌跡を描く。同じ進行位置で両者を赤紫の短い両矢印で結ぶ。 |
++| 09-45 | 原稿 | 中 | 第2段落「経験の浅い人でも熟練者と同じ作業」が、図で扱った直線追従から農作業全体の同等性に広がる。 | 効果は「経験が浅くても直線を保ちやすい」に絞り、隣の列との重なりが減る理由につなぐ。 |
++| 09-45 | 原稿 | 中 | 第3段落「全国で出荷された約 48,000 台」は何を数えたか主語がなく、トラクタの台数に聞こえる。北海道の統計が数えているのは自動操舵システム。 | 「自動操舵システムの累計出荷は」で始める。全国約48,000台、北海道向け約27,000台という丸めは統計と合う。[北海道・自動操舵システム出荷統計](https://www.pref.hokkaido.lg.jp/ns/gjf/a0007/b0003/smart_guidance.html) |
++| 09-46 | 事実 | 高 | 左図では屋根のアンテナと地面の刃先が離れているのに、原稿第2段落は「RTK 法で刃先の位置を数 cm の精度で求めます」と飛ぶ。屋根が同じ位置でも刃を上げ下げすれば刃先の高さは変わる。 | 屋根と刃先を順に指し、「屋根の位置をGNSSで測り、車体の傾きや刃の動きを使って刃先の位置を計算します」と一文入れる。[国土交通省・ブルドーザの機器構成例](https://www.cgr.mlit.go.jp/icon/pdf/dokou_shoshin_ver30.pdf#page=74) |
++| 09-46 | 図 | 中 | 左下の「設計の面」は緑の破線。09-45の予定走行線も緑で、2枚続けて事前に決めた目標を「測る量」の色で描いている。特にこの図では、実際に測った地面と設計面を取り違えると、赤紫の矢印の意味が逆になる。 | 設計面と予定走行線を既知の目標として青の破線に統一し、刃先の橙・設計との差の赤紫を残す。 |
++| 09-46 | つながり | 中 | 第2段落は赤紫の矢印を「あと削る高さ」と説明するが、GNSS側と設計データ側の高さの基準をそろえる手順に触れない。末尾は「演習 1 では標高の計算」とだけ告げるため、直前の現場と演習が切れる。 | 「この差を出すには、刃先と設計面を同じ標高で比べます。まず測った点を標高に直してみましょう」で演習に渡す。 |
++| 09-47 | 面 | 中 | 下枠(2)「A と B の標高差」は引く順序を指定しない。原稿と演習用紙はA−Bを指定する一方、配布解答の採点欄は逆順も認める。投影だけを見た学生は自分の負の答えを誤答と思う。 | 面の(2)に「ともに A−B」と入れ、逆順で一貫した解答をどう扱うかを解答欄でもそろえる。 |
++| 09-47 | 計画 | 中 | 原稿第2段落「なぜ一致しないのかを、自分の言葉で」の直後に「ジオイド高は場所によって違う」と、配布解答が採点する理由をそのまま読み上げる。計算できても理由を説明できるかを確かめにくい。 | 最初のヒントは「A と B で、どの列の値が変わりましたか」にとどめ、理由の文は次回の答え合わせに回す。 |
++| 09-48 | 原稿 | 中 | 表見出しの ΔN・ΔE・ΔU を第2段落では「デルタ エヌ、イー、ユー」と読むだけ。直前の演習で N はジオイド高だったため、ΔN をジオイド高の差と読みやすい。 | 表を左から指して「この表の N は北、E は東、U は上。同じ向きの移動量だけを一周分足します」と言う。 |
++| 09-48 | 原稿 | 中 | 第2段落「縦に足して、環閉合差を mm で出します」では、表の単位 m から判定の単位 mm に切り替える操作が抜ける。高さの列の合計0.065を、そのまま60と比べると合否が逆になる。 | 「表は m のまま足す。最後に各合計を1,000倍して mm にそろえる」と、足す手順と判定する手順を分ける。 |
++| 09-49 | 面 | 中 | 3行目「固定解と環閉合差で点検。超えたら再測」は、何が何を超えるのかを落としている。固定解かどうかの確認と、数値の大小を比べる確認を区別できない。 | 「固定解か。各成分の閉合差の大きさは許容内か」と二つの質問にする。 |
++| 09-49 | 原稿 | 中 | 第2段落「誤差の多くは近くの 2 点に共通して入るので、2 台で同時に測って差を取ると消えます」では、両地点でよく似た大気の遅れまでゼロになると聞こえる。直後に行う閉合の点検の必要性も弱まる。 | 「同じ分は差を取ると消えます。少し違う分や片方だけに入る反射は残るので、次の点検が要ります」と3行目に渡す。 |
++| 09-49 | つながり | 中 | 09-48末尾「今日の 4 つの動詞を振り返ります」の直後が「では、今日の 4 つの動詞を振り返りましょう」。直前の演習が4点のどこに当たるかを言わず、進行の合図を2回読む。 | 「いま行った環の判定が、画面の3番『確かめる』です」と受けて、測位の原理に戻す。 |
++| 09-50 | 事実 | 高 | 原稿第1段落と上段「基準局の要否」は、通常のRTKとネットワーク型RTKの違いを「基準局が要る／要らない」で覚えさせる。ネットワーク型にも基準局網があり、利用者が現場に固定局を置く必要性とは別の問い。 | 比較軸を「利用者が固定局を設けるか」「補正をどこから受けるか」とし、ネットワーク型では既設の基準局網を利用すると答える。 |
++| 09-50 | 原稿 | 中 | 第2段落「電離層、つまり上空で電波が遅れる原因」「2 周波で消せます」では、電離層という領域と信号の遅れが同じものになり、補正できる範囲も広すぎる。 | 「上空の電離層を通ると信号が遅れます。遅れ方が周波数によって違うので、2つを組み合わせて主な遅れを取り除けます」とする。 |
++| 09-50 | 計画 | 中 | 第3段落「今日の演習 1 がそのまま出ます」、09-42末段「試験で必ず問われます」は、講義計画の「試験で問われる型」を特定問題の出題確約に変える。続けて測量士補試験にも言及し、どの試験の予告かも曖昧。 | 「標高に直す問題は、今日の演習と同じ考え方で解けます」とし、学内の評価と資格試験の出題例を区別する。 |
++| 09-51 | 計画 | 中 | 下から1行目「方式の名前を使って書く」と原稿末段「資料の名前も」だけでは、配布課題の採点条件がそろわない。必要精度を数値で書くこと、資料の発行機関と閲覧日を記すことが伝わらない。 | 中央の題の繰り返しを減らし、「1事例・方式・必要な精度と理由」を残す。口頭で課題用紙の「書くこと」4項目と資料欄を指す。 |
++| 09-52 | 事実 | 高 | 原稿第1段落「水平も高さも求められる」「トータルステーションでも、レベルでも、GNSS でも測れます」は、レベルでも単独で各点の平面位置が決まるという説明になっている。 | 「レベルで点どうしの高低差を測りました。平面位置が分かっている点に、その標高を記入すると、次回の等高線の材料がそろいます」とつなぐ。 |
++| 09-53 | 面 | 中 | 題「標高差の食い違いは 0.856 m」だけでは、二つの標高差の測定が食い違ったように見える。答え帯は3点の標高を中央の3式と重複して示し、比較する2種類の差が下段に埋もれる。 | 帯には「楕円体高の差 13.686 m／標高差 12.830 m」を並べる。題で「二つの差の開きはジオイド高の差」と理由を言う。 |
++| 09-53 | 式 | 中 | 最下段「13.686 − 12.830 = 0.856 m = N_A − N_B」は結果から記号へ逆にたどる形で、0.856 mがなぜ場所による補正の差と分かるかを検算できない。原稿にある二つの N の数値はこの行にない。 | 上段の反復を省いた分で「楕円体高の差 − 標高差」と「32.195 m − 31.339 m」を上下に置き、どちらも0.856 mになる等号をそろえる。 |
++| 09-53 | 面 | 低 | 左上の小さな灰字「付録（次回の導入で使う答え）」は授業運営用の注記。次回に実際に投影すると、現在の答え合わせを「次回」と案内する。09-54も同じ。 | 投影用のタグは「前回の演習」にし、使用時期はノートで管理する。 |
++| 09-54 | 式 | 高 | 上段は東西 −33 mm、下段は突然「33 ≤ 40」。絶対値の記号も単位もなく、原稿も「東西の 33 mm」と符号を変えて読む。符号付きのまま比較する誤った方法でも、この例では正答になってしまう。 | 東西の列を $\lvert -33\,\mathrm{mm}\rvert = 33\,\mathrm{mm} \le 40\,\mathrm{mm}$ と組む。3成分とも閉合差の大きさで判定することを口に出す。 |
++| 09-54 | 不具合 | 中 | 上段は3成分、中段は2本の許容値、下段は3つの不等式をそれぞれ中央配置している。左端の23と右端の65は、対応する判定の真上に来ない。閉合差も超過した成分も黒一色。 | 空いている下半分を使い、南北・東西・高さを同じ3列に固定する。各列に符号付き閉合差、許容値、判定を置き、閉合差・超過を点検色の赤紫と「超過」の語で示す。 |
++| 09-54 | 原稿 | 中 | 冒頭「3 つの列を縦に足すと」と言うが、次回冒頭に映るこの面に元の4本の基線はない。また09-48で答案は「書けた人から提出」。何を足したかを次回の画面だけで追えない。 | 配布解答の高さの1列だけを使い、「8.214 − 15.630 + 21.377 − 13.896 = 0.065 m」と65 mmの出所を見せる。 |
++
++## (a) 筋のつながり
++
++09-39の再測から09-40へ移る意味は、「点検に通っても、高さをどこから測ったかは変わらない」の一言で伝わる。09-42→43では、札幌の計算で使った32.195 mを中央枠のモデルから得たと示せば、同じ引き算を三度説明せずに済む。09-44→45→46で共通する問いは「位置を知ったあと、機械は何と比べて動くか」。トラクタは目標線、建機は設計面、と順に答えると、09-47の標高換算に用途が生まれる。
++
++09-48→49→50は、演習を提出したあとに進行の合図と高さの式を繰り返し、方式の違いを学生自身が説明する場面がない。09-50の冒頭を「補正データを誰から受け取るか」とするだけでも、計画の到達目標をその場で確かめられる。09-52で第9回を終え、09-53・54を第10回冒頭で使う順序は計画どおり。翌週に持ち越すため、解答の面だけで比較対象と元データが追えることが大切になる。
++
++## (b) 原稿の読み時間
++
++依頼表と同じく、仕様の notes の文字数（空白・改行を含む）を毎分340字と300字で割った。図を指す間、学生の応答、配布・回収は別に時間がかかる。
++
++| 場面 | 字数 | 読み時間 | 授業で使える時間 |
++|---|---:|---:|---|
++| 講義末尾 09-40〜46 | 3,216字 | 9分28秒〜10分43秒 | 講義55分の内数。09-45・46の2枚だけで約3分10秒〜3分36秒。 |
++| 演習説明 09-47・48 | 747字 | 2分12秒〜2分29秒 | 説明込みで25分なら、学生が解けるのは合計22分31秒〜22分48秒。各問の10分・15分を丸々解答時間にすると超過する。 |
++| まとめ 09-49〜52 | 1,755字 | 5分10秒〜5分51秒 | 5分枠を速い側でも超える。毎分300字なら少なくとも255字を削り、さらに課題と持ち物を控える時間を取る。 |
++| 次回用付録 09-53・54 | 796字 | 2分20秒〜2分39秒 | 第10回冒頭に別計上。途中式を追う時間はこのほかに必要。 |
++
++参考に、講義枠全体（09-05〜46）は18,416字、54分10秒〜61分23秒。55分に収めるには平均約335字/分が必要で、340字/分でも間は合計約50秒しかない。この範囲では09-42の式の言い直し、09-45の効果の列挙、09-50の出題予告を先に縮めると、図と答案を見る時間を戻せる。
++
++## (c) 高校生がつまずきそうな所　上位5つ
++
++1. **ジオイドの起伏と水の流れ（09-41）**　橙の線は紙の上で右下がりに見える。原稿まで「沿って流れる」と言うと、水路の標高を何のために求めるのかが逆転する。
++2. **既知点からの差と新点の高さ（09-40・43）**　矢印の向きと長さだけを知っても、その先が海面より何m上かは決まらない。既知点の役割が抜けると h は受信機から直接出る数値としてしか残らない。
++3. **GNSSが位置を求める箇所と、機械が制御する箇所（09-44〜46）**　農機ではアンテナの位置と走行線からの横ずれ、建機では屋根の位置と刃先の高さが別々にある。図を見てもその間の計算が分からず、「RTKなら全部2 cm」と覚えやすい。
++4. **Nの読み替えと判定の単位・符号（09-47・48・54）**　Nがジオイド高から北方向に替わり、表はm、判定はmm、東西の符号は途中で消える。一度の計算で三つの読み替えが要る。
++5. **二つの高さの差が一致しない理由（09-47・53）**　どちらもAとBを引くので同じ値を期待しやすい。点ごとに引いたNが異なり、その差が0.856 m残ると数値で結べれば、計算ミスと区別できる。
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$rows = @(Get-Content -Encoding utf8 notes/session09_20261210/review/round1_part3.md | Where-Object { $_ -match '"'"'^'"\\| 09-' })
+"'$rows | ForEach-Object {($_ -split '"'\\|')[3].Trim()} | Group-Object | Select-Object Name,Count
+"'$ids = $rows | ForEach-Object {($_ -split '"'\\|')[1].Trim()} | Sort-Object -Unique
+\"対象枚数 "'$($ids.Count) / 指摘数 $($rows.Count) / 表の列数不一致 $(@($rows | Where-Object {($_ -split '"'\\|').Count -ne 7}).Count)\"
+Get-Content -Encoding utf8 notes/session09_20261210/review/round1_part3.md | Select-Object -Last 6
+rg -n 'GNSS.*観測|1,000' notes/session09_20261210/review/round1_part3.md | Measure-Object | Select-Object -ExpandProperty Count" in C:\Users\<user>\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 696ms:
+
+Name Count
+---- -----
+中       27
+低        2
+高        8
+対象枚数 15 / 指摘数 37 / 表の列数不一致 0
+
+1. **ジオイドの起伏と水の流れ（09-41）**　橙の線は紙の上で右下がりに見える。原稿まで「沿って流れる」と言うと、水路の標高を何のために求めるのかが逆転する。
+2. **既知点からの差と新点の高さ（09-40・43）**　矢印の向きと長さだけを知っても、その先が海面より何m上かは決まらない。既知点の役割が抜けると h は受信機から直接出る数値としてしか残らない。
+3. **GNSSが位置を求める箇所と、機械が制御する箇所（09-44〜46）**　農機ではアンテナの位置と走行線からの横ずれ、建機では屋根の位置と刃先の高さが別々にある。図を見てもその間の計算が分からず、「RTKなら全部2 cm」と覚えやすい。
+4. **Nの読み替えと判定の単位・符号（09-47・48・54）**　Nがジオイド高から北方向に替わり、表はm、判定はmm、東西の符号は途中で消える。一度の計算で三つの読み替えが要る。
+5. **二つの高さの差が一致しない理由（09-47・53）**　どちらもAとBを引くので同じ値を期待しやすい。点ごとに引いたNが異なり、その差が0.856 m残ると数値で結べれば、計算ミスと区別できる。
+3
+
+
+
+codex
+[査読結果（09-40〜09-54）](notes/session09_20261210/review/round1_part3.md) に、**高8件・中27件・低2件、計37件**を記録しました。授業前に優先して直したいのは次の5件です。
+
+1. **09-41**　「水はジオイドに沿って低い方へ流れる」は誤りです。ジオイドは重力の等ポテンシャル面で、図の橙線の起伏は水が流れる勾配を表しません。[国土地理院・ジオイドの定義](https://www.gsi.go.jp/buturisokuchi/grageo_geoidseika.html)
+2. **09-43**　「基線解析で楕円体高が出る」という説明は、2点の位置の差を既知点の座標に結び付けて、新点の高さを決める手順を飛ばしています。
+3. **09-45**　RTKの水平測位精度「2〜3 cm」を、そのままトラクタの走行誤差としています。図の寸法線にも、比較対象となる実際の走行軌跡がありません。
+4. **09-46**　屋根のアンテナから刃先の位置を求める説明に、車体の傾きと刃の動きが抜けています。屋根が同じ位置でも、刃を下げれば刃先の高さは変わります。
+5. **09-52**　「水平も高さも求められる」に続けてレベルを挙げており、レベル単独で平面位置まで決まると聞こえます。
+
+演習2問の数値は配布解答と一致しました。時間面では、**まとめ4枚だけで読み上げに5分10秒〜5分51秒**かかり、課題や持ち物を控える前に5分枠を超えます。
+tokens used
+125,199

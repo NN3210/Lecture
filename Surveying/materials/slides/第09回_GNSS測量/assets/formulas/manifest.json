@@ -1,0 +1,268 @@
+{
+  "6750af6bcc006f98": {
+    "tex": "\\lv{H} = \\kn{h} - \\tg{N}",
+    "file": "6750af6bcc006f98.png",
+    "width_ex": 11.183333333333334,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "c90a0a386f84ef3f": {
+    "tex": "\\lv{H}",
+    "file": "c90a0a386f84ef3f.png",
+    "width_ex": 2.0833333333333335,
+    "height_ex": 1.6833333333333333,
+    "px_per_ex": 60
+  },
+  "b005f0723f3b9e90": {
+    "tex": "\\tg{N}",
+    "file": "b005f0723f3b9e90.png",
+    "width_ex": 2.0833333333333335,
+    "height_ex": 1.6833333333333333,
+    "px_per_ex": 60
+  },
+  "7893ee2b1cb4cef7": {
+    "tex": "\\kn{h}",
+    "file": "7893ee2b1cb4cef7.png",
+    "width_ex": 1.3,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "3a7f6ff608c73dab": {
+    "tex": "\\lv{r} = c\\,t",
+    "file": "3a7f6ff608c73dab.png",
+    "width_ex": 6.25,
+    "height_ex": 1.5833333333333333,
+    "px_per_ex": 60
+  },
+  "35221a59309401ff": {
+    "tex": "t = \\dfrac{20{,}200\\U{km}}{299{,}792\\U{km/s}} \\approx 0.067\\U{s}",
+    "file": "35221a59309401ff.png",
+    "width_ex": 27.2,
+    "height_ex": 5.433333333333334,
+    "px_per_ex": 60
+  },
+  "47fde241af6fa00d": {
+    "tex": "\\lv{r}",
+    "file": "47fde241af6fa00d.png",
+    "width_ex": 1.0833333333333333,
+    "height_ex": 1.1666666666666667,
+    "px_per_ex": 60
+  },
+  "84a516841ba77a5b": {
+    "tex": "c",
+    "file": "84a516841ba77a5b.png",
+    "width_ex": 1.05,
+    "height_ex": 1.1666666666666667,
+    "px_per_ex": 60
+  },
+  "8efd86fb78a56a51": {
+    "tex": "t",
+    "file": "8efd86fb78a56a51.png",
+    "width_ex": 0.85,
+    "height_ex": 1.5833333333333333,
+    "px_per_ex": 60
+  },
+  "d703b2b4f52ec2b9": {
+    "tex": "\\lv{\\rho_i} = \\sqrt{(\\kn{X_i} - \\tg{x})^2 + (\\kn{Y_i} - \\tg{y})^2 + (\\kn{Z_i} - \\tg{z})^2} + c\\,\\er{\\delta t}",
+    "file": "d703b2b4f52ec2b9.png",
+    "width_ex": 45.68333333333333,
+    "height_ex": 4.216666666666667,
+    "px_per_ex": 60
+  },
+  "6220a5d2a6a63399": {
+    "tex": "i = 1, 2, 3, 4",
+    "file": "6220a5d2a6a63399.png",
+    "width_ex": 11.383333333333333,
+    "height_ex": 2.1166666666666667,
+    "px_per_ex": 60
+  },
+  "d4a946833c380b24": {
+    "tex": "\\lv{\\rho_i}",
+    "file": "d4a946833c380b24.png",
+    "width_ex": 1.8166666666666667,
+    "height_ex": 1.6333333333333333,
+    "px_per_ex": 60
+  },
+  "b5e1f3afc480ad0b": {
+    "tex": "(\\kn{X_i},\\kn{Y_i},\\kn{Z_i})",
+    "file": "b5e1f3afc480ad0b.png",
+    "width_ex": 10.45,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "3cdde39ec7a35f8c": {
+    "tex": "(\\tg{x},\\tg{y},\\tg{z})",
+    "file": "3cdde39ec7a35f8c.png",
+    "width_ex": 6.95,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "046bd91b24abc82b": {
+    "tex": "\\er{\\delta t}",
+    "file": "046bd91b24abc82b.png",
+    "width_ex": 1.8333333333333333,
+    "height_ex": 1.7833333333333334,
+    "px_per_ex": 60
+  },
+  "d267463e63b5108c": {
+    "tex": "\\begin{aligned} \\tg{X_B} &= \\kn{X_A} + \\lv{\\Delta X} \\\\ \\tg{Y_B} &= \\kn{Y_A} + \\lv{\\Delta Y} \\\\ \\tg{Z_B} &= \\kn{Z_A} + \\lv{\\Delta Z} \\end{aligned}",
+    "file": "d267463e63b5108c.png",
+    "width_ex": 16.216666666666665,
+    "height_ex": 8,
+    "px_per_ex": 60
+  },
+  "5c7434d9a685bdc7": {
+    "tex": "(\\kn{X_A},\\kn{Y_A},\\kn{Z_A})",
+    "file": "5c7434d9a685bdc7.png",
+    "width_ex": 12.4,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "d83f4670669bcc62": {
+    "tex": "(\\lv{\\Delta X},\\lv{\\Delta Y},\\lv{\\Delta Z})",
+    "file": "d83f4670669bcc62.png",
+    "width_ex": 14.45,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "7a39f963a9db83c6": {
+    "tex": "(\\tg{X_B},\\tg{Y_B},\\tg{Z_B})",
+    "file": "7a39f963a9db83c6.png",
+    "width_ex": 12.433333333333334,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "1afd1a423b33efe1": {
+    "tex": "\\lv{r} = (\\er{k} + \\lv{\\varphi})\\,\\lambda",
+    "file": "1afd1a423b33efe1.png",
+    "width_ex": 12.966666666666667,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "096d6fec91aa7424": {
+    "tex": "\\er{k}",
+    "file": "096d6fec91aa7424.png",
+    "width_ex": 1.1833333333333333,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "9c59f185f7128de3": {
+    "tex": "\\lv{\\varphi}",
+    "file": "9c59f185f7128de3.png",
+    "width_ex": 1.4333333333333333,
+    "height_ex": 1.6333333333333333,
+    "px_per_ex": 60
+  },
+  "b3931f1ce298c536": {
+    "tex": "\\lambda",
+    "file": "b3931f1ce298c536.png",
+    "width_ex": 1.3,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "49cbd4f195f6f38c": {
+    "tex": "\\er{w_N} = \\lv{\\Delta N_{AB}} + \\lv{\\Delta N_{BC}} + \\lv{\\Delta N_{CA}}",
+    "file": "49cbd4f195f6f38c.png",
+    "width_ex": 30.666666666666668,
+    "height_ex": 2.15,
+    "px_per_ex": 60
+  },
+  "4d66c0509b32c7ac": {
+    "tex": "\\er{w_N}",
+    "file": "4d66c0509b32c7ac.png",
+    "width_ex": 3.216666666666667,
+    "height_ex": 1.4833333333333334,
+    "px_per_ex": 60
+  },
+  "a526127bac82abf2": {
+    "tex": "\\lv{\\Delta N_{AB}}",
+    "file": "a526127bac82abf2.png",
+    "width_ex": 6.233333333333333,
+    "height_ex": 2.1,
+    "px_per_ex": 60
+  },
+  "d93ac8a667051c12": {
+    "tex": "\\er{w_E}, \\er{w_U}",
+    "file": "d93ac8a667051c12.png",
+    "width_ex": 7.066666666666666,
+    "height_ex": 1.5833333333333333,
+    "px_per_ex": 60
+  },
+  "9e0c045c86c8d7c9": {
+    "tex": "\\lvert\\er{w_N}\\rvert, \\lvert\\er{w_E}\\rvert \\le 20\\U{mm}\\,\\sqrt{n} \\qquad \\lvert\\er{w_U}\\rvert \\le 30\\U{mm}\\,\\sqrt{n}",
+    "file": "9e0c045c86c8d7c9.png",
+    "width_ex": 44.65,
+    "height_ex": 2.5833333333333335,
+    "px_per_ex": 60
+  },
+  "3a210eb092a9c1b8": {
+    "tex": "n = 3{:}\\; 20\\U{mm}\\times\\sqrt{3} \\approx 34.6\\U{mm} \\quad 30\\U{mm}\\times\\sqrt{3} \\approx 52.0\\U{mm}",
+    "file": "3a210eb092a9c1b8.png",
+    "width_ex": 55.95,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "d1854cae891ec7b2": {
+    "tex": "n",
+    "file": "d1854cae891ec7b2.png",
+    "width_ex": 1.4166666666666667,
+    "height_ex": 1.1666666666666667,
+    "px_per_ex": 60
+  },
+  "6d10f2c900488cf8": {
+    "tex": "\\er{w_N}, \\er{w_E}",
+    "file": "6d10f2c900488cf8.png",
+    "width_ex": 7.266666666666667,
+    "height_ex": 1.5833333333333333,
+    "px_per_ex": 60
+  },
+  "e7222cc3766624cc": {
+    "tex": "\\er{w_U}",
+    "file": "e7222cc3766624cc.png",
+    "width_ex": 3.033333333333333,
+    "height_ex": 1.5166666666666666,
+    "px_per_ex": 60
+  },
+  "5de075aefd7a9e8e": {
+    "tex": "\\lv{H} = 48.352 - 32.195 = 16.157\\U{m}",
+    "file": "5de075aefd7a9e8e.png",
+    "width_ex": 31.966666666666665,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "b2f236ec2810caf6": {
+    "tex": "H = h - N",
+    "file": "b2f236ec2810caf6.png",
+    "width_ex": 11.183333333333334,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "9a2a095a985074ac": {
+    "tex": "\\begin{aligned} H_A &= 57.812 - 32.195 = 25.617\\U{m} \\\\ H_B &= 44.126 - 31.339 = 12.787\\U{m} \\\\ H_C &= 39.404 - 37.098 = \\phantom{0}2.306\\U{m} \\end{aligned}",
+    "file": "9a2a095a985074ac.png",
+    "width_ex": 33.25,
+    "height_ex": 7.95,
+    "px_per_ex": 60
+  },
+  "5e532884e7a6ecea": {
+    "tex": "H_A - H_B = 12.830\\U{m} \\qquad h_A - h_B = 13.686\\U{m}",
+    "file": "5e532884e7a6ecea.png",
+    "width_ex": 45.166666666666664,
+    "height_ex": 2.05,
+    "px_per_ex": 60
+  },
+  "2de5627494eb7baa": {
+    "tex": "\\begin{aligned} (h_A - h_B) - (H_A - H_B) &= 13.686 - 12.830 = 0.856\\U{m} \\\\ N_A - N_B &= 32.195 - 31.339 = 0.856\\U{m} \\end{aligned}",
+    "file": "2de5627494eb7baa.png",
+    "width_ex": 52.46666666666667,
+    "height_ex": 5.116666666666666,
+    "px_per_ex": 60
+  },
+  "7c302759712d8592": {
+    "tex": "\\begin{array}{ccc} \\er{w_N} = +23\\U{mm} & \\er{w_E} = -33\\U{mm} & \\er{w_U} = +65\\U{mm} \\\\[0.5ex] \\begin{array}{c}20\\U{mm}\\times\\sqrt{4}\\\\[-0.45ex]{}=40\\U{mm}\\end{array} & \\begin{array}{c}20\\U{mm}\\times\\sqrt{4}\\\\[-0.45ex]{}=40\\U{mm}\\end{array} & \\begin{array}{c}30\\U{mm}\\times\\sqrt{4}\\\\[-0.45ex]{}=60\\U{mm}\\end{array} \\\\[0.5ex] \\begin{array}{c}\\lvert\\er{w_N}\\rvert = 23\\U{mm}\\\\[-0.45ex]{}\\le 40\\U{mm}\\end{array} & \\begin{array}{c}\\lvert\\er{w_E}\\rvert = 33\\U{mm}\\\\[-0.45ex]{}\\le 40\\U{mm}\\end{array} & \\begin{array}{c}\\lvert\\er{w_U}\\rvert = 65\\U{mm}\\\\[-0.45ex]{}>60\\U{mm}\\end{array} \\end{array}",
+    "file": "7c302759712d8592.png",
+    "width_ex": 47.45,
+    "height_ex": 15.216666666666667,
+    "px_per_ex": 60
+  }
+}
