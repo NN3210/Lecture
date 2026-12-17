@@ -335,7 +335,7 @@ def validate_slide(path):
         R.err("id", f"id の形が違う: {sid!r}")
         sid = path.stem
     sess = d.get("session")
-    if sess not in (7, 8, 9, 78) or f"{sess:02d}" != sid[:2]:
+    if sess not in (7, 8, 9, 10, 78) or f"{sess:02d}" != sid[:2]:
         R.err("session", f"session {sess!r} が id と合わない")
     if d.get("section_no") not in SECTION_NOS:
         R.err("section_no", f"section_no が不正: {d.get('section_no')!r}")
