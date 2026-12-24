@@ -1,0 +1,12 @@
+{
+  "id": "k02",
+  "src": 2,
+  "title": null,
+  "ops": [
+    {"op": "replace_text", "shape": 6, "find": "農地環境保全学", "to": "地域環境計画学"}
+  ],
+  "notes_append": null,
+  "notes_replace": null,
+  "change_log": "表紙の科目名を「農地環境保全学」から今回の科目「地域環境計画学」に直した（構成案 §4。調査メモは不使用）。",
+  "refs": []
+}

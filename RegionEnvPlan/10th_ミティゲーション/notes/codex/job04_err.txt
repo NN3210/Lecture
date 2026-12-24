@@ -1,0 +1,507 @@
+OpenAI Codex v0.179.0
+--------
+workdir: %USERPROFILE%\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2a56d-1701-7031-a3bc-75c751f25ef2
+--------
+user
+# job04 絵 1 点（野生動物の横断橋）
+
+作業ディレクトリは、Lecture リポジトリの `RegionEnvPlan/10th_ミティゲーション/`。
+講義スライドに置く絵を 1 点、画像生成で作ってください。
+
+## 読むもの
+
+- `specs/n15.json` の `figure.request`（何を描くか）と、その枚の `title`・`body`（絵が支える話）
+- `notes/02_指針.md` の §1（スライドの地は F2F2F2、色は落ち着いた緑・青・灰）
+
+## 作るもの
+
+`figures/n15_wildlife_bridge.png`（置き場は幅 14.3 × 高さ 13.6 cm。ほぼ正方形で、長辺 1,400 px 以上）
+
+- 画像生成の機能で描く。**絵の中に文字・数字・記号・ロゴ・標識の字を入れない**。
+- 内容：高速道路をまたぐ、草や木の生えた幅の広い橋（野生動物の横断橋）を、シカとキツネが渡っている。下の道路には車が数台。斜め上から見た構図で、橋が道路の上を越えて両側の森をつないでいることが一目で分かる。
+- 絵柄：平らな色で塗った、線の少ない説明用のイラスト（教科書の挿絵の調子）。写真風にしない。色は落ち着いた緑・青・灰に、動物だけ茶色。地は F2F2F2 に近い明るい灰か白。
+- 実在の橋・場所・企業を写さない。人物は描かない。
+- 出来た絵を**自分で見て**、文字が紛れ込んでいないか、動物の体が不自然でないか（脚の数、頭の向き）を確かめる。だめなら描き直す（3 回まで）。
+- 縦横比が置き場（14.3 : 13.6）と 15% 以上ずれるときは、Pillow で中央を切り抜いて合わせる。
+
+## 書いてよい場所
+
+`figures/n15_wildlife_bridge.png`、作業用に `build/job04_work/`（途中の画像）。
+
+## 禁止
+
+- git の操作。PowerPoint などのアプリの起動・操作、COM。
+- 画像生成のほかのネットワーク取得、パッケージのインストール。
+- `specs/` と `notes/` の変更、上に書いていないファイルの変更・削除。
+
+## 報告（最後の返答）
+
+- 出来た画像の大きさ（px）と、描き直した回数。
+- 文字が無いこと・動物の体を確かめた結果。
+- 画像生成が使えなかった場合は、そのことと理由（その場合は代わりの絵を作らず、報告だけする）。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (%USERPROFILE%\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (%USERPROFILE%\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+指定の資料を確認してから、画像生成スキルで横断橋の挿絵を作ります。生成後は絵を拡大して、文字の混入やシカとキツネの脚、頭の向きを確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath '~/.codex/skills/.system/imagegen/SKILL.md' -Raw -Encoding UTF8
+if (Test-Path -LiteralPath 'AGENTS.md') {Get-Content -LiteralPath 'AGENTS.md' -Raw -Encoding UTF8}
+Get-Content -LiteralPath 'specs/n15.json' -Raw -Encoding UTF8
+Get-Content -LiteralPath 'notes/02_指針.md' -Encoding UTF8 | Select-Object -First 45
+Get-ChildItem -Name
+Test-Path -LiteralPath 'figures/n15_wildlife_bridge.png'
+Get-Command python | Select-Object -ExpandProperty Source" in %USERPROFILE%\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 781ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+{
+  "id": "n15",
+  "type": "bullets_fig",
+  "title": "道路が分ける、橋がつなぐ",
+  "source": "カリフォルニア州 2026",
+  "lead": [],
+  "body": [
+    {"t": "道路は生息地を分け、動物の移動を妨げる", "lv": 0},
+    {"t": "ロサンゼルス：2026年12月、10車線をまたぐ**横断橋**が開通", "lv": 0},
+    {"t": "カナダの3国立公園：49の横断施設と**柵**で衝突が8割超減（2025年）", "lv": 0},
+    {"t": "国が管理する国道で動物の事故死：約7万件（2022年度）", "lv": 0},
+    {"t": "北海道のシカとの交通事故：6,705件（2025年、過去最多）", "lv": 0}
+  ],
+  "figure": {
+    "file": "figures/n15_wildlife_bridge.png",
+    "kind": "illust",
+    "request": "文字のない絵。高速道路（複数車線、車は少数）をまたぐ、草木の生えた幅の広い橋を、シカとキツネが渡っている。道路沿いには動物を橋へ導く柵。横から見た構図で、橋と動物がはっきり分かるようにする。落ち着いた色（橋の植物は緑 70AD47・B5CC7A、道路は灰 A5A5A5、背景は淡い F2F2F2 に近い色）。置き場は幅 14.3 cm × 高さ 13.6 cm（ほぼ正方形、やや横長）で、この縦横比に合わせる。文字・数字・標識の文字・ロゴは入れない。",
+    "data": [],
+    "labels": []
+  },
+  "table": null,
+  "callout": null,
+  "formula": null,
+  "notes": "生きもののつながりを切るものの代表が道路です。車にひかれるだけでなく、生息地が分かれて行き来や遺伝子の交流が妨げられます。ロサンゼルス近郊では2026年12月2日、国道101号をまたぐ横断橋が開通しました。カナダの数字は、橋や地下道と、そこへ導く柵を合わせた効果です。ミティゲーションで考えると、ルート変更は回避、横断施設や柵は主に軽減にあたると解釈できます。北海道のシカの事故は秋に集中するので、運転する人も気をつけてください。\n出典：https://www.gov.ca.gov/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/\nhttps://parks.canada.ca/nature/science/especes-species/routes-roads",
+  "in_q": "つながりを切っているものは何か。",
+  "out_q": "農村では、水田や水路のつながりはどうなっているか。",
+  "refs": ["R36"]
+}
+
+# 指針（地域環境計画学 第10回 ミティゲーション 改1）
+
+去年の版（`261224_ミティゲーション.pptm`、60 枚）を手本にして、同じ見た目のまま最新情報に更新する。
+この指針は、書き手（サブエージェント）・図と式と組み立ての担当（Codex）・点検役の全員が読む。
+
+## 1. 見た目（手本のデッキから抜き出した値。変えない）
+
+| 項目 | 値 |
+|---|---|
+| スライド | 33.87 cm × 19.05 cm（16:9） |
+| 書体 | 和文 メイリオ、欧文 Segoe UI（題は Segoe UI Light の太字） |
+| 文字色 | 292929 |
+| 背景 | F2F2F2（レイアウト `1_basic`・`3_basic`）。節の扉（`セクション見出し`）は白 |
+| `1_basic` | 左に緑の縦帯（B5CC7A）。題 36 pt 太字。本文は ● の箇条 24 pt（見出しにする行は 28 pt）、2 段目 20 pt。右上に 16 pt の小さな欄（出どころを短く） |
+| `3_basic` | 題 42 pt 太字、下に紫の線（533594）。右下に紫のページ番号（9C7EE0）。本文 1 段目 32 pt、2 段目 24〜28 pt |
+| 強調 | `1_basic`：青 339CDE の太字、危機・減少は赤 EA5548 の太字。`3_basic`：紫 533594 の太字（下線つきも可） |
+| 吹き出し・矢印 | 水色 99C7FF（四角の吹き出し、下向きの平たい三角） |
+| 表 | 見出し行は黒地に白の太字、本体は青 4472C4 系の地に白字、24〜28 pt。表の中の強調は淡い黄 FFF9A8 の太字 |
+| 図の中の文字 | 置いた大きさで 18 pt 以上。書体はメイリオ。色は上の色だけ |
+
+字の大きさの下限：本文 20 pt、右上の欄と図の注 16 pt。これより小さい字を足さない。
+
+## 2. 書き方（これまでの反省を決まりにしたもの）
+
+1. **1 枚 1 メッセージ**。題はその枚の結論か、手本と同じ名詞の題（「ドイツ」「アメリカ」など）。
+2. **小さい字の羅列をしない**。箇条は 1 枚に 6 行まで（2 段目を含めて 8 行まで）。1 行は 1 段目 34 字、2 段目 40 字まで（`3_basic` は 1 段目 27 字、2 段目 36 字まで）。
+3. **意味のない文を書かない**。面に書かない言葉：「出典：」「参考：」「〜について説明します」「〜は重要です」「〜に注意が必要です」「〜とは異なります」だけの文、前置き、まとめの決まり文句。
+4. **数字には年を付ける**（例「2024 年に 670 万 ha」）。調査メモで「二次のみ」「確かめられず」の数字は面に載せない（ノートに「未確認」と書いて残す）。
+5. **つながり**。各枚は、前の枚から受ける問い（`in_q`）に答え、次の枚へ渡す問い（`out_q`）を残す。問いは面に書かず、ノートの最初の 1 文で話す。
+6. **出どころ**は右上の欄に「機関名 年」の形で 1 つだけ（例「環境省 2026」）。URL と詳しい出典はノートの末尾に書く。
+7. **ノート**（発表者ノート）は、話す順に 4〜8 文。最初の文は前の枚からのつなぎ。最後に「出典：」として URL を並べる。
+8. 去年の枚を直すときは、**直す理由が調査メモにあるものだけ**を直す（古い数字、撤回・改正された制度、取り違え、誤記）。言い回しの好みで変えない。写真・図・配置は動かさない。
+9. 去年の枚のノートにある「テスト：…」の行（穴埋め試験の答え）は消さない・面に出さない。
+
+## 3. 用語（全枚でそろえる）
+
+| そろえる語 | 使わない語 |
+|---|---|
+| ミティゲーション | ミチゲーション、緩和措置（気候変動の「緩和」と紛れるため） |
+| 回避・最小化・修正・軽減／除去・代償（5 原則） | 軽減／喪失、軽減／消失 |
+| 代償ミティゲーション | 補償ミティゲーション |
+| 生物多様性オフセット | バイオダイバーシティ・オフセット |
+| ノーネットロス、ネットゲイン | ノー・ネット・ロス |
+| エコロジカル・ネットワーク（題）、生態系ネットワーク（国の政策名を引くとき） | エコネット |
+| コアエリア・コリドー・バッファーゾーン | 核心地域・回廊（括弧での併記は可） |
+build
+figures
+notes
+scripts
+specs
+.gitignore
+261224_ミティゲーション.pptm
+False
+%USERPROFILE%\AppData\Local\Programs\Python\Python311\python.exe
+
+codex
+スライドの題は「道路が分ける、橋がつなぐ」です。ご指定の斜め上からの構図で、橋の両端が森に続く様子と、資料にある道路沿いの誘導柵を描きます。動物は脚が見分けやすいよう、横向きに配置します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -B -c \"from PIL import Image; a=Image.open(r'%USERPROFILE%\\.codex\\generated_images\\01a2a56d-1701-7031-a3bc-75c751f25ef2\\exec-c9831553-0a49-4f54-80ed-deb12fdd81ee.png'); print(a.size, a.format); print(abs(a.width/a.height/(14.3/13.6)-1))\"" in %USERPROFILE%\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 632ms:
+(1283, 1226) PNG
+0.004734254326423937
+
+codex
+初回の絵では、シカとキツネがそれぞれ脚を4本見せて橋を渡っています。元画像は1283 × 1226 pxで、置き場との縦横比の差は約0.5％です。切り抜かずに長辺を1430 pxへ拡大して、保存後の画像を確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from PIL import Image
+from pathlib import Path
+a=Image.open(r'%USERPROFILE%\\.codex\\generated_images\\01a2a56d-1701-7031-a3bc-75c751f25ef2\\exec-c9831553-0a49-4f54-80ed-deb12fdd81ee.png')
+out=Path('figures/n15_wildlife_bridge.png')
+b=a.resize((1430,round(1430*a.height/a.width)),Image.Resampling.LANCZOS)
+with out.open('xb') as f: b.save(f,format='PNG')
+with Image.open(out) as c: c.verify()
+c=Image.open(out)
+print(c.format,c.size,out.stat().st_size)
+p=Path('build/job04_work')
+p.mkdir(parents=True,exist_ok=True)
+with (p/'animals_detail.png').open('xb') as f: c.crop((355,386,1095,686)).resize((1480,600),Image.Resampling.LANCZOS).save(f,format='PNG')
+print((p/'animals_detail.png').resolve())
+'@ | python -B -" in %USERPROFILE%\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 1307ms:
+PNG (1430, 1366) 1808494
+%USERPROFILE%\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\build\job04_work\animals_detail.png
+
+codex
+[figures/n15_wildlife_bridge.png](figures/n15_wildlife_bridge.png) を画像生成で作成しました。
+
+- **画像サイズ**：1430 × 1366 px（元画像を拡大、切り抜きなし）
+- **描き直し**：0回
+- **文字の確認**：文字・数字・記号・ロゴの混入なし。
+- **動物の確認**：拡大して確認し、シカとキツネはいずれも脚が4本で、頭の向きも自然です。
+
+道路沿いの誘導柵も描かれています。
+tokens used
+20,904

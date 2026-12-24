@@ -1,0 +1,35 @@
+{
+ "id": "k30",
+ "src": 30,
+ "title": null,
+ "ops": [
+  {
+   "op": "set_paragraphs",
+   "shape": 1,
+   "paragraphs": [
+    {
+     "t": "国の**自然ネットワーク**（NNN、旧EHS）",
+     "lv": 0
+    },
+    {
+     "t": "NNNの区域は約71.5万ha（2025年）",
+     "lv": 0
+    },
+    {
+     "t": "2027年までに新たな自然を8万ha整備する目標",
+     "lv": 0
+    },
+    {
+     "t": "農家の協同組織が、対価を受けて農地の自然を管理",
+     "lv": 0
+    }
+   ]
+  }
+ ],
+ "notes_append": "【2026年12月の更新】旧EHSは1990年の構想です。農地の管理面積は2025年末で約13.2万haとされます（未確認）。2019年に国務院の窒素の判決で、許可が滞りました（未確認）。去年の「20万ha」は1975年の方針の目標に由来する可能性があります（未確認）。\n出典：https://www.clo.nl/indicatoren/nl130719-realisatie-natuurnetwerk-verwerving-en-inrichting-1990-2025\nhttps://www.raadvanstate.nl/actueel/nieuws/@115651/pas-uitspraak/",
+ "notes_replace": null,
+ "change_log": "本文を現在の制度（NNN、2027年の目標、協同組織による管理）に入れ替え、「対か」の誤記と現状値でない「20万ha」を削除。ノートに窒素の判決などを追記（R27）。",
+ "refs": [
+  "R27"
+ ]
+}

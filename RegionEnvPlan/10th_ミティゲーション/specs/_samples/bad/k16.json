@@ -1,0 +1,23 @@
+{
+  "id": "k16",
+  "src": 16,
+  "ops": [
+    {
+      "op": "set_paragraphs",
+      "shape": 1,
+      "paragraphs": [
+        {
+          "t": "ミチゲーション例例例例例例例例例例例例例例例例例例例例例例例例例例例例例例",
+          "lv": 0,
+          "pt": 18
+        }
+      ]
+    },
+    {
+      "op": "delete_shape",
+      "shape": 99
+    }
+  ],
+  "change_log": "検査用",
+  "refs": []
+}

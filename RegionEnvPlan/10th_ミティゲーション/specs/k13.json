@@ -1,0 +1,10 @@
+{
+  "id": "k13",
+  "src": 13,
+  "title": null,
+  "ops": [],
+  "notes_append": "【2026年12月の更新】図の5回の割合は化石からの推定で、数え方や研究者によって幅があります。Barnoskyら（2011）の種の推定では、古い順に86・75・96・80・76%です（原論文の表は未確認）。いまを「第6の大量絶滅」と呼ぶかどうかは、研究者の間で議論が続いています。次の枚で、現在の数字を見てみましょう。\n出典：https://ourworldindata.org/mass-extinctions\nhttps://experts.arizona.edu/en/publications/questioning-the-sixth-mass-extinction-2/",
+  "notes_replace": null,
+  "change_log": "5回の大量絶滅の割合に推定の幅があること、「第6の大量絶滅」は議論が続いていることをノートに追記（R08）。面は変えない。",
+  "refs": ["R08"]
+}

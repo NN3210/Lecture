@@ -1,0 +1,10 @@
+{
+  "id": "k25",
+  "src": 25,
+  "title": null,
+  "ops": [],
+  "notes_append": "【2026年12月の更新】CRPは、1985年の食料安全保障法で始まりました。当初のねらいは、侵食されやすい農地を耕作から外すことです。契約は10〜15年で、その間は国が農家に地代を払います。国が土地を買うわけではないので、契約が切れれば畑に戻すこともできます。\n出典：https://dts.fsa.usda.gov/Assets/USDA-FSA-Public/usdafiles/Conservation/PDF/35_YEARS_CRP_B.pdf\nhttps://www.law.cornell.edu/uscode/text/16/3831",
+  "notes_replace": null,
+  "change_log": "ノートに CRP の始まり（1985年食料安全保障法）、当初のねらい、10〜15年の契約と地代の支払いを追記（R22）。面は変更なし。",
+  "refs": ["R22"]
+}

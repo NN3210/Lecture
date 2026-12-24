@@ -1,0 +1,12 @@
+{
+  "id": "k38",
+  "src": 38,
+  "title": null,
+  "ops": [
+    {"op": "replace_text", "shape": 3, "find": "中長期的な地域環境の在り方（景観づくりの計画制度）", "to": "市町村がつくる、農村環境保全の基本計画"}
+  ],
+  "notes_append": "【2026年12月の更新】環境配慮が事業の原則になったのは2001年の土地改良法改正です。2002年の要綱で、田マスを踏まえて事業を行う仕組みになりました。環境創造区域は現在、環境配慮区域の内容に加え、多様な生物や絶滅危惧種の生息環境、優れた景観を守る具体的な対策を行う区域と説明されます。\n出典：https://www.maff.go.jp/j/nousin/keityo/kankyo/attach/pdf/kankyou_shishin-38.pdf\nhttps://www.maff.go.jp/j/nousin/keityo/kankyo/attach/pdf/denmasu_guide-12.pdf",
+  "notes_replace": null,
+  "change_log": "田マスを「景観づくりの計画制度」とする説明は狭すぎるため、農村環境保全の基本計画に修正（R39・R38）。ノートに2001年改正・2002年要綱・環境創造区域の現在の説明を追記。",
+  "refs": ["R38", "R39"]
+}

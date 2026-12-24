@@ -1,0 +1,14 @@
+{
+  "id": "k45",
+  "src": 45,
+  "title": null,
+  "ops": [
+    {"op": "replace_text", "shape": 1, "find": "喪失", "to": "除去"},
+    {"op": "replace_text", "shape": 1, "find": "影響の軽減または消失を図る", "to": "影響の軽減または除去を図る"},
+    {"op": "replace_text", "shape": 1, "find": "影響の軽減・消失", "to": "影響の軽減・除去"}
+  ],
+  "notes_append": null,
+  "notes_replace": null,
+  "change_log": "4番目の原則の表記を「軽減/除去」にそろえた。「喪失」は誤記とみられ、本文の「消失」2か所も「除去」に直した（R44）。",
+  "refs": ["R44"]
+}

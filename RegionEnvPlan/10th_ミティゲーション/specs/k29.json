@@ -1,0 +1,10 @@
+{
+  "id": "k29",
+  "src": 29,
+  "title": null,
+  "ops": [],
+  "notes_append": "【2026年12月の更新】農村では、水田と水路、里山とのつながりが生きものを支えています。メダカは季節で水路と水田を行き来し、田で卵を産みます。アカガエルは水田で産卵し、上陸した後は草地や里山で暮らします。水域と陸域の接点が切れると、卵から親までの一生（生活史）が閉じません。次の章では、農村整備でこのつながりにどう配慮するかを見ます。\n出典：https://www.jstage.jst.go.jp/article/jsidre1965/2004/234/2004_234_641/_article/-char/ja/\nhttps://www.maff.go.jp/j/council/seisaku/nousin/gizyutu/h26_3/pdf/15_siryo4_2.pdf",
+  "notes_replace": null,
+  "change_log": "非表示から表示に戻し、ノートを追加。メダカとアカガエルの季節の移動と、次の章（農村整備）へのつなぎを説明（R35）。",
+  "refs": ["R35"]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "k48",
+  "src": 48,
+  "title": null,
+  "ops": [],
+  "notes_append": "【2026年12月の更新】\n写真の希少種は、バレー・エルダーベリー・ロングホーン・ビートル（VELB）というカミキリムシです。幼虫は寄主のニワトコの茎の中で1〜2年を過ごすため、株を切ると中の幼虫も失われます。1980年に米国の絶滅危惧種法で、絶滅危惧に準じる種として保護されました。2012年に指定解除が提案されましたが、2014年に撤回されています。\n出典：https://www.fws.gov/species/valley-elderberry-longhorn-beetle-desmocerus-californicus-dimorphus\nhttps://www.govinfo.gov/content/pkg/FR-2014-09-17/pdf/2014-21585.pdf",
+  "notes_replace": null,
+  "change_log": "ノートに希少種VELBの名前、寄主、保護指定（1980年）と解除提案（2012年）・撤回（2014年）を追記（R46）。面は変更なし。",
+  "refs": ["R46"]
+}

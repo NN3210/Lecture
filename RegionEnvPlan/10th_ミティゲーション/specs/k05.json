@@ -1,0 +1,25 @@
+{
+ "id": "k05",
+ "src": 5,
+ "title": null,
+ "ops": [
+  {
+   "op": "replace_text",
+   "shape": 11,
+   "find": "残存ずる",
+   "to": "残存する"
+  },
+  {
+   "op": "replace_text",
+   "shape": 10,
+   "find": "現代でも立派な森林がほとんどない",
+   "to": "土が流れ去り、やせた山が残った"
+  }
+ ],
+ "notes_append": "【2026年12月の更新】この言葉は対話篇『クリティアス』にあり、流れ失われたのは肥えた土です。ギリシャの森林率は約37%（2025年、二次資料）で、「森林がほとんどない」は言い過ぎです。ビャウォヴィエジャは代表的な原生的森林ですが、「唯一の原生林」ではありません。\n出典：https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D111b\nhttps://publications.jrc.ec.europa.eu/repository/handle/JRC124671",
+ "notes_replace": null,
+ "change_log": "引用の誤字「残存ずる」を「残存する」に直した。ノートに出典の対話篇、ギリシャの森林率、ビャウォヴィエジャが唯一の原生林ではないことを追記（R01）。 下の箱「現代でも立派な森林がほとんどない」は現在の森林率（約37%）と合わないため「土が流れ去り、やせた山が残った（『クリティアス』の記述）」に直した（R01、統括の判断）。",
+ "refs": [
+  "R01"
+ ]
+}

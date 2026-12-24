@@ -1,0 +1,10 @@
+{
+  "base": "261224_ミティゲーション.pptm",
+  "out": "build/bad.pptm",
+  "slides": [
+    {
+      "id": "k16",
+      "src": 16
+    }
+  ]
+}
