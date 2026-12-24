@@ -37,8 +37,13 @@ def numbers(text):
     return tuple(Decimal(value) for value in re.findall(r"[+-]?\d+(?:\.\d+)?", normalized(text)))
 
 
+def notes_text(spec):
+    notes = spec.get("notes", "")
+    return "\n".join(notes) if isinstance(notes, list) else notes
+
+
 def slide_text(spec):
-    fields = [spec.get(field, "") for field in ("title", "lead", "notes")]
+    fields = [spec.get("title", ""), spec.get("lead", ""), notes_text(spec)]
     fields.extend(formula["tex"] for formula in spec.get("formulas", ()))
     fields.extend(value["value"] for value in spec.get("given", ()))
     fields.extend(spec.get("questions", ()))
@@ -186,7 +191,7 @@ def main():
     check("仕様と PPTX は全57枚", len(slides) == len(order) == len(specs) == 57)
     for slide, sid in zip(slides, order):
         notes = slide.notes_slide.notes_text_frame if slide.has_notes_slide else None
-        expected = strip_tags(specs[sid]["notes"]).strip()
+        expected = strip_tags(notes_text(specs[sid])).strip()
         check(f"{sid} の発表者ノート", bool(expected) and notes is not None and notes.text == expected)
     check_numbers(check, specs)
     check_zoom(check, args.pptx)

@@ -1,0 +1,1827 @@
+OpenAI Codex v0.179.0
+--------
+workdir: C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2a587-4130-7431-b2b1-252be430471e
+--------
+user
+# Codex 依頼 6: 数式の組み直し（全 50 種の点検と直しの案）（第11回 写真測量・UAV・点群スライド）
+
+あなたは大学の測量学講義スライドの「数式」を整える担当です。作業ディレクトリは `Surveying/`。
+デッキは `materials/slides/第11回_写真測量・UAV・点群`。数式は TeX で書かれ、`scripts/deck_v2/render_formulas.mjs`（MathJax）で画像になり、スライドに貼られます。
+
+## 読むもの
+
+1. `notes/session11_20261224/outline_11.md` の 2 章（共通の数値）と 3 章（記号・色・単位の決まり）。
+2. `materials/slides/_guidelines/slide_guidelines_v2.md` の数式の節（`\kn{}` `\tg{}` `\lv{}` `\er{}` `\U{}` の使い方、式に日本語を入れない決まり、1 枚に置ける式の数と長さ）。
+3. `notes/session11_20261224/make_specs.py` — 全 59 枚の仕様の元。数式は `F("L", r"...")`、`formulas=[...]`、`legend=[L(r"...", "...")]`、表のセルなどに raw 文字列で書いてある。**このファイルは書き換えない**（読むだけ）。
+4. いま組んである画像: `materials/slides/第11回_写真測量・UAV・点群/assets/formulas/`（`manifest.json` に TeX と画像の対応）。
+5. 枚ごとの仕様: `materials/slides/第11回_写真測量・UAV・点群/spec/slides/11-NN.json`（題・ねらい・notes を見ると、その式で何を求めているかがわかる）。
+
+## すること
+
+全部の数式（文字の式、数値を入れた式、凡例の記号）を 1 つずつ、画像を開いて見て、次の観点で点検し、直しの案を出す。
+
+1. **数学と数値の正しさ**: 構成案 2 章の数値と合うか。単位の換算（mm・cm・m、px）が式の中で正しいか。等号でつないだ両辺が本当に等しいか（自分で計算して確かめる）。
+2. **色の役割**: この回の決まりは「青 `\kn{}` = わかっている値、橙 `\tg{}` = 求める値、緑 `\lv{}` = 写真の上で測る量、赤紫 `\er{}` = 誤差・点検」。色は**その枚での役割**で付ける（同じ記号でも、その枚で求める側なら橙、与えられる側なら青）。色を付けるのは文字の式（一般の形）と凡例だけ。数値を入れた式は黒のまま。
+   - 統括が見て気づいた所（確かめて、案に入れる）: `11-11`（S を求めるのに、S が黒で G が橙）、`11-13`（H を求めるのに H が青、G が橙）、`11-14`（H = H_c − z の色）、`11-26`・`11-27`（B・C は橙だが、S_1・S_2・OL・SL が黒）。凡例の記号の色も、式と同じにする。
+3. **組み方**: 単位は `\U{}`。数と単位の間の空き、掛け算の記号、分数の形（`\dfrac`）、かっこの大きさ、添え字、プライム、px の書き方が、全枚でそろっているか。1 枚の中の 2 本の式の等号がそろって見えるか。
+4. **読みやすさ**: 1 本が長すぎないか（幅がおよそ 34 ex を超える式は、2 行に分ける案を出す）。途中の式を 1 つ足すと追いやすくなる所、逆に 1 つ削れる所。
+5. **記号の一貫**: 同じ量に 2 つの記号を使っていないか。notes（カンペ）の読み上げと、面の式の形が食い違っていないか（例: notes は「b と Δp の和で割る」、式も分母が b + Δp）。
+
+好みの書き換えは出さない。「誤り」「決まりに合わない」「後ろの席から読めない・追えない」ものだけ。
+
+## 出すもの
+
+1. `notes/session11_20261224/codex/formula_patch.json` — 直しの案の一覧。UTF-8。形:
+
+```json
+[
+  {"slide": "11-13", "old": "<make_specs.py にいま書いてある TeX。一字一句そのまま>", "new": "<直した TeX>", "kind": "色|数値|組み方|長さ|記号", "reason": "<理由を 1 文>"}
+]
+```
+
+   - `old` は `make_specs.py` の中にそのままの形で 1 回以上現れる文字列にする（統括が機械的に置き換える）。同じ TeX が複数の枚にあるときは、枚ごとに 1 件ずつ書く。
+   - 直しが要らない式は書かない。
+2. 直した TeX は、**実際に MathJax で組んで画像を開いて見て確かめる**（方法は任せる。`render_formulas.mjs` の中の組み方を借りる小さなスクリプトを `notes/session11_20261224/codex/tmp_formula/` に作ってよい。一時ファイルは最後に消す）。
+3. `notes/session11_20261224/codex/formula_sheet_after.png` — 直した式だけを、枚 ID を添えて縦に並べた確認用の画像 1 枚（統括が目で見るため。幅 1600 px 以内）。
+
+## 守ること
+
+- 書き換えてよいのは、上の 2 つのファイルと、一時フォルダ `notes/session11_20261224/codex/tmp_formula/` だけ。`make_specs.py`、`spec/`、`assets/formulas/`、指針、スクリプトは読むだけ。
+- このリポジトリは公開です。個人名・ユーザー名・ホームディレクトリの絶対経路を出力に書かない。
+- git の commit / push はしない。PowerPoint は操作しない。
+- メモリが少ない機械です。重い処理を同時に走らせない。
+
+## 報告
+
+最後に、点検した式の数、直しの案の件数（kind ごと）、数値の誤りがあったか（あれば枚と中身）、見たが直さなかった気になる所を、日本語で簡潔に報告してください。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+まず構成案と指針を読み、元の TeX・画像・各枚のカンペを照合します。修正案は別の作業フォルダで MathJax に通し、画像を確認してから指定の2ファイルにまとめます。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; Get-ChildItem -Filter AGENTS.md -Recurse | ForEach-Object { "'$_.FullName.Substring((Get-Location).Path.Length); Get-Content -Encoding UTF8 $_.FullName }; Get-ChildItem "$n/codex" -Name; rg -n "''^## " "$n/outline_11.md" $g; Get-Content -Encoding UTF8 scripts/deck_v2/render_formulas.mjs' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 10946ms:
+assemble_fig_job.py
+chain_lane.ps1
+job00_err.txt
+job00_log.txt
+job00_prompt.md
+job00_report.md
+job01_err.txt
+job01_head.md
+job01_log.txt
+job01_prompt.md
+job01_report.md
+job02_err.txt
+job02_head.md
+job02_log.txt
+job02_prompt.md
+job02_report.md
+job03_err.txt
+job03_head.md
+job03_log.txt
+job03_prompt.md
+job03_report.md
+job04_err.txt
+job04_head.md
+job04_log.txt
+job04_prompt.md
+job04_report.md
+job05_prompt.md
+job06_err.txt
+job06_log.txt
+job06_prompt.md
+job06_report.md
+job07_prompt.md
+job08_prompt.md
+job_fig_tail.md
+lane_log.txt
+lane_stderr_01.txt
+lane_stderr_02.txt
+lane_stderr_03_04.txt
+lane_stdout_01.txt
+lane_stdout_02.txt
+lane_stdout_03_04.txt
+make_fig_prompt.py
+start_lane.ps1
+notes/session11_20261224/outline_11.md:11:## 1. この回の筋
+notes/session11_20261224/outline_11.md:34:## 2. 共通の数値（ここにある値だけを使う。新しい数値を作らない）
+notes/session11_20261224/outline_11.md:132:## 3. 記号・色・用語・読み
+notes/session11_20261224/outline_11.md:197:## 4. 枚ごとの構成（全 59 枚）
+materials/slides/_guidelines/slide_guidelines_v2.md:7:## 0. 反省点と、それに対する規則
+materials/slides/_guidelines/slide_guidelines_v2.md:17:## 1. 1 枚の作り方
+materials/slides/_guidelines/slide_guidelines_v2.md:28:## 2. 文字の規則
+materials/slides/_guidelines/slide_guidelines_v2.md:65:## 3. レイアウトと仕様 JSON
+materials/slides/_guidelines/slide_guidelines_v2.md:170:## 4. 記号・用語・色（両回共通）
+materials/slides/_guidelines/slide_guidelines_v2.md:225:## 5. 図（figure）の書き方 — 図は Codex（GPT-6.2 Astra）が描く
+materials/slides/_guidelines/slide_guidelines_v2.md:262:## 6. 数式（formulas）の書き方 — 数式の整形と画像化は Codex が行う
+materials/slides/_guidelines/slide_guidelines_v2.md:276:## 7. notes（話す原稿）の書き方
+materials/slides/_guidelines/slide_guidelines_v2.md:283:## 8. 出来上がりの確かめ方（書き手が自分で行う）
+materials/slides/_guidelines/slide_guidelines_v2.md:292:## 9. 組み立て側の決まり（builder・図・数式の担当向け）
+import { createHash, randomUUID } from 'node:crypto';
+import { access, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import os from 'node:os';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+
+const MATHJAX_MODULES = process.env.DECK_V2_NODE_MODULES_MATHJAX ||
+  path.join(os.homedir(), 'AppData/Local/npm-cache/_npx/2f4ce326162343e3/node_modules');
+const SHARP_MODULES = process.env.DECK_V2_NODE_MODULES_SHARP ||
+  path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+const PX_PER_EX = 60;
+const PAD = 4;
+const INK = '#1F2933';
+
+const requireMath = createRequire(path.resolve(MATHJAX_MODULES, '../package.json'));
+const math = (file) => requireMath(path.resolve(MATHJAX_MODULES, 'mathjax-full/js', file));
+const { mathjax } = math('mathjax.js');
+const { TeX } = math('input/tex.js');
+const { SVG } = math('output/svg.js');
+const { liteAdaptor } = math('adaptors/liteAdaptor.js');
+const { RegisterHTMLHandler } = math('handlers/html.js');
+for (const name of ['ams/Ams', 'color/Color', 'configmacros/ConfigMacros']) {
+  math('input/tex/' + name + 'Configuration.js');
+}
+const requireSharp = createRequire(path.resolve(SHARP_MODULES, '../package.json'));
+const sharp = requireSharp(path.resolve(SHARP_MODULES, 'sharp'));
+
+const adaptor = liteAdaptor();
+RegisterHTMLHandler(adaptor);
+// 引数を持つマクロ内の ## は、展開後に色コードの # になる。
+const macros = {
+  kn: ['\\textcolor{##0B5FA5}{#1}', 1],
+  tg: ['\\textcolor{##D9480F}{#1}', 1],
+  lv: ['\\textcolor{##2B8A3E}{#1}', 1],
+  er: ['\\textcolor{##C2255C}{#1}', 1],
+  BS: '\\kn{\\mathrm{BS}}', FS: '\\tg{\\mathrm{FS}}',
+  IS: '\\tg{\\mathrm{IS}}', HI: '\\lv{\\mathrm{HI}}',
+  U: ['\\,\\mathrm{#1}', 1],
+};
+const doc = mathjax.document('', {
+  InputJax: new TeX({ packages: ['base', 'ams', 'color', 'configmacros'], macros }),
+  OutputJax: new SVG({ fontCache: 'local' }),
+});
+
+function collect(value, file, equations) {
+  if (!value || typeof value !== 'object') return;
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'tex' && typeof child === 'string') {
+      if (!equations.has(child)) equations.set(child, new Set());
+      equations.get(child).add(file);
+    } else {
+      collect(child, file, equations);
+    }
+  }
+}
+
+// 塗りの薄い画素や単独の細線も含め、アルファ値だけで描画範囲を決める。
+function inkBounds(data, width, height) {
+  let left = width, top = height, right = -1, bottom = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data[y * width + x] === 0) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+    }
+  }
+  if (right < 0) return { left: 0, top: 0, width: 1, height: 1 };
+  return { left, top, width: right - left + 1, height: bottom - top + 1 };
+}
+
+async function render(tex) {
+  const svg = adaptor.firstChild(doc.convert(tex, { display: true }));
+  const error = adaptor.tags(svg, 'g').find(g => adaptor.getAttribute(g, 'data-mml-node') === 'merror');
+  if (error) throw new Error(adaptor.getAttribute(error, 'data-mjx-error') || 'MathJax merror');
+  const [x, y, w, h] = adaptor.getAttribute(svg, 'viewBox').split(/\s+/).map(Number);
+  const ex = parseFloat(adaptor.getAttribute(svg, 'width'));
+  const heightEx = parseFloat(adaptor.getAttribute(svg, 'height'));
+  // 斜体などの張り出しを拾うため、元の viewBox の外にも一時的な余白をとる。
+  const units = w > 0 && ex > 0 ? w / (ex * PX_PER_EX)
+    : h > 0 && heightEx > 0 ? h / (heightEx * PX_PER_EX) : 442 / PX_PER_EX;
+  const guard = PX_PER_EX;
+  const ox = x - guard * units, oy = y - guard * units;
+  function viewport(left, top, width, height) {
+    adaptor.setAttribute(svg, 'viewBox', [left, top, width * units, height * units].join(' '));
+    adaptor.setAttribute(svg, 'width', String(width));
+    adaptor.setAttribute(svg, 'height', String(height));
+  }
+  adaptor.setAttribute(svg, 'color', INK);
+  viewport(ox, oy, Math.ceil(w / units) + 2 * guard, Math.ceil(h / units) + 2 * guard);
+  const vector = Buffer.from(adaptor.outerHTML(svg));
+  const { data, info } = await sharp(vector).ensureAlpha().extractChannel('alpha').raw().toBuffer({ resolveWithObject: true });
+  const rect = inkBounds(data, info.width, info.height);
+  const png = await sharp(vector).extract(rect).extend({
+    top: PAD, bottom: PAD, left: PAD, right: PAD, background: '#00000000',
+  }).png().toBuffer({ resolveWithObject: true });
+  viewport(ox + (rect.left - PAD) * units, oy + (rect.top - PAD) * units, png.info.width, png.info.height);
+  return { svg: adaptor.outerHTML(svg), png };
+}
+
+// 完成したファイル単位で置き換え、中断時にも途中までの JSON や画像を残さない。
+async function publish(file, content) {
+  const part = file + '.' + randomUUID() + '.tmp';
+  try {
+    await writeFile(part, content);
+    await rename(part, file);
+  } finally {
+    await rm(part, { force: true });
+  }
+}
+
+async function main() {
+  const { values } = parseArgs({ options: { deck: { type: 'string' }, force: { type: 'boolean' } } });
+  if (!values.deck) throw new Error('使い方: node render_formulas.mjs --deck <デッキ> [--force]');
+  const dir = path.join(values.deck, 'spec/slides');
+  const dest = path.join(values.deck, 'assets/formulas');
+  const files = (await readdir(dir)).filter(f => f.endsWith('.json')).sort();
+  const equations = new Map();
+  let errors = 0, drawn = 0, cached = 0;
+  for (const file of files) {
+    try {
+      collect(JSON.parse((await readFile(path.join(dir, file), 'utf8')).replace(/^\uFEFF/, '')), file, equations);
+    } catch (e) {
+      console.error(file, e.message);
+      errors++;
+    }
+  }
+  await mkdir(dest, { recursive: true });
+  const manifestFile = path.join(dest, 'manifest.json');
+  let previous = {};
+  try {
+    previous = JSON.parse(await readFile(manifestFile, 'utf8'));
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+  }
+  const manifest = {};
+  for (const [tex, sources] of equations) {
+    const hash = createHash('sha1').update(tex, 'utf8').digest('hex').slice(0, 16);
+    const file = hash + '.png';
+    const pngPath = path.join(dest, file), svgPath = path.join(dest, hash + '.svg');
+    const entry = previous[hash];
+    try {
+      if (!values.force && entry?.tex === tex && entry.file === file && entry.px_per_ex === PX_PER_EX &&
+          entry.width_ex > 0 && entry.height_ex > 0 &&
+          await access(pngPath).then(() => true, () => false) && await access(svgPath).then(() => true, () => false)) {
+        manifest[hash] = entry;
+        cached++;
+        continue;
+      }
+      const { svg, png } = await render(tex);
+      await publish(svgPath, svg);
+      await publish(pngPath, png.data);
+      manifest[hash] = { tex, file, width_ex: png.info.width / PX_PER_EX,
+        height_ex: png.info.height / PX_PER_EX, px_per_ex: PX_PER_EX };
+      drawn++;
+    } catch (e) {
+      console.error([...sources].join(', ') + ': ' + tex + '\n  ' + e.message);
+      errors++;
+    }
+  }
+  await publish(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
+  console.log('仕様 ' + files.length + ' 枚、式 ' + equations.size + ' 種、描画 ' + drawn +
+    '、キャッシュ ' + cached + '、エラー ' + errors);
+  if (errors) process.exitCode = 1;
+}
+main().catch(e => { console.error(e.message); process.exitCode = 1; });
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; (Get-Content -Encoding UTF8 \""'$n/outline_11.md")[33..195]; (Get-Content -Encoding UTF8 $g)[261..275]; Get-Content -Encoding UTF8 "$d/assets/formulas/manifest.json" -TotalCount 20; Get-Content -Encoding UTF8 "$d/spec/slides/11-11.json"; python --version; node --version' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 14010ms:
+## 2. 共通の数値（ここにある値だけを使う。新しい数値を作らない）
+
+### 2.1 講義のカメラと現場（講義用に、きりのよい値にした作例。特定の製品ではない）
+
+| 項目 | 値 |
+|---|---|
+| 焦点距離（画面距離）f | 12 mm（= 0.012 m） |
+| 画素寸法（素子寸法）δ | 0.003 mm（3 マイクロメートル。1000 分の 3 mm） |
+| 画素数 | 5000 × 4000 画素。短い辺（4000 画素）が進む向き |
+| 対地高度 H | 60 m |
+| 写真縮尺 | 1/5000（M = 60 ÷ 0.012 = 5000） |
+| 地上画素寸法 G | 1.5 cm（0.003 mm × 5000 = 15 mm） |
+| 写る範囲 | 75 m × 60 m（5000 × 1.5 cm、4000 × 1.5 cm）。進む向きが 60 m |
+| 対地高度 120 m のとき | 地上画素寸法 3 cm、写る範囲 150 m × 120 m。写る面積は 4 倍、要る枚数は 4 分の 1 |
+| 地上画素寸法 1 cm にする高さ | 40 m 以下（10 mm ÷ 0.003 mm × 12 mm = 40,000 mm） |
+| 畑 | 200 m × 150 m、平ら、標高 20 m |
+| 丘 | 畑より 12 m 高い（標高 32 m）。海面からの撮影高度 80 m で飛ぶと、対地高度は畑 60 m、丘 48 m。丘の縮尺 1/4000、地上画素寸法 1.2 cm |
+| 防風林 | 高さ 10 m。畑の端にある |
+
+### 2.2 比高による像のずれ（節 1）
+
+- 式: Δr = r × h ÷ H。r は写真の中心（真下の点）から、てっぺんまでの長さ。H は根元の地面からの対地高度。
+- 例: 防風林のてっぺんが中心から r = 1200 画素、h = 10 m、H = 60 m → Δr = 200 画素。地面の長さに直すと 200 × 1.5 cm = 3 m。
+
+### 2.3 視差（節 2）
+
+| 項目 | 値 |
+|---|---|
+| 撮る間隔（撮影基線長）B | 12 m |
+| 地面の視差 b | 800 画素（12 m ÷ 1.5 cm。= 4000 画素 × 0.20） |
+| 防風林のてっぺんの視差 | 960 画素 |
+| 視差差 Δp | 160 画素 |
+| 高さ | h = 60 m × 160 ÷ (800 + 160) = 10 m |
+| 近似式 H Δp ÷ b だと | 12 m（2 m 大きい。低く飛ぶ UAV では使わない） |
+| 視差 1 画素あたりの高さ（地面の近く、隣どうしの 2 枚） | 60 m ÷ 800 = 7.5 cm。水平の 1 画素 1.5 cm の 5 倍（= H ÷ B = 60 ÷ 12） |
+
+### 2.4 重複度と撮影計画（節 2）
+
+- 作業規程の準則の標準（令和7年3月31日改正の条番号。令和8年12月3日の一部改正まで反映した全文で確認）
+  - 航空機の空中写真測量: 同一コース内 60 %、隣接コース間 30 %（第185条）
+  - UAV 写真測量（地形図を作る）: 60 %、30 %（第145条）
+  - UAV 写真点群測量（点群を作る）: 80 % 以上、60 % 以上（第421条）。撮影後に確かめられないときは、同一コース内 90 % 以上で計画
+- 撮影基線長: B = 60 m × (1 − 0.80) = 12 m。コース間隔: C = 75 m × (1 − 0.60) = 30 m。
+- 畑 200 m × 150 m: コース 6 本（150 ÷ 30 = 5 間隔）、1 本に 18 枚（200 ÷ 12 = 16.7 → 17 間隔）、6 × 18 = 108 枚（約 100 枚）。
+- 1 つの点が写る枚数: 進む向き 1 ÷ 0.20 = 5 枚、隣のコース 1 ÷ 0.40 = 2.5 本、合わせて 12 枚前後。
+- いちばん離れた 2 枚（5 枚の両端）の間隔は 48 m。このとき視差 1 画素は 60 m ÷ 3200 = 約 1.9 cm。
+
+### 2.5 標定点・検証点（節 3・4。UAV 写真点群測量。準則 第412・415・421・429条）
+
+| 位置精度 | 地上画素寸法 | 隣り合う外側標定点の間隔 | 内側標定点と、囲む標定点の距離 |
+|---|---|---|---|
+| 0.05 m 以内 | 0.01 m 以内 | 100 m 以内 | 200 m 以内 |
+| 0.10 m 以内 | 0.02 m 以内 | 100 m 以内 | 400 m 以内 |
+| 0.20 m 以内 | 0.03 m 以内 | 200 m 以内 | 600 m 以内 |
+
+- 外側標定点は 3 点以上、内側標定点は 1 点以上。作業地域の最高点と最低点にも置く。
+- 検証点: 標定点とは別に置く。標定点からできるだけ離し、均等に。平らな所か傾きが一様な所。数は標定点の総数の半数以上（端数切り上げ）。
+- 点検: 標定点の残差も、検証点の較差も、X・Y・Z の各成分が位置精度以内。
+- 畑 200 m × 150 m、位置精度 0.05 m の試算（統括の作例）: 外側 8 点（四隅と各辺の中点）、内側 1 点、合わせて 9 点。検証点は 5 点以上。
+- 対空標識: 地形図を作る UAV 写真測量の標準では、15 画素以上で写る大きさ（第137条）。地上画素寸法 1.5 cm なら 22.5 cm 以上。
+
+検証点の較差の作例（位置精度 0.05 m。許容は各成分 50 mm）:
+
+| 検証点 | ΔX (mm) | ΔY (mm) | ΔZ (mm) |
+|---|---|---|---|
+| V1 | +12 | −8 | +21 |
+| V2 | −15 | +10 | −34 |
+| V3 | +9 | +14 | +28 |
+| V4 | −7 | −11 | −62 |
+| V5 | +18 | −6 | +39 |
+
+V4 の ΔZ だけが 50 mm を超える → 不合格。
+
+### 2.6 点群の利用（節 5）
+
+- 防風林: DSM 30 m − DTM 20 m = 10 m。
+- 国土交通省「3次元計測技術を用いた出来形管理要領（案）」令和8年3月版、土工の空中写真測量（UAV）: 出来形の計測は地上画素寸法 10 mm 以内、検証点の較差は X・Y・Z それぞれ ±50 mm 以内、点の密度は 0.01 m² に 1 点以上（10 cm 四方に 1 点）。
+- 準則 第4編（三次元点群測量）の章: 地上レーザ（2 章）、UAV 写真点群（3 章）、UAV レーザ（4 章）、車載写真レーザ（5 章）、航空レーザ（6 章）。
+
+### 2.7 演習
+
+| 問 | 与える値 | 答え |
+|---|---|---|
+| 演習 1（10 分） | 講義のカメラ、対地高度 36 m、重複度 80 %・60 % | M = 3000、地上画素寸法 0.9 cm、写る範囲 45 m × 36 m、B = 7.2 m、C = 18 m。0.9 cm は 0.01 m 以内なので、位置精度 0.05 m の標準を満たす |
+| 演習 2（7 分） | 航空機。f = 100 mm、画素寸法 0.005 mm、地上画素寸法 10 cm、撮影基準面の標高 200 m、画素数 12,000 × 8,000（短い辺が進む向き）、重複度 60 % | 対地高度 2,000 m、海面からの撮影高度 2,200 m、撮影基線長 320 m |
+| 演習 3（8 分） | 演習 1 の写真（対地高度 36 m）。地面の視差 800 画素、倉庫の屋根の視差 900 画素 | 視差差 100 画素、高さ 4.0 m。屋根を 901 画素と読むと 4.036 m で、約 3.6 cm 高くなる（水平の 1 画素 0.9 cm の約 4 倍） |
+
+### 2.8 試験に出た誤文（測量士補試験。国土地理院の問題と解答で確認）
+
+| 誤文の要旨 | 正しくは | 年度 |
+|---|---|---|
+| 高い塔は写真の中心に向かって倒れて写る | 外側へ倒れる | 令和4年 No.20、令和6年 No.17 |
+| 高く飛ぶほど地上画素寸法は小さくなる | 大きくなる（粗くなる） | 令和6年 No.17（令和4年 No.20 は逆向きの言い方） |
+| 起伏があっても地上画素寸法は一定 | 高い所ほど細かく写る | 令和8年 No.17 |
+| DTM は樹木や建物の形を含む | 地面だけ | 令和6年 No.16 |
+
+計算の型（令和4〜8年）: 撮影高度（令和5・7年）、撮影基線長（令和6・8年）、画素数から実際の長さ（令和7年）、航空レーザの欠測率（令和4・6・8年）。視差差から比高を求める計算は、この 5 回には無い（この講義の期末試験の型としては扱う）。
+
+## 3. 記号・色・用語・読み
+
+### 3.1 色の意味（この回）
+
+| 色 | 意味 | 使う所 |
+|---|---|---|
+| 青 `\kn{}` `<k>` | わかっているもの | 焦点距離 f、画素寸法 δ、対地高度 H、地面の視差 b、標定点、DTM の線 |
+| 橙 `\tg{}` `<t>` | 求めるもの | 縮尺の分母 M、地上画素寸法 G、物の高さ h、撮影基線長 B、コース間隔 C、点群の点、DSM の線 |
+| 緑 `\lv{}` `<l>` | 写真の上で測る量と、光の線 | 光線、像のずれ Δr、r、視差、視差差 Δp、レーザの光 |
+| 赤紫 `\er{}` `<e>` | 誤差と点検 | 検証点、較差、許容範囲を超えた値、ゆがみ |
+| 濃い灰・灰 | どちらでもないもの | UAV、カメラ、建物、補助線、寸法線、除いた点 |
+| 茶 | 地面 | 線 #8D6E63、下側の塗り #EFE7DD |
+
+式に代入した数値と表の数値は黒。色を付けるのは記号と、その枚の結論の 1 か所だけ。
+
+### 3.2 記号
+
+| 量 | 記号（TeX） | 備考 |
+|---|---|---|
+| 焦点距離（画面距離） | `\kn{f}` | 試験では「画面距離」 |
+| 対地高度 | `\kn{H}` | **この回だけ H は対地高度**（地面からカメラまでの高さ）。標高には z を使う |
+| 海面からの撮影高度 | `H_c` | H = H_c − z |
+| 地面の標高 | `z` | |
+| 写真縮尺の分母 | `\tg{M}` | 1/M = f/H |
+| 画素寸法（素子寸法） | `\kn{\delta}` | デルタ |
+| 地上画素寸法 | `\tg{G}` | G = δ H / f。「GSD」とは書かない |
+| 画素数 | `n` | |
+| 写る範囲の長さ | `S`、進む向き `S_1`、横 `S_2` | S = n G |
+| 重複度 | `\mathrm{OL}`（オーバーラップ）、`\mathrm{SL}`（サイドラップ） | 立体 |
+| 撮影基線長・コース間隔 | `\tg{B}`、`\tg{C}` | B = S_1 (1 − OL)、C = S_2 (1 − SL) |
+| 物の高さ（比高） | `\tg{h}` | |
+| 写真の中心からの長さ・像のずれ | `\lv{r}`、`\lv{\Delta r}` | Δr = r h / H |
+| 地面の視差・視差差 | `\kn{b}`、`\lv{\Delta p}` | h = H Δp / (b + Δp) |
+| 画素の単位 | `\U{px}` | 式の中だけ。凡例か口頭で「px は画素」と言う。面の文と表では「画素」 |
+
+### 3.3 用語（表記をそろえる）
+
+写真測量・中心投影・正射投影・焦点距離（画面距離）・対地高度・撮影高度・写真縮尺・画素寸法・地上画素寸法・写る範囲・比高・像のずれ・視差・視差差・撮影基線長・コース間隔・重複度・オーバーラップ・サイドラップ・標定（内部標定・相互標定・絶対標定）・標定点・検証点・対空標識・外側標定点・内側標定点・残差・較差・位置精度・点群・DSM・DTM・フィルタリング・オルソ画像・出来形・SfM・MVS・UAV。
+
+- 「UAV」で統一（ドローンと言い換えるのは、最初の 1 回だけ）。「無人航空機」は準則の話のときだけ。
+- 物の上端は「てっぺん」、下端は「根元」。「梢」「頂部」は使わない。
+- 「写真の中心」: 真下を写した点（鉛直点）。この講義では真下向きの写真だけを扱うので、中心と呼ぶ。
+- 「撮る間隔」は題と話し言葉、「撮影基線長」は用語。
+- 「許容範囲を超えたら、観測値は書き換えない」は、これまでの回と同じ言い回しにする。
+- 準則の語: 「三次元形状復元計算」（SfM に当たる計算）、「オリジナルデータ」「グラウンドデータ」。話すときに 1 回だけ添える。
+
+### 3.4 読み（カンペで、初めて出る枚に読みを添える語）
+
+| 語 | 読み |
+|---|---|
+| 中心投影 | ちゅうしんとうえい |
+| 正射投影 | せいしゃとうえい |
+| 対地高度 | たいちこうど |
+| 地上画素寸法 | ちじょうがそすんぽう |
+| 比高 | ひこう |
+| 視差 | しさ |
+| 視差差 | しささ |
+| 撮影基線長 | さつえいきせんちょう |
+| 重複度 | ちょうふくど |
+| 標定 | ひょうてい |
+| 対空標識 | たいくうひょうしき |
+| 較差 | かくさ |
+| 点群 | てんぐん |
+| 出来形 | できがた |
+
+## 6. 数式（formulas）の書き方 — 数式の整形と画像化は Codex が行う
+
+- TeX で書く。JSON の中ではバックスラッシュを 2 つ重ねる（`"\\Delta H"`）。
+- **数式に日本語を入れない**。量の名前は legend か題で言う。
+- 主役の式は 1 枚に 1 本（size `"L"`）。数値を代入した計算は size `"M"` で 1〜2 行。
+- 複数行の計算は 1 つの tex に `\begin{aligned} … &= … \\ &= … \end{aligned}` で等号をそろえる。
+- 使えるマクロ:
+  - `\BS` `\FS` `\IS` `\HI` … 立体・色つき。
+  - `\kn{…}` `\tg{…}` `\lv{…}` `\er{…}` … 青・橙・緑・赤紫。
+  - `\U{m}` … 単位（前に細い空白が入り立体になる）。例: `+0.635\U{m}`、`4.8\U{mm}`、`6370\U{km}`。
+- 分数は `\dfrac`、掛け算は `\times`（文字どうしは並べるだけ）、度分秒は `2^\circ 00' 00''`、温度は `25\,{}^\circ\mathrm{C}`。
+- 符号つきの結果は `+` を付ける（`+0.635`）。
+- 総和の範囲は書かない（`\sum\BS`）。
+
+## 7. notes（話す原稿）の書き方
+{
+  "bba101ad36493fe1": {
+    "tex": "x_{97}=40\\U{m}\\times\\dfrac{97-96}{104-96}=5\\U{m}",
+    "file": "bba101ad36493fe1.png",
+    "width_ex": 29.266666666666666,
+    "height_ex": 4.8,
+    "px_per_ex": 60
+  },
+  "59c9e37e937ec457": {
+    "tex": "x_{102}=40\\U{m}\\times\\dfrac{102-96}{104-96}=30\\U{m}",
+    "file": "59c9e37e937ec457.png",
+    "width_ex": 31.2,
+    "height_ex": 4.783333333333333,
+    "px_per_ex": 60
+  },
+  "58bee054d7b517ff": {
+    "tex": "(5+35)\\U{m}=(30+10)\\U{m}=40\\U{m}",
+    "file": "58bee054d7b517ff.png",
+    "width_ex": 31.966666666666665,
+    "height_ex": 2.4,
+{
+ "id": "11-11",
+ "session": 11,
+ "section_no": 1,
+ "layout": "formula",
+ "title": "写真 1 枚に、75 m × 60 m が写る",
+ "bridge_in": "写真 1 枚には、どれだけの範囲が写るか",
+ "bridge_out": "もっと高く飛ぶと、何が変わるか",
+ "formulas": [
+  {
+   "tex": "S = n\\times\\tg{G}",
+   "size": "L"
+  },
+  {
+   "tex": "\\begin{aligned} 5000\\times 1.5\\U{cm} &= 75\\U{m} \\\\ 4000\\times 1.5\\U{cm} &= 60\\U{m} \\end{aligned}",
+   "size": "M"
+  }
+ ],
+ "legend": [
+  {
+   "tex": "S",
+   "text": "写る範囲の長さ"
+  },
+  {
+   "tex": "n",
+   "text": "その向きの画素数"
+  }
+ ],
+ "figure": {
+  "id": "11-11-fig",
+  "box": "half",
+  "kind": "diagram",
+  "brief": "畑を真上から見た図。淡い茶の地面の上に、橙の枠の長方形（写真 1 枚に写る範囲）を 1 つ。横の辺が 75 m、縦の辺が 60 m で、辺の外側に黒の寸法線と数値。長方形の中央に小さな UAV の印（濃い灰）。長方形の右に、進む向きを示す上向きの灰色の矢印（60 m の辺と平行）。",
+  "labels": [
+   "75 m",
+   "60 m",
+   "進む向き"
+  ]
+ },
+ "notes": [
+  "【ねらい】写る範囲 = 画素数 × 地上画素寸法、と言える",
+  "",
+  "さっきの問いです。",
+  "写真 1 枚には、どれだけの範囲が写るでしょうか。",
+  "1 画素が 1.5 cm とわかれば、答えが出ます。",
+  "",
+  "【指す】上の式と、下の凡例",
+  "写る範囲の長さが S、画素の数が n です。",
+  "n に、地上画素寸法の G を掛けると、S です。",
+  "",
+  "【指す】下の 2 本の計算式",
+  "講義のカメラは、横 5000、縦 4000 画素です。",
+  "5000 に 1.5 cm を掛けると、75 m。",
+  "4000 に 1.5 cm を掛けると、60 m です。",
+  "",
+  "【指す】図の橙の長方形と、右の灰色の矢印",
+  "UAV は、短い辺の 60 m を進む向きにして飛びます。",
+  "60 m と 75 m は、撮る間隔を決めるときに使います。",
+  "つまり、写真 1 枚に <b>75 m × 60 m</b> の畑が写ります。",
+  "",
+  "▶ では、もっと高く飛ぶと、何が変わるでしょうか。"
+ ]
+}
+Python 3.11.3
+v24.12.0
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; New-Item -ItemType Directory -Path "'$t | Out-Null
+@'"'
+from pathlib import Path
+import json
+from PIL import Image,ImageDraw,ImageFont
+t=Path(__file__).parent
+d=next(Path(\"materials/slides\").glob(\"第11回*点群\"))
+def read(p):return json.loads(p.read_text(\"utf-8-sig\"))
+a=d/'assets/formulas'
+m=list(read(a/'manifest.json').values())
+ss=[read(p) for p in sorted((d/'spec/slides').glob(\"11-*.json\"))]
+def collect(x):
+ if isinstance(x,list):
+  for y in x:yield from collect(y)
+ if isinstance(x,dict):
+  for k,v in x.items():
+   if k=='tex':yield v
+   else:yield from collect(v)
+src=(t.parent.parent/'make_specs.py').read_text('utf8')
+if __name__=='__main__':
+ seen=[]
+ for s in ss:
+  fs=list(collect(s))
+  if not fs:continue
+  print(s['id'],s['title'],s['layout'])
+  for f in fs:
+   i=[v['tex'] for v in m].index(f)
+   print(i+1,round(m[i]['width_ex'],2),f, '"'!'"' if f not in src else '')
+   seen.append(i)
+ print(len(ss),len(m),len(seen),len(set(seen)))
+ for start in range(0,len(m),15):
+  rows=[]
+  for i,v in enumerate(m[start:start+15],start+1):
+   im=Image.open(a/v['file']).convert('RGBA')
+   im.thumbnail((1200,210),Image.Resampling.LANCZOS) if im.width>3600 else None
+   im=im.resize((round(im.width/3),round(im.height/3)),Image.Resampling.LANCZOS)
+   rows.append((i,im,max(62,im.height+26)))
+  sheet=Image.new('RGB',(max(x.width for _,x,_ in rows)+85,sum(h for _,_,h in rows)),'white')
+  dr=ImageDraw.Draw(sheet)
+  y=0
+  for i,im,h in rows:
+   dr.text((10,y+12),str(i),fill='gray',font=ImageFont.truetype('arial.ttf',24))
+   sheet.paste(im,(65,y+(h-im.height)//2),im)
+   y+=h
+   dr.line((0,y-1,sheet.width,y-1),fill='#ddd')
+  sheet.save(t/f'b{start}.png')
+'@ | Set-Content -Encoding utf8 \""'$t/check.py"
+$env:PYTHONUTF8=1; python "$t/check.py"; rg -n '"'34 ex|数式|formula' "'$g; rg -n '"'F\\(|L\\(|tex|formula|legend|r\"' \""'$n/make_specs.py" ' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ exited 1 in 11858ms:
+11-02 前回の演習 1　印は P から 5 m と 30 m answer
+1 29.27 x_{97}=40\U{m}\times\dfrac{97-96}{104-96}=5\U{m} 
+2 31.2 x_{102}=40\U{m}\times\dfrac{102-96}{104-96}=30\U{m} 
+3 31.97 (5+35)\U{m}=(30+10)\U{m}=40\U{m} 
+11-09 写真縮尺は、焦点距離 ÷ 対地高度 formula
+4 9 \dfrac{1}{\tg{M}} = \dfrac{\kn{f}}{\kn{H}} 
+5 22.95 \dfrac{1}{M} = \dfrac{0.012\U{m}}{60\U{m}} = \dfrac{1}{5000} 
+6 1.27 \kn{f} 
+7 2.08 \kn{H} 
+8 2.45 \tg{M} 
+11-10 1 画素は、地面の 1.5 cm にあたる formula
+9 11.33 \tg{G} = \kn{\delta}\times\dfrac{\kn{H}}{\kn{f}} 
+10 40 G = 0.003\U{mm}\times 5000 = 15\U{mm} = 1.5\U{cm} 
+11 1.77 \tg{G} 
+12 1.1 \kn{\delta} 
+11-11 写真 1 枚に、75 m × 60 m が写る formula
+13 10.35 S = n\times\tg{G} 
+14 21.05 \begin{aligned} 5000\times 1.5\U{cm} &= 75\U{m} \\ 4000\times 1.5\U{cm} &= 60\U{m} \end{aligned} 
+15 1.48 S 
+16 1.42 n 
+11-13 1 cm で写すには、40 m 以下で飛ぶ formula
+17 11.88 \kn{H} \le \dfrac{\tg{G}}{\kn{\delta}}\times\kn{f} 
+18 44.9 H \le \dfrac{10\U{mm}}{0.003\U{mm}}\times 12\U{mm} = 40000\U{mm} = 40\U{m} 
+11-14 丘の上は地面が近く、大きく写る figure_side
+19 11.68 \kn{H} = H_c - z 
+20 2.72 H_c 
+21 1.13 z 
+11-16 倒れた長さは、高さと中心からの距離で決まる formula
+22 12.48 \lv{\Delta r} = \lv{r}\times\dfrac{\tg{h}}{\kn{H}} 
+23 30.82 \Delta r = 1200\U{px}\times\dfrac{10\U{m}}{60\U{m}} = 200\U{px} 
+24 2.9 \lv{\Delta r} 
+25 1.08 \lv{r} 
+26 1.3 \tg{h} 
+7 2.08 \kn{H} 
+11-20 地面の視差は、撮る間隔が写った長さ figure_side
+27 20.42 \kn{b} = \dfrac{12\U{m}}{1.5\U{cm}} = 800\U{px} 
+11-21 視差の差から、高さが求まる formula
+28 11.85 \tg{h} = \dfrac{\kn{H}\,\lv{\Delta p}}{\kn{b} + \lv{\Delta p}} 
+29 3.05 \lv{\Delta p} 
+30 1.02 \kn{b} 
+7 2.08 \kn{H} 
+26 1.3 \tg{h} 
+11-22 視差差 160 画素は、高さ 10 m にあたる formula
+31 24.85 \Delta p = 960 - 800 = 160\U{px} 
+32 34.35 h = \dfrac{60\U{m}\times 160}{800 + 160} = \dfrac{9600}{960}\U{m} = 10\U{m} 
+11-26 80 % 重ねるには、12 m ごとに撮る formula
+33 16.18 \tg{B} = S_1\,(1 - \mathrm{OL}) 
+34 29.28 B = 60\U{m}\times(1 - 0.80) = 12\U{m} 
+35 1.78 \tg{B} 
+36 2.17 S_1 
+37 3.1 \mathrm{OL} 
+11-27 コースは、30 m ずつ横にずらす figure_side
+38 15.65 \tg{C} = S_2\,(1 - \mathrm{SL}) 
+39 29.27 C = 75\U{m}\times(1 - 0.60) = 30\U{m} 
+11-46 DSM から DTM を引くと、物の高さになる figure_side
+40 17.55 \tg{h} = \mathrm{DSM} - \mathrm{DTM} 
+11-55 写真のずれを測れば、高さがわかる summary
+4 9 \dfrac{1}{\tg{M}} = \dfrac{\kn{f}}{\kn{H}} 
+28 11.85 \tg{h} = \dfrac{\kn{H}\,\lv{\Delta p}}{\kn{b} + \lv{\Delta p}} 
+11-57 演習 1　36 m なら、1 画素は 0.9 cm answer
+41 21.33 M = \dfrac{36\U{m}}{0.012\U{m}} = 3000 
+42 38.87 G = 0.003\U{mm}\times 3000 = 9\U{mm} = 0.9\U{cm} 
+43 38.85 B = 4000\times 0.9\U{cm}\times(1 - 0.80) = 7.2\U{m} 
+44 38.18 C = 5000\times 0.9\U{cm}\times(1 - 0.60) = 18\U{m} 
+11-58 演習 2　海面からの撮影高度は 2,200 m answer
+45 35.48 H = \dfrac{100\U{mm}}{0.005\U{mm}}\times 100\U{mm} = 2000\U{m} 
+46 30.83 H_c = 2000\U{m} + 200\U{m} = 2200\U{m} 
+47 39.47 B = 8000\times 0.10\U{m}\times(1 - 0.60) = 320\U{m} 
+11-59 演習 3　倉庫の高さは 4.0 m answer
+48 24.85 \Delta p = 900 - 800 = 100\U{px} 
+49 24.18 h = \dfrac{36\U{m}\times 100}{800 + 100} = 4.0\U{m} 
+50 27.07 h' = \dfrac{36\U{m}\times 101}{800 + 101} = 4.036\U{m} 
+59 50 55 50
+4:スライド 1 枚は「仕様 JSON 1 ファイル」で書き、組み立て（pptx 化）・数式・図は別の担当が JSON から作ります。
+15:| 数式がダサい | 数式は TeX で書き、画像として大きく 1 枚 1 本。数式に日本語を混ぜない。記号は凡例で説明 |
+52:  ただし式らしい式（等号を含むもの、分数、根号）は必ず `formulas` に TeX で書く。
+74:  "layout": "formula",
+92:| `formulas` | `[{"tex","size"}]` | 数式。size は `"L"`（主役・1 枚 1 本）か `"M"`（計算の行）。6 章を参照 |
+111:| `statement` | title, lead（大きく見せる 1 文） | bullets, formulas（1 本） | 原則・次回の問い |
+113:| `figure_side` | title, figure（box: side） | bullets, legend, formulas（M、2 本まで） | 図＋短い説明 |
+114:| `formula` | title, formulas（1〜3） | legend, figure（box: half）, lead, bullets（2 行まで） | 式が主役。計算例もここ |
+115:| `table` | title, table | lead, bullets（2 行まで）, formulas（1 本） | 野帳・比較表 |
+119:| `exercise` | title, lead, questions | given, table, figure（box: half）, formulas（M、1 本） | 演習の問題 |
+120:| `answer` | title, result | formulas（M、4 本まで）, table | 演習の答え |
+130:  "layout": "formula",
+132:  "formulas": [
+243:- `labels`: 図に入れる文字の一覧（最大 8 個、各 10 字以内）。式の記号と同じ表記にする。添字は `H_A`、`d_1` でも `d₁` でもよい（描く側が、数式と同じ斜体・下付きで描く）。
+260:| 文字 | 日本語・点名（A、B、P、TP1、BM）・略号（BS、FS、IS、HI、GNSS）・数値と単位は BIZ UDPGothic の立体（スライド本文と同じ書体。等幅の BIZ UDGothic は「1.582」の小数点の後ろが空くので使わない）。量の記号（<i>H</i>、<i>h</i>、<i>N</i>、<i>s</i>、<i>α</i>、<i>i</i>、<i>t</i>、<i>c</i>、<i>w</i>、Δ<i>H</i> と添え字）だけ数式と同じ斜体。スライド上で 18 pt 以上 |
+262:## 6. 数式（formulas）の書き方 — 数式の整形と画像化は Codex が行う
+265:- **数式に日本語を入れない**。量の名前は legend か題で言う。
+292:## 9. 組み立て側の決まり（builder・図・数式の担当向け）
+295:- 数式画像は `assets/formulas/<sha1(tex) の先頭 16 桁>.png`、寸法は `assets/formulas/manifest.json`（ex 単位）。size L = 38 pt、M = 30 pt、凡例・表・手順の中 = 24 pt。枠に収まらないときだけ縮める。
+
+codex
+59枚の仕様から、凡例を含めて50種・延べ55か所の TeX を確認しました。元画像で34 exを超える式は9本あります。特に演習解答は式が多いので、改行後の高さも確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; "'$env:PYTHONUTF8=1; Push-Location .; $env:PYTHONPATH=$t; python -B -c "from check import *
+for s in ss:
+ if list(collect(s)):
+  print(s['"'id'], s.get('legend',''),[i['size'] for i in s.get('formulas',[])],s.get('result',''),s.get('bullets',''))
+  print(''.join(s['notes']))\"
+rg -n 'F\\(|L\\(|tex|formula|legend' \""'$n/make_specs.py"; Get-ChildItem scripts/deck_v2 -Name' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 3509ms:
+11-02  ['M', 'M', 'M'] {'text': '102 m の線は P から 30 m の点と QR の中点を結ぶ'} 
+【ねらい】内挿は、高さの割合と距離の割合が等しい【指す】上の 2 つの式演習 1 は、P が 96 m、Q が 104 m、PQ が 40 m です。P から Q までで、8 m 高くなります。97 m は 1 m 高いだけなので、8 分の 1 です。だから、P から <b>5 m</b> です。102 m は 8 分の 6 の所で、P から <b>30 m</b>。【指す】いちばん下の式Q の側から数えると、35 m と 10 m です。足すと、どちらも 40 m で、検算できます。【指す】結果の文102 m の線は、P から 30 m の点と、QR の中点を結びます。Q が 104 m、R が 100 m なので、中点が 102 m です。つまり、<b>高さの割合と距離の割合は同じ</b>です。▶ では、演習 2 の答えを見ます。
+11-09 [{'tex': '\\kn{f}', 'text': '焦点距離（画面距離）'}, {'tex': '\\kn{H}', 'text': '対地高度'}, {'tex': '\\tg{M}', 'text': '写真縮尺の分母'}] ['L', 'M']  
+【ねらい】縮尺 = f ÷ H を、単位をそろえて計算できる2 つの三角形から、縮尺はどう出るでしょうか。【指す】図の、f と H の寸法線三角形の比を、そのまま式にします。写真縮尺は、<b>f を H で割った値</b>です。f は焦点距離、H は対地高度です。【指す】数値を入れた、2 つ目の式f は mm、H は m なので、単位に注意です。12 mm は、0.012 m に直します。分母の M は、H を f で割った値です。60 を 0.012 で割ると、5000 です。だから、縮尺は <b>5000 分の 1</b> です。写真の 1 mm が、地面の 5 m です。最初の問いの 1 cm は、地面の 50 m です。前回の地形図の縮尺と、同じ考え方です。分母が大きいほど、小さく写ります。▶ では、1 画素は地面の何 cm でしょうか。
+11-10 [{'tex': '\\tg{G}', 'text': '地上画素寸法'}, {'tex': '\\kn{\\delta}', 'text': '画素寸法（素子寸法）'}] ['L', 'M']  
+【ねらい】地上画素寸法 = 画素寸法 × 縮尺の分母、と言える1 画素は、地面の何 cm でしょうか。写真は、画素というマス目の集まりです。【指す】上の大きい式と、下の記号の説明カメラの中の 1 画素の大きさが、画素寸法の δ（デルタ）です。試験では、素子寸法とも言います。地面での 1 画素の大きさが、地上画素寸法（ちじょうがそすんぽう）の G です。G は、δ に H を掛けて、f で割ります。【指す】下の、数値を入れた式H を f で割ると、分母の 5000 です。0.003 mm に 5000 を掛けると、15 mm。つまり、画素寸法に<b>縮尺の分母を掛ける</b>と、地面の <b>1.5 cm</b> になります。1 円玉の直径 2 cm より、少し小さい大きさです。▶ では、1 枚にはどれだけの範囲が写るでしょうか。
+11-11 [{'tex': 'S', 'text': '写る範囲の長さ'}, {'tex': 'n', 'text': 'その向きの画素数'}] ['L', 'M']  
+【ねらい】写る範囲 = 画素数 × 地上画素寸法、と言えるさっきの問いです。写真 1 枚には、どれだけの範囲が写るでしょうか。1 画素が 1.5 cm とわかれば、答えが出ます。【指す】上の式と、下の凡例写る範囲の長さが S、画素の数が n です。n に、地上画素寸法の G を掛けると、S です。【指す】下の 2 本の計算式講義のカメラは、横 5000、縦 4000 画素です。5000 に 1.5 cm を掛けると、75 m。4000 に 1.5 cm を掛けると、60 m です。【指す】図の橙の長方形と、右の灰色の矢印UAV は、短い辺の 60 m を進む向きにして飛びます。60 m と 75 m は、撮る間隔を決めるときに使います。つまり、写真 1 枚に <b>75 m × 60 m</b> の畑が写ります。▶ では、もっと高く飛ぶと、何が変わるでしょうか。
+11-13  ['L', 'M']  ['欲しい精度から、地上画素寸法が決まる', '地上画素寸法から、飛ぶ高さが決まる']
+【ねらい】欲しい画素の大きさから、飛ぶ高さを逆算できる1 cm で写すには、どの高さで飛べばよいでしょうか。実際の計画では、欲しい精度が先に決まります。【指す】式の上の、2 つの項目国の作業規程の準則に、標準があります。点群の位置精度を 5 cm 以内にするなら、地上画素寸法は 1 cm 以内が標準です。【指す】上の大きい式さっきの式を、高さの H について解きます。H は、地上画素寸法の G を画素寸法の δ で割り、焦点距離の f を掛けた値以下にします。【指す】下の、数値を入れた式10 mm を 0.003 mm で割り、12 mm を掛けます。40000 mm、つまり 40 m です。<b>40 m 以下</b>で飛べばよいのです。つまり、<b>精度、地上画素寸法、高さ</b>の順です。▶ では、その高さは、どこから測った高さでしょうか。
+11-14 [{'tex': 'H_c', 'text': '海面からの撮影高度'}, {'tex': 'z', 'text': '地面の標高'}] ['M']  ['畑: 対地高度 60 m、1/5000', '丘: 対地高度 48 m、1/4000']
+【ねらい】対地高度 = 撮影高度 − 地面の標高、と言えるその高さは、どこから測った高さでしょうか。式の H は、地面から測る対地高度です。【指す】図の灰色の破線と、下の海面海面から測った高さは、撮影高度と呼びます。UAV は、撮影高度 80 m を水平に飛びます。H は、撮影高度から地面の標高を引いた値です。【指す】左の畑と右の丘の、青い寸法線畑の標高は 20 m です。80 から 20 を引いて、対地高度は 60 m。縮尺は 5000 分の 1 です。丘は 12 m 高く、標高は 32 m です。対地高度は、48 m に縮まります。縮尺は 4000 分の 1、1 画素は 1.2 cm です。つまり、1 枚の中でも<b>高い所ほど大きく写ります</b>。試験では、撮影高度と取り違えないこと。▶ では、地面から立ち上がる物は、どう写るでしょうか。
+11-16 [{'tex': '\\lv{\\Delta r}', 'text': '像のずれ（倒れた長さ）'}, {'tex': '\\lv{r}', 'text': '中心からてっぺんまで'}, {'tex': '\\tg{h}', 'text': '物の高さ'}, {'tex': '\\kn{H}', 'text': '根元からの対地高度'}] ['L', 'M']  
+【ねらい】像のずれ Δr = r × h ÷ H を計算できるでは、どれだけ倒れて写るのでしょうか。【指す】図の、緑の細い線 r と太い線 Δrr は、中心からてっぺんまでの長さ。Δr（デルタ アール）は、倒れた長さです。Δr は、r に物の高さ h を掛けて、対地高度の H で割ります。【指す】下の式の、数値を入れた行防風林の高さは、10 m です。てっぺんは、中心から 1200 画素とします。1200 に 10 を掛けて、60 で割ると、倒れた長さは、<b>200 画素</b>です。式の px は、画素のことです。1 画素 1.5 cm なので、地面では 3 m です。つまり、<b>高い物ほど、端の物ほど</b>、大きくずれます。▶ この写真は、そのまま地図に使えるでしょうか。
+11-20  ['M']  ['地面の視差: 800 画素', '木のてっぺんの視差: 960 画素', '差の 160 画素が、高さの分']
+【ねらい】地面にも視差があり、その値が基準になる高さのない地面は、動かないのでしょうか。いいえ、地面も動きます。さっきの木の根元も、動いていました。カメラは、12 m 進みました。地面の点も、写真の中で 12 m 分動きます。【指す】上下に並べた 2 枚の、黒い点と青い矢印1 画素は 1.5 cm でした。12 m を 1.5 cm で割ると、800 画素です。これが地面の視差で、記号は b です。【指す】図の橙の点と、緑の矢印木のてっぺんの視差は、960 画素です。地面より、160 画素だけ大きくなります。【指す】図の緑の短い太線「差 160」つまり、<b>差の 160 画素</b>が、高さの分です。<b>地面の視差を基準</b>に、差を測ります。▶ では、視差から高さをどう計算するでしょうか。
+11-21 [{'tex': '\\lv{\\Delta p}', 'text': '視差差（測る）'}, {'tex': '\\kn{b}', 'text': '地面の視差'}, {'tex': '\\kn{H}', 'text': '地面からの対地高度'}, {'tex': '\\tg{h}', 'text': '物の高さ（求める）'}] ['L']  
+【ねらい】h = H Δp ÷ (b + Δp) の各記号を言える視差から、高さはどう計算するでしょうか。てっぺんと地面の、視差の差。これを、視差差（しささ）と呼びます。【指す】中央の大きな式橙の h が、求める物の高さです。青は、対地高度の H と、地面の視差の b。緑が、視差差の Δp（デルタ ピー）。H に、この Δp を掛けます。それを、b と Δp の和で割ります。視差は、カメラからの距離に反比例します。地面まで 60 m、てっぺんまでは 50 m。近い分だけ、視差が大きくなります。その関係を高さについて解くと、この式です。つまり、写真で測るのは <b>Δp だけ</b>です。H と b は、撮り方で決まっています。▶ では、防風林の高さは、何 m と出るでしょうか。
+11-22  ['M', 'M']  
+【ねらい】視差差から高さを、式に入れて計算できるでは、防風林の高さは、何 m と出るでしょうか。【指す】上の式と、図の緑の「差 160」視差差の Δp は、960 引く 800 で、160 画素です。【指す】下の式の、分子と分母分子は、60 m に 160 を掛けて 9600。分母は、800 に 160 を足して 960。割ると、高さは <b>10 m</b> です。つまり、<b>写真の上のずれ</b>から高さが出ます。平らな写真から高さが測れる理由です。教科書には、近似式も載っています。分母を、地面の視差の b だけにした式です。計算すると 12 m で、2 m も大きくなります。低く飛ぶ UAV では、分母の Δp を省きません。▶ では、高さはどこまで細かく測れるでしょうか。
+11-26 [{'tex': '\\tg{B}', 'text': '撮影基線長（撮る間隔）'}, {'tex': 'S_1', 'text': '進む向きに写る長さ'}, {'tex': '\\mathrm{OL}', 'text': 'オーバーラップ'}] ['L', 'M']  
+【ねらい】撮る間隔 = 写る長さ ×（1 − 重複度）を計算できるさっきの問いです。80 % 重ねるには、何 m ごとに撮るのでしょうか。【指す】上の式を、左から順にB は、撮影基線長（さつえいきせんちょう）。撮る間隔のことです。S1（エス ワン）は、進む向きに写る長さです。それに、1 からオーバーラップの OL を引いて掛けます。【指す】下の式の、数値進む向きには、60 m が写ります。80 % 重ねると、新しく写るのは 20 % です。60 m の 20 % で、12 m になります。さっきの視差の 12 m は、この値でした。つまり、<b>12 m</b> 進むたびに 1 枚撮ります。試験では、短い辺と長い辺のどちらを使うか、問題文で必ず確かめてください。▶ では、隣のコースとは何 m 離すでしょうか。
+11-27  ['M', 'M']  ['コース 6 本、1 本に 18 枚', '全部で 108 枚']
+【ねらい】コース間隔を計算し、枚数の見当を付けられるでは、隣のコースとは何 m 離すでしょうか。考え方は、撮る間隔と同じです。【指す】2 つの式。上が記号、下が数値写真の横幅の S2（エス ツー）は、75 m です。サイドラップの SL は、60 % です。新しく写るのは、残りの 40 % です。だから、コース間隔の C は <b>30 m</b> です。【指す】図の、6 本の灰色のコース畑は、200 m × 150 m です。150 m は 30 m の 5 つ分で、コースは 6 本。200 m を 12 m で割ると、約 16.7 です。切り上げて、間隔は 17 個です。両端でも撮るので、1 本に 18 枚です。つまり、全部で <b>108 枚</b>、約 100 枚です。だから、撮る位置は自動飛行で決めます。▶ では、1 つの点は何枚の写真に写るでしょうか。
+11-46  ['M']  ['防風林: 30 m − 20 m = 10 m', '木や作物の背丈、建物の高さに使う']
+【ねらい】DSM − DTM が物の高さになる、と言える表面と地面、2 つの面がそろいました。すると、何がわかるでしょうか。【指す】図の、橙の線と青の線橙は表面の DSM、青は地面の DTM です。DSM から DTM を引くと、地面に載っている<b>物の高さ</b> h が出ます。【指す】防風林の所の、緑の両矢印DSM の標高は 30 m、DTM の標高は 20 m です。引くと、<b>10 m</b> になります。2 節で視差から求めた高さと同じです。裸の地面では線が重なり、差は 0 です。つまり、面の引き算が高さになります。木や作物の背丈、建物の高さが、面全体でいっぺんにわかります。▶ では、草や木の下の地面は、どう測るのでしょうか。
+11-55  []  
+【ねらい】今日の問いに、1 文で答えられる最初の問いに戻ります。平らな写真から、なぜ高さが測れるのでしょうか。見る位置を変えると、高い物ほど大きくずれます。そのずれを、写真の上で測るのです。【指す】「縮尺」と「視差差」の項目1 つ目、縮尺は f を H で割ります。高く飛ぶほど広く写り、画素は粗くなります。2 つ目、視差差から高さを出します。【指す】「標定点」と「DSM」の項目3 つ目、標定点で合わせます。確かめるのは、別の点の検証点です。4 つ目、写真の点群は、表面の DSM です。地面だけを取り出すと、DTM です。つまり、<b>ずれを測れば、高さがわかる</b>のです。実習の作業の理由も、説明できるはずです。▶ 次回は、点群から土の量を求めます。
+11-57  ['M', 'M', 'M', 'M'] {'text': '0.9 cm は 0.01 m 以内なので、標準を満たす'} 
+【ねらい】高さを変えると、全部の値が同じ比で変わる演習 1 の答えです。【指す】上の 2 本の式縮尺の分母の M は、36 m 割る 0.012 m で 3000 です。地上画素寸法の G は、0.003 mm に 3000 を掛けます。9 mm、つまり <b>0.9 cm</b> です。【指す】下の 2 本の式進む向きは、4000 画素に 0.9 cm で 36 m。横は、5000 画素に 0.9 cm で 45 m です。撮影基線長の B は、36 m の 20 % で 7.2 m です。コース間隔の C は、45 m の 40 % で 18 m です。【指す】いちばん下の結果の行0.9 cm は、1 cm より小さい値です。だから、位置精度 5 cm の標準を満たします。つまり、高さが講義の 60 m の <b>0.6 倍</b>になると、どの値も <b>0.6 倍</b>になります。▶ では、演習 2 の答えに進みます。
+11-58  ['M', 'M', 'M'] {'text': '撮影高度 2,200 m、撮影基線長 320 m'} 
+【ねらい】対地高度に、地面の標高を足し忘れない【指す】1 つ目の式地上画素寸法の 10 cm は、100 mm です。画素寸法の 0.005 mm で割ると、20000。焦点距離の 100 mm を掛けます。200 万 mm なので、m に直します。対地高度は、2000 m です。【指す】2 つ目の式2000 m と答えたくなります。聞かれているのは、海面からの高さです。標高 200 m を足して、<b>2200 m</b> です。【指す】3 つ目の式短い辺の 8000 画素に 10 cm で、800 m。重複度が 60 % なので、その 40 % をとります。撮影基線長は、<b>320 m</b> です。▶ では、演習 3 の答えに進みます。
+11-59  ['M', 'M', 'M'] {'text': '1 画素の読みの違いで、高さは約 3.6 cm 変わる'} 
+【ねらい】高さの 1 画素は、水平の約 4 倍粗いと確かめる演習 3 の、答え合わせです。【指す】いちばん上の、視差差の式900 から 800 を引いて、100 画素です。【指す】真ん中の、高さ h の式36 m に、100 を掛けます。それを、800 と 100 の和で割ります。倉庫の高さは、<b>4.0 m</b> です。【指す】いちばん下の、901 画素の式屋根を 901 画素と読むと、4.036 m です。1 画素の違いで、約 3.6 cm 変わります。水平の 1 画素は、0.9 cm でした。つまり、高さは<b>約 4 倍</b>粗いのです。写真測量は、高さが苦手です。だから、検証点で高さを確かめます。▶ では、第12回の内容に進みます。
+65:def F(size, tex):
+66:    return {"tex": tex, "size": size}
+69:def L(tex, text):
+70:    return {"tex": tex, "text": text}
+94:    result={"text": "102 m の線は P から 30 m の点と QR の中点を結ぶ"},
+95:    formulas=[F("M", r"x_{97}=40\U{m}\times\dfrac{97-96}{104-96}=5\U{m}"),
+96:              F("M", r"x_{102}=40\U{m}\times\dfrac{102-96}{104-96}=30\U{m}"),
+97:              F("M", r"(5+35)\U{m}=(30+10)\U{m}=40\U{m}")],
+159:add("11-09", 1, "formula", "写真縮尺は、焦点距離 ÷ 対地高度",
+162:    formulas=[F("L", r"\dfrac{1}{\tg{M}} = \dfrac{\kn{f}}{\kn{H}}"),
+163:              F("M", r"\dfrac{1}{M} = \dfrac{0.012\U{m}}{60\U{m}} = \dfrac{1}{5000}")],
+164:    legend=[L(r"\kn{f}", "焦点距離（画面距離）"), L(r"\kn{H}", "対地高度"), L(r"\tg{M}", "写真縮尺の分母")],
+168:add("11-10", 1, "formula", "1 画素は、地面の 1.5 cm にあたる",
+171:    formulas=[F("L", r"\tg{G} = \kn{\delta}\times\dfrac{\kn{H}}{\kn{f}}"),
+172:              F("M", r"G = 0.003\U{mm}\times 5000 = 15\U{mm} = 1.5\U{cm}")],
+173:    legend=[L(r"\tg{G}", "地上画素寸法"), L(r"\kn{\delta}", "画素寸法（素子寸法）")],
+176:add("11-11", 1, "formula", "写真 1 枚に、75 m × 60 m が写る",
+179:    formulas=[F("L", r"S = n\times\tg{G}"),
+180:              F("M", r"\begin{aligned} 5000\times 1.5\U{cm} &= 75\U{m} \\ 4000\times 1.5\U{cm} &= 60\U{m} \end{aligned}")],
+181:    legend=[L(r"S", "写る範囲の長さ"), L(r"n", "その向きの画素数")],
+196:add("11-13", 1, "formula", "1 cm で写すには、40 m 以下で飛ぶ",
+199:    formulas=[F("L", r"\kn{H} \le \dfrac{\tg{G}}{\kn{\delta}}\times\kn{f}"),
+200:              F("M", r"H \le \dfrac{10\U{mm}}{0.003\U{mm}}\times 12\U{mm} = 40000\U{mm} = 40\U{m}")],
+208:    formulas=[F("M", r"\kn{H} = H_c - z")],
+209:    legend=[L(r"H_c", "海面からの撮影高度"), L(r"z", "地面の標高")],
+224:add("11-16", 1, "formula", "倒れた長さは、高さと中心からの距離で決まる",
+227:    formulas=[F("L", r"\lv{\Delta r} = \lv{r}\times\dfrac{\tg{h}}{\kn{H}}"),
+228:              F("M", r"\Delta r = 1200\U{px}\times\dfrac{10\U{m}}{60\U{m}} = 200\U{px}")],
+229:    legend=[L(r"\lv{\Delta r}", "像のずれ（倒れた長さ）"), L(r"\lv{r}", "中心からてっぺんまで"),
+230:            L(r"\tg{h}", "物の高さ"), L(r"\kn{H}", "根元からの対地高度")],
+265:    formulas=[F("M", r"\kn{b} = \dfrac{12\U{m}}{1.5\U{cm}} = 800\U{px}")],
+271:add("11-21", 2, "formula", "視差の差から、高さが求まる",
+274:    formulas=[F("L", r"\tg{h} = \dfrac{\kn{H}\,\lv{\Delta p}}{\kn{b} + \lv{\Delta p}}")],
+275:    legend=[L(r"\lv{\Delta p}", "視差差（測る）"), L(r"\kn{b}", "地面の視差"),
+276:            L(r"\kn{H}", "地面からの対地高度"), L(r"\tg{h}", "物の高さ（求める）")],
+279:add("11-22", 2, "formula", "視差差 160 画素は、高さ 10 m にあたる",
+282:    formulas=[F("M", r"\Delta p = 960 - 800 = 160\U{px}"),
+283:              F("M", r"h = \dfrac{60\U{m}\times 160}{800 + 160} = \dfrac{9600}{960}\U{m} = 10\U{m}")],
+314:add("11-26", 2, "formula", "80 % 重ねるには、12 m ごとに撮る",
+317:    formulas=[F("L", r"\tg{B} = S_1\,(1 - \mathrm{OL})"),
+318:              F("M", r"B = 60\U{m}\times(1 - 0.80) = 12\U{m}")],
+319:    legend=[L(r"\tg{B}", "撮影基線長（撮る間隔）"), L(r"S_1", "進む向きに写る長さ"), L(r"\mathrm{OL}", "オーバーラップ")],
+326:    formulas=[F("M", r"\tg{C} = S_2\,(1 - \mathrm{SL})"),
+327:              F("M", r"C = 75\U{m}\times(1 - 0.60) = 30\U{m}")],
+457:                    ["V4", "−7", "−11", {"text": "−62", "color": "e"}],
+503:    formulas=[F("M", r"\tg{h} = \mathrm{DSM} - \mathrm{DTM}")],
+598:    points=[{"head": "縮尺は f ÷ H", "body": "高く飛ぶほど広く写り、画素は粗くなる", "tex": r"\dfrac{1}{\tg{M}} = \dfrac{\kn{f}}{\kn{H}}"},
+599:            {"head": "視差差から高さ", "body": "2 枚の写真で、位置の差を測る", "tex": r"\tg{h} = \dfrac{\kn{H}\,\lv{\Delta p}}{\kn{b} + \lv{\Delta p}}"},
+615:    result={"text": "0.9 cm は 0.01 m 以内なので、標準を満たす"},
+616:    formulas=[F("M", r"M = \dfrac{36\U{m}}{0.012\U{m}} = 3000"),
+617:              F("M", r"G = 0.003\U{mm}\times 3000 = 9\U{mm} = 0.9\U{cm}"),
+618:              F("M", r"B = 4000\times 0.9\U{cm}\times(1 - 0.80) = 7.2\U{m}"),
+619:              F("M", r"C = 5000\times 0.9\U{cm}\times(1 - 0.60) = 18\U{m}")],
+625:    result={"text": "撮影高度 2,200 m、撮影基線長 320 m"},
+626:    formulas=[F("M", r"H = \dfrac{100\U{mm}}{0.005\U{mm}}\times 100\U{mm} = 2000\U{m}"),
+627:              F("M", r"H_c = 2000\U{m} + 200\U{m} = 2200\U{m}"),
+628:              F("M", r"B = 8000\times 0.10\U{m}\times(1 - 0.60) = 320\U{m}")],
+634:    result={"text": "1 画素の読みの違いで、高さは約 3.6 cm 変わる"},
+635:    formulas=[F("M", r"\Delta p = 900 - 800 = 100\U{px}"),
+636:              F("M", r"h = \dfrac{36\U{m}\times 100}{800 + 100} = 4.0\U{m}"),
+637:              F("M", r"h' = \dfrac{36\U{m}\times 101}{800 + 101} = 4.036\U{m}")],
+652:FACE_KEYS = ["subtitle", "lead", "bullets", "formulas", "legend", "figure", "figures", "table",
+689:            rows.append("・".join(c["text"] if isinstance(c, dict) else c for c in r))
+696:        out.append("- 面（result）: " + d["result"].get("text", ""))
+697:    if "formulas" in d:
+698:        out.append("- 式: " + " ／ ".join("%s `%s`" % (f["size"], f["tex"]) for f in d["formulas"]))
+699:    if "legend" in d:
+700:        out.append("- 凡例: " + " ／ ".join("`%s` %s" % (l["tex"], l["text"]) for l in d["legend"]))
+722:        text = d["core"]
+724:            if w in text:
+728:                text = text.replace(w, "")
+737:            old = json.loads(path.read_text(encoding="utf-8"))
+742:        path.write_text(json.dumps(sp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+758:    (DECK / "spec" / "deck.json").write_text(json.dumps(deck, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+759:    head = (HERE / "outline_head.md").read_text(encoding="utf-8").rstrip() + "\n"
+763:    (HERE / "outline_11.md").write_text(head + body, encoding="utf-8")
+figures
+_fontcache
+__pycache__
+build_deck.py
+check_merged.py
+check_session07_08.py
+check_session09.py
+check_session10.py
+check_session11.py
+deck_tex.py
+deck_text.py
+dump_specs.py
+figlib.py
+kanpe_pdf.py
+make_merged_skeletons.py
+pptx_export_safe.ps1
+pptx_preview_pil.py
+prune_formulas.py
+render_formulas.mjs
+topo_exercise.py
+topo_publish.py
+topo_zoom.py
+validate_specs.py
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; rg -n \"formula|answer|math_|add_tex|put_tex\" scripts/deck_v2/build_deck.py; Get-Content -Encoding UTF8 scripts/deck_v2/deck_tex.py -TotalCount 105; (Get-Content -Encoding UTF8 \""'$n/make_specs.py")[222..231]; (Get-Content -Encoding UTF8 $g)[169..193]; Get-ChildItem C:/Windows/Fonts -Name | Where-Object {$_ -match '"'BIZ|meiryo|YuGoth'}" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2466ms:
+9:- 数式画像: <デッキ>/assets/formulas/manifest.json を tex の SHA-1 先頭 16 桁で引く。
+163:    tb = sl.shapes.add_textbox(_in(x), _in(y), _in(w), _in(h))
+223:        self.path, wex, hex_ = ctx.formula_info(tex)
+243:        tb = sl.shapes.add_textbox(_in(x), _in(y), _in(self.w), _in(self.h))
+592:        self.fdir = os.path.join(deck_dir, "assets", "formulas")
+607:    def formula_info(self, tex):
+822:        for f in spec.get("formulas") or []:
+856:    """図の横の欄: bullets → legend → formulas。"""
+862:    for f in spec.get("formulas") or []:
+880:def lay_formula(ctx, sl, spec, page):
+901:        for i, f in enumerate(spec.get("formulas") or []):
+928:        for f in spec.get("formulas") or []:
+1088:        tb = sl.shapes.add_textbox(_in(x), _in(y), _in(wv + wu + 0.2), _in(h))
+1170:        forms = [Formula(ctx, f["tex"], fpt(f, s), max_w=BW * 0.5) for f in (spec.get("formulas") or [])]
+1214:def lay_answer(ctx, sl, spec, page):
+1238:        if spec.get("table") and spec.get("formulas"):
+1240:            forms = [Formula(ctx, f["tex"], fpt(f, max(s, 0.8)), max_w=BW) for f in spec["formulas"]]
+1261:        forms = [Formula(ctx, f["tex"], fpt(f, s), max_w=BW) for f in (spec.get("formulas") or [])]
+1320:    "figure_side": lay_figure_side, "formula": lay_formula, "table": lay_table, "steps": lay_steps,
+1321:    "compare": lay_compare, "number": lay_number, "exercise": lay_exercise, "answer": lay_answer,
+# -*- coding: utf-8 -*-
+"""
+build_deck.py の補助: 数式画像がまだ無いときに、TeX 文字列から仮の寸法（ex 単位）を推定する。
+画像ができれば manifest.json の width_ex / height_ex が優先される。精度は「配置の見当」程度。
+1 ex = 0.5 em（本文の文字の高さの半分）として数える。
+"""
+import re
+
+TOKEN_RE = re.compile(r"\\[A-Za-z]+|\\.|[{}^_&]|\s+|.", re.S)
+
+# コマンド → 幅（ex）
+CMD_W = {
+    "times": 2.45, "pm": 2.45, "cdot": 1.4, "approx": 2.7, "propto": 2.7, "le": 2.7, "ge": 2.7,
+    "leq": 2.7, "geq": 2.7, "neq": 2.7, "equiv": 2.7, "to": 2.7, "rightarrow": 2.7,
+    ",": 0.35, ";": 0.55, ":": 0.45, " ": 0.55, "!": -0.35, "quad": 2.0, "qquad": 4.0,
+    "{": 1.0, "}": 1.0, "circ": 0.9, "prime": 0.6, "ell": 0.9, "sum": 2.6, "prod": 2.6,
+    "sin": 3.4, "cos": 3.4, "tan": 3.4, "log": 3.4, "ln": 2.4,
+    "BS": 2.9, "FS": 2.7, "IS": 2.3, "HI": 2.6, "%": 1.6, "infty": 2.0, "partial": 1.2,
+}
+GREEK_LOWER = {"alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta",
+               "iota", "kappa", "lambda", "mu", "nu", "xi", "pi", "rho", "sigma", "tau",
+               "upsilon", "phi", "varphi", "chi", "psi", "omega"}
+GREEK_UPPER = {"Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Phi", "Psi", "Omega"}
+WRAP_CMDS = {"kn", "tg", "lv", "er", "mathrm", "mathit", "mathbf", "text", "textrm", "operatorname",
+             "boldsymbol", "mathsf"}
+CHAR_W = {".": 0.55, ",": 0.9, "=": 2.7, "<": 2.7, ">": 2.7, "+": 2.45, "-": 2.45, "/": 1.0,
+          "(": 0.8, ")": 0.8, "[": 0.6, "]": 0.6, "|": 0.55, "!": 0.55, ":": 1.6, ";": 1.0,
+          "'": 0.6, "*": 1.0}
+ROW_H = 2.4
+
+
+class _P:
+    def __init__(self, tex):
+        self.t = [x for x in TOKEN_RE.findall(tex or "") if not x.isspace()]
+        self.i = 0
+
+    def peek(self):
+        return self.t[self.i] if self.i < len(self.t) else None
+
+    def next(self):
+        tok = self.peek()
+        self.i += 1
+        return tok
+
+    def group_name(self):
+        # {aligned} のような名前を読む
+        if self.peek() != "{":
+            return ""
+        self.next()
+        name = []
+        while self.peek() not in (None, "}"):
+            name.append(self.next())
+        self.next()
+        return "".join(name)
+
+    def seq(self, stop=("}",)):
+        """横に並ぶ列。戻り値 (幅, 高さ)。"""
+        w, h = 0.0, ROW_H
+        while True:
+            tok = self.peek()
+            if tok is None or tok in stop:
+                return w, h
+            if tok == "\\end":
+                return w, h
+            aw, ah = self.atom()
+            # 添字
+            while self.peek() in ("^", "_"):
+                self.next()
+                sw, sh = self.atom()
+                aw += 0.7 * sw
+                ah = max(ah, ROW_H + 0.6 + max(0.0, sh - ROW_H) * 0.7)
+            w += aw
+            h = max(h, ah)
+
+    def atom(self):
+        tok = self.next()
+        if tok is None:
+            return 0.0, ROW_H
+        if tok == "{":
+            r = self.seq()
+            self.next()
+            return r
+        if tok in ("&", "^", "_"):
+            return 0.0, ROW_H
+        if tok == "\\\\":
+            return 0.0, ROW_H
+        if tok.startswith("\\") and len(tok) > 1:
+            name = tok[1:]
+            if name in ("dfrac", "frac", "tfrac"):
+                a = self.atom()
+                b = self.atom()
+                k = 0.72 if name == "tfrac" else 1.0
+                return (max(a[0], b[0]) + 0.5) * k, (a[1] + b[1] + 0.3) * k
+            if name == "sqrt":
+                a = self.atom()
+                return a[0] + 1.6, a[1] + 0.4
+            if name == "U":
+                a = self.atom()
+                return a[0] * 1.05 + 0.5, a[1]
+            if name in WRAP_CMDS:
+                return self.atom()
+            if name in ("left", "right", "bigl", "bigr", "Bigl", "Bigr", "big", "Big"):
+                d = self.next() or ""
+                return (1.0 if d in ("\\{", "\\}") else 0.8 if d != "." else 0.0), ROW_H
+            if name == "begin":
+
+add("11-16", 1, "formula", "倒れた長さは、高さと中心からの距離で決まる",
+    out="この写真は、そのまま地図に使えるか",
+    aim="像のずれ Δr = r × h ÷ H を計算できる",
+    formulas=[F("L", r"\lv{\Delta r} = \lv{r}\times\dfrac{\tg{h}}{\kn{H}}"),
+              F("M", r"\Delta r = 1200\U{px}\times\dfrac{10\U{m}}{60\U{m}} = 200\U{px}")],
+    legend=[L(r"\lv{\Delta r}", "像のずれ（倒れた長さ）"), L(r"\lv{r}", "中心からてっぺんまで"),
+            L(r"\tg{h}", "物の高さ"), L(r"\kn{H}", "根元からの対地高度")],
+    figure=fig("11-16-fig", "half", "diagram",
+               "写真を上から見た図（11-15-fig の右の図と同じ描き方）。四角い枠、中心に十字。木が中心から右上へ倒れて写る。中心の十字からてっぺん（橙の点）までに緑の細い寸法線 r。根元（黒の点）からてっぺんまでに緑の太い寸法線 Δr。",
+## 4. 記号・用語・色（両回共通）
+
+### 4.1 色の意味（図・式・表で共通）
+
+| 色 | コード | TeX | 文字タグ | 意味 |
+|---|---|---|---|---|
+| 青 | #0B5FA5 | `\kn{...}` | `<k>` | 既知の側: 既知点 A、後視 BS、既知点の標高 |
+| 橙 | #D9480F | `\tg{...}` | `<t>` | 求める側: 求点 B、前視 FS、中間点 IS、求点の標高 |
+| 緑 | #2B8A3E | `\lv{...}` | `<l>` | 水平な基準: 視準線、器高 HI、水準面 |
+| 赤紫 | #C2255C | `\er{...}` | `<e>` | 誤差と補正: ε、標尺補正、閉合差 w、両差 c |
+| 文字 | #1F2933 | — | — | 本文・その他の記号 |
+| 補助 | #6B7280 | — | — | 目盛・補助線・ページ番号 |
+
+色を付けるのは、上の表の意味に当てはまる量だけ。式の中の同じ量は、図のない枚でも、凡例でも、まとめの枚でも同じ色にする（構成案が色を指定した式はそのとおりに書く）。意味のない飾りの色は付けない。迷ったら黒のまま。
+式に代入した数値と、表の中の数値は黒のまま。色を付けるのは記号と、その枚の結論になる 1 か所だけ（表は構成案の強調指定に従う）。
+compare の列の色も同じ意味で使う: 既知の側と求める側の対なら `k` と `t`、水平な基準（器高・標高）なら `l`、誤差と補正なら `e`。意味に当てはまらない並置（器械の種類、方式の比較、前後の比較など）は、全列を `g`（灰）にする。
+図の中の読み値は、後視なら青、前視なら橙。どちらでもない読み値（標尺の読み方の説明など）は黒。
+`\BS` は青、`\FS` と `\IS` は橙、`\HI` は緑で自動的に描かれる（マクロに色が入っている）。
+
+第8回 5 節（標高・楕円体高・ジオイド高）だけは面の色で使う: 楕円体と h = 青、ジオイドと N = 橙、地表の点の標高 H = 緑。
+
+### 4.2 記号
+
+| 量 | 記号（TeX） | 備考 |
+|---|---|---|
+BIZ-UDGothicB.ttc
+BIZ-UDGothicR.ttc
+BIZ-UDMinchoM.ttc
+meiryo.ttc
+meiryob.ttc
+YuGothB.ttc
+YuGothL.ttc
+YuGothM.ttc
+YuGothR.ttc
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; "'$b=Get-Content -Encoding UTF8 scripts/deck_v2/build_deck.py; $b[217..242];$b[879..917];$b[1254..1284]; rg -n '"'BW =|BH =|class Stack|def fit|def fpt|def center' scripts/deck_v2/build_deck.py; Get-Content -Encoding UTF8 \""'$n/make_specs.py" -TotalCount 82; node scripts/deck_v2/render_formulas.mjs --deck $t' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ exited 1 in 5069ms:
+class Formula:
+    """数式画像（無ければ仮の枠）。pt は本文の大きさ換算。"""
+
+    def __init__(self, ctx, tex, pt, max_w=None, max_h=None, min_scale=0.0):
+        self.ctx, self.tex = ctx, tex
+        self.path, wex, hex_ = ctx.formula_info(tex)
+        w, h = wex * 0.5 * pt / 72.0, hex_ * 0.5 * pt / 72.0
+        s = 1.0
+        if max_w and w > max_w:
+            s = max_w / w
+        if max_h and h * s > max_h:
+            s = max_h / h
+        self.scale = s
+        self.w, self.h = w * s, h * s
+        self.ok = s >= min_scale - 1e-6
+
+    def draw(self, sl, x, y):
+        if self.path:
+            sl.shapes.add_picture(self.path, _in(x), _in(y), _in(self.w), _in(self.h))
+            return
+        add_rect(sl, x, y, self.w, self.h, line=LINE_MID, lw=0.75, dash=True)
+        n = max(1, len(self.tex))
+        pt = 14.0
+        while pt > 6 and (n * 0.55 * pt / 72.0 / max(self.w - 0.1, 0.1) + 1) * pt * 1.2 / 72.0 > self.h:
+            pt -= 1
+        tb = sl.shapes.add_textbox(_in(x), _in(y), _in(self.w), _in(self.h))
+def lay_formula(ctx, sl, spec, page):
+    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+    fig = spec.get("figure")
+    if fig:
+        fb = fig_block(ctx, fig, BOX["half"][0], y1 - y0)
+        fb.draw(sl, X1 - BOX["half"][0] + (BOX["half"][0] - fb.w) / 2, y0 + (y1 - y0 - fb.h) / 2)
+        cw = X1 - BOX["half"][0] - 0.35 - X0
+        al = "l"
+    else:
+        cw = BW
+        al = "c"
+    lead = lead_text(spec, cw)
+    ys = y0
+    if lead:
+        if not lead.ok:
+            ctx.risk("lead が収まらない")
+        lead.draw(sl, X0, ys + 0.02)
+        ys += lead.h + 0.25
+
+    def build(s):
+        st = Stack()
+        for i, f in enumerate(spec.get("formulas") or []):
+            st.add(Formula(ctx, f["tex"], fpt(f, s), max_w=cw, min_scale=0.8 if fig else 0.6),
+                   0.32 * s, al)
+        if spec.get("legend"):
+            st.add(Legend(ctx, spec["legend"], cw if fig else min(cw, 10.5), 24 * max(s, 0.85),
+                          max(22, 24 * s), 20), 0.5 * s, al)
+        if spec.get("bullets"):
+            st.add(Bullets(spec["bullets"], cw if fig else min(cw, 10.5), max(MIN_PT, 24 * s)),
+                   0.4 * s, al)
+        return st
+    st, ok = fit(build, y1 - ys)
+    place(ctx, sl, st, ok, X0, cw, ys, y1, bias=0.45)
+    skeleton(ctx, sl, spec, page)
+
+
+def lay_table(ctx, sl, spec, page):
+    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+    lead = lead_text(spec, BW)
+                    fs.add(f, 0.2, "c")
+            gf = tight(s, 0.3, 0.18, 0.4)
+            tb = Table(ctx, spec["table"], BW, max_h=max(0.5, avail_below - fs.h - gf), pt=tpt)
+            st.add(tb, g, "c")
+            st.add(fs, gf, "c")
+            return st
+        forms = [Formula(ctx, f["tex"], fpt(f, s), max_w=BW) for f in (spec.get("formulas") or [])]
+        if spec.get("table"):
+            st.add(Table(ctx, spec["table"], BW, max_h=avail_below, pt=tpt), g, "c")
+        for i, f in enumerate(forms):
+            st.add(f, g if i == 0 else 0.25 * max(s, 0.8), "c")
+        return st
+    st, ok = fit(build, y1 - y0, scales=SCALES + (0.64, 0.58, 0.52))
+    place(ctx, sl, st, ok, X0, BW, y0, y1, bias=0.0)
+    skeleton(ctx, sl, spec, page)
+
+
+def lay_summary(ctx, sl, spec, page):
+    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+    pts = (spec.get("points") or [])[:4]
+    if len(spec.get("points") or []) > 4:
+        ctx.risk("points が 4 つを超えている（5 つ目以降は省略）")
+    d = 0.6
+    tx = X0 + d + 0.35
+
+    def build(s):
+        forms = [Formula(ctx, p["tex"], 26 * s, max_w=5.0) if p.get("tex") else None for p in pts]
+        fw = max([f.w for f in forms if f] + [0.0])
+        tw = (X1 - tx) - (fw + 0.5 if fw else 0)
+        rows = []
+        for p, f in zip(pts, forms):
+60:BW = X1 - X0
+537:class Stack:
+570:def fit(build, avail, scales=SCALES):
+580:def fpt(f, s=1.0):
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""第11回 写真測量・UAV・点群: 構成案のデータ。
+
+ここが、スライド面の文字・数値・図・式の正本。実行すると次を書き出す。
+
+  materials/slides/第11回_写真測量・UAV・点群/spec/deck.json
+  materials/slides/第11回_写真測量・UAV・点群/spec/slides/11-NN.json   （面の項目。notes は既にあれば残す）
+  notes/session11_20261224/outline_11.md                              （outline_head.md ＋ 枚ごとの構成）
+
+使い方（Surveying/ で）:  python notes/session11_20261224/make_specs.py
+"""
+import io
+import json
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+DECK = ROOT / "materials" / "slides" / "第11回_写真測量・UAV・点群"
+SLIDES = DECK / "spec" / "slides"
+
+SECTIONS = [
+    (0, "導入", None),
+    (1, "1 枚の写真", "写す"),
+    (2, "2 枚の写真", "重ねる"),
+    (3, "標定と SfM", "合わせる"),
+    (4, "検証", "確かめる"),
+    (5, "点群の利用", "使う"),
+    (90, "演習", "演習"),
+    (91, "まとめ", None),
+    (99, "演習の答え", None),
+]
+
+YOMI = {
+    "中心投影": "ちゅうしんとうえい",
+    "正射投影": "せいしゃとうえい",
+    "対地高度": "たいちこうど",
+    "地上画素寸法": "ちじょうがそすんぽう",
+    "比高": "ひこう",
+    "視差": "しさ",
+    "視差差": "しささ",
+    "撮影基線長": "さつえいきせんちょう",
+    "重複度": "ちょうふくど",
+    "標定": "ひょうてい",
+    "対空標識": "たいくうひょうしき",
+    "較差": "かくさ",
+    "点群": "てんぐん",
+    "出来形": "できがた",
+}
+
+
+def fig(fid, box, kind, brief, labels=None):
+    d = {"id": fid, "box": box, "kind": kind, "brief": brief}
+    if kind != "illustration":
+        d["labels"] = labels or []
+    return d
+
+
+def reuse(fid, box):
+    return {"id": fid, "box": box, "reuse": True}
+
+
+def F(size, tex):
+    return {"tex": tex, "size": size}
+
+
+def L(tex, text):
+    return {"tex": tex, "text": text}
+
+
+S = []
+
+
+def add(sid, sec, layout, title, out, aim, core, **kw):
+    d = {"id": sid, "sec": sec, "layout": layout, "title": title, "out": out, "aim": aim, "core": core}
+    d.update(kw)
+    S.append(d)
+
+
+# ---------------------------------------------------------------- 導入
+ENOENT: no such file or directory, scandir 'C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying\notes\session11_20261224\codex\tmp_formula\spec\slides'
+
+codex
+幅を再集計すると、34 exを超えたのは先ほどの9本ではなく8本でした。数値では、11-59の再計算結果が 4.035516… m なので、4.036 m の前を近似記号に直します。ほかの計算結果も単位をそろえて検算しています。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; "'$b=Get-Content -Encoding UTF8 scripts/deck_v2/build_deck.py; $b[53..83];$b[567..585]; $b[1213..1239]; rg -n '"'body_bottom|BODY_Y|SCALES|half|side' scripts/deck_v2/build_deck.py | Select-Object -First 20; (Get-Content -Encoding UTF8 \""'$n/make_specs.py")[191..211]; Get-Content -Encoding UTF8 "$d/spec/slides/11-22.json" -TotalCount 22' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2134ms:
+FONT = "BIZ UDPゴシック"
+MATH_FONT = "Cambria Math"
+MONO_FONT = "Consolas"
+
+SW, SH = 13.333, 7.5
+X0, X1 = 0.6, 12.73
+BW = X1 - X0
+TITLE_Y, TITLE_H = 0.46, 0.96
+RULE_Y = 1.48
+BODY_Y0 = 1.64
+BODY_Y1_BRIDGE = 6.48
+BODY_Y1_NOBRIDGE = 6.88
+BRIDGE_Y, BRIDGE_H = 6.6, 0.44
+FOOT_Y = 7.1
+
+TITLE_PT, BODY_PT, MIN_PT = 34, 28, 20
+LS = 1.2          # 行送り（文字の大きさに対する倍率。固定値で指定する）
+SAFE = 0.04       # 折り返し幅の余裕（インチ）
+
+# 数式の大きさ（pt 換算）
+FPT = {"L": 38, "M": 30, "S": 24}
+# 図の枠（幅, 高さ）インチ
+BOX = {"wide": (12.1, 4.9), "side": (7.4, 4.9), "half": (5.6, 4.9), "col2": (5.7, 2.8),
+       "col3": (3.7, 2.4), "cover": (6.4, 7.5), "door": (5.0, 5.0)}
+
+SCALES = (1.0, 0.94, 0.88, 0.82, 0.76, 0.7)
+
+
+# ---------------------------------------------------------------- 低水準の描画
+def _in(v):
+    return Emu(int(round(v * 914400)))
+
+
+def fit(build, avail, scales=SCALES):
+    """build(s) が返す Stack が avail に収まる最大の s を探す。"""
+    st = None
+    for s in scales:
+        st = build(s)
+        if st.h <= avail + 1e-6 and st.ok:
+            return st, True
+    return st, False
+
+
+def fpt(f, s=1.0):
+    return FPT.get(f.get("size", "M"), FPT["M"]) * s
+
+
+# ---------------------------------------------------------------- デッキ全体の文脈
+class Ctx:
+    def __init__(self, deck_dir, bridge=True):
+def lay_answer(ctx, sl, spec, page):
+    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+    res = spec.get("result") or {}
+
+    def build(s):
+        st = Stack()
+        label = Text("答え", 2.0, 24, bold=True, color=TEXT)
+        cw = BW - 0.5 - label.w - 0.5
+        if res.get("tex"):
+            content = Formula(ctx, res["tex"], 34 * max(s, 0.88), max_w=cw)
+        else:
+            content = text_pref(res.get("text", ""), cw, max(26, 30 * s), 24, max_lines=1, bold=True)
+        bh = max(content.h, label.h) + tight(s, 0.4, 0.22, 0.6)
+        g = tight(s, 0.4, 0.2, 0.6)
+
+        def band(sl_, x, y, content=content, label=label, bh=bh):
+            # 帯は強調の淡い黄と文字色。緑は「水平な基準」の色なので、飾りには使わない
+            add_rect(sl_, X0, y, BW, bh, fill=HILITE)
+            add_rect(sl_, X0, y, 0.14, bh, fill=TEXT)
+            label.draw(sl_, X0 + 0.42, y + (bh - label.h) / 2)
+            content.draw(sl_, X0 + 0.42 + label.w + 0.5, y + (bh - content.h) / 2)
+        st.add(Custom(BW, bh, band, getattr(content, "ok", True)))
+        avail_below = y1 - y0 - bh - g
+        tpt = max(MIN_PT, 24 * s)
+        if spec.get("table") and spec.get("formulas"):
+            # 表と式があるとき: 表を先に詰め（20 pt・行の余白）、式は 0.8 倍より小さくしない
+            forms = [Formula(ctx, f["tex"], fpt(f, max(s, 0.8)), max_w=BW) for f in spec["formulas"]]
+63:BODY_Y0 = 1.64
+64:BODY_Y1_BRIDGE = 6.48
+65:BODY_Y1_NOBRIDGE = 6.88
+76:BOX = {"wide": (12.1, 4.9), "side": (7.4, 4.9), "half": (5.6, 4.9), "col2": (5.7, 2.8),
+79:SCALES = (1.0, 0.94, 0.88, 0.82, 0.76, 0.7)
+570:def fit(build, avail, scales=SCALES):
+659:def body_bottom(ctx, spec):
+660:    return BODY_Y1_BRIDGE if bridge_shown(ctx, spec) else BODY_Y1_NOBRIDGE
+807:    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+842:    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+867:def lay_figure_side(ctx, sl, spec, page):
+868:    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+869:    bw, bh = BOX["side"]
+881:    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+884:        fb = fig_block(ctx, fig, BOX["half"][0], y1 - y0)
+885:        fb.draw(sl, X1 - BOX["half"][0] + (BOX["half"][0] - fb.w) / 2, y0 + (y1 - y0 - fb.h) / 2)
+886:        cw = X1 - BOX["half"][0] - 0.35 - X0
+917:    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+946:    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+1004:    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+               "断面図。平らな地面の上に、UAV を左右に 2 機。左は対地高度 60 m、右は 120 m（高さの比を 1 対 2 で描く）。各 UAV から地面へ、写る範囲の両端に緑の線を引き、三角形を淡い緑で塗る。地面の上の写る幅を橙の太線で示し、右は左の 2 倍の幅。UAV の横に青の寸法線で高さ。写る幅の下に数値。",
+               ["60 m", "120 m", "75 m", "150 m"]),
+    core="同じカメラで、飛ぶ高さだけを変える。変えるのは 1 か所だけ。60 m を 120 m にすると、三角形が 2 倍に大きくなる。写る幅は 75 m から 150 m に広がる。面積は 4 倍なので、同じ畑を撮る枚数は 4 分の 1 で済む。高く飛べば得だと思うかもしれない。ところが、1 画素も 1.5 cm から 3 cm に粗くなる。細かく見たいなら低く、広く早く撮りたいなら高く。どちらかを選ぶことになる。試験では「高く飛ぶほど地上画素寸法は小さくなる」という誤った文がよく出る。")
+
+add("11-13", 1, "formula", "1 cm で写すには、40 m 以下で飛ぶ",
+    out="その高さは、どこから測った高さか",
+    aim="欲しい画素の大きさから、飛ぶ高さを逆算できる",
+    formulas=[F("L", r"\kn{H} \le \dfrac{\tg{G}}{\kn{\delta}}\times\kn{f}"),
+              F("M", r"H \le \dfrac{10\U{mm}}{0.003\U{mm}}\times 12\U{mm} = 40000\U{mm} = 40\U{m}")],
+    bullets=["欲しい精度から、地上画素寸法が決まる", "地上画素寸法から、飛ぶ高さが決まる"],
+    core="実際の計画では、順番が逆になる。先に、欲しい精度が決まっている。国の作業規程の準則では、点群の位置精度を 5 cm 以内にしたいなら、地上画素寸法は 1 cm 以内が標準。そこで、さっきの式を高さについて解く。地上画素寸法を画素寸法で割り、焦点距離を掛ける。10 mm を 0.003 mm で割り、12 mm を掛けると 40000 mm、つまり 40 m。40 m より低く飛べばよい。欲しい精度、地上画素寸法、飛ぶ高さ。この順に決まる。")
+
+add("11-14", 1, "figure_side", "丘の上は地面が近く、大きく写る",
+    out="地面から立ち上がる物は、どう写るか",
+    aim="対地高度 = 撮影高度 − 地面の標高、と言える",
+    bullets=["畑: 対地高度 60 m、1/5000", "丘: 対地高度 48 m、1/4000"],
+    formulas=[F("M", r"\kn{H} = H_c - z")],
+    legend=[L(r"H_c", "海面からの撮影高度"), L(r"z", "地面の標高")],
+    figure=fig("11-14-fig", "side", "diagram",
+               "断面図。下端に海面の水平線（淡い水色の細い帯）。その上に地面: 左は平らな畑（標高 20 m）、右は 12 m 高い丘（標高 32 m）。UAV は海面から 80 m の高さを水平に飛ぶ（灰色の破線が飛ぶ高さ）。畑の上と丘の上の 2 か所で、飛ぶ高さから地面まで青の寸法線: 60 m と 48 m。海面から飛ぶ高さまで黒の寸法線 80 m。",
+               ["撮影高度 80 m", "60 m", "48 m", "畑", "丘", "海面"]),
+{
+ "id": "11-22",
+ "session": 11,
+ "section_no": 2,
+ "layout": "formula",
+ "title": "視差差 160 画素は、高さ 10 m にあたる",
+ "bridge_in": "防風林の高さは、何 m と出るか",
+ "bridge_out": "高さは、どこまで細かく測れるか",
+ "formulas": [
+  {
+   "tex": "\\Delta p = 960 - 800 = 160\\U{px}",
+   "size": "M"
+  },
+  {
+   "tex": "h = \\dfrac{60\\U{m}\\times 160}{800 + 160} = \\dfrac{9600}{960}\\U{m} = 10\\U{m}",
+   "size": "M"
+  }
+ ],
+ "figure": {
+  "id": "11-20-fig",
+  "box": "half",
+  "reuse": true
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; @'
+from check import *
+from fractions import Fraction as Q
+from collections import Counter
+from decimal import Decimal
+import re,ast
+def verify():
+ assert 40*Q(97-96,104-96)==5 and 40*Q(102-96,104-96)==30 and 5+35==30+10==40
+ mm=Q(1,1000);cm=Q(1,100);f=12*mm;dt=Q(3,1000)*mm
+ H=60;M=H/f;G=M*dt
+ assert M==5000 and G==15*mm==Q('1.5')*cm and G*5000==75 and G*4000==60
+ assert 120/f*dt==3*cm and 10*mm/dt*f==40000*mm==40
+ assert (80-20,80-32)==(60,48) and 48/f==4000 and dt*4000==Q('1.2')*cm
+ assert Q(1200*10,H)==200 and 200*G==3
+ B=60*(1-Q('.80')); C=75*(1-Q('.60')); b=B/G
+ assert B==12 and C==30 and b==800 and b*60/50==960 and 960-b==160
+ assert H*160/(800+Q(160))==Q(9600,960)==10 and H*160/b==12 and 30-20==10
+ assert 36/f==3000 and dt*3000==9*mm==Q('.9')*cm
+ assert 4000*dt*3000==36 and 5000*dt*3000==45 and 36*Q('.20')==Q('7.2') and 45*Q('.40')==18
+ assert 10*cm==100*mm and 100*mm/(Q('.005')*mm)==20000 and 20000*100*mm==2000 and 2000+200==2200
+ assert 8000*10*cm==800 and 800*(1-Q('.60'))==320
+ assert 900-800==100 and Q(36*100,800+100)==4
+ hp=Q(36*(901-800),800+101)
+ assert hp"'!=Q('"'4.036') and round(hp,3)==Q('4.036') and round((hp-4)/cm,1)==Q('3.6')
+ print('再読値',hp,float(hp),'差 cm',float((hp-4)/cm))
+ print('34 ex 超',[(i+1,round(x['width_ex'],2)) for i,x in enumerate(m) if x['width_ex']>34])
+verify()
+p=[]
+def add(s,i,new,k,r):
+ sid=f'11-{s:02d}'
+ old=m[i-1]['tex']
+ block=src.split('add(\"'+sid+'\"',1)[1].split('\\nadd(\"',1)[0]
+ assert block.count('r\"'+old+'\"')==1 and old in list(collect(ss[s-1])) and old"'!=new
+ p.append(dict(slide=sid,old=old,new=new,kind=k,reason=r+'"'。'))
+def leg(s,i,color,name):
+ add(s,i,'\\\\'+color+'{'+m[i-1]['tex']+'}','色',name+'の凡例を文字式と同じ'+dict(kn='青',tg='橙')[color]+'にそろえる')
+def two(s,i,tex,r):
+ add(s,i,r'\\begin{aligned} '+tex+r' \\end{aligned}','長さ',r)
+add(10,9,r'\\tg{G} = \\dfrac{\\kn{\\delta}\\,\\kn{H}}{\\kn{f}}','組み方','文字どうしの積は並べて書き、読み上げどおり分子を δ と H の積にする')
+two(10,10,r'G &= 0.003\\U{mm}\\times 5000 \\\\ &= 15\\U{mm} = 1.5\\U{cm}','40 ex の代入式を積と単位換算の2行に分け、等号をそろえる')
+add(11,13,r'\\tg{S} = \\kn{n}\\,\\kn{G}','色','求める長さ S を橙、既知の画素数 n と地上画素寸法 G を青にし、文字の積は並べて書く')
+leg(11,15,'tg','写る範囲の長さ S')
+leg(11,16,'kn','画素数 n')
+add(13,17,r'\\tg{H} \\le \\dfrac{\\kn{G}}{\\kn{\\delta}}\\,\\kn{f}','色','高度 H を逆算するので H を橙、上限として与える G を青にし、文字の積は並べて書く')
+two(13,18,r'H &\\le \\dfrac{10\\U{mm}}{0.003\\U{mm}}\\times 12\\U{mm} \\\\ H &\\le 40000\\U{mm} = 40\\U{m}','44.9 ex の式を代入と換算に分け、2行目でも高度の上限を不等号で示す')
+add(14,19,r'\\tg{H} = \\kn{H_c} - \\kn{z}','色','差から求める対地高度 H は橙、与えられた撮影高度と地面の標高は青にする')
+leg(14,20,'kn','撮影高度 H_c')
+leg(14,21,'kn','標高 z')
+add(16,22,r'\\tg{\\Delta r} = \\dfrac{\\lv{r}\\,\\kn{h}}{\\kn{H}}','色','この例で求めるずれ Δr は橙、与えられた高さ h は青、写真で測る r は緑とし、分子の文字は並べる')
+leg(16,24,'tg','像のずれ Δr')
+leg(16,26,'kn','物の高さ h')
+add(20,27,r'b = \\dfrac{1200\\U{cm}}{1.5\\U{cm/px}} = 800\\U{px}','色','数値代入式の b も黒に戻し、12 m を cm に換算して分母を1画素当たりの長さで示す')
+for s,i,v,r in [(22,31,960,160),(59,48,900,100)]:
+ add(s,i,rf'\\Delta p = ({v} - 800)\\U{{px}} = {r}\\U{{px}}','組み方','画素数の差全体に px を付けて等号の両側で単位をそろえる')
+two(22,32,r'h &= \\dfrac{60\\U{m}\\times 160}{800 + 160} \\\\ &= \\dfrac{9600}{960}\\U{m} = 10\\U{m}','34.35 ex の式を2行に分け、カンペで指す分子と分母の計算結果を残す')
+add(26,33,r'\\tg{B} = \\kn{S_1}\\,(1 - \\kn{\\mathrm{OL}})','色','撮影基線長 B の計算に使う既知の長さとオーバーラップを青にする')
+leg(26,36,'kn','進む向きに写る長さ S₁')
+leg(26,37,'kn','オーバーラップ OL')
+add(27,38,r'\\tg{C} = \\kn{S_2}\\,(1 - \\kn{\\mathrm{SL}})','色','コース間隔 C の計算に使う既知の横幅とサイドラップを青にする')
+add(46,40,r'\\tg{h} = \\kn{\\mathrm{DSM}} - \\kn{\\mathrm{DTM}}','色','この引き算では表面と地面の標高がともに既知なので両方を青、求める高さを橙にする')
+two(57,42,r'G &= 0.003\\U{mm}\\times 3000 \\\\ &= 9\\U{mm} = 0.9\\U{cm}','34 ex を超えるため11-10と同様に積と単位換算を2行に分ける')
+two(57,43,r'S_1 &= 4000\\times 0.9\\U{cm} = 36\\U{m} \\\\ B &= 36\\U{m}\\times 0.20 = 7.2\\U{m}','34 ex を超えるため進む向きの長さを先に求め、カンペどおり次の行でその20 %をとる')
+two(57,44,r'S_2 &= 5000\\times 0.9\\U{cm} = 45\\U{m} \\\\ C &= 45\\U{m}\\times 0.40 = 18\\U{m}','34 ex を超えるため横幅を先に求め、カンペどおり次の行でその40 %をとる')
+two(58,45,r'H &= \\dfrac{100\\U{mm}}{0.005\\U{mm}}\\times 100\\U{mm} \\\\ &= 2000000\\U{mm} = 2000\\U{m}','34 ex を超えるため代入と換算を分け、読み上げる200万 mm を2行目に示す')
+two(58,47,r'S_1 &= 8000\\times 0.10\\U{m} = 800\\U{m} \\\\ B &= 800\\U{m}\\times 0.40 = 320\\U{m}','34 ex を超えるため短辺の長さとその40 %に当たる撮影基線長を2行に分ける')
+add(59,50,r\"h' = \\dfrac{36\\U{m}\\times 101}{800 + 101} \\approx 4.036\\U{m}\",'数値','3636 ÷ 901 は 4.035516… であり、小数第3位に丸めた 4.036 m との間には近似記号を使う')
+p.sort(key=lambda x:x['slide'])
+print(len(p),Counter(x['kind'] for x in p),len(set(x['slide'] for x in p)))
+for s in ss:
+ for item in p:
+  if item['slide']==s['id']:
+   for f in s.get('formulas',[])+s.get('legend',[]):
+    if f['tex']==item['old']: f['tex']=item['new']
+(t/'patch.json').write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\\n','utf8')
+(t/'spec/slides').mkdir(exist_ok=True,parents=True)
+(t/'spec/slides/test.json').write_text(json.dumps([dict(tex=x['new']) for x in p]),'utf8')
+(t/'specs.json').write_text(json.dumps(ss),'utf8')
+'@ | Set-Content -Encoding UTF8 \""'$t/patch.py"
+$env:PYTHONUTF8=1; python -B "$t/patch.py"; if($LASTEXITCODE -eq 0){node scripts/deck_v2/render_formulas.mjs --deck $t}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 7492ms:
+再読値 3636/901 4.035516093229745 差 cm 3.551609322974473
+34 ex 超 [(10, 40), (18, 44.9), (32, 34.35), (42, 38.87), (43, 38.85), (44, 38.18), (45, 35.48), (47, 39.47)]
+28 Counter({'色': 16, '長さ': 8, '組み方': 3, '数値': 1}) 13
+仕様 1 枚、式 28 種、描画 28、キャッシュ 0、エラー 0
+
+codex
+修正案28件を一時フォルダで組み、MathJax のエラーはありませんでした。11-16は、この枚で計算する Δr を橙、与えられた高さ h を青にしています。図の Δr は緑のままなので、式と図で色が異なる点を報告に残します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; "'$b=Get-Content -Encoding UTF8 scripts/deck_v2/build_deck.py; $b[15..52];$b[850..877];$b[650..662];$b[535..568]; Get-Content -Encoding utf8 scripts/deck_v2/deck_text.py -TotalCount 53; $env:PYTHONUTF8=1; $env:PYTHONPATH=$t; python -B -c "from check import *
+for v in read(t/'"'assets/formulas/manifest.json').values():print(round(v['width_ex'],2),round(v['height_ex'],2),v['tex'])\"" in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 2082ms:
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+
+from lxml import etree
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE, PP_PLACEHOLDER
+from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.util import Emu, Inches, Pt
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from deck_text import (COLOR_TAGS, chars_w, line_runs, parse_tags,  # noqa: E402
+                       strip_tags, wrap)
+from deck_tex import estimate_ex  # noqa: E402
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
+# ---------------------------------------------------------------- 色・書体・寸法
+BLUE, ORANGE, GREEN, MAGENTA = "0B5FA5", "D9480F", "2B8A3E", "C2255C"
+TEXT, MUTED, RULE, FACE = "1F2933", "6B7280", "D0D5DB", "F3F5F7"
+WHITE = "FFFFFF"
+HEAD_FILL = "E3EAF2"     # 表の見出し行（淡い青灰）
+HILITE = "FFF4D6"        # 表の強調（淡い黄）
+DONE_FILL = "E5E7EB"     # 済んだ節のチップ
+LINE_MID = "9AA5B1"      # 表の上下の線など
+ARROW_FILL = "B8C2CC"
+CARD_COLORS = {"k": BLUE, "t": ORANGE, "l": GREEN, "e": MAGENTA, "g": "6B7280"}
+
+    fb.draw(sl, X0 + (BW - fb.w) / 2, y + (y1 - y - fb.h) / 2)
+    skeleton(ctx, sl, spec, page)
+
+
+def right_column(ctx, spec, cw, s, bullet_pt=26, legend_txt=24):
+    """図の横の欄: bullets → legend → formulas。"""
+    st = Stack()
+    if spec.get("bullets"):
+        st.add(Bullets(spec["bullets"], cw, max(MIN_PT, bullet_pt * s)))
+    if spec.get("legend"):
+        st.add(Legend(ctx, spec["legend"], cw, 24 * max(s, 0.85), max(22, legend_txt * s), 20), 0.4 * s)
+    for f in spec.get("formulas") or []:
+        st.add(Formula(ctx, f["tex"], fpt(f, s), max_w=cw, min_scale=0.6), 0.35 * s)
+    return st
+
+
+def lay_figure_side(ctx, sl, spec, page):
+    y0, y1 = BODY_Y0, body_bottom(ctx, spec)
+    bw, bh = BOX["side"]
+    fb = fig_block(ctx, spec["figure"], bw, y1 - y0)
+    fb.draw(sl, X0 + (bw - fb.w) / 2, y0 + (y1 - y0 - fb.h) / 2)
+    cx = X0 + bw + 0.4
+    cw = X1 - cx
+    st, ok = fit(lambda s: right_column(ctx, spec, cw, s), y1 - y0)
+    if st.e:
+        place(ctx, sl, st, ok, cx, cw, y0, y1, bias=0.5)
+    skeleton(ctx, sl, spec, page)
+
+    """「次の問い」の帯を出すのは、bridge_out が問いの形のときだけ。
+
+    「問 2 は標尺補正」「第8回へ」のような進行の合図は、帯にすると意味のない一言になるので
+    画面には出さず、発表者ノートにだけ残す。
+    """
+    return bool(ctx.bridge and is_question(spec.get("bridge_out")))
+
+
+def body_bottom(ctx, spec):
+    return BODY_Y1_BRIDGE if bridge_shown(ctx, spec) else BODY_Y1_NOBRIDGE
+
+
+def draw_title(ctx, sl, title):
+
+class Stack:
+    """縦に積む部品の列。gap は直前の部品との間隔。"""
+
+    def __init__(self):
+        self.e = []
+
+    def add(self, blk, gap=0.0, align="l"):
+        if blk is not None:
+            self.e.append((blk, gap if self.e else 0.0, align))
+        return blk
+
+    @property
+    def h(self):
+        return sum(g + b.h for b, g, _ in self.e)
+
+    @property
+    def w(self):
+        return max([b.w for b, _, _ in self.e] + [0.0])
+
+    @property
+    def ok(self):
+        return all(getattr(b, "ok", True) for b, _, _ in self.e)
+
+    def draw(self, sl, x, y, w=None):
+        w = self.w if w is None else w
+        for b, g, a in self.e:
+            y += g
+            bx = x if a == "l" else (x + (w - b.w) / 2 if a == "c" else x + w - b.w)
+            b.draw(sl, bx, y)
+            y += b.h
+        return y
+
+
+# -*- coding: utf-8 -*-
+"""
+build_deck.py の補助: インライン・タグの分解、文字幅の実測、折り返し。
+
+- 文字幅は Windows のフォント（BIZ UDPゴシック、Cambria Math）を PIL で実測する。
+  フォントが無い環境では、全角 1.0 em・半角 0.65 em の控えめな推定に切り替える。
+- PowerPoint は自動縮小しないので、ここで行を決めて明示改行（a:br）で渡す。
+"""
+import os
+import re
+from functools import lru_cache
+
+try:
+    from PIL import ImageFont
+except ImportError:  # Pillow が無くても推定で動かす
+    ImageFont = None
+
+FONT_DIR = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts")
+# 種類 → (ファイル名, ttc 内の番号)
+FONT_FILES = {
+    "ud": ("BIZ-UDGothicR.ttc", 1),    # BIZ UDPゴシック（プロポーショナル）
+    "udb": ("BIZ-UDGothicB.ttc", 1),   # 同 太字
+    "math": ("cambria.ttc", 1),        # Cambria Math（斜体は PowerPoint が合成する）
+    "mono": ("consola.ttf", 0),
+}
+_REF = 1000
+_fonts = {}
+
+# サブ・スーパー文字の縮小率（PowerPoint は baseline 指定時に約 2/3 で描く）
+SCRIPT_SCALE = 0.67
+
+TAG_RE = re.compile(r"<(/?)(i|sub|sup|b|k|t|l|e)>")
+COLOR_TAGS = {"k": "0B5FA5", "t": "D9480F", "l": "2B8A3E", "e": "C2255C"}
+
+
+def strip_tags(s):
+    return TAG_RE.sub("", s or "")
+
+
+def _font(kind):
+    if kind in _fonts:
+        return _fonts[kind]
+    f = None
+    if ImageFont is not None:
+        name, idx = FONT_FILES[kind]
+        try:
+            f = ImageFont.truetype(os.path.join(FONT_DIR, name), _REF, index=idx)
+        except Exception:
+            f = None
+    _fonts[kind] = f
+    return f
+
+
+8.95 5.32 \tg{G} = \dfrac{\kn{\delta}\,\kn{H}}{\kn{f}}
+21.33 4.73 \begin{aligned} G &= 0.003\U{mm}\times 5000 \\ &= 15\U{mm} = 1.5\U{cm} \end{aligned}
+7.95 1.78 \tg{S} = \kn{n}\,\kn{G}
+1.48 1.78 \tg{S}
+1.42 1.17 \kn{n}
+9.5 4.83 \tg{H} \le \dfrac{\kn{G}}{\kn{\delta}}\,\kn{f}
+24.53 7.47 \begin{aligned} H &\le \dfrac{10\U{mm}}{0.003\U{mm}}\times 12\U{mm} \\ H &\le 40000\U{mm} = 40\U{m} \end{aligned}
+11.68 2.05 \tg{H} = \kn{H_c} - \kn{z}
+2.72 2.05 \kn{H_c}
+1.13 1.17 \kn{z}
+9.38 4.8 \tg{\Delta r} = \dfrac{\lv{r}\,\kn{h}}{\kn{H}}
+2.9 1.78 \tg{\lv{\Delta r}}
+1.3 1.73 \kn{\tg{h}}
+24 5.35 b = \dfrac{1200\U{cm}}{1.5\U{cm/px}} = 800\U{px}
+29.43 2.4 \Delta p = (960 - 800)\U{px} = 160\U{px}
+19.65 10.23 \begin{aligned} h &= \dfrac{60\U{m}\times 160}{800 + 160} \\ &= \dfrac{9600}{960}\U{m} = 10\U{m} \end{aligned}
+16.18 2.4 \tg{B} = \kn{S_1}\,(1 - \kn{\mathrm{OL}})
+2.17 2.08 \kn{S_1}
+3.1 1.78 \kn{\mathrm{OL}}
+15.65 2.4 \tg{C} = \kn{S_2}\,(1 - \kn{\mathrm{SL}})
+17.55 1.78 \tg{h} = \kn{\mathrm{DSM}} - \kn{\mathrm{DTM}}
+21.33 4.73 \begin{aligned} G &= 0.003\U{mm}\times 3000 \\ &= 9\U{mm} = 0.9\U{cm} \end{aligned}
+26.38 4.73 \begin{aligned} S_1 &= 4000\times 0.9\U{cm} = 36\U{m} \\ B &= 36\U{m}\times 0.20 = 7.2\U{m} \end{aligned}
+26.38 4.73 \begin{aligned} S_2 &= 5000\times 0.9\U{cm} = 45\U{m} \\ C &= 45\U{m}\times 0.40 = 18\U{m} \end{aligned}
+26.93 7.2 \begin{aligned} H &= \dfrac{100\U{mm}}{0.005\U{mm}}\times 100\U{mm} \\ &= 2000000\U{mm} = 2000\U{m} \end{aligned}
+27.63 4.73 \begin{aligned} S_1 &= 8000\times 0.10\U{m} = 800\U{m} \\ B &= 800\U{m}\times 0.40 = 320\U{m} \end{aligned}
+29.43 2.4 \Delta p = (900 - 800)\U{px} = 100\U{px}
+27.07 4.92 h' = \dfrac{36\U{m}\times 101}{800 + 101} \approx 4.036\U{m}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; @'
+from pathlib import Path
+p=Path(__file__).with_name('patch.py')
+s=p.read_text('utf-8-sig').replace(\"color+'{'+m[i-1]['tex']+'}'\",\"color+'{'+({24:r'\\Delta r',26:'h'}.get(i,m[i-1]['tex']))+'}'\")
+s=s.replace(r'\\times 0.20 = 7.2',r'\\times(1 - 0.80) = 7.2').replace(r'\\times 0.40 = 18',r'\\times(1 - 0.60) = 18').replace(r'\\times 0.40 = 320',r'\\times(1 - 0.60) = 320')
+p.write_text(s,'utf8')
+'@ | Set-Content -Encoding UTF8 \""'$t/change.py"
+@'"'
+from check import *
+from types import SimpleNamespace
+import sys
+sys.path.insert(0,'scripts/deck_v2')
+import build_deck as b
+a2=t/'assets/formulas'
+vmap={v['tex']:v for v in m+list(read(a2/'manifest.json').values())}
+def dim(tex):
+ v=vmap[tex]
+ return '',v['width_ex'],v['height_ex']
+ctx=SimpleNamespace(formula_info=dim,bridge=True)
+b.fig_block=lambda *args:SimpleNamespace(w=1,h=1,draw=lambda *args:None)
+b.skeleton=lambda *args:None
+def measure(ctx,sl,stack,ok,x,w,y0,y1,**kw):
+ print(s['id'],ok,round(stack.h,2),y1-y0,'pt',[round(o.w*144/vmap[o.tex]['width_ex'],1) for o,_,_ in stack.e if isinstance(o,b.Formula)])
+ assert ok
+b.place=measure
+for s in read(t/'specs.json'):
+ if s.get('formulas'):getattr(b,'lay_'+s['layout'])(ctx,None,s,0)
+'@ | Set-Content -Encoding UTF8 \""'$t/measure.py"
+$env:PYTHONUTF8=1; python -B "$t/change.py"; python -B "$t/patch.py"; node scripts/deck_v2/render_formulas.mjs --deck $t; python -B "$t/measure.py"' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 7745ms:
+再読値 3636/901 4.035516093229745 差 cm 3.551609322974473
+34 ex 超 [(10, 40), (18, 44.9), (32, 34.35), (42, 38.87), (43, 38.85), (44, 38.18), (45, 35.48), (47, 39.47)]
+28 Counter({'色': 16, '長さ': 8, '組み方': 3, '数値': 1}) 13
+仕様 1 枚、式 28 種、描画 5、キャッシュ 23、エラー 0
+11-02 True 4.3 5.24 pt [30.0, 30.0, 30.0]
+11-09 True 4.73 4.840000000000001 pt [35.7, 28.2]
+11-10 True 4.57 4.840000000000001 pt [38.0, 30.0]
+11-11 True 3.62 4.840000000000001 pt [38.0, 30.0]
+11-13 True 4.51 4.840000000000001 pt [38.0, 30.0]
+11-14 True 4.43 4.840000000000001 pt [30.0]
+11-16 True 4.79 4.840000000000001 pt [31.2, 24.6]
+11-20 True 3.8 4.840000000000001 pt [26.0]
+11-21 True 4.29 4.840000000000001 pt [38.0]
+11-22 True 2.95 4.840000000000001 pt [30.0, 30.0]
+11-26 True 3.83 4.840000000000001 pt [38.0, 30.0]
+11-27 True 3.02 4.840000000000001 pt [30.0, 21.3]
+11-46 True 2.61 4.840000000000001 pt [30.0]
+11-57 True 5.05 5.24 pt [24.6, 24.6, 24.6, 24.6]
+11-58 True 4.82 5.24 pt [30.0, 30.0, 30.0]
+11-59 True 4.35 5.24 pt [30.0, 30.0, 30.0]
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; @'
+from check import *
+import re
+from collections import Counter
+p=read(t/'patch.json')
+a2=t/'assets/formulas'
+vs={v['tex']:v for v in read(a2/'manifest.json').values()}
+assert len(vs)==len(p)
+rows=[]
+for x in p:
+ f=x['new']
+ v=vs[f]
+ assert v['width_ex']<=34
+ assert not re.search(r'\\\\(?:kn|tg|er|lv)\\{\\\\(?:kn|tg|er|lv)',f)
+ if re.search(r'\\d{2}',f):assert not re.search(r'\\\\(?:kn|tg|er|lv)\\{',f)
+ im=Image.open(a2/v['file']).convert('RGBA')
+ assert im.size==(round(v['width_ex']*60),round(v['height_ex']*60))
+ assert all(i>=3 for i in im.getbbox()[:2])
+ im=im.resize((round(im.width/2),round(im.height/2)),Image.Resampling.LANCZOS)
+ s=ss[int(x['slide'][-2:])-1]
+ label=next(('凡例' for v in s.get('legend',[]) if v['tex']==x['old']),('代入式' if r'\\U{' in f else '文字式'))
+ rows.append((x,im,label,max(103,im.height+54)))
+print('最大幅',max(v['width_ex'] for v in vs.values()))
+def font(size,bold=False):
+ return ImageFont.truetype('BIZ-UDGothic'+('B' if bold else 'R')+'.ttc',size,index=1)
+dark='#192e42';sub='#4a6276'
+W=1360;head=129
+sheet=Image.new('RGB',(W,head+sum(h for x,im,l,h in rows)+20),'white')
+dr=ImageDraw.Draw(sheet)
+dr.rectangle((0,0,W,head-1),fill=dark)
+dr.text((40,29),'第11回　写真測量・UAV・点群',font=font(24),fill='#bed3e1')
+dr.text((37,65),'数式と凡例の修正案',font=font(40,True),fill='white')
+dr.text((W-42,86),f\"{len(set(x['slide'] for x in p))} 枚　／　{len(p)} 件\",font=font(26),fill='white',anchor='rm')
+y=head
+prev=''
+cuts=[0]
+for i,(x,im,label,h) in enumerate(rows):
+ sid=x['slide']
+ if y-cuts[-1]+h>1360:cuts.append(y)
+ dr.rectangle((0,y,273,y+h-1),fill='#f3f6f8')
+ if prev:dr.line((0,y,W,y),fill=('#97aebd' if prev"'!=sid else '"'#dbe3e8'),width=(2 if prev"'!=sid else 1))
+ prev=sid
+ mid=y+h//2
+ dr.text((36,mid-14),sid,font=font(28,True),fill=dark,anchor='"'lm')
+ dr.text((36,mid+21),label,font=font(20),fill=sub,anchor='lm')
+ dr.text((175,mid),x['kind'],font=font(21,True),fill=sub,anchor='mm')
+ sheet.paste(im,(330,mid-im.height//2),im)
+ y+=h
+sheet.save(t/'sheet.png')
+cuts.append(sheet.height)
+for i,(y1,y2) in enumerate(zip(cuts,cuts[1:])):
+ sheet.crop((0,y1,W,y2)).save(t/f'view{i}.png')
+print(sheet.size,cuts)
+'@ | Set-Content -Encoding UTF8 \""'$t/sheet.py"
+$env:PYTHONUTF8=1; python -B "$t/sheet.py"' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 4492ms:
+最大幅 32.166666666666664
+(1360, 4817) [0, 1335, 2422, 3775, 4817]
+
+codex
+修正後の28件を画像で確認しました。最長は約32.2 exで、組み立てスクリプトの寸法計算でも各枚の枠に収まりました。最後に、JSONの `old` が各枚の TeX と完全一致し、同じ記号を使う別の枚に影響しないことを確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$ErrorActionPreference='"'Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "'$n='"'notes/session11_20261224'; "'$d='"'materials/slides/第11回_写真測量・UAV・点群'; "'$t="$n/codex/tmp_formula"; $g='"'materials/slides/_guidelines/slide_guidelines_v2.md'; @'
+from check import *
+import ast,re,shutil
+p=read(t/'patch.json')
+assert len(set((x['slide'],x['old']) for x in p))==len(p)
+after=read(t/'specs.json')
+for s,s2 in zip(ss,after):
+ sid=s['id']
+ block=src.split('add(\"'+sid+'\"',1)[1].split('\\nadd(\"',1)[0]
+ block='add(\"'+sid+'\"'+block
+ exp=list(collect(s))
+ for x in p:
+  if x['slide']"'!=sid:continue
+  old,new=x['"'old'],x['new']
+  assert block.count('r\"'+old+'\"')==1
+  block=block.replace('r\"'+old+'\"','r\"'+new+'\"')
+  exp[exp.index(old)]=new
+  assert set(x)=={'slide','old','new','kind','reason'}
+  assert not re.search('[ぁ-んァ-ン一-龥]',new)
+ assert exp==list(collect(s2))
+ tree=ast.parse(block)
+ strings=[n.value for n in ast.walk(tree) if isinstance(n,ast.Constant) and isinstance(n.value,str)]
+ assert all(f in strings for f in exp)
+ for item in s2.get('legend',[]):
+  assert item['tex'] in s2['formulas'][0]['tex']
+print('全件置換と凡例照合 OK')
+for f,dst in [('patch.json','formula_patch.json'),('sheet.png','formula_sheet_after.png')]:
+ dest=t.parent/dst
+ shutil.copyfile(t/f,dest)
+ assert dest.read_bytes()==(t/f).read_bytes()
+ print(dst,dest.stat().st_size)
+Image.open(t.parent/'formula_sheet_after.png').verify()
+'@ | Set-Content -Encoding UTF8 \""'$t/final.py"; $env:PYTHONUTF8=1; python -B "$t/final.py"; if($LASTEXITCODE -eq 0){$dir=(Resolve-Path -LiteralPath $t).Path; if($dir -ne (Join-Path (Get-Location).Path '"'notes\\session11_20261224\\codex\\tmp_formula')){throw '作業場所を確認'}; Remove-Item -LiteralPath "'$dir -Recurse -Force; Test-Path -LiteralPath $dir}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\Surveying
+ succeeded in 3191ms:
+全件置換と凡例照合 OK
+formula_patch.json 8139
+formula_sheet_after.png 856434
+False
+
+codex
+全50種（延べ55か所）を画像で点検し、**13枚・28件の修正案**を作成しました。修正後の全式もMathJaxで描画し、目視確認済みです。
+
+- [formula_patch.json](notes/session11_20261224/codex/formula_patch.json)
+- [formula_sheet_after.png](notes/session11_20261224/codex/formula_sheet_after.png)
+
+| 種別 | 件数 |
+|---|---:|
+| 色 | 16 |
+| 数値 | 1 |
+| 組み方 | 3 |
+| 長さ | 8 |
+| 記号 | 0 |
+| **合計** | **28** |
+
+**数値の誤り**は11-59の等号が1件です。計算結果は4.035516… mなので、丸めた4.036 mの前を `\approx` に変更しました。その他の計算結果と単位換算は正しいです。
+
+**気になるが変更しなかった点**
+
+- 11-16の図ではΔrが緑、11-46の図ではDSMが橙です。式は各枚の役割を優先して修正し、図は変更していません。
+- 11-27の数値式は配置時に約21.3 ptまで縮小されますが、指針の下限内なので維持しました。
+
+全件の `old` の完全一致と置換結果を検証しました。一時フォルダは削除済みです。指定の2ファイル以外は変更せず、commit・pushも行っていません。
+tokens used
+66,957

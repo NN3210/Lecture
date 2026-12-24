@@ -1,0 +1,359 @@
+{
+  "bba101ad36493fe1": {
+    "tex": "x_{97}=40\\U{m}\\times\\dfrac{97-96}{104-96}=5\\U{m}",
+    "file": "bba101ad36493fe1.png",
+    "width_ex": 29.266666666666666,
+    "height_ex": 4.8,
+    "px_per_ex": 60
+  },
+  "59c9e37e937ec457": {
+    "tex": "x_{102}=40\\U{m}\\times\\dfrac{102-96}{104-96}=30\\U{m}",
+    "file": "59c9e37e937ec457.png",
+    "width_ex": 31.2,
+    "height_ex": 4.783333333333333,
+    "px_per_ex": 60
+  },
+  "58bee054d7b517ff": {
+    "tex": "(5+35)\\U{m}=(30+10)\\U{m}=40\\U{m}",
+    "file": "58bee054d7b517ff.png",
+    "width_ex": 31.966666666666665,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "2346856eab85780c": {
+    "tex": "\\dfrac{1}{\\tg{M}} = \\dfrac{\\kn{f}}{\\kn{H}}",
+    "file": "2346856eab85780c.png",
+    "width_ex": 9,
+    "height_ex": 4.816666666666666,
+    "px_per_ex": 60
+  },
+  "4143aab6c85f589b": {
+    "tex": "\\dfrac{1}{M} = \\dfrac{0.012\\U{m}}{60\\U{m}} = \\dfrac{1}{5000}",
+    "file": "4143aab6c85f589b.png",
+    "width_ex": 22.95,
+    "height_ex": 4.783333333333333,
+    "px_per_ex": 60
+  },
+  "90717dc81db56d95": {
+    "tex": "\\kn{f}",
+    "file": "90717dc81db56d95.png",
+    "width_ex": 1.2666666666666666,
+    "height_ex": 2.2,
+    "px_per_ex": 60
+  },
+  "076ddcd40546278a": {
+    "tex": "\\kn{H}",
+    "file": "076ddcd40546278a.png",
+    "width_ex": 2.0833333333333335,
+    "height_ex": 1.6833333333333333,
+    "px_per_ex": 60
+  },
+  "2aacb885207c36ac": {
+    "tex": "\\tg{M}",
+    "file": "2aacb885207c36ac.png",
+    "width_ex": 2.45,
+    "height_ex": 1.7,
+    "px_per_ex": 60
+  },
+  "c4dbf12e4613d048": {
+    "tex": "\\tg{G} = \\kn{\\delta}\\times\\dfrac{\\kn{H}}{\\kn{f}}",
+    "file": "c4dbf12e4613d048.png",
+    "width_ex": 11.333333333333334,
+    "height_ex": 5.233333333333333,
+    "px_per_ex": 60
+  },
+  "163d982595146339": {
+    "tex": "\\begin{aligned} G &= 0.003\\U{mm}\\times\\dfrac{60\\U{m}}{0.012\\U{m}} \\\\[4pt] &= 0.003\\U{mm}\\times 5000 \\\\ &= 15\\U{mm} = 1.5\\U{cm} \\end{aligned}",
+    "file": "163d982595146339.png",
+    "width_ex": 25.05,
+    "height_ex": 11.05,
+    "px_per_ex": 60
+  },
+  "c00532fabf43a224": {
+    "tex": "\\tg{G}",
+    "file": "c00532fabf43a224.png",
+    "width_ex": 1.7666666666666666,
+    "height_ex": 1.7833333333333334,
+    "px_per_ex": 60
+  },
+  "a3c1db15c715bcf5": {
+    "tex": "\\kn{\\delta}",
+    "file": "a3c1db15c715bcf5.png",
+    "width_ex": 1.1,
+    "height_ex": 1.7833333333333334,
+    "px_per_ex": 60
+  },
+  "c938091feba71294": {
+    "tex": "\\tg{S} = \\kn{n}\\times\\kn{G}",
+    "file": "c938091feba71294.png",
+    "width_ex": 10.35,
+    "height_ex": 1.7833333333333334,
+    "px_per_ex": 60
+  },
+  "320d35850e6cd3ab": {
+    "tex": "\\begin{aligned} 5000\\times 1.5\\U{cm} &= 75\\U{m} \\\\ 4000\\times 1.5\\U{cm} &= 60\\U{m} \\end{aligned}",
+    "file": "320d35850e6cd3ab.png",
+    "width_ex": 21.05,
+    "height_ex": 4.666666666666667,
+    "px_per_ex": 60
+  },
+  "d3fbc728593a5b37": {
+    "tex": "\\tg{S}",
+    "file": "d3fbc728593a5b37.png",
+    "width_ex": 1.4833333333333334,
+    "height_ex": 1.7833333333333334,
+    "px_per_ex": 60
+  },
+  "25c8778f6e7ab080": {
+    "tex": "\\kn{n}",
+    "file": "25c8778f6e7ab080.png",
+    "width_ex": 1.4166666666666667,
+    "height_ex": 1.1666666666666667,
+    "px_per_ex": 60
+  },
+  "eb01fa486e52cde0": {
+    "tex": "\\tg{H} \\le \\dfrac{\\kn{G}}{\\kn{\\delta}}\\times\\kn{f}",
+    "file": "eb01fa486e52cde0.png",
+    "width_ex": 11.883333333333333,
+    "height_ex": 4.833333333333333,
+    "px_per_ex": 60
+  },
+  "c85dfc5edda45fa3": {
+    "tex": "\\begin{aligned} H &\\le \\dfrac{10\\U{mm}}{0.003\\U{mm}}\\times 12\\U{mm} \\\\ H &\\le 40000\\U{mm} = 40\\U{m} \\end{aligned}",
+    "file": "c85dfc5edda45fa3.png",
+    "width_ex": 24.533333333333335,
+    "height_ex": 7.466666666666667,
+    "px_per_ex": 60
+  },
+  "c19c7ff5bfb13b8e": {
+    "tex": "\\tg{H} = \\kn{H_c} - \\kn{z}",
+    "file": "c19c7ff5bfb13b8e.png",
+    "width_ex": 11.683333333333334,
+    "height_ex": 2.05,
+    "px_per_ex": 60
+  },
+  "424e78cc86204481": {
+    "tex": "\\tg{H}",
+    "file": "424e78cc86204481.png",
+    "width_ex": 2.0833333333333335,
+    "height_ex": 1.6833333333333333,
+    "px_per_ex": 60
+  },
+  "86181fac44696b70": {
+    "tex": "\\kn{H_c}",
+    "file": "86181fac44696b70.png",
+    "width_ex": 2.716666666666667,
+    "height_ex": 2.05,
+    "px_per_ex": 60
+  },
+  "858bcbfc34f30200": {
+    "tex": "\\kn{z}",
+    "file": "858bcbfc34f30200.png",
+    "width_ex": 1.1333333333333333,
+    "height_ex": 1.1666666666666667,
+    "px_per_ex": 60
+  },
+  "2709cd04d7ccc561": {
+    "tex": "\\lv{\\Delta r} = \\lv{r}\\times\\dfrac{\\kn{h}}{\\kn{H}}",
+    "file": "2709cd04d7ccc561.png",
+    "width_ex": 12.483333333333333,
+    "height_ex": 4.8,
+    "px_per_ex": 60
+  },
+  "7112879e885b1533": {
+    "tex": "\\Delta r = 1200\\U{px}\\times\\dfrac{10\\U{m}}{60\\U{m}} = 200\\U{px}",
+    "file": "7112879e885b1533.png",
+    "width_ex": 30.816666666666666,
+    "height_ex": 4.783333333333333,
+    "px_per_ex": 60
+  },
+  "c1c140f3b0e2e36d": {
+    "tex": "\\lv{\\Delta r}",
+    "file": "c1c140f3b0e2e36d.png",
+    "width_ex": 2.9,
+    "height_ex": 1.7833333333333334,
+    "px_per_ex": 60
+  },
+  "47fde241af6fa00d": {
+    "tex": "\\lv{r}",
+    "file": "47fde241af6fa00d.png",
+    "width_ex": 1.0833333333333333,
+    "height_ex": 1.1666666666666667,
+    "px_per_ex": 60
+  },
+  "7893ee2b1cb4cef7": {
+    "tex": "\\kn{h}",
+    "file": "7893ee2b1cb4cef7.png",
+    "width_ex": 1.3,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "f1c8a40899c00528": {
+    "tex": "b = \\dfrac{12\\U{m}}{1.5\\U{cm}} = 800\\U{px}",
+    "file": "f1c8a40899c00528.png",
+    "width_ex": 20.416666666666668,
+    "height_ex": 4.783333333333333,
+    "px_per_ex": 60
+  },
+  "de1469a8b8f6d6b0": {
+    "tex": "\\tg{h} = \\dfrac{\\kn{H}\\,\\lv{\\Delta p}}{\\kn{b} + \\lv{\\Delta p}}",
+    "file": "de1469a8b8f6d6b0.png",
+    "width_ex": 11.85,
+    "height_ex": 5.283333333333333,
+    "px_per_ex": 60
+  },
+  "273362e24439945b": {
+    "tex": "\\lv{\\Delta p}",
+    "file": "273362e24439945b.png",
+    "width_ex": 3.05,
+    "height_ex": 2.2,
+    "px_per_ex": 60
+  },
+  "f110abad85d549bb": {
+    "tex": "\\kn{b}",
+    "file": "f110abad85d549bb.png",
+    "width_ex": 1.0166666666666666,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "ff08a33aea5cabdb": {
+    "tex": "\\tg{h}",
+    "file": "ff08a33aea5cabdb.png",
+    "width_ex": 1.3,
+    "height_ex": 1.7333333333333334,
+    "px_per_ex": 60
+  },
+  "7d37f5ccb09fe2cc": {
+    "tex": "\\Delta p = (960 - 800)\\U{px} = 160\\U{px}",
+    "file": "7d37f5ccb09fe2cc.png",
+    "width_ex": 29.433333333333334,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "50ce5c15735f9ed3": {
+    "tex": "\\begin{aligned} h &= \\dfrac{60\\U{m}\\times 160}{800 + 160} \\\\[6pt] &= \\dfrac{9600}{960}\\U{m} = 10\\U{m} \\end{aligned}",
+    "file": "50ce5c15735f9ed3.png",
+    "width_ex": 19.65,
+    "height_ex": 11.583333333333334,
+    "px_per_ex": 60
+  },
+  "1c5dfd11474994c6": {
+    "tex": "\\tg{B} = \\kn{S_1}\\,(1 - \\kn{\\mathrm{OL}})",
+    "file": "1c5dfd11474994c6.png",
+    "width_ex": 16.183333333333334,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "cf4dd92fa4c9d287": {
+    "tex": "B = 60\\U{m}\\times(1 - 0.80) = 12\\U{m}",
+    "file": "cf4dd92fa4c9d287.png",
+    "width_ex": 29.283333333333335,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "5a4826f8ae6cf566": {
+    "tex": "\\tg{B}",
+    "file": "5a4826f8ae6cf566.png",
+    "width_ex": 1.7833333333333334,
+    "height_ex": 1.6833333333333333,
+    "px_per_ex": 60
+  },
+  "5eb799320b696bbc": {
+    "tex": "\\kn{S_1}",
+    "file": "5eb799320b696bbc.png",
+    "width_ex": 2.1666666666666665,
+    "height_ex": 2.0833333333333335,
+    "px_per_ex": 60
+  },
+  "62232b926ec7663f": {
+    "tex": "\\kn{\\mathrm{OL}}",
+    "file": "62232b926ec7663f.png",
+    "width_ex": 3.1,
+    "height_ex": 1.7833333333333334,
+    "px_per_ex": 60
+  },
+  "2649b819ef2e52cf": {
+    "tex": "\\tg{C} = \\kn{S_2}\\,(1 - \\kn{\\mathrm{SL}})",
+    "file": "2649b819ef2e52cf.png",
+    "width_ex": 15.65,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "ba64639d2b718389": {
+    "tex": "\\begin{aligned} C &= 75\\U{m}\\times(1 - 0.60) \\\\ &= 30\\U{m} \\end{aligned}",
+    "file": "ba64639d2b718389.png",
+    "width_ex": 21.533333333333335,
+    "height_ex": 4.833333333333333,
+    "px_per_ex": 60
+  },
+  "9a327b0c8989a900": {
+    "tex": "\\lv{h} = \\tg{\\mathrm{DSM}} - \\kn{\\mathrm{DTM}}",
+    "file": "9a327b0c8989a900.png",
+    "width_ex": 17.55,
+    "height_ex": 1.7833333333333334,
+    "px_per_ex": 60
+  },
+  "446a7daada9defab": {
+    "tex": "h = 30\\U{m} - 20\\U{m} = 10\\U{m}",
+    "file": "446a7daada9defab.png",
+    "width_ex": 23.683333333333334,
+    "height_ex": 1.7666666666666666,
+    "px_per_ex": 60
+  },
+  "a727f2d6b40d348f": {
+    "tex": "\\begin{aligned} M &= \\dfrac{36\\U{m}}{0.012\\U{m}} = 3000 \\\\[4pt] G &= 0.003\\U{mm}\\times 3000 = 9\\U{mm} = 0.9\\U{cm} \\\\[16pt] S_1 &= 4000\\times 0.9\\U{cm} = 36\\U{m} \\\\ B &= 36\\U{m}\\times(1 - 0.80) = 7.2\\U{m} \\\\[4pt] S_2 &= 5000\\times 0.9\\U{cm} = 45\\U{m} \\\\ C &= 45\\U{m}\\times(1 - 0.60) = 18\\U{m} \\end{aligned}",
+    "file": "a727f2d6b40d348f.png",
+    "width_ex": 39.5,
+    "height_ex": 24.916666666666668,
+    "px_per_ex": 60
+  },
+  "92753c1877603c67": {
+    "tex": "\\tg{H} = \\dfrac{\\kn{G}}{\\kn{\\delta}}\\times\\kn{f}",
+    "file": "92753c1877603c67.png",
+    "width_ex": 11.883333333333333,
+    "height_ex": 4.833333333333333,
+    "px_per_ex": 60
+  },
+  "64c60baba1f276a4": {
+    "tex": "\\begin{aligned} H &= \\dfrac{100\\U{mm}}{0.005\\U{mm}}\\times 100\\U{mm} \\\\ &= 2000000\\U{mm} = 2000\\U{m} \\end{aligned}",
+    "file": "64c60baba1f276a4.png",
+    "width_ex": 26.933333333333334,
+    "height_ex": 7.2,
+    "px_per_ex": 60
+  },
+  "b567213d0f64545e": {
+    "tex": "H_c = 2000\\U{m} + 200\\U{m} = 2200\\U{m}",
+    "file": "b567213d0f64545e.png",
+    "width_ex": 30.833333333333332,
+    "height_ex": 2.05,
+    "px_per_ex": 60
+  },
+  "1ef0e29e4d975fb9": {
+    "tex": "\\begin{aligned} S_1 &= 8000\\times 0.10\\U{m} = 800\\U{m} \\\\ B &= 800\\U{m}\\times(1 - 0.60) = 320\\U{m} \\end{aligned}",
+    "file": "1ef0e29e4d975fb9.png",
+    "width_ex": 32.166666666666664,
+    "height_ex": 5.25,
+    "px_per_ex": 60
+  },
+  "b69a48c094f5dfc3": {
+    "tex": "\\Delta p = (900 - 800)\\U{px} = 100\\U{px}",
+    "file": "b69a48c094f5dfc3.png",
+    "width_ex": 29.433333333333334,
+    "height_ex": 2.4,
+    "px_per_ex": 60
+  },
+  "745ef47f9cec9f8c": {
+    "tex": "h = \\dfrac{36\\U{m}\\times 100}{800 + 100} = 4.0\\U{m}",
+    "file": "745ef47f9cec9f8c.png",
+    "width_ex": 24.183333333333334,
+    "height_ex": 4.916666666666667,
+    "px_per_ex": 60
+  },
+  "a33a3711e0306e31": {
+    "tex": "h' = \\dfrac{36\\U{m}\\times 101}{800 + 101} \\approx 4.036\\U{m}",
+    "file": "a33a3711e0306e31.png",
+    "width_ex": 27.066666666666666,
+    "height_ex": 4.916666666666667,
+    "px_per_ex": 60
+  }
+}

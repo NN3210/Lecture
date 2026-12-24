@@ -12,6 +12,9 @@ ERROR が 1 つでもあれば終了コード 1。字数は上限を超えると
   notes_soft / notes_hard … 話す原稿の字数 [下限, 上限]。notes_short_layouts の枚は notes_short_soft / notes_short_hard。
   notes_script … true なら、話す原稿に箇条書きの記号を書かせず、です・ます体の文の割合も見る。
   labels_max … 図のラベルの数の上限（既定 8）。
+  notes_kanpe … true なら、notes を文字列の配列（1 要素 1 行のカンペ）として kanpe_guidelines_v1.md の決まりで見る（第11回から）。
+    上の notes_ の検査は行わない。数の決まりは kanpe_ で始まる名前で変えられる（DEFAULT_RULES）。
+  yomi … {"標定": "ひょうてい"} の形。notes_kanpe のとき、初めて出る枚で「語（読み）」になっているかを見る。
 統合版は図を全部使い回すので、デッキの assets/figures/<図ID>.png があれば、描く枚がなくても再利用を認める。
 """
 import json
@@ -84,6 +87,18 @@ DEFAULT_RULES = {
     "notes_soft": [150, 350], "notes_hard": [100, 450],
     "notes_short_layouts": [], "notes_short_soft": [150, 350], "notes_short_hard": [100, 450],
     "notes_script": False, "labels_max": 8,
+    "notes_kanpe": False, "yomi": {},
+    # 2 つ並ぶ数は [超えると WARN, 超えると ERROR]
+    "kanpe_line": [28, 32], "kanpe_label": [28, 34], "kanpe_block_lines": [5, 6],
+    # soft の外は WARN、hard の外は ERROR
+    "kanpe_spoken_lines": {"soft": [8, 16], "hard": [6, 18]},
+    "kanpe_spoken_chars": {"soft": [180, 400], "hard": [140, 460]},
+    "kanpe_short_layouts": ["cover", "section", "exercise", "answer"],
+    "kanpe_spoken_lines_short": {"soft": [5, 12], "hard": [4, 14]},
+    "kanpe_spoken_chars_short": {"soft": [100, 300], "hard": [70, 360]},
+    # 範囲の外は WARN、_max を超えると ERROR
+    "kanpe_blocks": [3, 6], "kanpe_blocks_max": 7, "kanpe_bold": [1, 3], "kanpe_bold_max": 5,
+    "kanpe_total_lines": 22, "kanpe_stage_max": 4,
 }
 _RULES_CACHE = {}
 NOTE_BULLET = re.compile(r"(?m)^\s*([・•\-–—*＊●■□◆▶]|[①-⑳]|\d+[.)．）]|[（(]\d+[)）])")
@@ -97,7 +112,9 @@ def load_rules(path):
         rules = dict(DEFAULT_RULES)
         if deck.exists():
             try:
-                rules.update(json.loads(deck.read_text(encoding="utf-8-sig")).get("rules", {}) or {})
+                own = json.loads(deck.read_text(encoding="utf-8-sig")).get("rules", {}) or {}
+                for k, v in own.items():  # soft か hard の片方だけの上書きも受ける
+                    rules[k] = {**rules[k], **v} if isinstance(rules.get(k), dict) and isinstance(v, dict) else v
             except Exception:
                 pass
         _RULES_CACHE[deck] = rules
@@ -197,6 +214,195 @@ def chk_tex(R, field, tex):
         R.warn(field, "\\text は使わず、単位は \\U{...}、立体は \\mathrm{...}")
     if re.search(r"\d\s*\\mathrm\{(m|mm|cm|km)\}", tex):
         R.warn(field, "単位は \\U{m} の形で書く")
+
+
+# ---- カンペ（notes が文字列の配列。kanpe_guidelines_v1.md）----
+
+KANPE_AIM = "【ねらい】"
+KANPE_STAGE = ("【指す】", "【間】", "【板書】", "【実演】", "【問いかけ】", "【時間】")
+KANPE_LABEL = re.compile(r"^【[^】]*】")
+KANPE_TAG = re.compile(r"</?[A-Za-z][^<>]*>")
+KANPE_BOLD = re.compile(r"<b>[^<>]+</b>")
+KANPE_FILLER = re.compile(r"^(え、|えー|ま、|まあ、)")
+KANPE_CHAIN = re.compile(r"けども|けれども|んですが、|んですけど")
+KANPE_HERE = re.compile(r"ここ(が|は|を|に|で(?!は)|の|から(?!は))|こちら|こっち")
+KANPE_NUMBER = re.compile(r"^\s*(\d+\.\d|[-–]\d)")  # 行頭の 1.5 や -3 は箇条書きの記号ではない
+KANPE_CPM = 320  # 1 分に読む字数
+
+
+def kanpe_kind(line):
+    """行の種類: blank（空行）・aim（ねらい）・stage（ト書き）・unknown（知らない【】）・next（▶）・say（読む文）"""
+    if not line.strip():
+        return "blank"
+    if line.startswith(KANPE_AIM):
+        return "aim"
+    if line.startswith(KANPE_STAGE):
+        return "stage"
+    if KANPE_LABEL.match(line):
+        return "unknown"
+    return "next" if line.startswith("▶ ") else "say"
+
+
+def kanpe_text(line):
+    """読む文の中身（▶ とタグを除く）。"""
+    return KANPE_TAG.sub("", line[2:] if line.startswith("▶ ") else line).strip()
+
+
+def kanpe_chars(notes):
+    """読む字数（読む文と ▶ の行だけ）。"""
+    return sum(width(kanpe_text(x)) for x in notes if kanpe_kind(x) in ("say", "next"))
+
+
+def chk_range(R, what, unit, n, soft, hard):
+    if n < hard[0] or n > hard[1]:
+        R.err("notes", f"{what}は {soft[0]}〜{soft[1]} {unit}（現在 {n:g}。{hard[0]}〜{hard[1]} の外は ERROR）")
+    elif n < soft[0] or n > soft[1]:
+        R.warn("notes", f"{what}は {soft[0]}〜{soft[1]} {unit}（現在 {n:g}）")
+
+
+def chk_kanpe(R, notes, layout, rules):
+    if not isinstance(notes, list) or not all(isinstance(x, str) for x in notes):
+        R.err("notes", "カンペは文字列の配列で書く（1 要素が 1 行）")
+        return
+    if not notes:
+        return  # 「必須」の ERROR が別に出る
+    kinds = [kanpe_kind(x) for x in notes]
+    last = len(notes) - 1
+
+    # 並び
+    if kinds[0] != "aim":
+        R.err("notes[0]", "1 行目は【ねらい】")
+    for i, k in enumerate(kinds):
+        if k == "aim" and i > 0:
+            R.err(f"notes[{i}]", "【ねらい】は 1 行目に 1 つだけ")
+        if k == "blank" and i in (0, last):
+            R.err(f"notes[{i}]", "先頭と末尾に空行を置かない")
+        if k == "blank" and i > 0 and kinds[i - 1] == "blank":
+            R.err(f"notes[{i}]", "空行が 2 つ続いている")
+    if kinds[0] == "aim" and last > 0 and kinds[1] != "blank":
+        R.err("notes[1]", "【ねらい】の次は空行")
+    if kinds[last] != "next":
+        R.err(f"notes[{last}]", "最後の行は「▶ 」で始める")
+    elif last > 0 and kinds[last - 1] != "blank":
+        R.err(f"notes[{last}]", "▶ の行の前は空行")
+
+    # 1 行ずつ
+    lab_soft, lab_hard = rules["kanpe_label"]
+    ln_soft, ln_hard = rules["kanpe_line"]
+    n_bold = 0
+    for i, (line, k) in enumerate(zip(notes, kinds)):
+        f = f"notes[{i}]"
+        if k == "blank":
+            continue
+        if line != line.strip() or "\n" in line:
+            R.err(f, f"行の前後に空白を入れない。1 要素は 1 行「{line}」")
+        bad = sorted({m.group(0) for m in KANPE_TAG.finditer(line)} - {"<b>", "</b>"})
+        if bad:
+            R.err(f, f"使えないタグ {' '.join(bad)}（使えるのは b だけ）")
+        if re.search(r"</?b>", KANPE_BOLD.sub("", line)):
+            R.err(f, f"<b> の開きと閉じが合わない「{line}」")
+        if k == "unknown":
+            R.err(f, f"知らない見出し {KANPE_LABEL.match(line).group(0)}（使えるのは {KANPE_AIM}{''.join(KANPE_STAGE)}）")
+            continue
+        if k in ("aim", "stage"):
+            body = KANPE_LABEL.sub("", line)
+            if k == "aim" and not kanpe_text(body):
+                R.err(f, "【ねらい】の中身がない")
+            chk_len(R, f, body, lab_soft, lab_hard)
+            if k == "stage" and "<b>" in line:
+                R.err(f, "ト書きの行に <b> は使わない")
+            continue
+        text = kanpe_text(line)
+        n_bold += len(KANPE_BOLD.findall(line))
+        chk_len(R, f, text, ln_soft, ln_hard)
+        if text.endswith("、"):
+            if i == last or kinds[i + 1] not in ("say", "next"):
+                R.err(f, f"「、」で折った文の続きが次の行にない「{text}」")
+            elif kanpe_text(notes[i + 1]).endswith("、"):
+                R.err(f, f"1 文が 3 行以上にわたる。2 つの文に分ける「{text}」")
+        elif not re.search(r"[。？]」?$", text):
+            R.err(f, f"行の終わりは「。」「？」「、」のどれか「{text}」")
+        m = NOTE_BULLET.search(text)
+        if m and not KANPE_NUMBER.match(text):
+            R.err(f, f"箇条書きの記号「{m.group(0).strip()}」は使わない「{text}」")
+        for rx in (KANPE_FILLER, KANPE_CHAIN):
+            m = rx.search(text)
+            if m:
+                R.err(f, f"書かない言葉「{m.group(0)}」「{text}」")
+        m = KANPE_HERE.search(text)
+        if m:
+            R.warn(f, f"「{m.group(0)}」で指さず、場所の名前で言う「{text}」")
+
+    # 1 枚ぶんの量
+    say = [kanpe_text(x) for x, k in zip(notes, kinds) if k in ("say", "next")]
+    tail = "_short" if layout in rules["kanpe_short_layouts"] else ""
+    r = rules["kanpe_spoken_lines" + tail]
+    chk_range(R, "読む行", "行", len(say), r["soft"], r["hard"])
+    r = rules["kanpe_spoken_chars" + tail]
+    chk_range(R, "読む字数", "字", kanpe_chars(notes), r["soft"], r["hard"])
+    if len(notes) > rules["kanpe_total_lines"]:
+        R.err("notes", f"全体は {rules['kanpe_total_lines']} 行まで（現在 {len(notes)}）")
+    blocks = [[]]
+    for i, k in enumerate(kinds):
+        if k == "blank":
+            blocks.append([])
+        else:
+            blocks[-1].append(i)
+    blocks = [b for b in blocks if b]
+    b_lo, b_hi = rules["kanpe_blocks"]
+    chk_range(R, "かたまり", "個", len(blocks), (b_lo, b_hi), (0, rules["kanpe_blocks_max"]))
+    bl_soft, bl_hard = rules["kanpe_block_lines"]
+    for b in blocks:
+        n = sum(1 for i in b if kinds[i] in ("say", "next"))
+        if n > bl_soft:
+            (R.err if n > bl_hard else R.warn)(f"notes[{b[0]}]", f"1 かたまりの読む行は {bl_soft} 行まで（現在 {n}）")
+    chk_range(R, "太字", "か所", n_bold, rules["kanpe_bold"], (0, rules["kanpe_bold_max"]))
+    n_stage = kinds.count("stage")
+    if n_stage > rules["kanpe_stage_max"]:
+        R.warn("notes", f"ト書きは {rules['kanpe_stage_max']} つまで（現在 {n_stage}）")
+    # 「、」で折った行は、つなぐと 1 文に戻る
+    sents = [x.strip("「」 ") for x in re.split(r"[。？]", "".join(say))]
+    sents = [x for x in sents if x]
+    polite = sum(1 for x in sents if NOTE_POLITE_END.search(x))
+    if sents and polite / len(sents) < 0.6:
+        R.warn("notes", f"です・ます体の文が {polite}/{len(sents)}（6 割以上にする）")
+
+
+def kanpe_yomi(order, specs, yomi):
+    """読みの表の語が、初めて出る枚で「語（読み）」になっているか。WARN の行を返す。"""
+    out = []
+    texts = [(sid, KANPE_TAG.sub("", "\n".join(specs[sid]["notes"]))) for sid in order
+             if isinstance((specs.get(sid) or {}).get("notes"), list)
+             and all(isinstance(x, str) for x in specs[sid]["notes"])]
+    for word, kana in yomi.items():
+        # 「標定」を探すとき、表に別にある長い語「標定点」の中は数えない
+        longer = sorted((w for w in yomi if word in w and w != word), key=len, reverse=True)
+        for sid, text in texts:
+            for w in longer:
+                text = text.replace(w, "\0")
+            if word in text:
+                if f"{word}（{kana}）" not in text:
+                    out.append(f"WARN  {sid} notes: 「{word}」が初めて出る枚。「{word}（{kana}）」と読みを添える")
+                break
+    return out
+
+
+def kanpe_table(order, specs, sections):
+    """節ごとの枚数・読む字数・時間の表。"""
+    names = {s.get("no"): s.get("name", "") for s in sections}
+    total = {}
+    for sid in order:
+        d = specs.get(sid) or {}
+        notes = d.get("notes")
+        c = kanpe_chars(notes) if isinstance(notes, list) and all(isinstance(x, str) for x in notes) else 0
+        t = total.setdefault(d.get("section_no"), [0, 0])
+        t[0] += 1
+        t[1] += c
+    print(f"節\t枚数\t読む字数\t分（{KANPE_CPM} 字/分）")
+    for no, (n, c) in total.items():
+        print(f"{no} {names.get(no, '')}\t{n}\t{c:g}\t{c / KANPE_CPM:.1f}")
+    n, c = sum(t[0] for t in total.values()), sum(t[1] for t in total.values())
+    print(f"合計\t{n}\t{c:g}\t{c / KANPE_CPM:.1f}")
 
 
 def chk_figure(R, field, fig, slide_id, layout, allowed_boxes, labels_max=8):
@@ -335,7 +541,7 @@ def validate_slide(path):
         R.err("id", f"id の形が違う: {sid!r}")
         sid = path.stem
     sess = d.get("session")
-    if sess not in (7, 8, 9, 10, 78) or f"{sess:02d}" != sid[:2]:
+    if sess not in (7, 8, 9, 10, 11, 78) or f"{sess:02d}" != sid[:2]:
         R.err("session", f"session {sess!r} が id と合わない")
     if d.get("section_no") not in SECTION_NOS:
         R.err("section_no", f"section_no が不正: {d.get('section_no')!r}")
@@ -367,7 +573,9 @@ def validate_slide(path):
 
     # notes
     notes = d.get("notes", "")
-    if isinstance(notes, str):
+    if rules["notes_kanpe"]:
+        chk_kanpe(R, notes, layout, rules)
+    elif isinstance(notes, str):
         w = width(notes)
         short = layout in rules["notes_short_layouts"]
         s_lo, s_hi = rules["notes_short_soft"] if short else rules["notes_soft"]
@@ -632,6 +840,15 @@ def main(argv):
                 if fg["reuse"] and fg["id"] not in defined and not (fig_dir / f"{fg['id']}.png").exists():
                     print(f"ERROR deck {sid}: 再利用する図 {fg['id']} を描く枚がない")
                     n_err += 1
+        # カンペの回だけ: 読みの検査と、節ごとの時間の表
+        rules = load_rules(dpath / "x.json")
+        if deck.exists() and rules["notes_kanpe"]:
+            specs = {sid: d for sid, _, d in items if isinstance(d, dict)}
+            for line in kanpe_yomi(order, specs, rules["yomi"]):
+                print(line)
+                n_warn += 1
+            kanpe_table([sid for sid in order if sid in specs], specs,
+                        json.loads(deck.read_text(encoding="utf-8-sig")).get("sections", []))
     print(f"--- {len(files)} ファイル: ERROR {n_err} / WARN {n_warn}")
     return 1 if n_err else 0
 

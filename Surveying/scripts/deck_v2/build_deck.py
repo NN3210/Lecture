@@ -8,6 +8,8 @@
 - 並び順は <デッキ>/spec/deck.json の order。出力の既定は <デッキ>/slides.pptx。
 - 数式画像: <デッキ>/assets/formulas/manifest.json を tex の SHA-1 先頭 16 桁で引く。
 - 図: <デッキ>/assets/figures/<図ID>.png。無ければ破線の枠（図 ID と brief の先頭）を描く。
+- deck.json の rules.notes_kanpe が true の回は、notes（文字列の配列）を 1 行 1 段落のカンペとして
+  発表者ノートに書き、ノートのページを A4 縦（上にスライド、下にカンペ）にする。
 - PowerPoint（COM）は使わない。書き出しは pptx_export_safe.ps1 で別に行う。
 - 終わりに、欠けている図・数式と、文字があふれるおそれのある枚を標準出力に出す。
   --strict のときは欠けがあれば終了コード 1。
@@ -23,7 +25,7 @@ from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.dml import MSO_LINE_DASH_STYLE
-from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE, PP_PLACEHOLDER
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
@@ -958,6 +960,11 @@ def lay_steps(ctx, sl, spec, page):
     def build(s):
         heads = [text_pref(x.get("head", ""), inner, 26 * max(s, 0.85), 22, max_lines=1, bold=True,
                            align="c") for x in steps]
+        # 見出しの大きさは、いちばん小さく収まったものにそろえる（箱ごとに大きさが違うと、重みが違って見える）
+        hp = min(t.pt for t in heads)
+        if any(t.pt > hp + 0.01 for t in heads):
+            heads = [text_pref(x.get("head", ""), inner, hp, 22, max_lines=1, bold=True,
+                               align="c") for x in steps]
         bodies = [Text(x.get("body", ""), inner, max(22, 24 * s), min_pt=20, align="c")
                   if x.get("body") else None for x in steps]
         texs = [Formula(ctx, x["tex"], 26 * s, max_w=inner) if x.get("tex") else None for x in steps]
@@ -1322,8 +1329,63 @@ LAYOUTS = {
 
 
 # ---------------------------------------------------------------- 発表者ノート
+NOTES_W, NOTES_H = 7560000, 10692000     # カンペのノートのページ（A4 縦、EMU）
+KANPE_PT, KANPE_LABEL_PT = 16, 13
+
+
+def place_notes_frames(page):
+    """ノートのページ（またはノートマスター）の枠を、上にスライド・下にカンペで置く。"""
+    mx, my = _in(0.45), _in(0.40)
+    w = NOTES_W - 2 * mx
+    img_h = w * 9 // 16
+    body_y = my + img_h + _in(0.15)
+    strip_h, half = _in(0.30), w // 2
+    foot_y = NOTES_H - _in(0.35)
+    boxes = {
+        PP_PLACEHOLDER.SLIDE_IMAGE: (mx, my, w, img_h),
+        PP_PLACEHOLDER.BODY: (mx, body_y, w, NOTES_H - my - body_y),
+        # ヘッダー・日付・フッター・ページ番号は、上下の余白の中に収めて本文と重ねない
+        PP_PLACEHOLDER.HEADER: (mx, _in(0.05), half, strip_h),
+        PP_PLACEHOLDER.DATE: (mx + half, _in(0.05), half, strip_h),
+        PP_PLACEHOLDER.FOOTER: (mx, foot_y, half, strip_h),
+        PP_PLACEHOLDER.SLIDE_NUMBER: (mx + half, foot_y, half, strip_h),
+    }
+    for ph in page.placeholders:
+        box = boxes.get(ph.placeholder_format.type)
+        if box:
+            ph.left, ph.top, ph.width, ph.height = (Emu(v) for v in box)
+
+
+def setup_kanpe_pages(prs):
+    """ノートのページを A4 縦にし、ノートマスターの枠を合わせる。"""
+    sz = prs.element.find(qn("p:notesSz"))
+    sz.set("cx", str(NOTES_W))
+    sz.set("cy", str(NOTES_H))
+    place_notes_frames(prs.notes_master)
+
+
+def write_kanpe(sl, lines):
+    """カンペ（文字列の配列）を 1 行 1 段落で書く。【】の行は小さい灰色、▶ の行は太字、<b> は太字。"""
+    page = sl.notes_slide
+    place_notes_frames(page)
+    tf = page.notes_text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    for i, line in enumerate(lines):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.space_before = p.space_after = Pt(0)
+        label = line.startswith("【")
+        pt = KANPE_LABEL_PT if label else KANPE_PT
+        for text, st in parse_tags(line.strip(), line.startswith("▶")):
+            set_run(p.add_run(), text, st, pt, MUTED if label else TEXT)
+        if not line.strip():
+            etree.SubElement(p._p, qn("a:endParaRPr")).set("sz", str(pt * 100))
+
+
 def write_notes(sl, spec, bridge_lines=True):
-    parts = [strip_tags(spec.get("notes", "")).strip()]
+    notes = spec.get("notes", "")
+    if isinstance(notes, list):  # notes_kanpe でない回に配列があっても落ちないように
+        notes = "\n".join(notes)
+    parts = [strip_tags(notes).strip()]
     extra = []
     if not bridge_lines:
         spec = {}
@@ -1348,6 +1410,10 @@ def build(deck_dir, out, bridge=True):
     prs.slide_height = Emu(6858000)
     blank = prs.slide_layouts[6]
     order = ctx.deck.get("order", [])
+    rules = ctx.deck.get("rules") or {}
+    kanpe = bool(rules.get("notes_kanpe"))
+    if kanpe:
+        setup_kanpe_pages(prs)
     for page, sid in enumerate(order, start=1):
         path = os.path.join(deck_dir, "spec", "slides", sid + ".json")
         with open(path, encoding="utf-8-sig") as f:
@@ -1361,7 +1427,10 @@ def build(deck_dir, out, bridge=True):
         else:
             fn(ctx, sl, spec, page)
         # deck.json の rules.notes_bridge_lines が false なら、原稿の後ろに問いの控えを付けない（そのまま読める原稿にする）
-        write_notes(sl, spec, (ctx.deck.get("rules") or {}).get("notes_bridge_lines", True))
+        if kanpe and isinstance(spec.get("notes"), list):
+            write_kanpe(sl, spec["notes"])
+        else:
+            write_notes(sl, spec, rules.get("notes_bridge_lines", True))
     # python-pptx の既定テンプレートに入っている更新者名を残さない
     prs.core_properties.last_modified_by = ""
     prs.save(out)

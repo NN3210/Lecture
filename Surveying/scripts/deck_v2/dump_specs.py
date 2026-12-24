@@ -135,7 +135,10 @@ def main():
         print(f"--- 不一致 {n} 組 / {len(specs) - 1}")
     elif a.mode == "notes":
         for s in sel:
-            print(f"## {s['id']} {s.get('title', '')}\n{s.get('notes', '')}\n")
+            notes = s.get("notes", "")
+            if isinstance(notes, list):
+                notes = "\n".join(notes)
+            print(f"## {s['id']} {s.get('title', '')}\n{notes}\n")
 
 
 if __name__ == "__main__":

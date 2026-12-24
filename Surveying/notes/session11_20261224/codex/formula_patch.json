@@ -1,0 +1,198 @@
+[
+  {
+    "slide": "11-10",
+    "old": "\\tg{G} = \\kn{\\delta}\\times\\dfrac{\\kn{H}}{\\kn{f}}",
+    "new": "\\tg{G} = \\dfrac{\\kn{\\delta}\\,\\kn{H}}{\\kn{f}}",
+    "kind": "組み方",
+    "reason": "文字どうしの積は並べて書き、読み上げどおり分子を δ と H の積にする。"
+  },
+  {
+    "slide": "11-10",
+    "old": "G = 0.003\\U{mm}\\times 5000 = 15\\U{mm} = 1.5\\U{cm}",
+    "new": "\\begin{aligned} G &= 0.003\\U{mm}\\times 5000 \\\\ &= 15\\U{mm} = 1.5\\U{cm} \\end{aligned}",
+    "kind": "長さ",
+    "reason": "40 ex の代入式を積と単位換算の2行に分け、等号をそろえる。"
+  },
+  {
+    "slide": "11-11",
+    "old": "S = n\\times\\tg{G}",
+    "new": "\\tg{S} = \\kn{n}\\,\\kn{G}",
+    "kind": "色",
+    "reason": "求める長さ S を橙、既知の画素数 n と地上画素寸法 G を青にし、文字の積は並べて書く。"
+  },
+  {
+    "slide": "11-11",
+    "old": "S",
+    "new": "\\tg{S}",
+    "kind": "色",
+    "reason": "写る範囲の長さ Sの凡例を文字式と同じ橙にそろえる。"
+  },
+  {
+    "slide": "11-11",
+    "old": "n",
+    "new": "\\kn{n}",
+    "kind": "色",
+    "reason": "画素数 nの凡例を文字式と同じ青にそろえる。"
+  },
+  {
+    "slide": "11-13",
+    "old": "\\kn{H} \\le \\dfrac{\\tg{G}}{\\kn{\\delta}}\\times\\kn{f}",
+    "new": "\\tg{H} \\le \\dfrac{\\kn{G}}{\\kn{\\delta}}\\,\\kn{f}",
+    "kind": "色",
+    "reason": "高度 H を逆算するので H を橙、上限として与える G を青にし、文字の積は並べて書く。"
+  },
+  {
+    "slide": "11-13",
+    "old": "H \\le \\dfrac{10\\U{mm}}{0.003\\U{mm}}\\times 12\\U{mm} = 40000\\U{mm} = 40\\U{m}",
+    "new": "\\begin{aligned} H &\\le \\dfrac{10\\U{mm}}{0.003\\U{mm}}\\times 12\\U{mm} \\\\ H &\\le 40000\\U{mm} = 40\\U{m} \\end{aligned}",
+    "kind": "長さ",
+    "reason": "44.9 ex の式を代入と換算に分け、2行目でも高度の上限を不等号で示す。"
+  },
+  {
+    "slide": "11-14",
+    "old": "\\kn{H} = H_c - z",
+    "new": "\\tg{H} = \\kn{H_c} - \\kn{z}",
+    "kind": "色",
+    "reason": "差から求める対地高度 H は橙、与えられた撮影高度と地面の標高は青にする。"
+  },
+  {
+    "slide": "11-14",
+    "old": "H_c",
+    "new": "\\kn{H_c}",
+    "kind": "色",
+    "reason": "撮影高度 H_cの凡例を文字式と同じ青にそろえる。"
+  },
+  {
+    "slide": "11-14",
+    "old": "z",
+    "new": "\\kn{z}",
+    "kind": "色",
+    "reason": "標高 zの凡例を文字式と同じ青にそろえる。"
+  },
+  {
+    "slide": "11-16",
+    "old": "\\lv{\\Delta r} = \\lv{r}\\times\\dfrac{\\tg{h}}{\\kn{H}}",
+    "new": "\\tg{\\Delta r} = \\dfrac{\\lv{r}\\,\\kn{h}}{\\kn{H}}",
+    "kind": "色",
+    "reason": "この例で求めるずれ Δr は橙、与えられた高さ h は青、写真で測る r は緑とし、分子の文字は並べる。"
+  },
+  {
+    "slide": "11-16",
+    "old": "\\lv{\\Delta r}",
+    "new": "\\tg{\\Delta r}",
+    "kind": "色",
+    "reason": "像のずれ Δrの凡例を文字式と同じ橙にそろえる。"
+  },
+  {
+    "slide": "11-16",
+    "old": "\\tg{h}",
+    "new": "\\kn{h}",
+    "kind": "色",
+    "reason": "物の高さ hの凡例を文字式と同じ青にそろえる。"
+  },
+  {
+    "slide": "11-20",
+    "old": "\\kn{b} = \\dfrac{12\\U{m}}{1.5\\U{cm}} = 800\\U{px}",
+    "new": "b = \\dfrac{1200\\U{cm}}{1.5\\U{cm/px}} = 800\\U{px}",
+    "kind": "色",
+    "reason": "数値代入式の b も黒に戻し、12 m を cm に換算して分母を1画素当たりの長さで示す。"
+  },
+  {
+    "slide": "11-22",
+    "old": "\\Delta p = 960 - 800 = 160\\U{px}",
+    "new": "\\Delta p = (960 - 800)\\U{px} = 160\\U{px}",
+    "kind": "組み方",
+    "reason": "画素数の差全体に px を付けて等号の両側で単位をそろえる。"
+  },
+  {
+    "slide": "11-22",
+    "old": "h = \\dfrac{60\\U{m}\\times 160}{800 + 160} = \\dfrac{9600}{960}\\U{m} = 10\\U{m}",
+    "new": "\\begin{aligned} h &= \\dfrac{60\\U{m}\\times 160}{800 + 160} \\\\ &= \\dfrac{9600}{960}\\U{m} = 10\\U{m} \\end{aligned}",
+    "kind": "長さ",
+    "reason": "34.35 ex の式を2行に分け、カンペで指す分子と分母の計算結果を残す。"
+  },
+  {
+    "slide": "11-26",
+    "old": "\\tg{B} = S_1\\,(1 - \\mathrm{OL})",
+    "new": "\\tg{B} = \\kn{S_1}\\,(1 - \\kn{\\mathrm{OL}})",
+    "kind": "色",
+    "reason": "撮影基線長 B の計算に使う既知の長さとオーバーラップを青にする。"
+  },
+  {
+    "slide": "11-26",
+    "old": "S_1",
+    "new": "\\kn{S_1}",
+    "kind": "色",
+    "reason": "進む向きに写る長さ S₁の凡例を文字式と同じ青にそろえる。"
+  },
+  {
+    "slide": "11-26",
+    "old": "\\mathrm{OL}",
+    "new": "\\kn{\\mathrm{OL}}",
+    "kind": "色",
+    "reason": "オーバーラップ OLの凡例を文字式と同じ青にそろえる。"
+  },
+  {
+    "slide": "11-27",
+    "old": "\\tg{C} = S_2\\,(1 - \\mathrm{SL})",
+    "new": "\\tg{C} = \\kn{S_2}\\,(1 - \\kn{\\mathrm{SL}})",
+    "kind": "色",
+    "reason": "コース間隔 C の計算に使う既知の横幅とサイドラップを青にする。"
+  },
+  {
+    "slide": "11-46",
+    "old": "\\tg{h} = \\mathrm{DSM} - \\mathrm{DTM}",
+    "new": "\\tg{h} = \\kn{\\mathrm{DSM}} - \\kn{\\mathrm{DTM}}",
+    "kind": "色",
+    "reason": "この引き算では表面と地面の標高がともに既知なので両方を青、求める高さを橙にする。"
+  },
+  {
+    "slide": "11-57",
+    "old": "G = 0.003\\U{mm}\\times 3000 = 9\\U{mm} = 0.9\\U{cm}",
+    "new": "\\begin{aligned} G &= 0.003\\U{mm}\\times 3000 \\\\ &= 9\\U{mm} = 0.9\\U{cm} \\end{aligned}",
+    "kind": "長さ",
+    "reason": "34 ex を超えるため11-10と同様に積と単位換算を2行に分ける。"
+  },
+  {
+    "slide": "11-57",
+    "old": "B = 4000\\times 0.9\\U{cm}\\times(1 - 0.80) = 7.2\\U{m}",
+    "new": "\\begin{aligned} S_1 &= 4000\\times 0.9\\U{cm} = 36\\U{m} \\\\ B &= 36\\U{m}\\times(1 - 0.80) = 7.2\\U{m} \\end{aligned}",
+    "kind": "長さ",
+    "reason": "34 ex を超えるため進む向きの長さを先に求め、カンペどおり次の行でその20 %をとる。"
+  },
+  {
+    "slide": "11-57",
+    "old": "C = 5000\\times 0.9\\U{cm}\\times(1 - 0.60) = 18\\U{m}",
+    "new": "\\begin{aligned} S_2 &= 5000\\times 0.9\\U{cm} = 45\\U{m} \\\\ C &= 45\\U{m}\\times(1 - 0.60) = 18\\U{m} \\end{aligned}",
+    "kind": "長さ",
+    "reason": "34 ex を超えるため横幅を先に求め、カンペどおり次の行でその40 %をとる。"
+  },
+  {
+    "slide": "11-58",
+    "old": "H = \\dfrac{100\\U{mm}}{0.005\\U{mm}}\\times 100\\U{mm} = 2000\\U{m}",
+    "new": "\\begin{aligned} H &= \\dfrac{100\\U{mm}}{0.005\\U{mm}}\\times 100\\U{mm} \\\\ &= 2000000\\U{mm} = 2000\\U{m} \\end{aligned}",
+    "kind": "長さ",
+    "reason": "34 ex を超えるため代入と換算を分け、読み上げる200万 mm を2行目に示す。"
+  },
+  {
+    "slide": "11-58",
+    "old": "B = 8000\\times 0.10\\U{m}\\times(1 - 0.60) = 320\\U{m}",
+    "new": "\\begin{aligned} S_1 &= 8000\\times 0.10\\U{m} = 800\\U{m} \\\\ B &= 800\\U{m}\\times(1 - 0.60) = 320\\U{m} \\end{aligned}",
+    "kind": "長さ",
+    "reason": "34 ex を超えるため短辺の長さとその40 %に当たる撮影基線長を2行に分ける。"
+  },
+  {
+    "slide": "11-59",
+    "old": "\\Delta p = 900 - 800 = 100\\U{px}",
+    "new": "\\Delta p = (900 - 800)\\U{px} = 100\\U{px}",
+    "kind": "組み方",
+    "reason": "画素数の差全体に px を付けて等号の両側で単位をそろえる。"
+  },
+  {
+    "slide": "11-59",
+    "old": "h' = \\dfrac{36\\U{m}\\times 101}{800 + 101} = 4.036\\U{m}",
+    "new": "h' = \\dfrac{36\\U{m}\\times 101}{800 + 101} \\approx 4.036\\U{m}",
+    "kind": "数値",
+    "reason": "3636 ÷ 901 は 4.035516… であり、小数第3位に丸めた 4.036 m との間には近似記号を使う。"
+  }
+]

@@ -239,6 +239,8 @@ def chk_words(O, sid, d):
         if isinstance(s, str) and "前回" in s and sid not in BRIDGE_PREV_OK:
             O.err(sid, k, f"つなぎの「前回」は {', '.join(sorted(BRIDGE_PREV_OK))} だけ「{s}」")
     notes = d.get("notes")
+    if isinstance(notes, list):
+        notes = "\n".join(notes)
     if isinstance(notes, str):
         for s in sentences(notes):
             for rx, word in NOTES_BANNED:

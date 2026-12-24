@@ -4,3 +4,6 @@ __pycache__/
 
 # 図用に Windows の TTC から取り出した書体（figlib.py が無ければ作り直す）
 scripts/deck_v2/_fontcache/
+
+# 第11回: カンペ調査で取った YouTube 字幕（著作物。公開しない）
+notes/session11_20261224/kanpe/cache/
