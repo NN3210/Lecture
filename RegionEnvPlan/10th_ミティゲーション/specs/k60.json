@@ -11,8 +11,8 @@
       {"t": "生物多様性オフセットと補償", "pt": 28}
     ]}
   ],
-  "notes_append": "【2026年12月の更新】\nオーストラリアは、法律事務所の解説によると2026年12月1日から純増が義務になった（政府の資料では未確認）。上の「間接的オフセット」は、それまでの方針の説明である。ニュージーランドは、オフセットと補償を別の制度として分けている。ドイツは均衡・代替・代償金の3つ、フランスはERC（回避・低減・代償）と呼ぶ。\n出典：https://www.nortonrosefulbright.com/en-au/insights/publications/2026/12/epbc-act-reforms-the-final-tranche-of-the-reforms-is-now-in-force\nhttps://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/infrastruktur-zukunftsgesetz-2399998",
+  "notes_append": "【2026年12月の更新】\nオーストラリアは、2025年に成立した改正法により、2026年12月1日から、純増が承認の条件になった（国益にかかわる事業などに例外）。上の「間接的オフセット」は、それまでの方針の説明である。ニュージーランドは、オフセットと補償を別の制度として分けている。ドイツは均衡・代替・代償金の3つ、フランスはERC（回避・低減・代償）と呼ぶ。ドイツでは2027年2月から、一部の事業で均衡・代替・代償金が同じ順位になる。\n出典：https://www.legislation.gov.au/C2025A00068/asmade/2025-12-01/text/original/epub/OEBPS/document_1/document_1.html\nhttps://www.nortonrosefulbright.com/en-au/insights/publications/2026/12/epbc-act-reforms-the-final-tranche-of-the-reforms-is-now-in-force\nhttps://www.bundesregierung.de/breg-de/schwerpunkte/wirksam-regieren/infrastruktur-zukunftsgesetz-2399998",
   "notes_replace": null,
-  "change_log": "表のオーストラリアの行を、2012年の方針の説明（直接的＋間接的など）から、純増を条件とする新しい制度に直した（R50）。施行年月は二次資料だけなのでノートに置いた。\nニュージーランドの行の「環境代償」を、国の政策声明の用語「生物多様性オフセットと補償」に直した（R50）。\nノートにドイツとフランスの呼び方を足した（R50）。",
+  "change_log": "表のオーストラリアの行を、2012年の方針の説明（直接的＋間接的など）から、純増を条件とする新しい制度に直した（R50）。施行年月は二次資料だけなのでノートに置いた。\nニュージーランドの行の「環境代償」を、国の政策声明の用語「生物多様性オフセットと補償」に直した（R50）。\nノートにドイツとフランスの呼び方を足した（R50）。\n検証（2026-12-24）：ノートの豪州の純増の施行を改正法に基づく文に直し、ドイツの2027年2月からの順位の変更を足した。",
   "refs": ["R50"]
 }

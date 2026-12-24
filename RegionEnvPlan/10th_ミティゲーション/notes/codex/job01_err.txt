@@ -589,21 +589,36 @@ slides: 60
 exec
 "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; foreach ($file in '"'notes/改0_見た目の抽出.md','notes/改0_全枚の内容抽出.md') { "'$s=Get-Content -Raw -Encoding UTF8 $file; $s -split '"'(?m)(?="'^## '"\\[)' | ForEach-Object {if("'$_ -match '"'"'^## '"\\[0(16|18|19|20|22|24|53|55|60)\\]'){"'$_}elseif($_ -match '"'"'^## '"\\['){("'$_ -split "'"\\n\")[0]}} }" in %USERPROFILE%\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
  succeeded in 959ms:
-## [001] layout=1_basic
-## [002] layout=タイトル スライド
-## [003] layout=3_basic
-## [004] layout=1_basic
-## [005] layout=3_basic
-## [006] layout=3_basic
-## [007] layout=3_basic
-## [008] layout=3_basic
-## [009] layout=3_basic
-## [010] layout=1_basic
-## [011] layout=1_basic
-## [012] layout=3_basic
-## [013] layout=1_basic
-## [014] layout=1_basic
-## [015] layout=1_basic
+## [001] layout=1_basic
+
+## [002] layout=タイトル スライド
+
+## [003] layout=3_basic
+
+## [004] layout=1_basic
+
+## [005] layout=3_basic
+
+## [006] layout=3_basic
+
+## [007] layout=3_basic
+
+## [008] layout=3_basic
+
+## [009] layout=3_basic
+
+## [010] layout=1_basic
+
+## [011] layout=1_basic
+
+## [012] layout=3_basic
+
+## [013] layout=1_basic
+
+## [014] layout=1_basic
+
+## [015] layout=1_basic
+
 ## [016] layout=1_basic
   shape#0  - [PLACEHOLDER (14)] name='タイトル 1' ph=TITLE (1)/0 x=1.75 y=0.48 w=32.12 h=2.56 
       L0 {} 生態系サービス
@@ -617,7 +632,8 @@ exec
   shape#2  - [PLACEHOLDER (14)] name='テキスト プレースホルダー 3' ph=BODY (2)/15 x=25.41 y=1.73 w=7.65 h=1.13 
 
 
-## [017] layout=3_basic
+## [017] layout=3_basic
+
 ## [018] layout=セクション見出し
   shape#0  - [PLACEHOLDER (14)] name='タイトル 1' ph=TITLE (1)/0 x=2.31 y=4.75 w=29.21 h=7.92 
       L0 {} 農業と生物多様性
@@ -639,8 +655,8 @@ exec
       L0 {16pt} https://cms.nerima-tky.ed.jp/weblog/files/223/doc/61088/4806
   shape#5  - [AUTO_SHAPE (1)] name='吹き出し: 四角形 5' x=2.60 y=11.85 w=12.33 h=1.71 fill=srgbClr:99C7FF geom=wedgeRectCallout
       L0 {24pt,srgbClr:292929,latin=Segoe UI,ea=メイリオ} 西欧の生態学者が重視する点
-  notes(1534字): (1) 作物や家畜の品種およびその遺伝的な多様性。
-【補足】農業の商業化が進むと，収益性の高い特定の品種や系統への集中化が生じやすい。例えば，日本で最も作付面積比率の高かった水稲品種は，1955年には農林18号で4.4％にすぎなかった。しか
+  notes(1534字): （去年のノート約 1,500 字は、解説記事（西尾道徳『環境保全型農業レポート』No.184、2011年）の本文とほぼ同じ文章だったので、ここには載せない）
+
 
 
 ## [020] layout=1_basic
@@ -659,7 +675,8 @@ exec
 ➡単なる切り離した自然よりも多様な農地との保全が生物多様性を向上させる
 
 
-## [021] layout=3_basic
+## [021] layout=3_basic
+
 ## [022] layout=3_basic
   shape#0  - [PLACEHOLDER (14)] name='タイトル 1' ph=TITLE (1)/0 x=0.00 y=0.00 w=33.87 h=2.48 
       L0 {} オーストラリア
@@ -678,7 +695,8 @@ exec
       L1 {} 土壌炭素クレジットの創出
 
 
-## [023] layout=3_basic
+## [023] layout=3_basic
+
 ## [024] layout=3_basic
   shape#0  - [PLACEHOLDER (14)] name='タイトル 1' ph=TITLE (1)/0 x=0.00 y=0.00 w=33.87 h=2.48 
       L0 {} ドイツ
@@ -695,34 +713,62 @@ exec
 EUでは、2030年までに農地面積の25%を有機農地にする
 
 
-## [025] layout=3_basic
-## [026] layout=3_basic
-## [027] layout=セクション見出し
-## [028] layout=3_basic
-## [029] layout=1_basic
-## [030] layout=1_basic
-## [031] layout=セクション見出し
-## [032] layout=3_basic
-## [033] layout=3_basic
-## [034] layout=3_basic
-## [035] layout=3_basic
-## [036] layout=3_basic
-## [037] layout=3_basic
-## [038] layout=3_basic
-## [039] layout=セクション見出し
-## [040] layout=セクション見出し
-## [041] layout=セクション見出し
-## [042] layout=白紙
-## [043] layout=白紙
-## [044] layout=白紙
-## [045] layout=白紙
-## [046] layout=白紙
-## [047] layout=白紙
-## [048] layout=3_basic
-## [049] layout=白紙
-## [050] layout=白紙
-## [051] layout=1_basic
-## [052] layout=1_basic
+## [025] layout=3_basic
+
+## [026] layout=3_basic
+
+## [027] layout=セクション見出し
+
+## [028] layout=3_basic
+
+## [029] layout=1_basic
+
+## [030] layout=1_basic
+
+## [031] layout=セクション見出し
+
+## [032] layout=3_basic
+
+## [033] layout=3_basic
+
+## [034] layout=3_basic
+
+## [035] layout=3_basic
+
+## [036] layout=3_basic
+
+## [037] layout=3_basic
+
+## [038] layout=3_basic
+
+## [039] layout=セクション見出し
+
+## [040] layout=セクション見出し
+
+## [041] layout=セクション見出し
+
+## [042] layout=白紙
+
+## [043] layout=白紙
+
+## [044] layout=白紙
+
+## [045] layout=白紙
+
+## [046] layout=白紙
+
+## [047] layout=白紙
+
+## [048] layout=3_basic
+
+## [049] layout=白紙
+
+## [050] layout=白紙
+
+## [051] layout=1_basic
+
+## [052] layout=1_basic
+
 ## [053] layout=3_basic
   shape#0  - [PLACEHOLDER (14)] name='タイトル 2' ph=TITLE (1)/0 x=0.00 y=0.00 w=33.87 h=2.48 
       L0 {} 代償ミティゲーションの種類
@@ -750,7 +796,8 @@ EUでは、2030年までに農地面積の25%を有機農地にする
 アウトオブカインド（out-of-kind）：河川生態系に影響を与えたが，それよりも保全価値の高い森林生態系を新たに保護する（「トレードアップ（tr
 
 
-## [054] layout=3_basic
+## [054] layout=3_basic
+
 ## [055] layout=3_basic
   shape#0  - [PLACEHOLDER (14)] name='タイトル 1' ph=TITLE (1)/0 x=0.00 y=0.00 w=33.87 h=2.48 
       L0 {} ミティゲーション・バンキング
@@ -772,10 +819,14 @@ EUでは、2030年までに農地面積の25%を有機農地にする
   notes(137字): アメリカでは「水質浄化」「洪水防止」「生物多様性保全」といった湿地機能を維持する法律（Clean Water Act）が重要視されています。開発事業者は湿地への影響を回避・最小化してもなお残る損失を埋め合わせるために，**湿地ミティゲーショ
 
 
-## [056] layout=白紙
-## [057] layout=白紙
-## [058] layout=白紙
-## [059] layout=白紙
+## [056] layout=白紙
+
+## [057] layout=白紙
+
+## [058] layout=白紙
+
+## [059] layout=白紙
+
 ## [060] layout=3_basic
   shape#0  - [PLACEHOLDER (14)] name='タイトル 1' ph=TITLE (1)/0 x=0.00 y=0.00 w=33.87 h=2.48 
       L0 {} 生物多様性オフセットとは
@@ -800,27 +851,43 @@ EUでは、2030年までに農地面積の25%を有機農地にする
 
 オーストラリアでいうミテ ィゲーションとは、米国でいう「回避
 
-## [001] (HIDDEN) layout=1_basic title='追加項目'
-## [002] layout=タイトル スライド title='農地環境保全学\x0bミティゲーション'
-## [003] (HIDDEN) layout=3_basic title='環境の時代を迎える農村・農業'
-## [004] (HIDDEN) layout=1_basic title='危機に瀕する日本の生態系'
-## [005] layout=3_basic title='古代ギリシャの森林破壊'
-## [006] layout=3_basic title='森林の回復に血眼になる西欧諸国'
-## [007] layout=3_basic title='森林の回復に血眼になる西欧諸国'
-## [008] layout=3_basic title='米国ジャイアントセコイアの消失'
-## [009] layout=3_basic title='熱帯雨林の破壊'
-## [010] layout=1_basic title='熱帯雨林の消失'
-## [011] (HIDDEN) layout=1_basic title=''
-## [012] layout=3_basic title='日本の問題'
-## [013] layout=1_basic title='生物の大絶滅世代'
-## [014] (HIDDEN) layout=1_basic title='漁業と狩猟'
-## [015] (HIDDEN) layout=1_basic title='生態系エンジニアとしての野生動物'
+## [001] (HIDDEN) layout=1_basic title='追加項目'
+
+## [002] layout=タイトル スライド title='農地環境保全学\x0bミティゲーション'
+
+## [003] (HIDDEN) layout=3_basic title='環境の時代を迎える農村・農業'
+
+## [004] (HIDDEN) layout=1_basic title='危機に瀕する日本の生態系'
+
+## [005] layout=3_basic title='古代ギリシャの森林破壊'
+
+## [006] layout=3_basic title='森林の回復に血眼になる西欧諸国'
+
+## [007] layout=3_basic title='森林の回復に血眼になる西欧諸国'
+
+## [008] layout=3_basic title='米国ジャイアントセコイアの消失'
+
+## [009] layout=3_basic title='熱帯雨林の破壊'
+
+## [010] layout=1_basic title='熱帯雨林の消失'
+
+## [011] (HIDDEN) layout=1_basic title=''
+
+## [012] layout=3_basic title='日本の問題'
+
+## [013] layout=1_basic title='生物の大絶滅世代'
+
+## [014] (HIDDEN) layout=1_basic title='漁業と狩猟'
+
+## [015] (HIDDEN) layout=1_basic title='生態系エンジニアとしての野生動物'
+
 ## [016] layout=1_basic title='生態系サービス'
   - text: 生物多様性は、生態系を健全に保ち、人類が自然から食料、作物の受粉、土壌保護、冷却、飲み水、さらにはレジャーなどのいわゆる「生態系サービス」を受け取る | 米国で調査した７種の作物のうち５種はミツバチのような受粉者が不足し、完全な育成を確保できない（Reilly et al. 2020 Proceedings of the Royal Society B） | アマゾンではバクが種子を遠距離に運び、荒廃した森林の回復を加速 | アマゾンが供給する水分は雲を形成し、南米の広い地域に雨をもたらす | 世界全体では自然破壊と気候変動により１９９０年から２０２０年の間に４３０万平方キロメートルと、インドよりも広い面積が乾燥地帯に変わった | 干ばつや山火事のような激しい気象災害に対して世界はよりぜい弱になっている
   - meta: pictures=0 tables=0 math=0
 
 
-## [017] layout=3_basic title='人間生活の基盤＝生態系'
+## [017] layout=3_basic title='人間生活の基盤＝生態系'
+
 ## [018] layout=セクション見出し title='農業と生物多様性'
   - text: 生息上重要な場所を管理する際の基本原則
   - text: 18
@@ -832,7 +899,7 @@ EUでは、2030年までに農地面積の25%を有機農地にする
   - text: https://cms.nerima-tky.ed.jp/weblog/files/223/doc/61088/480643.pdf
   - text: 西欧の生態学者が重視する点
   - meta: pictures=1 tables=0 math=0
-  - notes: (1) 作物や家畜の品種およびその遺伝的な多様性。 | 【補足】農業の商業化が進むと，収益性の高い特定の品種や系統への集中化が生じやすい。例えば，日本で最も作付面積比率の高かった水稲品種は，1955年には農林18号で4.4％にすぎなかった。しかし，1970年の減反政策開始以降，コシヒカリが徐々に増え，現在ではコシヒカリが35〜39％の間で断然の1位となっている。乳牛では圧倒的大部分がホルスタインとなっている。しかし，温暖化など生産環境条件の変化，価格や量についての需要変化が生ずると，新しい品種が必要になる。そのためには，在来品種など遺伝子レベルの多様性が次の新しい品種の開発に必要であり，このた
+  - notes: （去年のノート約 1,500 字は、解説記事（西尾道徳『環境保全型農業レポート』No.184、2011年）の本文とほぼ同じ文章だったので、ここには載せない）
 
 
 ## [020] layout=1_basic title='EU全般の最新事情'
@@ -841,7 +908,8 @@ EUでは、2030年までに農地面積の25%を有機農地にする
   - notes: 農地の10%を生物多様性のために確保する（バッファーストリップや湿地，生垣など） | ➡単なる切り離した自然よりも多様な農地との保全が生物多様性を向上させる
 
 
-## [021] layout=3_basic title='オーストラリア'
+## [021] layout=3_basic title='オーストラリア'
+
 ## [022] layout=3_basic title='オーストラリア'
   - text: 22
   - text: 農地→ヨシ原へと自然復元 | 農地を20年間休ませてビオトープ（野生生物の住処）にするEU法
@@ -849,7 +917,8 @@ EUでは、2030年までに農地面積の25%を有機農地にする
   - meta: pictures=0 tables=0 math=0
 
 
-## [023] layout=3_basic title='ドイツ'
+## [023] layout=3_basic title='ドイツ'
+
 ## [024] layout=3_basic title='ドイツ'
   - text: 24
   - text: 連邦政府主導の複数の支援策 | 連邦生物多様性プログラム，連邦有機農業プログラム | 生態系回復型農業としては，在来種による緑化やポリネーター用の花帯造成，土壌への有機物還元，化学農薬の使用抑制などを補助金・助成金によって支援 | 州レベルでの取り組み | 独自に地域の生物多様性目標を定める | バイエルン州では，有機農業面積を大幅に拡大する目標を設定し，転換期の農家のリスクを軽減する支援を強化
@@ -857,34 +926,62 @@ EUでは、2030年までに農地面積の25%を有機農地にする
   - notes: バイエルン州の農地の約半分の160万ヘクタールが、有機農業の支援対象として給付金制度の対象 | EUでは、2030年までに農地面積の25%を有機農地にする
 
 
-## [025] layout=3_basic title='アメリカ'
-## [026] layout=3_basic title='アメリカ'
-## [027] (HIDDEN) layout=セクション見出し title='エコロジカル・ネットワーク'
-## [028] (HIDDEN) layout=3_basic title='エコロジカル・ネットワーク'
-## [029] (HIDDEN) layout=1_basic title='水域と陸域の接点'
-## [030] (HIDDEN) layout=1_basic title='オランダの例'
-## [031] layout=セクション見出し title='環境との調和に配慮した農村整備の調査計画'
-## [032] layout=3_basic title='農業分野における環境の範囲'
-## [033] layout=3_basic title='水田の生息生育環境'
-## [034] layout=3_basic title='水田の生息生育環境'
-## [035] layout=3_basic title='分散される水路ネットワーク'
-## [036] layout=3_basic title='ため池の生息環境'
-## [037] layout=3_basic title='ため池の生息環境'
-## [038] layout=3_basic title='田園環境整備マスタープラン'
-## [039] layout=セクション見出し title='ミティゲーション'
-## [040] layout=セクション見出し title=''
-## [041] (HIDDEN) layout=セクション見出し title=''
-## [042] layout=白紙 title=''
-## [043] layout=白紙 title=''
-## [044] (HIDDEN) layout=白紙 title=''
-## [045] layout=白紙 title=''
-## [046] (HIDDEN) layout=白紙 title=''
-## [047] layout=白紙 title=''
-## [048] layout=3_basic title='米国の住宅開発に伴う代償ミティゲーション例'
-## [049] layout=白紙 title=''
-## [050] layout=白紙 title=''
-## [051] layout=1_basic title='日本のミティゲーションはほぼ“代償”'
-## [052] layout=1_basic title='日本のミティゲーションはほぼ“代償”'
+## [025] layout=3_basic title='アメリカ'
+
+## [026] layout=3_basic title='アメリカ'
+
+## [027] (HIDDEN) layout=セクション見出し title='エコロジカル・ネットワーク'
+
+## [028] (HIDDEN) layout=3_basic title='エコロジカル・ネットワーク'
+
+## [029] (HIDDEN) layout=1_basic title='水域と陸域の接点'
+
+## [030] (HIDDEN) layout=1_basic title='オランダの例'
+
+## [031] layout=セクション見出し title='環境との調和に配慮した農村整備の調査計画'
+
+## [032] layout=3_basic title='農業分野における環境の範囲'
+
+## [033] layout=3_basic title='水田の生息生育環境'
+
+## [034] layout=3_basic title='水田の生息生育環境'
+
+## [035] layout=3_basic title='分散される水路ネットワーク'
+
+## [036] layout=3_basic title='ため池の生息環境'
+
+## [037] layout=3_basic title='ため池の生息環境'
+
+## [038] layout=3_basic title='田園環境整備マスタープラン'
+
+## [039] layout=セクション見出し title='ミティゲーション'
+
+## [040] layout=セクション見出し title=''
+
+## [041] (HIDDEN) layout=セクション見出し title=''
+
+## [042] layout=白紙 title=''
+
+## [043] layout=白紙 title=''
+
+## [044] (HIDDEN) layout=白紙 title=''
+
+## [045] layout=白紙 title=''
+
+## [046] (HIDDEN) layout=白紙 title=''
+
+## [047] layout=白紙 title=''
+
+## [048] layout=3_basic title='米国の住宅開発に伴う代償ミティゲーション例'
+
+## [049] layout=白紙 title=''
+
+## [050] layout=白紙 title=''
+
+## [051] layout=1_basic title='日本のミティゲーションはほぼ“代償”'
+
+## [052] layout=1_basic title='日本のミティゲーションはほぼ“代償”'
+
 ## [053] layout=3_basic title='代償ミティゲーションの種類'
   - text: 53
   - table: 生息地の質 |  |  || 1 | インカインド | 同様の生息地を復元・創造・増強 || 2 | アウトオブカインド | 異なる生息地を復元・創造・増強（より希少になっている生息地等）
@@ -893,7 +990,8 @@ EUでは、2030年までに農地面積の25%を有機農地にする
   - notes: インカインド（in-kind）：湿地を改変した場合，同様の湿地を補償として創出・保全する。 | アウトオブカインド（out-of-kind）：河川生態系に影響を与えたが，それよりも保全価値の高い森林生態系を新たに保護する（「トレードアップ（trading up）」とも呼ばれるケース） | ただし，アウトオブカインドを採用する際は，**「どのように生態系価値を比較・評価し，正味の損失を防ぎ，できれば純増をもたらすか」**が厳密に問われるようになっています。 |  | オンサイト（on-site）：ダム建設で改変された河川区間のすぐ下流あるいは同一流域内で，生息地創出や流路復元 | オフサイト（o
 
 
-## [054] layout=3_basic title='ノーネットロスとネットゲイン目標'
+## [054] layout=3_basic title='ノーネットロスとネットゲイン目標'
+
 ## [055] layout=3_basic title='ミティゲーション・バンキング'
   - text: 55
   - text: アメリカにおける伝統的な代償ミティゲーション（～1980）では | 代償ミティゲーションの問題点 | 生息地の分断化・生息地破壊と復元の時間差 | 不明瞭な成功基準 | 開発者の代償失敗・開発者の負担が大きすぎる
@@ -903,10 +1001,14 @@ EUでは、2030年までに農地面積の25%を有機農地にする
   - notes: アメリカでは「水質浄化」「洪水防止」「生物多様性保全」といった湿地機能を維持する法律（Clean Water Act）が重要視されています。開発事業者は湿地への影響を回避・最小化してもなお残る損失を埋め合わせるために，**湿地ミティゲーション（湿地代償）**が義務付けられる
 
 
-## [056] layout=白紙 title=''
-## [057] layout=白紙 title=''
-## [058] layout=白紙 title=''
-## [059] layout=白紙 title=''
+## [056] layout=白紙 title=''
+
+## [057] layout=白紙 title=''
+
+## [058] layout=白紙 title=''
+
+## [059] layout=白紙 title=''
+
 ## [060] layout=3_basic title='生物多様性オフセットとは'
   - text: 60
   - text: 従来からのアメリカの代償ミティゲーションとほぼ同義 | 何をもって代償とするか？が柔軟・幅広くなった

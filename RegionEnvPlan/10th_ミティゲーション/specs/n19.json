@@ -36,7 +36,7 @@
    [
     "工事の間だけ生きものを移して戻す",
     "**軽減／除去**",
-    "時間をかけて影響を減らす"
+    "事業の期間中、守って影響を減らす"
    ],
    [
     "区域の外に湿地をつくる",
@@ -53,11 +53,12 @@
  },
  "callout": null,
  "formula": null,
- "notes": "5つの原則を、実際の対策で見分けられるでしょうか。まず左の列だけを見て、どの原則にあたるか考えてみてください。路線を変えていまの環境をそのまま残せば、影響が起きないので回避です。護岸を自然石や自然木でつくるのは、工事はするけれど影響の程度を抑えるので最小化です。魚道は、落差で切れた行き来を直すので修正です。間違えやすいのは生きものの移動で、工事の間だけ移して元に戻すなら軽減／除去、元の場所がなくなり別の場所へ移すなら代償です。修正と代償は場所で見分けます。影響を受けた場所を直すのが修正、区域の外に用意するのが代償です。\n出典：https://www.maff.go.jp/j/council/seisaku/nousin/seibibukai/gijutu_syoiinkai/h14-1/pdf/ref_data2-2.pdf\nhttps://www.maff.go.jp/j/nousin/jikei/keikaku/tebiki/01/pdf/ref_data3-4.pdf",
+ "notes": "5つの原則を、実際の対策で見分けられるでしょうか。まず左の列だけを見て、どの原則にあたるか考えてみてください。路線を変えていまの環境をそのまま残せば、影響が起きないので回避です。護岸を自然石や自然木でつくるのは、工事はするけれど影響の程度を抑えるので最小化です。魚道は、落差で切れた行き来を直すので修正です。間違えやすいのは生きものの移動で、工事の間だけ移して元に戻すなら軽減／除去、元の場所がなくなり別の場所へ移すなら代償です。修正と代償は場所で見分けます。影響を受けた場所を直すのが修正、区域の外に用意するのが代償です。\n出典：https://www.maff.go.jp/j/council/seisaku/nousin/seibibukai/gijutu_syoiinkai/h14-1/pdf/ref_data2-2.pdf\nhttps://www.maff.go.jp/j/nousin/jikei/keikaku/tebiki/01/pdf/ref_data3-4.pdf\nhttps://www.maff.go.jp/j/council/seisaku/nousin/seibibukai/gijutu_syoiinkai/h14-1/pdf/ref_data2-1.pdf（p7、5原則の例の図）\nhttps://www.maff.go.jp/j/nousin/keityo/kankyo/attach/pdf/kankyou_shishin-31.pdf（p75）",
  "in_q": "5つの原則を、実際の対策で見分けられるか。",
  "out_q": "この5原則は、いまも世界で使われているのか。",
  "refs": [
   "R44",
   "R41"
- ]
+ ],
+ "change_log": "検証（2026-12-24）：表の4行目の説明を「事業の期間中、守って影響を減らす」に直し、ノートの出典に図のある資料（p7）と技術指針（p75）を足した。"
 }

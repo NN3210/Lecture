@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 from PIL import Image
 from pptx import Presentation
 from pptx.exc import PackageNotFoundError
+from pptx.shapes.picture import Picture
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = json.loads((ROOT / "scripts/check_rules.json").read_text(encoding="utf8"))
@@ -17,6 +18,7 @@ TYPES = dict(bullets="body", bullets_fig="body figure", lead_bullets="lead body"
              lead_fig="lead figure", table="lead table", figure_full="figure",
              formula="lead formula body", section="subtitle")
 OPS = dict(set_paragraphs="shape paragraphs", replace_text="shape find to",
+           replace_image="shape file",
            set_cell="shape row col paragraphs", add_textbox="box paragraphs",
            add_picture="file box", delete_shape="shape", set_source="text")
 MARK = re.compile(r"(\*\*|!!|__)(.+?)\1")
@@ -57,6 +59,26 @@ def table_size(table):
 
 def number(x):
     return type(x) in (float, int) and math.isfinite(x) and x > 0
+
+
+def replacement_path(sh, file):
+    """検査と組み立てで同じ条件を使い、配置枠や切り抜き前後の比は比較しない。"""
+    if not isinstance(sh, Picture) or not sh._element.blip_rId:
+        raise ValueError("対象の図形が埋め込み画像ではありません")
+    if not isinstance(file, str) or not file.strip():
+        raise ValueError("画像ファイル名が必要です")
+    path = ROOT / file
+    if not path.is_file():
+        raise ValueError(f"図なし {file}")
+    with Image.open(path) as im:
+        w, h = im.size
+        im.verify()
+    ow, oh = sh.image.size
+    # 元画像に対する縦横比の差。整数で比較してちょうど1%の差は許す。
+    diff = abs(w*oh - ow*h)
+    if 100*diff > ow*h:
+        raise ValueError(f"元画像との縦横比の差が1%超（{diff/(ow*h):.3%}） {file}")
+    return path
 
 
 def groups(shape):
@@ -296,6 +318,12 @@ class Checker:
                 self.issue(f+"shape", "図形なし", f"0〜{len(slide.shapes)-1}（削除済みを除く）", idx)
                 continue
             sh = slide.shapes[idx]
+            if name=="replace_image":
+                try:
+                    replacement_path(sh, op["file"])
+                except (OSError, ValueError, SyntaxError) as e:
+                    self.issue(f+"file", f"shape#{idx} の画像差し替え", "読める画像・縦横比の差1%以下",
+                               e, not self.strict)
             if name=="delete_shape":
                 removed.add(idx)
             if name in ("delete_shape", "set_paragraphs") and not sh.has_text_frame:

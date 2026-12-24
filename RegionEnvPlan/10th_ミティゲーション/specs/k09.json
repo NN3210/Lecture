@@ -3,8 +3,8 @@
   "src": 9,
   "title": null,
   "ops": [],
-  "notes_append": "【2026年12月の更新】ゾウとトラはスマトラ固有の「亜種」です。スマトラサイはボルネオ島にも残っています。インドネシアの森林減少は、2025年に43.4万haでした（NGOの集計）。EUの森林破壊防止規則は2回延期され、2026年12月30日に適用されます（零細・小企業は2027年6月30日）。\n出典：https://auriga.or.id/press_release/detail/65/status-of-deforestation-in-indonesia-2025\nhttps://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en",
+  "notes_append": "【2026年12月の更新】ゾウはスマトラ固有の亜種です。トラもスマトラ島だけに生き残っています（従来はスマトラトラという亜種。IUCNの専門家グループの2017年の分類では、絶滅したジャワ・バリのトラと同じ亜種にまとめています）。スマトラサイはボルネオ島にも残っています。インドネシアの森林減少は、2025年に43.4万haでした（NGOの集計）。EUの森林破壊防止規則は2回延期され、2026年12月30日に適用されます（零細・小企業は2027年6月30日）。\n出典：https://auriga.or.id/press_release/detail/65/status-of-deforestation-in-indonesia-2025\nhttps://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en\nhttps://conservewildcats.org/wp-content/uploads/sites/5/2019/08/TigerpagesCSG-revisedtaxonomy17.pdf",
   "notes_replace": null,
-  "change_log": "固有種の記述の誤りを補い、2025年の森林減少とEU森林破壊防止規則の適用日をノートに追記（R05）。",
+  "change_log": "固有種の記述の誤りを補い、2025年の森林減少とEU森林破壊防止規則の適用日をノートに追記（R05）。検証（2026-12-24）：トラの亜種の説明を2017年の分類にも触れる形に直した。",
   "refs": ["R05"]
 }

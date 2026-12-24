@@ -9,11 +9,11 @@
       {"t": "有機農業は農地の11.4%（2025年）→ 目標は2030年に **30%**", "lv": 1, "pt": 20},
       {"t": "州：バイエルン州の取り組み", "lv": 0, "pt": 28},
       {"t": "住民請願「ミツバチを救え」を受けて州の法律を改正（2019年）", "lv": 1, "pt": 20},
-      {"t": "有機農業は農地の約14%（2024年末）→ 目標は2030年に **30%**", "lv": 1, "pt": 20}
+      {"t": "有機農業は農地の13.5%（2025年）→ 目標は2030年に **30%以上**", "lv": 1, "pt": 20}
     ]}
   ],
   "notes_append": null,
-  "notes_replace": "ドイツでは、国と州がそれぞれ目標を決めて農地の自然を回復させています。国は2024年12月に国家生物多様性戦略2030を決めました。泥炭地は、排水して農地にすると泥炭が分解して二酸化炭素を出すため、水位を戻す農家を支援しています。有機農業の目標は、EU全体では2030年までに農地の25%、ドイツは30%です。バイエルン州では、2019年に市民が法案を提案する住民請願が成立し、州の法律が変わりました。署名したのは有権者の18.3%とされます（原資料の本文は未確認）。州の有機農地は2024年末で約43万ha、農地の約14%で、2030年の30%にはまだ遠い状況です。\n出典：https://www.umweltbundesamt.de/daten/land-forstwirtschaft/oekologischer-landbau\nhttps://www.stmelf.bayern.de/mam/cms01/agrarpolitik/dateien/statusbericht_oekolandbau_2025.pdf",
-  "change_log": "支援策の一覧を、国と州の最新の目標と実績に入れ替え（R20・R21）。ノートの「農地の約半分の160万haが有機農業の支援対象」は誤りのため、有機農地 約43万ha（約14%、2024年末）に訂正（R21）。",
+  "notes_replace": "ドイツでは、国と州がそれぞれ目標を決めて農地の自然を回復させています。国は2024年12月に国家生物多様性戦略2030を決めました。泥炭地は、排水して農地にすると泥炭が分解して二酸化炭素を出すため、水位を戻す農家を支援しています。有機農業の目標は、EU全体では2030年までに農地の25%、ドイツは30%です。バイエルン州では、2019年に市民が法案を提案する住民請願が成立し、州の法律が変わりました。署名したのは有権者の18.3%（約174万人）です。州の有機農地は2024年末で約43万ha、2025年は農地の13.5%で、2030年の30%以上にはまだ遠い状況です。2026年12月に州議会が自然保護法の改正を可決したと報じられています（永久草地の転換禁止の廃止など。有機30%の目標は残っています）。\n出典：https://www.umweltbundesamt.de/daten/land-forstwirtschaft/oekologischer-landbau\nhttps://www.stmelf.bayern.de/mam/cms01/agrarpolitik/dateien/statusbericht_oekolandbau_2025.pdf\nhttps://www.lfu.bayern.de/umweltdaten/indikatoren/ressourcen_effizienz/landwirtschaft/index.htm\nhttps://www.bayern.landtag.de/ElanTextAblage_WP18/Drucksachen/Basisdrucksachen/0000000001/0000000302.pdf\nhttps://www.nordbayern.de/bayern/landtag-weicht-bayerns-naturschutzgesetz-auf-1.15396670",
+  "change_log": "支援策の一覧を、国と州の最新の目標と実績に入れ替え（R20・R21）。ノートの「農地の約半分の160万haが有機農業の支援対象」は誤りのため、有機農地 約43万ha（約14%、2024年末）に訂正（R21）。検証（2026-12-24）：州の有機割合を13.5%（2025年）、目標を30%以上にし、ノートの署名率の断り書きを外して州法改正の報道と出典を直した。",
   "refs": ["R20", "R21"]
 }

@@ -3,15 +3,54 @@
   "src": 26,
   "title": null,
   "ops": [
-    {"op": "replace_text", "shape": 1, "find": "Farm Billの改正", "to": "2026年12月：新農業法"},
-    {"op": "replace_text", "shape": 1, "find": "CRPや草地バッファーストリップなどは継続・強化", "to": "CRP：2031年度まで延長、面積の上限は約1,093万ha"},
-    {"op": "replace_text", "shape": 1, "find": "生物多様性や水質保全に寄与する取り組みを行う農家への支払い（インセンティブ）が拡充", "to": "草地CRP：放牧を続けながら草地を守る型"},
-    {"op": "replace_text", "shape": 1, "find": "EQIP（Environmental Quality Incentives Program）など，環境品質を高めるための技術的・経済的支援制度も強化", "to": "EQIP（環境改善奨励計画）：営農を続けながらの対策に費用を分担"},
-    {"op": "replace_text", "shape": 1, "find": "生垣の設置や花帯造成など生物多様性に配慮した取り組み", "to": "CSP（保全管理計画）：営農を続けながらの保全に支払い"},
-    {"op": "replace_text", "shape": 1, "find": "ポリネーター（花粉媒介者）保全の促進", "to": ""}
+    {
+      "op": "replace_text",
+      "shape": 1,
+      "find": "1985年の農業法：農家を援助しながら生態系回復",
+      "to": "1985年の農業法：農家を援助しながら土壌と水を守る"
+    },
+    {
+      "op": "replace_text",
+      "shape": 1,
+      "find": "Farm Billの改正",
+      "to": "2026年12月：新農業法"
+    },
+    {
+      "op": "replace_text",
+      "shape": 1,
+      "find": "CRPや草地バッファーストリップなどは継続・強化",
+      "to": "CRP：2031年度まで延長、面積の上限は約1,093万ha"
+    },
+    {
+      "op": "replace_text",
+      "shape": 1,
+      "find": "生物多様性や水質保全に寄与する取り組みを行う農家への支払い（インセンティブ）が拡充",
+      "to": "草地CRP：放牧を続けながら草地を守る型"
+    },
+    {
+      "op": "replace_text",
+      "shape": 1,
+      "find": "EQIP（Environmental Quality Incentives Program）など，環境品質を高めるための技術的・経済的支援制度も強化",
+      "to": "EQIP（環境改善奨励計画）：営農を続けながらの対策に費用を分担"
+    },
+    {
+      "op": "replace_text",
+      "shape": 1,
+      "find": "生垣の設置や花帯造成など生物多様性に配慮した取り組み",
+      "to": "CSP（保全管理計画）：営農を続けながらの保全に支払い"
+    },
+    {
+      "op": "replace_text",
+      "shape": 1,
+      "find": "ポリネーター（花粉媒介者）保全の促進",
+      "to": ""
+    }
   ],
-  "notes_append": "【2026年12月の更新】2026年12月23日に新しい農業法が成立し、CRPは2031年度まで延びました。\n面積の上限は2,700万エーカー（約1,093万ha）です。\n登録は2007年の3,680万エーカー（約1,489万ha）から、2026年10月の2,638万エーカー（約1,068万ha）に減りました（未確認）。\nその約4割は草地CRPです（未確認）。\nCRPは農地を休ませる支払い、EQIPとCSPは営農を続けながらの保全への支払いです。\n出典：https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+  "notes_append": "【2026年12月の更新】2026年12月23日に大統領が署名して新しい農業法が成立し、CRP（保全留保プログラム）は2031年度まで延びました。\n面積の上限は2,700万エーカー（約1,093万ha）です。\n登録は2007年の3,680万エーカー（約1,489万ha）から、2026年10月の2,638万エーカー（約1,068万ha）に減りました。\nその約4割は草地CRPです。\nCRPの基本の型は農地を休ませる支払い、EQIPとCSPは営農を続けながらの保全への支払いです。EQIPは1996年に始まった制度で、新法で始まったものではありません。\n出典：https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm\nhttps://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law/\nhttps://dts.fsa.usda.gov/Assets/USDA-FSA-Public/usdafiles/Conservation/PDF/annualsummary2011.pdf\nhttps://www.fsa.usda.gov/sites/default/files/2026-11/CRPMonthlyOctober2026WithPageNumbers.pdf\nhttps://www.everycrsreport.com/reports/R40197.html",
   "notes_replace": null,
-  "change_log": "R22・R23：「Farm Billの改正」以下を、2026年12月成立の新農業法の内容（CRPの2031年度までの延長と面積の上限）に更新。「継続・強化」「拡充」は今の制度に合わないため、CRP・草地CRP・EQIP・CSPの役割の説明に替えた。登録面積と草地CRPの割合は原資料の本文を未照合のため、ノートだけに置いた。",
-  "refs": ["R22", "R23"]
+  "change_log": "R22・R23：「Farm Billの改正」以下を、2026年12月成立の新農業法の内容（CRPの2031年度までの延長と面積の上限）に更新。「継続・強化」「拡充」は今の制度に合わないため、CRP・草地CRP・EQIP・CSPの役割の説明に替えた。登録面積と草地CRPの割合はノートだけに置いた。検証（2026-12-24）：1985年の農業法の目的を「土壌と水を守る」に直し、ノートの「（未確認）」2か所を外して、署名と EQIP の開始年、出典を足した。",
+  "refs": [
+    "R22",
+    "R23"
+  ]
 }

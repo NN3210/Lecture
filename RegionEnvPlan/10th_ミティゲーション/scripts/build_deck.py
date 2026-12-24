@@ -15,8 +15,9 @@ from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Cm, Pt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
 from check_specs import (ROOT, MARK, Checker, arguments, count, groups, lead_end,
-                         lines, slot, table_size)
+                         lines, replacement_path, slot, table_size)
 
 BLUE, PURPLE, RED, YELLOW = "339CDE", "533594", "EA5548", "FFF9A8"
 BASIC, LARGE, SECTION = "1_basic", "3_basic", "セクション見出し"
@@ -169,6 +170,18 @@ def picture(slide, file, box, strict):
         rich(sh.text_frame.paragraphs[0], "図："+file, BLUE, pt=20, color="777777", fonts=True)
 
 
+def replace_image(sh, file, strict):
+    """写真の参照だけを変更する。共有されている元画像は上書きしない。"""
+    try:
+        path = replacement_path(sh, file)
+    except (OSError, ValueError, SyntaxError):
+        if strict:
+            raise
+        return  # 検査時に警告した写真はそのまま残す。
+    _, rid = sh.part.get_or_add_image_part(str(path))
+    sh._element.xpath("./p:blipFill/a:blip")[0].set(qn("r:embed"), rid)
+
+
 def source(slide, t, accent):
     try:
         sh = slide.placeholders[15]
@@ -252,6 +265,8 @@ def edit(slide, s, strict):
         elif name=="replace_text":
             if not replace(sh, op["find"], op["to"]):
                 raise ValueError(f"{s['id']} ops[{i}].find 置換対象なし {op['find']}")
+        elif name=="replace_image":
+            replace_image(sh, op["file"], strict)
         elif name=="set_cell":
             cell = sh.table.cell(op["row"],op["col"])
             paragraphs(cell.text_frame, op["paragraphs"], YELLOW, inherit=True)

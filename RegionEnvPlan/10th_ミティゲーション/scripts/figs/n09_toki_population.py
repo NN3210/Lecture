@@ -22,11 +22,12 @@ years, counts = zip(*data)
 ax.plot(years, counts, color=fs.GREEN, lw=3.6, marker="o", ms=8,
         clip_on=False, zorder=3)
 ax.plot(years[-1], counts[-1], color=fs.GREEN, marker="o", ms=13, zorder=3)
-fig.text(.025, .97, labels[0], ha="left", va="top")
-ax.annotate(labels[2], data[-2], xytext=(6, 16), textcoords="offset points",
+axis_label, last_label, peak_label = labels
+fig.text(.025, .97, axis_label, ha="left", va="top")
+ax.annotate(peak_label, data[-2], xytext=(6, 16), textcoords="offset points",
             ha="right", va="bottom", fontsize=21)
 # 最終年の注記は400の目盛線の下に収め、背景で線を隠さない。
-ax.annotate(labels[1].replace("（", "\n（"), data[-1], xytext=(23, -39),
+ax.annotate(last_label.replace("（", "\n（"), data[-1], xytext=(23, -39),
             textcoords="offset points", ha="right", va="top", fontsize=20,
             linespacing=1.15)
 job.finish(fig, ax, labels, path)

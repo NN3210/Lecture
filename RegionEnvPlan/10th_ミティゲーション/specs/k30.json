@@ -1,35 +1,35 @@
 {
- "id": "k30",
- "src": 30,
- "title": null,
- "ops": [
-  {
-   "op": "set_paragraphs",
-   "shape": 1,
-   "paragraphs": [
+  "id": "k30",
+  "src": 30,
+  "title": null,
+  "ops": [
     {
-     "t": "国の**自然ネットワーク**（NNN、旧EHS）",
-     "lv": 0
-    },
-    {
-     "t": "NNNの区域は約71.5万ha（2025年）",
-     "lv": 0
-    },
-    {
-     "t": "2027年までに新たな自然を8万ha整備する目標",
-     "lv": 0
-    },
-    {
-     "t": "農家の協同組織が、対価を受けて農地の自然を管理",
-     "lv": 0
+      "op": "set_paragraphs",
+      "shape": 1,
+      "paragraphs": [
+        {
+          "t": "国の**自然ネットワーク**（NNN、旧EHS）",
+          "lv": 0
+        },
+        {
+          "t": "NNN内の自然は約71.4万ha（2026年初）",
+          "lv": 0
+        },
+        {
+          "t": "2027年までに新たな自然を8万ha整備する目標",
+          "lv": 0
+        },
+        {
+          "t": "農家の協同組織が、対価を受けて農地の自然を管理",
+          "lv": 0
+        }
+      ]
     }
-   ]
-  }
- ],
- "notes_append": "【2026年12月の更新】旧EHSは1990年の構想です。農地の管理面積は2025年末で約13.2万haとされます（未確認）。2019年に国務院の窒素の判決で、許可が滞りました（未確認）。去年の「20万ha」は1975年の方針の目標に由来する可能性があります（未確認）。\n出典：https://www.clo.nl/indicatoren/nl130719-realisatie-natuurnetwerk-verwerving-en-inrichting-1990-2025\nhttps://www.raadvanstate.nl/actueel/nieuws/@115651/pas-uitspraak/",
- "notes_replace": null,
- "change_log": "本文を現在の制度（NNN、2027年の目標、協同組織による管理）に入れ替え、「対か」の誤記と現状値でない「20万ha」を削除。ノートに窒素の判決などを追記（R27）。",
- "refs": [
-  "R27"
- ]
+  ],
+  "notes_append": "【2026年12月の更新】旧EHSは1990年の構想です。農地の管理面積は2025年末で約13.2万haです。2019年5月に国務院が窒素対策の制度（PAS）を許可の根拠にできないと判決し、許可が一時滞りました。去年の「20万ha」は、去年の図（IEEP 1991）の説明文にあった数字です。8万haの目標は、2026年初めで約2.8万haが未整備で、約2.2万haは2027年より後になる見通しです。地図は1991年の計画図です。\n出典：https://www.bij12.nl/wp-content/uploads/2026/12/231817_BIJ12_VRN12_2026_DEF-DT.pdf\nhttps://www.clo.nl/indicatoren/nl130719-realisatie-natuurnetwerk-verwerving-en-inrichting-1990-2025\nhttps://www.raadvanstate.nl/actueel/nieuws/@115651/pas-uitspraak/",
+  "notes_replace": null,
+  "change_log": "本文を現在の制度（NNN、2027年の目標、協同組織による管理）に入れ替え、「対か」の誤記と現状値でない「20万ha」を削除。ノートに窒素の判決などを追記（R27）。検証（2026-12-24）：面の自然の面積を2026年初の値に、ノートに8万ha目標の見通し・地図の年・出典（VRN12）を直した。",
+  "refs": [
+    "R27"
+  ]
 }

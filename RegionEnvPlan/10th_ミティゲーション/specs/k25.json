@@ -2,9 +2,24 @@
   "id": "k25",
   "src": 25,
   "title": null,
-  "ops": [],
-  "notes_append": "【2026年12月の更新】CRPは、1985年の食料安全保障法で始まりました。当初のねらいは、侵食されやすい農地を耕作から外すことです。契約は10〜15年で、その間は国が農家に地代を払います。国が土地を買うわけではないので、契約が切れれば畑に戻すこともできます。\n出典：https://dts.fsa.usda.gov/Assets/USDA-FSA-Public/usdafiles/Conservation/PDF/35_YEARS_CRP_B.pdf\nhttps://www.law.cornell.edu/uscode/text/16/3831",
+  "ops": [
+    {
+      "op": "replace_text",
+      "shape": 2,
+      "find": "生態系回復",
+      "to": "土壌と水を守る"
+    },
+    {
+      "op": "replace_text",
+      "shape": 9,
+      "find": "農地と自然地帯の間に",
+      "to": "農地と水辺・自然地の境などに"
+    }
+  ],
+  "notes_append": "【2026年12月の更新】CRPは、1985年の食料安全保障法で始まりました。当初のねらいは、侵食されやすい農地を耕作から外すことです。条文の目的に野生生物が加わったのは、後の改正です。契約は10〜15年で、その間は国が農家に地代を払います。国が土地を買うわけではないので、契約が切れれば畑に戻すこともできます。2026年12月23日に大統領が署名した新しい農業法で、CRPは2031年度まで延長され、上限は2,700万エーカーです。\n出典：https://dts.fsa.usda.gov/Assets/USDA-FSA-Public/usdafiles/Conservation/PDF/35_YEARS_CRP_B.pdf\nhttps://www.law.cornell.edu/uscode/text/16/3831\nhttps://www.govinfo.gov/content/pkg/STATUTE-99/pdf/STATUTE-99-Pg1354.pdf\nhttps://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
   "notes_replace": null,
-  "change_log": "ノートに CRP の始まり（1985年食料安全保障法）、当初のねらい、10〜15年の契約と地代の支払いを追記（R22）。面は変更なし。",
-  "refs": ["R22"]
+  "change_log": "ノートに CRP の始まり（1985年食料安全保障法）、当初のねらい、10〜15年の契約と地代の支払いを追記（R22）。検証（2026-12-24）：面の「生態系回復」を「土壌と水を守る」に、緩衝地帯の位置を「農地と水辺・自然地の境など」に直し、ノートに野生生物の目的は後の改正であること、新農業法、出典（1985年法と新法）を足した。",
+  "refs": [
+    "R22"
+  ]
 }

@@ -2,9 +2,18 @@
   "id": "k48",
   "src": 48,
   "title": null,
-  "ops": [],
-  "notes_append": "【2026年12月の更新】\n写真の希少種は、バレー・エルダーベリー・ロングホーン・ビートル（VELB）というカミキリムシです。幼虫は寄主のニワトコの茎の中で1〜2年を過ごすため、株を切ると中の幼虫も失われます。1980年に米国の絶滅危惧種法で、絶滅危惧に準じる種として保護されました。2012年に指定解除が提案されましたが、2014年に撤回されています。\n出典：https://www.fws.gov/species/valley-elderberry-longhorn-beetle-desmocerus-californicus-dimorphus\nhttps://www.govinfo.gov/content/pkg/FR-2014-09-17/pdf/2014-21585.pdf",
+  "ops": [
+    {
+      "op": "replace_text",
+      "shape": 5,
+      "find": "州都サクラメント中心部の河川林",
+      "to": "　サクラメント対岸の河川林"
+    }
+  ],
+  "notes_append": "【2026年12月の更新】\n写真の希少種は、バレー・エルダーベリー・ロングホーン・ビートル（VELB）というカミキリムシです。幼虫は寄主のニワトコの茎の中で1〜2年を過ごすため、太い茎を切ったり枯らしたりすると、中の幼虫も死ぬおそれがあります。1980年に米国の絶滅危惧種法で、絶滅危惧に準じる種として保護されました。2012年に指定解除が提案されましたが、2014年に撤回されています。2026年8月の5年ごとの見直しでも、区分（Threatened）は据え置かれました。解説資料によると、地図の開発地がある川の西岸は、カリフォルニア州の州都サクラメント市とは別の、ウェストサクラメント市です。地図の事業は、図の中の地名から Lighthouse Marina の開発とみられます。この開発地で希少種が確認された経緯と、地図の代償地との対応を示す資料は、見つけられていません。\n出典：https://www.fws.gov/species/valley-elderberry-longhorn-beetle-desmocerus-californicus-dimorphus\nhttps://www.govinfo.gov/content/pkg/FR-2014-09-17/pdf/2014-21585.pdf\nhttps://ipac.ecosphere.fws.gov/guideline/assessment/population/436/office/11420.pdf\nhttps://ecosphere-documents-production-public.s3.amazonaws.com/sams/public_docs/species_nonpublish/39678.pdf\nhttps://en.wikipedia.org/wiki/West_Sacramento,_California",
   "notes_replace": null,
-  "change_log": "ノートに希少種VELBの名前、寄主、保護指定（1980年）と解除提案（2012年）・撤回（2014年）を追記（R46）。面は変更なし。",
-  "refs": ["R46"]
+  "change_log": "ノートに希少種VELBの名前、寄主、保護指定（1980年）と解除提案（2012年）・撤回（2014年）を追記（R46）。検証（2026-12-24）：面の「中心部」を「対岸」に、ノートの株の切断の影響の書き方を直し、2026年の見直し結果と市の区分を足した。 去年から「州」の字が地図の下に隠れていたので、面の「州都」を外し（州都であることはノートに書いた）、この行は左寄せで、箱の左端が地図の下に入っているため、行の頭に全角の空白を 1 つ置いて地図の右から始まるようにした。 検証の集計のあと、事業の名前と、確かめられていない点をノートに足した。",
+  "refs": [
+    "R46"
+  ]
 }

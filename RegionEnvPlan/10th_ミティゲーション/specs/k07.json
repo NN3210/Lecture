@@ -4,7 +4,9 @@
   "title": "森林の回復に血眼になる欧米諸国",
   "ops": [],
   "notes_append": null,
-  "notes_replace": "ドイツの人工林に続いて、アメリカの破壊と回復を見ます。米国の森林は1630年ごろの推定約4.1億haから、開墾と木材の需要で1910年には約3.1億haに減りました（原表は未確認）。危機感から、1891〜1911年に国有林の制度が整えられました。2025年も約3.1億haですが、近年は微減です。FAOの2005年の評価では米国は原生林喪失の7位でしたが、これは2000〜2005年の年平均の面積の順位です（二次情報）。\n出典：https://www.fs.usda.gov/sites/default/files/legacy_files/media/types/publication/field_pdf/forestfacts-2014aug-fs1035-508complete.pdf\nhttps://openknowledge.fao.org/server/api/core/bitstreams/2dee6e93-1988-4659-aa89-30dd20b43b15/content/FRA-2025/forest-extent-and-change.html",
-  "change_log": "題の「西欧諸国」を「欧米諸国」に直した。ノートを書き換え、米国の森林面積の推移と国有林制度を足し、「20世紀以前の世界の森林破壊の大部分が米国」という誤りを消し、7位の意味を明記した（R03）。",
-  "refs": ["R03"]
+  "notes_replace": "ドイツの人工林に続いて、アメリカの破壊と回復を見ます。地図は現在の木質バイオマスの分布で、破壊や回復の変化を示す図ではありません。米国の森林は1630年ごろの推定約4.1億haから、おもに農地への開墾で1910年には約3.1億haに減りました。危機感から、1891〜1911年に国有林の制度が整えられました。2025年も約3.1億haですが、近年は微減です。FAOの2005年の評価では米国は原生林喪失の7位でしたが、これは2000〜2005年の原生林の年平均減少面積（約21.5万ha）の順位です。地図の出どころは確かめられていません（米国の地上部バイオマスの地図 NBCD 2000 に似ています）。\n出典：https://www.fs.usda.gov/sites/default/files/legacy_files/media/types/publication/field_pdf/forestfacts-2014aug-fs1035-508complete.pdf\nhttps://openknowledge.fao.org/server/api/core/bitstreams/2dee6e93-1988-4659-aa89-30dd20b43b15/content/FRA-2025/forest-extent-and-change.html\nhttps://mff.forest.mtu.edu/TreeBasics/USFSfacts&trends2014.pdf\nhttps://www.fao.org/4/A0400E/A0400E14.pdf",
+  "change_log": "題の「西欧諸国」を「欧米諸国」に直した。ノートを書き換え、米国の森林面積の推移と国有林制度を足し、「20世紀以前の世界の森林破壊の大部分が米国」という誤りを消し、7位の意味を明記した（R03）。検証（2026-12-24）：ノートの「原表は未確認」「二次情報」を外し、7位の指標と開墾の主因、地図が現在の分布であることを直した。 検証の集計のあと、地図の出どころが確かめられていないことをノートに足した。",
+  "refs": [
+    "R03"
+  ]
 }

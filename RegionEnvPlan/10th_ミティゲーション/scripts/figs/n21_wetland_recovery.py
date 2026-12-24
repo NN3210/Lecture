@@ -20,6 +20,7 @@ with fs.mpl.rc_context({"hatch.linewidth": 1.7}):
         ax.text(i, value+gap/2, labels[4+i], ha="center", va="center", fontsize=20,
                 bbox=dict(facecolor=fs.WHITE, edgecolor="none", pad=3))
 ax.axhline(100, color=fs.GRAY, linewidth=2, linestyle=":", clip_on=False)
-ax.annotate(labels[6], (.5, 100), xytext=(0, 8), textcoords="offset points",
+reference_label = labels[6]
+ax.annotate(reference_label, (.5, 100), xytext=(0, 8), textcoords="offset points",
             ha="center", va="bottom", fontsize=20)
 job.finish(fig, ax, labels, path)

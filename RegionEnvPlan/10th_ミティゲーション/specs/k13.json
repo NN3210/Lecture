@@ -2,9 +2,11 @@
   "id": "k13",
   "src": 13,
   "title": null,
-  "ops": [],
-  "notes_append": "【2026年12月の更新】図の5回の割合は化石からの推定で、数え方や研究者によって幅があります。Barnoskyら（2011）の種の推定では、古い順に86・75・96・80・76%です（原論文の表は未確認）。いまを「第6の大量絶滅」と呼ぶかどうかは、研究者の間で議論が続いています。次の枚で、現在の数字を見てみましょう。\n出典：https://ourworldindata.org/mass-extinctions\nhttps://experts.arizona.edu/en/publications/questioning-the-sixth-mass-extinction-2/",
+  "ops": [
+    {"op": "add_textbox", "box": [16.5, 0.5, 16.8, 2.0], "paragraphs": [ {"t": "いまの年代表（ICS 2026）では", "pt": 20}, {"t": "4は約2億140万年前、5は約6600万年前", "pt": 20} ], "fill": null}
+  ],
+  "notes_append": "【2026年12月の更新】図の5回の割合は化石からの推定で、数え方や研究者によって幅があります。図の割合（85・82・96・76・70%）は出典が確かめられていません。原論文（Barnoskyら 2011）の値は、古い順に86・75・96・80・76%です。図の4にあるマニクアガンの衝突は約2億1500万年前で、絶滅より1000万年以上前です。原因とは考えにくいとされています。いまを「第6の大量絶滅」と呼ぶかどうかは、研究者の間で議論が続いています。次の枚で、現在の数字を見てみましょう。\n出典：https://ourworldindata.org/mass-extinctions\nhttps://experts.arizona.edu/en/publications/questioning-the-sixth-mass-extinction-2/\nhttps://doi.org/10.1016/j.tree.2025.01.002",
   "notes_replace": null,
-  "change_log": "5回の大量絶滅の割合に推定の幅があること、「第6の大量絶滅」は議論が続いていることをノートに追記（R08）。面は変えない。",
+  "change_log": "5回の大量絶滅の割合に推定の幅があること、「第6の大量絶滅」は議論が続いていることをノートに追記（R08）。去年の画像は変えない。検証（2026-12-24）：題の右に今の年代表（ICS 2026）の年代を足し、ノートの割合の断り書き・マニクアガンの衝突の年代・出典のDOIを直した。",
   "refs": ["R08"]
 }

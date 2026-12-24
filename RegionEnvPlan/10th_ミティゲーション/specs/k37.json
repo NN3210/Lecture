@@ -2,9 +2,18 @@
   "id": "k37",
   "src": 37,
   "title": null,
-  "ops": [],
-  "notes_append": "【2026年12月の更新】農業用ため池は全国に148,345か所あります（2026年3月末）。決壊すると人家などに被害が及ぶおそれのあるものは「防災重点農業用ため池」に指定されています。使わなくなったため池は、防災のために廃止することもあります。廃止の前には希少な生きものを調べて必要な保護をし、外来種が流れ出ないようにします。防災と生きものへの配慮の両立が課題です。\n出典：https://www.maff.go.jp/j/nousin/bousai/bousai_saigai/b_tameike/tameike_taiou.html\nhttps://www.maff.go.jp/j/nousin/kankyo/kankyo_hozen/tameike.html",
+  "ops": [
+    {
+      "op": "replace_text",
+      "shape": 7,
+      "find": "https://www.city.kobe.lg.jp/a66324/kurashi/recycle/biodiversity/kawabatamoroko/tameke-kankyo.html",
+      "to": "（2021年10月更新、現在は公開終了）"
+    }
+  ],
+  "notes_append": "【2026年12月の更新】農業用ため池は全国に148,345か所あります（2026年3月末）。決壊すると人家などに被害が及ぶおそれのあるものは「防災重点農業用ため池」に指定されています。使わなくなったため池は、防災のために廃止することもあります。廃止の前には希少な生きものを調べて必要な保護をし、外来種が流れ出ないようにします。防災と生きものへの配慮の両立が課題です。\n出典：https://www.maff.go.jp/j/nousin/bousai/bousai_saigai/b_tameike/tameike_taiou.html\nhttps://www.maff.go.jp/j/nousin/kankyo/kankyo_hozen/tameike.html\nhttps://www.maff.go.jp/j/nousin/keityo/kankyo/attach/pdf/kankyou_shishin-30.pdf",
   "notes_replace": null,
-  "change_log": "ノートに、ため池の数（2026年3月末）、防災重点ため池、廃止時の希少種調査と外来種の流出防止を追記（R35）。面は変更なし。",
-  "refs": ["R35"]
+  "change_log": "ノートに、ため池の数（2026年3月末）、防災重点ため池、廃止時の希少種調査と外来種の流出防止を追記（R35）。検証（2026-12-24）：面の神戸市HPのリンク切れURLを公開終了の注記に替え、ノートの出典に農水省の指針を足すよう直した。",
+  "refs": [
+    "R35"
+  ]
 }

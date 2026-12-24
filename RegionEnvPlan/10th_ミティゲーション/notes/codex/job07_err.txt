@@ -1,0 +1,3089 @@
+OpenAI Codex v0.179.0
+--------
+workdir: C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2a596-9123-76a2-9710-48339730c1b7
+--------
+user
+# job07 画像の差し替えの道具、写真の説明の直し、図 3 点のラベル直し
+
+作業ディレクトリは、Lecture リポジトリの `RegionEnvPlan/10th_ミティゲーション/`。
+一次資料との照合で見つかった直しのうち、図と道具の分です。4 つあります。
+
+## 読むもの
+
+1. `notes/02_指針.md` の §1（見た目）と §4（色の意味）
+2. `notes/03_仕様の書式.md` の §4（去年の枚を直す op）
+3. `scripts/build_deck.py`、`scripts/check_specs.py`、`scripts/figstyle.py`
+4. `specs/k12.json`、`specs/n09.json`、`specs/n14.json`、`specs/n21.json`（`figure` の欄は直してある）
+5. いまの図の写し `build/before_job07/`
+
+## A. 道具：去年の枚の画像を差し替える op
+
+`specs/kNN.json` の `ops` に、次の op を書けるようにする。
+
+```json
+{"op": "replace_image", "shape": 6, "file": "figures/k12_forest_left_fixed.png"}
+```
+
+- `shape` の数え方は、ほかの op（`replace_text` など）と同じ。
+- その図形（写真）の **画像の中身だけ** を `file` の画像に替える。図形の id・名前・位置・大きさ・切り抜き・重なりの順・アニメーション（`p:timing`）は変えない。
+- `scripts/build_deck.py`：op を実装する。指した図形が写真でないとき、`file` が無いとき、元の画像と縦横比が 1% を超えて違うときは、`--strict` でエラーにする。
+- `scripts/check_specs.py`：op を受け付ける（`shape` は整数、`file` は存在する画像）。知らない op を止めるいまの検査は残す。
+
+## B. k12 の左の写真の説明を直した画像
+
+元の pptm（`261224_ミティゲーション.pptm`、読むだけ）の 12 枚目の左の写真（図形の名前「図 7」、荒れた杉林の写真）は、写真の下の説明が「十分に管理の行き届いた森林」になっている。同じ写真の吹き出し（枝打ちされていない、下草が生えない、根が露出）と逆なので、説明だけを直す。
+
+- 元の画像を pptm から取り出し、下の説明の文字だけを **「管理が行き届いていない森林」** に書き換えた画像を `figures/k12_forest_left_fixed.png` に保存する。
+- 画素数は元と同じ。説明の帯（画像の下端の、文字のある横長の部分）の外は 1 画素も変えない。
+- 文字は、元の説明と同じ色（元の文字から拾う）、同じくらいの大きさ、ゴシック体（メイリオ）、左右の中央。地は元の帯の地の色で塗り、元の文字が透けて残らないようにする。
+- `specs/k12.json` の `ops` に、上の `replace_image` を 1 つ足す（`shape` は、左の写真「図 7」の番号を自分で確かめる）。**k12.json のほかの欄（ノートなど）は変えない。**
+
+## C. 図 3 点のラベル直し
+
+仕様の `figure.labels`・`figure.request` を直してある。いまのスクリプト `scripts/figs/<出力名>.py` を直して `python -I scripts/figs/<出力名>.py` で描き直す。**直すのはラベルの文字だけ**で、値・色・線・配置・置き場の縦横比・地の色は変えない（文字が長くなって重なるときだけ、その文字の位置を最小限ずらす）。
+
+| 仕様 | 出力（上書き） | 直すこと |
+|---|---|---|
+| `specs/n09.json` | `figures/n09_toki_population.png` | 縦軸の上の見出しを、仕様の labels のとおり（「野生下のトキの推定個体数（羽）」）に |
+| `specs/n14.json` | `figures/n14_river_network.png` | 「大型の水鳥が指標」を、仕様の labels のとおり（「大型の水鳥を指標にする例」）に |
+| `specs/n21.json` | `figures/n21_wetland_recovery.png` | 「元の湿地＝100」を、仕様の labels のとおり（「自然の湿地＝100」）に |
+
+- 仕様の labels が上の括弧の文字と少し違っていたら、**仕様の labels のほうを正**とする。
+- 図の中の文字は、置いた大きさで 18 pt 以上、メイリオ。`labels` にある文字だけを書く。題・出典・URL は入れない。
+
+## D. 確かめ
+
+1. `python -I scripts/check_specs.py --strict` が通る（「OK 85 枚」）。
+2. `python -I scripts/build_deck.py --strict` で pptm が出来る。
+3. 出来た pptm の 13 枚目（k12）で、左の写真の図形の id が元と同じ、`p:timing` が元の 12 枚目と同じ、画像が差し替わっている（画像のハッシュが新しい画像と同じ）ことを、python-pptx で確かめる。
+4. 直す前（`build/before_job07/`）と直した後を左右に並べた画像 `build/job07_sheet.png`（k12 の写真 1 組、図 3 組）を作り、自分で見て、文字の重なり・切れ・直し残しが無いか確かめる。あれば直す。
+
+## 書いてよい場所
+
+`scripts/build_deck.py`、`scripts/check_specs.py`、`figures/k12_forest_left_fixed.png`、`figures/n09_toki_population.png`、`figures/n14_river_network.png`、`figures/n21_wetland_recovery.png`、対応する `scripts/figs/*.py`、`scripts/figs/job07.py`（任意）、`specs/k12.json`（`ops` に 1 つ足すだけ）、`build/` の下、出力の `261224_ミティゲーション_改1.pptm`（build_deck.py が書く）。
+
+## 禁止
+
+- git の操作。PowerPoint などのアプリの起動・操作、COM。
+- ネットワーク取得、パッケージのインストール。
+- 元の `261224_ミティゲーション.pptm` の変更。`notes/` と、上に書いていない `specs/` の変更。上に書いていないファイルの変更・削除。
+
+## 報告（最後の返答）
+
+- A：op の仕様（数え方、エラーにする条件）と、変えた関数。
+- B：元の画像の画素数、書き換えた帯の範囲、帯の外に差が無いことの確かめ。
+- C：図ごとに何を直したか。
+- D：1〜4 の結果。
+
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+warning: `[features].multi_agent` is deprecated. It still controls the V1 fallback. `[agents].enabled = false` disables subagent tools even when the model selects a subagent version, unless `[features].multi_agent_v2` is enabled.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\USER\.codex\config.toml): `computer_use.windows.always_allowed_app_ids` is ignored.
+codex
+まず指定の資料と既存スクリプトを読み、図形の数え方と画像の保存方法を確認します。作業は指定範囲に限定し、Git・PowerPoint・通信は使いません。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; Get-ChildItem -Force -Name; Get-ChildItem -Recurse -Filter AGENTS.md | ForEach-Object {Get-Content -Encoding utf8 $_.FullName}; Get-ChildItem build/before_job07; Get-ChildItem scripts/*.py | Select-Object Name,Length; Get-Content -Encoding utf8 notes/02_指針.md,notes/03_仕様の書式.md | Select-String '"'"'^#'"'; python -I -c \"import sys, pptx, PIL;print(sys.version, pptx.__version__, PIL.__version__)\"" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 3284ms:
+build
+figures
+notes
+scripts
+specs
+.gitignore
+261224_ミティゲーション.pptm
+261224_ミティゲーション_改1.pptm
+
+
+    ディレクトリ: C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\build\before_job07
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        2026/12/24     10:03          58409 n09_toki_population.png                                              
+-a----        2026/12/24     10:03         218147 n14_river_network.png                                                
+-a----        2026/12/24     10:03          48444 n21_wetland_recovery.png                                             
+
+Name   : build_deck.py
+Length : 19369
+
+
+Name   : check_specs.py
+Length : 18355
+
+
+Name   : dump_style.py
+Length : 8331
+
+
+Name   : figstyle.py
+Length : 4126
+
+
+Name   : render_formula.py
+Length : 5435
+
+
+IgnoreCase : True
+LineNumber : 1
+Line       : # 指針（地域環境計画学 第10回 ミティゲーション 改1）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 6
+Line       : ## 1. 見た目（手本のデッキから抜き出した値。変えない）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 23
+Line       : ## 2. 書き方（これまでの反省を決まりにしたもの）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 35
+Line       : ## 3. 用語（全枚でそろえる）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 54
+Line       : ## 4. 色の意味（図・表・文字で共通）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 65
+Line       : ## 5. 担当
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 73
+Line       : # 仕様の書式（1 枚 1 ファイル）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 86
+Line       : ## 1. 並び（specs/deck.json）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 106
+Line       : ## 2. 文字の書き方（段落の配列）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 123
+Line       : ## 3. 新しい枚（specs/nNN.json）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 150
+Line       : ### 型（type）と、組み立てのときの置き場
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 170
+Line       : ### 字数の上限（検査で止まる）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 184
+Line       : ## 4. 去年の枚を直す（specs/kNN.json）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 219
+Line       : ## 5. 検査（scripts/check_specs.py）
+Filename   : InputStream
+Path       : InputStream
+Pattern    : ^#
+Context    : 
+Matches    : {0}
+
+3.11.3 (tags/v3.11.3:f3909b8, Apr  4 2023, 23:49:59) [MSC v.1934 64 bit (AMD64)] 1.0.2 12.1.1
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $g=Get-Content -Encoding utf8 notes/02_指針.md; $g[5..21]; $g[53..63]; (Get-Content -Encoding utf8 notes/03_仕様の書式.md)[111..145]; Get-Content -Encoding utf8 scripts/build_deck.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 1780ms:
+## 1. 見た目（手本のデッキから抜き出した値。変えない）
+
+| 項目 | 値 |
+|---|---|
+| スライド | 33.87 cm × 19.05 cm（16:9） |
+| 書体 | 和文 メイリオ、欧文 Segoe UI（題は Segoe UI Light の太字） |
+| 文字色 | 292929 |
+| 背景 | F2F2F2（レイアウト `1_basic`・`3_basic`）。節の扉（`セクション見出し`）は白 |
+| `1_basic` | 左に緑の縦帯（B5CC7A）。題 36 pt 太字。本文は ● の箇条 24 pt（見出しにする行は 28 pt）、2 段目 20 pt。右上に 16 pt の小さな欄（出どころを短く） |
+| `3_basic` | 題 42 pt 太字、下に紫の線（533594）。右下に紫のページ番号（9C7EE0）。本文 1 段目 32 pt、2 段目 24〜28 pt |
+| 強調 | `1_basic`：青 339CDE の太字、危機・減少は赤 EA5548 の太字。`3_basic`：紫 533594 の太字（下線つきも可） |
+| 吹き出し・矢印 | 水色 99C7FF（四角の吹き出し、下向きの平たい三角） |
+| 表 | 見出し行は黒地に白の太字、本体は青 4472C4 系の地に白字、24〜28 pt。表の中の強調は淡い黄 FFF9A8 の太字 |
+| 図の中の文字 | 置いた大きさで 18 pt 以上。書体はメイリオ。色は上の色だけ |
+
+字の大きさの下限：本文 20 pt、右上の欄と図の注 16 pt。これより小さい字を足さない。
+
+## 4. 色の意味（図・表・文字で共通）
+
+| 色 | 意味 |
+|---|---|
+| 赤 EA5548 | 失われるもの、減少、開発による影響 |
+| 緑 70AD47／B5CC7A | 自然、回復、生息地 |
+| 青 339CDE／4472C4 | 制度・政策、水 |
+| 紫 533594 | この枚でいちばん覚えてほしい語 |
+| 黄 FFC000／FFF9A8 | 開発地、注意、表の中の強調 |
+| 灰 A5A5A5 | 過去の値、比較の相手 |
+
+## 4. 去年の枚を直す（specs/kNN.json）
+
+```json
+{
+  "id": "k20",
+  "src": 20,
+  "title": null,
+  "ops": [
+    {"op": "set_paragraphs", "shape": 1, "paragraphs": [ {"t": "…", "lv": 0, "pt": 28} ]},
+    {"op": "replace_text", "shape": 2, "find": "2019–2030", "to": "2024–2030"},
+    {"op": "set_cell", "shape": 4, "row": 3, "col": 1, "paragraphs": [ {"t": "…"} ]},
+    {"op": "add_textbox", "box": [1.2, 16.2, 20.0, 1.2], "paragraphs": [ {"t": "…", "pt": 20} ], "fill": null},
+    {"op": "add_picture", "file": "figures/k08_sequoia_loss.png", "box": [18.0, 4.0, 14.0, 9.0]},
+    {"op": "delete_shape", "shape": 5},
+    {"op": "set_source", "text": "FAO 2025"}
+  ],
+  "notes_append": "【2026 年 12 月の更新】…\n出典：https://…",
+  "notes_replace": null,
+  "change_log": "何を・なぜ直したか（1〜3 行。変更一覧にそのまま載る）",
+  "refs": ["R14", "R16"]
+}
+```
+
+- `shape` は、`notes/改0_見た目の抽出.md` のその枚の `shape#N` の番号。
+- `title`：題を変えるときだけ文字を書く（`null` は変えない）。
+- `set_paragraphs`：その図形の文字を全部入れ替える。書体・色は元の同じ段の文字から引き継ぐ。`pt` は、元の段落に明示の大きさがあればそれを書く（抽出の `{28pt}` など）。
+- `replace_text`：図形の中の文字の一部を置き換える（1 つの文字のかたまりの中にある語だけ）。
+- `set_cell`：表の 1 セルの文字を入れ替える。
+- `add_textbox`：文字の箱を足す（`fill` に色を書くと地が付く。例 `"99C7FF"`）。
+- `add_picture`：図を足す。`figure` 欄（新しい枚と同じ形）を仕様の直下に書いて、Codex への依頼を残す。
+- `set_source`：右上の小さな欄（16 pt）の文字。
+- `notes_append`：去年のノートの後ろに足す。`notes_replace` は全部を書き換える（「テスト：」の行があるノートには使わない）。
+- 何も直さない枚は仕様ファイルを作らない。ノートだけ足す仕様（`ops` が空）は作ってよい。
+- 写真や図の画像そのもの、図形の位置は動かさない（`delete_shape` は、古い内容の文字の箱を消すときだけ）。
+
+"""元の pptm の部品を保持し、仕様の順に講義を組み立てる。"""
+from copy import deepcopy
+import math
+from pathlib import Path
+import sys
+from uuid import uuid4
+from zipfile import ZipFile
+
+from PIL import Image
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.text import MSO_AUTO_SIZE, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.oxml.xmlchemy import OxmlElement
+from pptx.util import Cm, Pt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_specs import (ROOT, MARK, Checker, arguments, count, groups, lead_end,
+                         lines, slot, table_size)
+
+BLUE, PURPLE, RED, YELLOW = "339CDE", "533594", "EA5548", "FFF9A8"
+BASIC, LARGE, SECTION = "1_basic", "3_basic", "セクション見出し"
+
+
+def drop(el):
+    el.getparent().remove(el)
+
+
+def position(sh, box):
+    sh.left, sh.top, sh.width, sh.height = map(Cm, box)
+
+
+def clone(slide, template):
+    xml = deepcopy(template)
+    xml.xpath(".//p:cNvPr")[0].set("id", str(slide.shapes._next_shape_id))
+    for node in xml.iter():
+        if node.tag.endswith("}creationId"):
+            node.set("id", "{" + str(uuid4()).upper() + "}")
+    slide.shapes._spTree.insert_element_before(xml, "p:extLst")
+    return slide.shapes[-1]
+
+
+def run_style(run, fmt=None, pt=None, color=None, bold=None, fonts=False, underline=False):
+    if fmt is not None:
+        run._r.insert(0, deepcopy(fmt))
+    prop = run._r.get_or_add_rPr()
+    if not prop.get("lang"):
+        prop.set("lang", "ja-JP")
+    if pt:
+        run.font.size = Pt(pt)
+    if color:
+        run.font.color.rgb = RGBColor.from_string(color)
+    if bold is not None:
+        run.font.bold = bold
+    if underline:
+        run.font.underline = True
+    if fonts:
+        run.font.name = "Segoe UI"
+        ea = prop.find(qn("a:ea"))
+        if ea is None:
+            ea = OxmlElement("a:ea")
+            prop.find(qn("a:latin")).addnext(ea)
+        ea.set("typeface", "メイリオ")
+
+
+def rich(p, text, accent, fmt=None, pt=None, color=None, bold=None, fonts=False):
+    def emit(t, mark=None):
+        if not t:
+            return
+        r = p.add_run()
+        r.text = t
+        ink = (RED if mark=="!!" else accent) if mark else color
+        run_style(r, fmt, pt, ink, True if mark else bold, fonts, mark=="__")
+
+    for i, line in enumerate(text.split("\n")):
+        if i:
+            p.add_line_break()
+        last = 0
+        for match in MARK.finditer(line):
+            emit(line[last:match.start()])
+            emit(match[2], match[1])
+            last = match.end()
+        emit(line[last:])
+
+
+def paragraphs(frame, items, accent, *, inherit=False, default=None, fonts=False):
+    styles = {}
+    if inherit:
+        for p in frame.paragraphs:
+            if p.level not in styles and p.runs:
+                styles[p.level] = (deepcopy(p._p.pPr), deepcopy(p.runs[0]._r.rPr))
+    frame.clear()
+    for i, item in enumerate(items):
+        lv = item.get("lv", 0)
+        p = frame.add_paragraph() if i else frame.paragraphs[0]
+        # clear() が残す先頭段落の設定も、対象の段の設定で置き換える。
+        for child in list(p._p):
+            drop(child)
+        pp, fmt = styles.get(lv, (None, None))
+        if pp is not None:
+            p._p.append(deepcopy(pp))
+        p.level = lv
+        if item.get("bullet") is False:
+            pr = p._p.get_or_add_pPr()
+            for child in list(pr):
+                if child.tag.split("}")[-1].startswith("bu"):
+                    drop(child)
+            pr.insert_element_before(OxmlElement("a:buNone"), "a:tabLst", "a:defRPr", "a:extLst")
+        pt = item.get("pt", default)
+        if pt is None and lv == 1 and accent == BLUE and (fmt is None or not fmt.get("sz")):
+            pt = 20
+        rich(p, item["t"], accent, fmt, pt, "292929" if fonts else None, fonts=fonts)
+
+
+def replace(sh, find, to):
+    """PowerPoint が和文・欧文で区切った run をまたいでも、前後の書式を残す。"""
+    changed = False
+    for runs in groups(sh):
+        t = "".join(r.text for r in runs)
+        start = t.rfind(find)
+        while start >= 0:
+            end = start + len(find)
+            pos = 0
+            for r in runs:
+                txt = r.text
+                stop = pos + len(txt)
+                if stop > start and pos < end:
+                    r.text = (txt[:max(0,start-pos)] + (to if pos <= start < stop else "")
+                              + txt[max(0,end-pos):])
+                pos = stop
+            changed = True
+            start = t.rfind(find, 0, start)
+    # 自動調整付きの単行ラベルだけは、元の左上と字の大きさを保ち右に伸ばす。
+    if (changed and sh.has_text_frame and not sh.is_placeholder
+            and sh.text_frame.auto_size == MSO_AUTO_SIZE.SHAPE_TO_FIT_TEXT
+            and len(sh.text_frame.paragraphs)==1 and sh.height.cm < 1.5
+            and sh._element.xpath("./p:nvSpPr/p:cNvSpPr[@txBox='1']")):
+        runs = sh.text_frame.paragraphs[0].runs
+        if all(r.font.size for r in runs):
+            width = sum(count(r.text)*r.font.size.pt for r in runs)*2.54/72 + .75
+            sh.width = max(sh.width, min(Cm(width), Cm(33.86)-sh.left))
+    return changed
+
+
+def textbox(slide, box, fill=None):
+    sh = slide.shapes.add_textbox(*map(Cm, box))
+    sh.text_frame.auto_size = MSO_AUTO_SIZE.NONE
+    sh.text_frame.word_wrap = True
+    if fill:
+        sh.fill.solid()
+        sh.fill.fore_color.rgb = RGBColor.from_string(fill.lstrip("#"))
+    return sh
+
+
+def picture(slide, file, box, strict):
+    path = ROOT / file
+    if path.is_file():
+        with Image.open(path) as im:
+            w, h = im.size
+        x, y, width, height = box
+        scale = min(width/w, height/h)
+        pos = (x+(width-w*scale)/2, y+(height-h*scale)/2, w*scale, h*scale)
+        slide.shapes.add_picture(str(path), *map(Cm, pos))
+    elif strict:
+        raise ValueError(f"図なし {file}")
+    else:
+        sh = textbox(slide, box)
+        sh.line.color.rgb = RGBColor.from_string("A5A5A5")
+        rich(sh.text_frame.paragraphs[0], "図："+file, BLUE, pt=20, color="777777", fonts=True)
+
+
+def source(slide, t, accent):
+    try:
+        sh = slide.placeholders[15]
+    except KeyError:
+        layout_ph = slide.slide_layout.placeholders.get(15)
+        if layout_ph is not None:
+            slide.shapes.clone_placeholder(layout_ph)
+            sh = slide.placeholders[15]
+        else:
+            sh = textbox(slide, (25.41, 1.24, 8.28, 1.13))
+    # 長い機関名は右端を保って左に広げる。
+    width = Cm(count(t)*16*2.54/72 + .65)
+    if width > sh.width:
+        sh.left, sh.width = sh.left+sh.width-width, width
+    paragraphs(sh.text_frame, [{"t":t, "pt":16, "bullet":False}], accent, fonts=True)
+    sh.text_frame.paragraphs[0].alignment = PP_ALIGN.RIGHT
+
+
+def table(slide, spec, style):
+    obj = spec["table"]
+    widths, heights, _ = table_size(obj)
+    rows = [obj["header"], *obj["rows"]]
+    shape = slide.shapes.add_table(len(rows), len(widths), Cm(1.27), Cm(lead_end(spec)),
+                                   Cm(30.9), Cm(sum(heights)))
+    tbl = shape.table
+    # 行・列は作り直し、テーマ参照と帯の設定を手本から引き継ぐ。
+    tbl._tbl.replace(tbl._tbl.tblPr, deepcopy(style))
+    for j, w in enumerate(widths):
+        tbl.columns[j].width = Cm(w)
+    if len(rows[0]) == 1 and len(widths)>1:
+        tbl.cell(0,0).merge(tbl.cell(0,len(widths)-1))
+    for i, row in enumerate(rows):
+        tbl.rows[i].height = Cm(heights[i])
+        for j, text in enumerate(row):
+            cell = tbl.cell(i,j)
+            p = cell.text_frame.paragraphs[0]
+            if i == 0:
+                cell.fill.solid()
+                cell.fill.fore_color.rgb = RGBColor.from_string("000000")
+                p.alignment = PP_ALIGN.CENTER
+            rich(p, text, YELLOW, pt=obj.get("pt",24), color="FFFFFF", bold=(i==0), fonts=True)
+
+
+def notes(slide, s):
+    replacement = s.get("notes", s.get("notes_replace"))
+    extra = s.get("notes_append")
+    if replacement is None and not extra:
+        return
+    frame = slide.notes_slide.notes_text_frame
+    if replacement is not None:
+        frame.text = replacement
+    if extra:
+        if not frame.text.strip():
+            frame.text = extra
+        else:
+            while len(frame.paragraphs)>1 and not frame.paragraphs[-1].text.strip():
+                drop(frame.paragraphs[-1]._p)
+            frame.add_paragraph()
+            for line in extra.strip().splitlines():
+                frame.add_paragraph().text = line
+
+
+def edit(slide, s, strict):
+    shapes = list(slide.shapes)
+    accent = BLUE if slide.slide_layout.name==BASIC else PURPLE
+    if s.get("title") is not None:
+        sh = slide.shapes.title
+        if sh is None:
+            ph = slide.slide_layout.placeholders.get(0)
+            if ph is None:
+                raise ValueError(f"{s['id']} title 題プレースホルダーなし")
+            slide.shapes.clone_placeholder(ph)
+            sh = slide.placeholders[0]
+        paragraphs(sh.text_frame, [{"t":s["title"]}], accent, inherit=True)
+    for i, op in enumerate(s["ops"]):
+        name = op["op"]
+        if "shape" in op:
+            sh = shapes[op["shape"]]
+        if name=="set_paragraphs":
+            paragraphs(sh.text_frame, op["paragraphs"], accent, inherit=True)
+        elif name=="replace_text":
+            if not replace(sh, op["find"], op["to"]):
+                raise ValueError(f"{s['id']} ops[{i}].find 置換対象なし {op['find']}")
+        elif name=="set_cell":
+            cell = sh.table.cell(op["row"],op["col"])
+            paragraphs(cell.text_frame, op["paragraphs"], YELLOW, inherit=True)
+        elif name=="delete_shape":
+            drop(sh._element)
+        elif name=="set_source":
+            source(slide, op["text"], accent)
+        elif name=="add_textbox":
+            sh = textbox(slide, op["box"], op.get("fill"))
+            paragraphs(sh.text_frame, op["paragraphs"], accent, default=20, fonts=True)
+        elif name=="add_picture":
+            picture(slide, op["file"], op["box"], strict)
+    notes(slide, s)
+
+
+def body(sh, box, items, accent):
+    position(sh, box)
+    frame = sh.text_frame
+    frame.auto_size = MSO_AUTO_SIZE.NONE
+    paragraphs(frame, items, accent)
+    # 字数上限と字下げの組合せで数 mm 足りない行だけ字間を詰める。
+    for p, item in zip(frame.paragraphs, items):
+        lv = item["lv"]
+        margin = ((.736425, 2.23132) if accent==BLUE else (.635, 2.00202))[lv]
+        width = (box[2] - .508 - margin)*72/2.54
+        pt = item["pt"]
+        for_line = count(item["t"])
+        if box[2]==16.6 and for_line > (19,22)[lv]:
+            for_line = math.ceil(for_line/2)
+        if for_line and width/for_line < pt:
+            spacing = math.floor(100*(width/for_line - pt - .07))
+            if spacing >= -150:
+                for run in p.runs:
+                    run._r.get_or_add_rPr().set("spc", str(spacing))
+
+
+def new(prs, s, templates, strict):
+    k = s["type"]
+    layout = SECTION if k=="section" else BASIC if k.startswith("bullets") else LARGE
+    slide = prs.slides.add_slide(prs.slide_layouts.get_by_name(layout))
+    accent = BLUE if layout==BASIC else PURPLE
+    use = {0}
+    if layout==SECTION:
+        use.add(1)
+    elif k!="figure_full":
+        use.add(13)
+    if s.get("source"):
+        use.add(15)
+    for sh in list(slide.placeholders):
+        if sh.placeholder_format.idx not in use:
+            drop(sh._element)
+    if layout!=BASIC:
+        clone(slide, templates["section_num" if layout==SECTION else "num"])
+    paragraphs(slide.placeholders[0].text_frame, [{"t":s["title"]}], accent)
+    if s.get("source"):
+        source(slide, s["source"], accent)
+    if layout==SECTION:
+        frame = slide.placeholders[1].text_frame
+        rich(frame.paragraphs[0], s["subtitle"], BLUE, templates["subtitle"], pt=24)
+    elif layout==BASIC:
+        items = [dict(p, lv=p.get("lv",0), pt=p.get("pt",20 if p.get("lv") else 24))
+                 for p in s["body"]]
+        body(slide.placeholders[13], (1.35,3.4,16.6 if k=="bullets_fig" else 30.75,14.5),
+             items, accent)
+    elif k!="figure_full":
+        lead = [dict(p, lv=0, pt=p.get("pt",32)) for p in s["lead"]]
+        items = [dict(p, lv=1, pt=p.get("pt",24)) for p in s.get("body") or []]
+        if k=="lead_bullets":
+            body(slide.placeholders[13], (1.11,2.9,32.31,14.7), lead+items, accent)
+        elif k=="formula":
+            # 式を挟むため、本文を idx 13、導入文を手本22の独立した本文枠に置く。
+            body(clone(slide, templates["second"]), (1.11,2.9,32.31,lead_end(s)-2.9), lead, accent)
+            body(slide.placeholders[13], (1.11,9.8,32.31,7.6), items, accent)
+        else:
+            body(slide.placeholders[13], (1.11,2.9,32.31,lead_end(s)-2.9), lead, accent)
+        if k=="table":
+            table(slide, s, templates["table"])
+    if k in ("bullets_fig","lead_fig","figure_full","formula"):
+        picture(slide, s["formula" if k=="formula" else "figure"]["file"], slot(s), strict)
+    if s.get("callout"):
+        sh = clone(slide, templates["callout"])
+        position(sh, s["callout"]["box"])
+        paragraphs(sh.text_frame, [s["callout"]], accent, inherit=True)
+    notes(slide, s)
+    return slide
+
+
+def assemble(prs, jobs, strict):
+    originals = list(prs.slides)
+    def shape(n, i):
+        return deepcopy(originals[n-1].shapes[i]._element)
+
+    templates = dict(num=shape(22,1), section_num=shape(18,2), second=shape(22,5),
+                     subtitle=shape(18,1).xpath(".//a:rPr")[0], callout=shape(19,5),
+                     table=shape(60,4).xpath(".//a:tblPr")[0])
+    order = []
+    for index, (item, s) in enumerate(jobs, 1):
+        if "src" in item:
+            slide = originals[item["src"]-1]
+            if s:
+                edit(slide, s, strict)
+        else:
+            slide = new(prs, s, templates, strict)
+        if "hidden" in item:
+            slide._element.set("show", "0" if item["hidden"] else "1")
+        for el in slide._element.xpath(".//a:fld[@type='slidenum']/a:t"):
+            el.text = str(index)  # フィールドの表示キャッシュのみ更新
+        order.append(slide.slide_id)
+
+    # 追加がすべて終わってから外す。途中で外すと部品名が衝突する。
+    ids = prs.slides._sldIdLst
+    by_id = {node.id:node for node in ids}
+    for key, node in by_id.items():
+        ids.remove(node)
+        if key not in order:
+            prs.part.drop_rel(node.rId)
+    for key in order:
+        ids.append(by_id[key])
+    prs.part.rename_slide_parts([node.rId for node in ids])
+
+
+def estimate(frame, w, h, default, indents=(0,0)):
+    used = 0
+    height = 0
+    for p in frame.paragraphs:
+        sizes = [r.font.size.pt if r.font.size else default[min(1,p.level)] for r in p.runs]
+        size = max(sizes, default=default[min(1,p.level)])
+        pp = p._p.pPr
+        indent = indents[min(1,p.level)]
+        if pp is not None:
+            indent = int(pp.get("marL", round(indent*360000)))/360000
+        spacing = min((int(r._r.rPr.get("spc","0"))/100 for r in p.runs if r._r.rPr is not None), default=0)
+        n = lines(p.text, w-.508-indent, size+spacing)
+        used += n
+        height += n*size*1.2 + 6
+    # 最終段落の後の空きは次の文字を押し出さない。
+    available = (h-.254)*72/2.54 + 6
+    capacity = max(0, math.floor(available*used/height))
+    return f"{used}／{capacity}" + (" OVERFLOW?" if used>capacity else "")
+
+
+def boxes(slide):
+    layout = slide.slide_layout.name
+    basic = layout==BASIC
+    for i, sh in enumerate(slide.shapes):
+        if sh.has_table:
+            tbl = sh.table
+            for r, row in enumerate(tbl.rows):
+                for c, cell in enumerate(row.cells):
+                    if not cell.is_spanned:
+                        width = sum(tbl.columns[j].width.cm for j in range(c,c+cell.span_width))
+                        yield f"#{i} r{r}c{c}", estimate(cell.text_frame, width, row.height.cm, (24,24))
+        if not sh.has_text_frame or not sh.text.strip():
+            continue
+        idx = sh.placeholder_format.idx if sh.is_placeholder else None
+        indent = (0,0)
+        size = (24,24)
+        if idx==0:
+            size = (60 if layout==SECTION else 36 if basic else 42,)*2
+        elif idx==13:
+            size = (24,20) if basic else (32,24)
+            indent = (.736425,2.23132) if basic else (.635,2.00202)
+        elif idx in (12,15):
+            size = (16,16)
+        elif "プレースホルダー 3" in sh.name and not basic:
+            indent = (.635,2.00202)
+        yield f"#{i} {sh.name}", estimate(sh.text_frame, sh.width.cm, sh.height.cm, size, indent)
+
+
+def report(path, jobs):
+    prs = Presentation(path)
+    if len(prs.slides)!=len(jobs):
+        raise ValueError("出力枚数の不一致")
+    table = [f"# 組み立て結果（{len(jobs)} 枚）", "",
+             "| 順 | ID | レイアウト | 非表示 | 題 |", "|---:|---|---|---|---|"]
+    detail = ["", "## 文字枠の見積もり", "", "| ID | 図形 | 見積もり行数／入る行数 |", "|---|---|---|"]
+    for i, (slide, (item, s)) in enumerate(zip(prs.slides, jobs), 1):
+        title = slide.shapes.title
+        t = " ".join(title.text.splitlines()).replace("|",r"\|") if title is not None else ""
+        hidden = "はい" if slide._element.get("show") in ("0","false") else "いいえ"
+        table.append(f"| {i} | {item['id']} | {slide.slide_layout.name} | {hidden} | {t} |")
+        if s:
+            for name, result in boxes(slide):
+                detail.append(f"| {item['id']} | {name} | {result} |")
+    dest = ROOT/"build/build_report.md"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("\n".join(table+detail)+"\n", encoding="utf8")
+    print(f"出力 {path}（{len(jobs)} 枚）")
+    for line in detail:
+        if "OVERFLOW?" in line:
+            print(line)
+
+
+def main():
+    args = arguments(True)
+    result = Checker(args.strict).load(args.deck.resolve())
+    if not result:
+        return 1
+    d, prs, jobs = result
+    path = (args.out or ROOT/d["out"]).resolve()
+    base = (ROOT/d["base"]).resolve()
+    if path.suffix.lower()!=".pptm" or any(
+            path==p or path.exists() and p.exists() and path.samefile(p)
+            for p in (base, ROOT/"261224_ミティゲーション.pptm")):
+        raise ValueError("out 元のファイルと異なる .pptm を指定してください")
+    assemble(prs, jobs, args.strict)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    prs.save(path)
+    with ZipFile(path) as z, ZipFile(base) as original:
+        if (z.read("ppt/vbaProject.bin") != original.read("ppt/vbaProject.bin")
+                or b"application/vnd.ms-powerpoint.presentation.macroEnabled.main+xml" not in z.read("[Content_Types].xml")
+                or len([f for f in z.namelist() if f.startswith("ppt/slides/slide") and f.endswith(".xml")])!=len(jobs)):
+            raise ValueError("マクロ・型・枚数の照合に失敗")
+    report(path, jobs)
+    return 0
+
+
+if __name__=="__main__":
+    sys.stdout.reconfigure(encoding="utf8")
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError) as e:
+        sys.exit(f"ERROR {e}")
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; Get-Content -Encoding utf8 scripts/check_specs.py,scripts/figstyle.py; Get-Content -Encoding utf8 specs/k12.json,specs/n09.json,specs/n14.json,specs/n21.json' in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 1758ms:
+"""仕様を検査する。組み立て側でも同じ検査・寸法計算を使用する。"""
+import argparse
+import json
+import math
+from pathlib import Path
+import re
+import sys
+import unicodedata
+from zipfile import BadZipFile
+from PIL import Image
+from pptx import Presentation
+from pptx.exc import PackageNotFoundError
+
+ROOT = Path(__file__).resolve().parents[1]
+RULES = json.loads((ROOT / "scripts/check_rules.json").read_text(encoding="utf8"))
+TYPES = dict(bullets="body", bullets_fig="body figure", lead_bullets="lead body",
+             lead_fig="lead figure", table="lead table", figure_full="figure",
+             formula="lead formula body", section="subtitle")
+OPS = dict(set_paragraphs="shape paragraphs", replace_text="shape find to",
+           set_cell="shape row col paragraphs", add_textbox="box paragraphs",
+           add_picture="file box", delete_shape="shape", set_source="text")
+MARK = re.compile(r"(\*\*|!!|__)(.+?)\1")
+
+
+def plain(t):
+    return MARK.sub(r"\2", t)
+
+
+def count(t):
+    return sum(.5 if unicodedata.east_asian_width(c) in ("Na", "H") or c.isascii()
+               else 1 for c in plain(t) if c not in "\n\r\v")
+
+
+def lines(t, cm, pt):
+    cap = max(.5, math.floor(cm * 72 / 2.54 / pt * 2) / 2)
+    return sum(max(1, math.ceil(count(line)/cap)) for line in re.split(r"[\n\v]", t))
+
+
+def lead_end(spec):
+    return 5.0 if len(spec.get("lead") or []) <= 1 else 6.9
+
+
+def slot(spec):
+    y = lead_end(spec)
+    return {"bullets_fig": (18.6, 3.6, 14.3, 13.6), "figure_full": (1, 2.8, 31.9, 14.8),
+            "lead_fig": (1.4, y, 31, 17.5-y), "formula": (2, 5, 29.8, 4.2)}[spec["type"]]
+
+
+def table_size(table):
+    widths = [30.9*w/sum(table["col_widths"]) for w in table["col_widths"]]
+    pt = table.get("pt", 24)
+    counts = [[lines(t, (30.9 if len(row) == 1 else widths[j])-.508, pt)
+               for j, t in enumerate(row)] for row in [table["header"], *table["rows"]]]
+    heights = [.30 + max(row)*pt*1.42*2.54/72 for row in counts]
+    return widths, heights, counts
+
+
+def number(x):
+    return type(x) in (float, int) and math.isfinite(x) and x > 0
+
+
+def groups(shape):
+    """改行やフィールドをまたがない、連続した run の列。"""
+    for p in shape._element.xpath(".//a:p"):
+        runs = []
+        for el in p:
+            if el.tag.endswith("}r"):
+                runs.append(el)
+            elif runs:
+                yield runs
+                runs = []
+        if runs:
+            yield runs
+
+
+class Checker:
+    def __init__(self, strict):
+        self.strict = strict
+        self.errors = 0
+        self.id = "deck"
+        self.first = set()
+
+    def issue(self, field, message, limit, value, warn=False):
+        self.errors += int(not warn)
+        value = str(value).replace("\n", "↵").replace("\r", "")
+        print(f"{'WARN' if warn else 'ERROR'} {self.id} {field} {message}（基準 {limit}／実際 {value}）")
+
+    def require(self, obj, keys, prefix=""):
+        if not isinstance(obj, dict):
+            self.issue(prefix or "JSON", "形式", "オブジェクト", obj)
+            return False
+        missing = [k for k in keys.split() if obj.get(k) is None]
+        for k in missing:
+            self.issue(prefix+k, "必須欄", "あり", "なし")
+        return not missing
+
+    def upper(self, field, val, limit, name="字数"):
+        if val > limit:
+            self.issue(field, name, limit, f"{val:g}")
+
+    def text(self, field, t, limit=None, empty=False):
+        if not isinstance(t, str) or (not empty and not t.strip()):
+            self.issue(field, "文字列", "文字あり", repr(t))
+            return False
+        if limit:
+            self.upper(field, count(t), limit)
+        raw = plain(t)
+        for word in RULES["surface"] + RULES["terms"]:
+            if word in raw:
+                self.issue(field, "禁止語", "使用不可", word)
+        for word in RULES["outside_parentheses"]:
+            if word in re.sub(r"[（(][^）)]*[）)]", "", raw):
+                self.issue(field, "用語", "括弧内のみ", word)
+        for word in RULES["first_only"]:
+            if raw.count(word) + (word in self.first) > 1:
+                self.issue(field, "用語", "初出のみ", word)
+            if word in raw:
+                self.first.add(word)
+        return True
+
+    def pt(self, field, value, minimum=20):
+        if not number(value) or value < minimum:
+            self.issue(field, "文字サイズ", f"{minimum} pt以上", value)
+
+    def paragraphs(self, field, arr, kind, lead=False):
+        if not isinstance(arr, list) or not arr:
+            self.issue(field, "段落", "空でない配列", arr)
+            return
+        total = 0
+        for i, p in enumerate(arr):
+            f = f"{field}[{i}]."
+            if not self.require(p, "t", f):
+                continue
+            lv = p.get("lv", 0)
+            if type(lv) != int or lv not in (0, 1):
+                self.issue(f+"lv", "段", "0/1", lv)
+                lv = 0
+            if "bullet" in p and type(p["bullet"]) != bool:
+                self.issue(f+"bullet", "行頭", "真偽値", p["bullet"])
+            self.pt(f+"pt", p.get("pt", 24))
+            narrow = kind == "bullets_fig"
+            cap = (19, 22)[lv] if narrow else 27 if lead else (
+                (40 if lv else 30 if p.get("pt") == 28 else 34)
+                if kind == "bullets" else 36 if kind else None)
+            if self.text(f+"t", p["t"], cap*2 if narrow else cap):
+                n = sum(max(1, math.ceil(count(t)/cap)) if narrow else 1
+                        for t in re.split(r"[\n\v]", p["t"]))
+                self.upper(f+"t", n, 2 if narrow else 1, "段落の行数")
+                total += n
+        if kind:
+            self.upper(field, total, 2 if lead else {"bullets": 8, "bullets_fig": 9,
+                                                    "formula": 4}.get(kind, 6), "行数")
+
+    def box(self, field, box):
+        if (not isinstance(box, list) or len(box) != 4 or
+                not all(type(n) in (int, float) and math.isfinite(n) for n in box)
+                or min(box[2:]) <= 0):
+            self.issue(field, "座標", "[x,y,幅,高さ]", box)
+            return False
+        return True
+
+    def picture(self, field, file, box):
+        if not isinstance(file, str) or not file.strip():
+            self.issue(field, "図", "ファイル名", file)
+            return
+        path = ROOT / file
+        if not path.is_file():
+            self.issue(field, "図なし", "実在", file, not self.strict)
+            return
+        try:
+            with Image.open(path) as im:
+                delta = abs(im.width/im.height * box[3]/box[2] - 1)
+                im.verify()
+            if delta >= .15 - 1e-9:
+                self.issue(field, "縦横比の差", "15%未満", f"{delta:.1%}", True)
+        except (OSError, ValueError, SyntaxError) as e:
+            self.issue(field, "画像", "読める画像", e)
+
+    def table(self, obj, top):
+        if not self.require(obj, "header rows col_widths", "table."):
+            return
+        self.pt("table.pt", obj.get("pt", 24))
+        widths, header, rows = (obj[k] for k in ("col_widths", "header", "rows"))
+        if not all(isinstance(a, list) and a for a in (widths, header, rows)) or not all(map(number, widths)):
+            self.issue("table", "幅、見出し、行", "正の幅と空でない配列", obj)
+            return
+        self.upper("table.rows", len(rows), 5, "行数")
+        valid = number(obj.get("pt", 24))
+        for i, row in enumerate([header, *rows]):
+            f = "table.header" if i == 0 else f"table.rows[{i-1}]"
+            if not isinstance(row, list) or not (len(row) == len(widths) or i == 0 and len(row) == 1):
+                self.issue(f, "列数", len(widths), row)
+                valid = False
+                continue
+            for j, t in enumerate(row):
+                valid &= self.text(f"{f}[{j}]", t, empty=True)
+        if valid:
+            _, heights, counts = table_size(obj)
+            for i, row in enumerate(counts):
+                f = "table.header" if not i else f"table.rows[{i-1}]"
+                for j, n in enumerate(row):
+                    self.upper(f"{f}[{j}]", n, 2, "セル行数")
+            self.upper("table", round(top+sum(heights), 4), 17.6, "下端cm")
+
+    def new(self, s):
+        k = s.get("type")
+        if not isinstance(k, str) or k not in TYPES:
+            self.issue("type", "型", "/".join(TYPES), k)
+            return
+        self.require(s, "title notes in_q out_q refs "+TYPES[k])
+        self.text("title", s.get("title"), 23 if k.startswith("bullets") else 16 if k=="section" else 20)
+        for name in ("in_q", "out_q", "notes"):
+            if not isinstance(s.get(name), str) or not s[name].strip():
+                self.issue(name, "必須文", "空でない文字列", s.get(name))
+        if isinstance(s.get("notes"), str) and not 120 <= count(s["notes"]) <= 500:
+            self.issue("notes", "字数", "120〜500", count(s["notes"]))
+        if not isinstance(s.get("refs"), list) or not all(isinstance(r, str) for r in s["refs"]):
+            self.issue("refs", "参照", "文字列の配列", s.get("refs"))
+        if s.get("source") is not None:
+            self.text("source", s["source"], 16, empty=True)
+        if k == "section":
+            self.text("subtitle", s.get("subtitle"))
+        for f in ("lead", "body"):
+            if f in TYPES[k].split():
+                self.paragraphs(f, s.get(f), k, f=="lead")
+        if not isinstance(s.get("lead") or [], list):
+            return
+        if k=="formula" and len(s.get("lead") or [])>1:
+            self.issue("lead", "固定の式枠と重なる可能性", "1行推奨", len(s["lead"]), True)
+        if k=="table":
+            self.table(s.get("table"), lead_end(s))
+        if s.get("callout") is not None and self.require(s["callout"], "box t", "callout."):
+            self.box("callout.box", s["callout"]["box"])
+            self.text("callout.t", s["callout"]["t"])
+            self.pt("callout.pt", s["callout"].get("pt",24))
+        for f in ("figure", "formula"):
+            if f not in TYPES[k].split():
+                continue
+            obj = s.get(f)
+            if self.require(obj, "file kind" if f=="figure" else "file tex", f+"."):
+                if f=="figure" and obj["kind"] not in ("chart","diagram","illust","photo"):
+                    self.issue("figure.kind", "図の型", "chart/diagram/illust/photo", obj["kind"])
+                self.picture(f+".file", obj["file"], slot(s))
+                if f=="formula" and (not isinstance(obj["tex"], str) or not obj["tex"].strip()):
+                    self.issue("formula.tex", "式", "TeX文字列", obj["tex"])
+                labels = obj.get("labels") or []
+                if not isinstance(labels, list):
+                    self.issue(f+".labels", "ラベル", "文字列の配列", labels)
+                    continue
+                for j, t in enumerate(labels):
+                    self.text(f"{f}.labels[{j}]", t)
+
+    def edit(self, s, slide, src):
+        if s.get("src") != src:
+            self.issue("src", "元の枚", src, s.get("src"))
+        basic = slide.slide_layout.name == "1_basic"
+        if s.get("title") is not None:
+            self.text("title", s["title"], 23 if basic else 16 if slide.slide_layout.name=="セクション見出し" else 20)
+        for f in ("notes_append", "notes_replace"):
+            if s.get(f) is not None and not isinstance(s[f], str):
+                self.issue(f, "ノート", "文字列", s[f])
+        if s.get("notes_replace") is not None and slide.has_notes_slide and "テスト：" in slide.notes_slide.notes_text_frame.text:
+            self.issue("notes_replace", "テスト行あり", "追記のみ", "置換")
+        if not isinstance(s.get("ops"), list):
+            self.issue("ops", "操作", "配列", s.get("ops"))
+            return
+        removed = set()
+        for i, op in enumerate(s["ops"]):
+            f = f"ops[{i}]."
+            if not self.require(op, "op", f):
+                continue
+            name = op["op"]
+            if not isinstance(name, str) or name not in OPS:
+                self.issue(f+"op", "操作", "/".join(OPS), name)
+                continue
+            if not self.require(op, OPS[name], f):
+                continue
+            if "paragraphs" in OPS[name]:
+                self.paragraphs(f+"paragraphs", op["paragraphs"],
+                                ("bullets" if basic else "lead_bullets") if name=="set_paragraphs" else None)
+            if name=="set_source":
+                self.text(f+"text", op["text"], 16)
+                self.pt(f+"pt", op.get("pt",16), 16)
+            if name=="replace_text":
+                self.text(f+"to", op["to"], empty=True)
+            if name.startswith("add_"):
+                if self.box(f+"box", op["box"]) and name=="add_picture":
+                    self.picture(f+"file", op["file"], op["box"])
+                if op.get("fill") is not None and (not isinstance(op["fill"],str)
+                                                      or not re.fullmatch("#?[0-9a-fA-F]{6}", op["fill"])):
+                    self.issue(f+"fill", "色", "RGB 6桁", op["fill"])
+            if "shape" not in OPS[name]:
+                continue
+            idx = op["shape"]
+            if type(idx)!=int or not 0 <= idx < len(slide.shapes) or idx in removed:
+                self.issue(f+"shape", "図形なし", f"0〜{len(slide.shapes)-1}（削除済みを除く）", idx)
+                continue
+            sh = slide.shapes[idx]
+            if name=="delete_shape":
+                removed.add(idx)
+            if name in ("delete_shape", "set_paragraphs") and not sh.has_text_frame:
+                self.issue(f+"shape", "図形の種類", "文字枠", idx)
+            if name=="replace_text":
+                find = op["find"]
+                if not isinstance(find, str) or not find or not any(
+                        find in "".join(r.text for r in runs) for runs in groups(sh)):
+                    self.issue(f+"find", "見つからない", f"shape#{idx}内", find)
+            if name=="set_cell":
+                if not sh.has_table:
+                    self.issue(f+"shape", "表なし", "表", idx)
+                else:
+                    for key, cells in [("row",sh.table.rows), ("col",sh.table.columns)]:
+                        if type(op[key]) != int or not 0 <= op[key] < len(cells):
+                            self.issue(f+key, "セルなし", f"0〜{len(cells)-1}", op[key])
+                    if isinstance(op["paragraphs"], list):
+                        self.upper(f+"paragraphs", len(op["paragraphs"]), 2, "セル行数")
+
+    def read(self, path):
+        try:
+            return json.loads(path.read_text(encoding="utf8"))
+        except (ValueError, OSError) as e:
+            self.issue(path.name, "読み込み", "UTF-8 JSON", e)
+
+    def load(self, path):
+        d = self.read(path)
+        if not self.require(d, "base out slides"):
+            return
+        for f in ("base", "out"):
+            if not isinstance(d[f], str) or not d[f].lower().endswith(".pptm"):
+                self.issue(f, "ファイル名", "*.pptm", d[f])
+                return
+        if not isinstance(d["slides"], list) or not d["slides"]:
+            self.issue("slides", "並び", "空でない配列", d["slides"])
+            return
+        try:
+            prs = Presentation(ROOT / d["base"])
+        except (OSError, ValueError, BadZipFile, PackageNotFoundError, KeyError) as e:
+            self.issue("base", "元のデッキ", "読めるpptm", e)
+            return
+        ids, sources, jobs = set(), set(), []
+        for i, item in enumerate(d["slides"]):
+            self.id = "deck"
+            field = f"slides[{i}]."
+            if not self.require(item, "id", field):
+                continue
+            key = item["id"]
+            if not isinstance(key, str) or not re.fullmatch(r"[\w-]+", key) or key in ids:
+                self.issue(field+"id", "ID", "一意のファイル名", key)
+                continue
+            ids.add(key)
+            self.id = key
+            if "hidden" in item and type(item["hidden"])!=bool:
+                self.issue(field+"hidden", "表示", "真偽値", item["hidden"])
+            src = item.get("src")
+            if "src" in item:
+                if type(src)!=int or not 1 <= src <= len(prs.slides):
+                    self.issue(field+"src", "枚なし", f"1〜{len(prs.slides)}", src)
+                    continue
+                if src in sources:
+                    self.issue(field+"src", f"元の{src}枚目の重複", "1回", "2回以上")
+                sources.add(src)
+            file = path.with_name(key+".json")
+            s = None
+            if file==path:
+                self.issue(field+"id", "並びファイルと同名", "別のID", key)
+                continue
+            if file.exists():
+                s = self.read(file)
+                if not self.require(s, "id"):
+                    continue
+                if s["id"] != key:
+                    self.issue("id", "ID不一致", key, s["id"])
+                self.first.clear()
+                if src:
+                    self.edit(s, prs.slides[src-1], src)
+                else:
+                    self.new(s)
+            elif not src:
+                self.issue(field+"id", "新しい枚の仕様なし", file.name, "なし")
+            jobs.append((item,s))
+        for file in sorted(path.parent.glob("*.json")):
+            if file != path and file.stem not in ids:
+                self.id = file.stem
+                self.issue("slides", "並びにない仕様", "1回", 0)
+        if not self.errors:
+            return d, prs, jobs
+
+
+def arguments(build=False):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--deck", type=Path, default=ROOT/"specs/deck.json")
+    parser.add_argument("--strict", action="store_true")
+    if build:
+        parser.add_argument("--out", type=Path)
+    return parser.parse_args()
+
+
+if __name__=="__main__":
+    sys.stdout.reconfigure(encoding="utf8")
+    args = arguments()
+    result = Checker(args.strict).load(args.deck.resolve())
+    if not result:
+        sys.exit(1)
+    print(f"OK {len(result[2])} 枚")
+"""講義の図を配置寸法のまま描く。new_figure は (fig, ax) を返す。"""
+import os
+from pathlib import Path
+
+os.environ["MPLCONFIGDIR"] = str(Path(__file__).resolve().parent / "_fontcache")
+import sys
+from importlib.util import find_spec
+
+# この PC のシステム版 matplotlib 3.7 は NumPy 2 と非互換。
+# -I でも互換版と不足する依存だけを既設のユーザー領域から読み込む。
+import site
+from importlib.machinery import PathFinder
+from importlib.util import module_from_spec
+from importlib.metadata import version
+
+user = site.getusersitepackages()
+for name in ("packaging", "six", "matplotlib"):
+    if name in sys.modules:
+        continue
+    if find_spec(name) and not (name == "matplotlib" and version(name).startswith("3.7")
+                                and version("numpy").startswith("2.")):
+        continue
+    spec = PathFinder.find_spec(name, [user])
+    if spec:
+        sys.modules[name] = module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[name])
+
+import matplotlib as mpl
+mpl.use("Agg")
+from matplotlib import font_manager, pyplot as plt
+
+INK, BG, WHITE, BLACK = "#292929", "#F2F2F2", "#FFFFFF", "#000000"
+RED, GREEN, LIGHT_GREEN = "#EA5548", "#70AD47", "#B5CC7A"
+BLUE, TABLE_BLUE, CALLOUT = "#339CDE", "#4472C4", "#99C7FF"
+PURPLE, PAGE = "#533594", "#9C7EE0"
+YELLOW, LIGHT_YELLOW, GRAY = "#FFC000", "#FFF9A8", "#A5A5A5"
+DPI = 200
+
+# メイリオは TTC の先頭の書体。ファイルを抽出せず直接登録する。
+FONT = Path("C:/Windows/Fonts/meiryo.ttc")
+font_manager.fontManager.addfont(FONT)
+JP_FONT = font_manager.FontProperties(fname=FONT).get_name()
+mpl.rcParams.update({"font.family": JP_FONT, "font.size": 18, "text.color": INK,
+                     "axes.labelcolor": INK, "axes.edgecolor": INK,
+                     "xtick.color": INK, "ytick.color": INK})
+
+
+def new_figure(width_cm, height_cm, *, transparent=False):
+    bg = "none" if transparent else BG
+    fig, ax = plt.subplots(figsize=(width_cm / 2.54, height_cm / 2.54),
+                           dpi=DPI, facecolor=bg)
+    ax.set_facecolor(bg)
+    return fig, ax
+
+
+def save(fig, out):
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with mpl.rc_context({"savefig.bbox": None}):
+        fig.savefig(out, dpi=DPI, facecolor=fig.get_facecolor(),
+                    transparent=fig.get_facecolor()[3] == 0)
+    return out
+
+
+def samples():
+    folder = Path(__file__).resolve().parents[1] / "figures"
+    for name, w, h in [("bar", 14.3, 13.6), ("line", 31, 12.5), ("full", 31.9, 14.8)]:
+        fig, ax = new_figure(w, h)
+        fig.subplots_adjust(left=.14 if name == "bar" else .09, right=.95,
+                            bottom=.15, top=.80)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(length=0, pad=10)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color=GRAY, alpha=.45)
+        ax.set_ylim(0, 10)
+        ax.set_yticks(range(0, 11, 2))
+        if name == "bar":
+            bars = ax.bar(["草地", "水辺", "林縁"], [8, 5, 3], width=.58,
+                          color=[GREEN, BLUE, LIGHT_GREEN])
+            ax.bar_label(bars, padding=5)
+            title = "環境ごとの確認種数（仮想例）"
+        else:
+            years = list(range(2020, 2027))
+            ax.set_xticks(years, [f"{y}年" for y in years])
+            series = [("草地", GREEN, [2, 4, 3, 5, 7, 7, 9], "o")]
+            if name == "full":
+                series.append(("水辺", BLUE, [7, 6, 6, 5, 4, 5, 6], "s"))
+            for label, color, values, marker in series:
+                ax.plot(years, values, marker=marker, ms=13, lw=4, color=color, label=label)
+            if name == "full":
+                ax.legend(loc="upper left", ncol=2, frameon=False)
+            title = ("草地" if name == "line" else "草地と水辺") + "で確認した種数の推移（仮想例）"
+        ax.set_title(title, loc="left", fontsize=19 if name == "bar" else 24, pad=18)
+        save(fig, folder / f"_sample_{name}.png")
+        plt.close(fig)
+
+
+if __name__ == "__main__":
+    samples()
+{
+  "id": "k12",
+  "src": 12,
+  "title": null,
+  "ops": [],
+  "notes_append": null,
+  "notes_replace": "では、日本の森は熱帯のように減っているのでしょうか。日本の国土約3,780万haのうち、森林は2,502万ha（2022年3月末）で、約3分の2を占めます（1haは100m×100m）。森林率68.3%はOECD（経済協力開発機構）の加盟国で3位です（FRA 2025＝世界森林資源評価。1位フィンランド74.2%、2位スウェーデン68.6%。FAOのデータから計算して確認）。68.3%はFAOの定義（陸地面積に対する割合、2025年）で、国内統計の約66%とは分母と年が違います。いまの課題は面積の減少より手入れや利用の不足で、写真の「放棄」はこのことです。左の写真の説明は、引用元の誤記（『十分に管理の行き届いた森林』）を直してあります。人工林の約6割が51年生以上になる一方、林業従事者は4.4万人（2020年）です。木材自給率は44.2%（2025年、新しい計算方法）です。オーストリアでは、森林資源の成熟と活用が日本より一足早く進んでいるとされます（未確認）。\n出典：https://www.rinya.maff.go.jp/j/kikaku/hakusyo/r7hakusyo_h/all/chap1_1_1.html\nhttps://www.rinya.maff.go.jp/j/press/kikaku/attach/pdf/261127-3.pdf\nhttps://bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip",
+  "change_log": "ノートを書き換え：OECDの森林率の順位を2位から3位に直し、森林面積・人工林の齢級・林業従事者・木材自給率を最新の値にした（R07）。検証（2026-12-24）：順位の確認方法、森林率の分母と年の違い、左の写真の説明の訂正をノートに直した。",
+  "refs": ["R07"]
+}
+{
+ "id": "n09",
+ "type": "bullets_fig",
+ "title": "水田が鳥を呼び戻す：コウノトリとトキ",
+ "source": "環境省・農林水産省ほか 2026",
+ "lead": [],
+ "body": [
+  {
+   "t": "コウノトリ：野外**703羽**（2026年11月末）",
+   "lv": 0
+  },
+  {
+   "t": "トキ：佐渡の野生下に**473羽**\n（2025年末）",
+   "lv": 0
+  },
+  {
+   "t": "能登で本州初のトキの放鳥\n（2026年、27羽）",
+   "lv": 0
+  },
+  {
+   "t": "冬も水を張る田、深み（江）、\nビオトープが餌場",
+   "lv": 0
+  },
+  {
+   "t": "荒廃農地25.7万ha（2025年）：放牧などの粗放的利用も選択肢",
+   "lv": 0
+  }
+ ],
+ "figure": {
+  "file": "figures/n09_toki_population.png",
+  "kind": "chart",
+  "request": "野生下のトキの推定個体数（各年12月末、2008〜2025年）の折れ線グラフ。置き場は幅14.3 cm × 高さ13.6 cm。横軸は年（目盛りは 2008、2012、2016、2020、2025）、縦軸は推定個体数（羽）で 0〜700、目盛りは 200 刻み。線とマーカーは緑 70AD47、太め。2025年の最後の点を大きくして「473羽（2025年）」、2024年の最大の点に「576羽」と書く。縦軸の上に「野生下のトキの推定個体数（羽）」。横の目盛線は 0・200・400・600 の 4 本とも左端から右端まで同じ長さで引く（値のラベルの白地などで目盛線を途中で切らない。ラベルは線に重ならない位置に置く）。文字色は 292929、書体はメイリオ、置いた大きさで 18 pt 以上。背景は透明。図の中に題・出典・URL は入れない。2つの値のラベルは点や線に重ならないように置く。",
+  "data": [
+   [
+    "年",
+    "推定個体数（羽）"
+   ],
+   [
+    2008,
+    9
+   ],
+   [
+    2009,
+    26
+   ],
+   [
+    2010,
+    31
+   ],
+   [
+    2011,
+    49
+   ],
+   [
+    2012,
+    76
+   ],
+   [
+    2013,
+    97
+   ],
+   [
+    2014,
+    139
+   ],
+   [
+    2015,
+    155
+   ],
+   [
+    2016,
+    212
+   ],
+   [
+    2017,
+    291
+   ],
+   [
+    2018,
+    364
+   ],
+   [
+    2019,
+    424
+   ],
+   [
+    2020,
+    442
+   ],
+   [
+    2021,
+    478
+   ],
+   [
+    2022,
+    545
+   ],
+   [
+    2023,
+    532
+   ],
+   [
+    2024,
+    576
+   ],
+   [
+    2025,
+    473
+   ]
+  ],
+  "labels": [
+   "野生下のトキの推定個体数（羽）",
+   "473羽（2025年）",
+   "576羽"
+  ]
+ },
+ "table": null,
+ "callout": null,
+ "formula": null,
+ "notes": "水田そのものも、手入れのしかたで鳥の餌場になります。コウノトリもトキも日本の野外から一度姿を消し、飼育で増やして、2005年と2008年から放鳥しました。冬も水を張る田や、田の中の溝である江、ビオトープで、魚やカエル、昆虫などの餌を育てます。佐渡のトキは2024年末の576羽から2025年末は473羽となり、近年は500羽前後で増減しています。休耕田は放っておくと乾くことがあるので、水の管理が欠かせません。荒廃農地の粗放的利用は、農地を守る対策という性格が強い点も押さえておきます。\n出典：https://kanto.env.go.jp/content/000401768.pdf\nhttps://www.ktr.mlit.go.jp/ktr_content/content/000956028.pdf\nhttps://satokouen.jp/in_situ/in_situ_ows_num\nhttps://www.maff.go.jp/j/nousin/tikei/houkiti/attach/pdf/index-52.pdf\nhttps://www.env.go.jp/content/000442031.pdf",
+ "in_q": "水田そのものが、鳥を支えることはできるか。",
+ "out_q": "ここまでの国ごとのやり方を並べると、何が違うか。",
+ "refs": [
+  "R29",
+  "R30"
+ ],
+ "change_log": "検証（2026-12-24）：コウノトリの野外個体数、図の軸ラベル、出典欄、ノートの出典を直した。"
+}
+{
+ "id": "n14",
+ "type": "lead_fig",
+ "title": "川を軸に、生きものの場所をつなぐ",
+ "source": "国土交通省 2026",
+ "lead": [
+  {
+   "t": "川・遊水地・水田・ため池を**ひと続き**に整える"
+  }
+ ],
+ "body": [],
+ "figure": {
+  "file": "figures/n14_river_network.png",
+  "kind": "diagram",
+  "request": "川を軸にした生態系ネットワークの模式図。置き場は幅 31.0 cm × 高さ 12.5 cm の横長。斜め上から見た平らな景観図で、左端の山から右端の海へ流れる 1 本の川を青 339CDE の太い帯で中央に描く。川の両岸に沿って河畔林（緑 70AD47 の木の列）を置き、上流側に森（緑 70AD47）とため池（青 4472C4）、中流から下流に水田と水路（水田は薄緑 B5CC7A、水路は青 339CDE の細線）、川に接して遊水地（湿地、青 339CDE の水面に緑 70AD47 の草）を配置する。森・ため池・水田・遊水地・河畔林を、川と緑 70AD47 の太い両向き矢印で結び、ひと続きの生息地に見えるようにする。大型の水鳥の影絵（コウノトリとタンチョウを思わせる形、色 292929）を 2 つ、水田と遊水地に置き、片方のそばに「大型の水鳥を指標にする例」と書く。文字は labels の 7 個だけ、メイリオ、色 292929、置いた大きさで 18 pt 以上。矢印や図形に重ねない。題・出典・URL は入れない。背景は透明か F2F2F2。 右端の海は、単純な青 339CDE の水面の形にする。海の中に白い弧や点を描かない（顔や生きものに見えるため）。波を描くなら、岸に沿った細い連続の波線 1 本だけにする。",
+  "data": [],
+  "labels": [
+   "森",
+   "ため池",
+   "水田・水路",
+   "遊水地（湿地）",
+   "河畔林",
+   "川",
+   "大型の水鳥を指標にする例"
+  ]
+ },
+ "table": null,
+ "callout": null,
+ "formula": null,
+ "notes": "日本で生きものの場所をつなぐとき、軸になるのが国土を貫く川です。国土交通省は「河川を基軸とした生態系ネットワーク」を進め、協議会は全国に17あります（2023年11月）。2026年11月の有識者提言は、上下流の縦断、川と水田の横断など6類型でつながりを点検するよう示しました。北海道の舞鶴遊水地では2026年もタンチョウのヒナが生まれ、関東ではコウノトリの幼鳥21羽が巣立ちました（2026年）。ただし、つなぐと外来種も移動するので、あえて遮断する場合もあります。\n出典：https://www.mlit.go.jp/report/press/mizukokudo04_hh_000327.html\nhttps://www.ktr.mlit.go.jp/ktr_content/content/000956028.pdf\nhttps://www.mlit.go.jp/report/press/content/001744088.pdf\nhttps://www.maoi-net.jp/files/00009800/00009813/%E5%B9%BC%E9%B3%A5%E9%A3%9B%E7%BF%94.pdf",
+ "in_q": "広げた場所を、日本では何を軸につなぐのか。",
+ "out_q": "つながりを切っているものは何か。",
+ "refs": [
+  "R34",
+  "R33",
+  "R28"
+ ],
+ "change_log": "検証（2026-12-24）：図の「大型の水鳥が指標」を一例と分かる言い方に直し、ノートに協議会数と舞鶴の出典を足した。"
+}
+{
+  "id": "n21",
+  "type": "bullets_fig",
+  "title": "代償は本当に埋め合わせているか",
+  "source": "PLOS 2012、Conserv. Lett. 2019",
+  "lead": [],
+  "body": [
+    {
+      "t": "復元した湿地は、100年たっても\n自然の湿地の**約4分の3**（2012年）",
+      "lv": 0
+    },
+    {
+      "t": "ノーネットロス達成の報告は約3分の1（2019年）",
+      "lv": 0
+    },
+    {
+      "t": "移した生きものが定着しない例もある",
+      "lv": 0
+    },
+    {
+      "t": "だから**回避が先**。代償は面積を多めに",
+      "lv": 0
+    }
+  ],
+  "figure": {
+    "file": "figures/n21_wetland_recovery.png",
+    "kind": "chart",
+    "request": "手本にした自然の湿地を100としたとき、復元した湿地がどこまで戻るかを見せる縦の積み上げ棒グラフ。置き場は幅14.3cm×高さ13.6cm（ほぼ正方形）。横軸は2項目「生物の構造」「物質循環の機能」、縦は0〜100（目盛りと格子線は描かない）。各棒の下の部分は戻った分（74と77）を青339CDEの塗りつぶしにし、棒の中に値を白字で書く。その上の100までの不足分（26と23）は赤EA5548の斜線で、「不足 26」「不足 23」と書く（文字は白い地を敷いて読めるようにする）。100の高さに灰色A5A5A5の点線を横に引き、「自然の湿地＝100」と書く。文字色は292929、書体はメイリオ、置いた大きさで18pt以上。背景はF2F2F2。図の中に題・出典・URLは入れない。",
+    "data": [
+      [
+        "項目",
+        "復元した湿地",
+        "不足分"
+      ],
+      [
+        "生物の構造",
+        74,
+        26
+      ],
+      [
+        "物質循環の機能",
+        77,
+        23
+      ]
+    ],
+    "labels": [
+      "生物の構造",
+      "物質循環の機能",
+      "74",
+      "77",
+      "不足 26",
+      "不足 23",
+      "自然の湿地＝100"
+    ]
+  },
+  "table": null,
+  "callout": null,
+  "formula": null,
+  "notes": "移した生きものが定着しない問題は日本だけではなく、世界でも代償の効果は簡単には出ていません。\n621か所の復元・創出した湿地を手本の自然の湿地と比べた研究では、100年たっても生物の構造が約26%、物質循環の機能が約23%低いままでした。ただし、100年規模のデータはごく少なく、論文の要旨（構造26%低・機能23%低）と本文の節（構造77%・機能74%）で割り当てが逆になっています。どちらも約4分の3です。\nノーネットロス政策の成果を調べた32の報告を整理すると、達成と報告されたのは約3分の1で、主に湿地でした。\n自然が戻るには時間がかかり、成功するとも限らないので、代償の面積は多めに見込みます。\nだから、まず影響を避けることを考え、代償は最後の手段にします。\n出典：https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001247\nhttps://kar.kent.ac.uk/75423",
+  "in_q": "移した生きものは定着しなかった。世界ではどうか。",
+  "out_q": "代償のしかたには、どんな種類があるのか。",
+  "change_log": "検証（2026-12-24）：比べた相手を「元の湿地」から「自然の湿地」に改め、出典欄に2019年の論文を足し、ノートに100年規模のデータの少なさと、論文の要旨と本文の数値の食い違いを書き足した。",
+  "refs": [
+    "R53",
+    "R45"
+  ]
+}
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; Get-Content -Encoding utf8 scripts/figs/n09*.py,scripts/figs/n14*.py,scripts/figs/n21*.py; Get-ChildItem scripts/_fontcache; Get-FileHash -LiteralPath '"'261224_ミティゲーション.pptm' | Format-List Hash; @'
+from pptx import Presentation
+from pathlib import Path
+from io import BytesIO
+from PIL import Image
+p=Presentation(next(Path().glob('261224_*ン.pptm')))
+s=p.slides[11]
+for i,sh in enumerate(s.shapes):
+ print(i, sh.shape_id,sh.name,sh.shape_type,sh.left.cm)
+ if sh.name=='図 7':
+  print(sh._element.xml)
+  im=Image.open(BytesIO(sh.image.blob))
+  print(im.size,im.format,im.mode)
+  im.save('build/job07_original.png')
+print('timing',len(s._element.xpath('./p:timing')))
+'@ | python -I -X utf8 -" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 4066ms:
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import job02 as job
+from job02 import fs
+
+fig, ax, data, labels, path = job.chart("n09")
+fig.patch.set_facecolor("none")
+ax.set_facecolor("none")
+fig.subplots_adjust(left=.155, right=.928, bottom=.127, top=.87)
+ax.tick_params(axis="x", pad=15)
+ax.set(xlim=(2007.6, 2025.65), ylim=(0, 700))
+ax.set_xticks([2008, 2012, 2016, 2020, 2025])
+ax.set_yticks(range(0, 701, 200))
+job.grid(ax)
+# 0の基線の両端も、ほかの目盛線と同じ位置で止める。
+ax.spines["bottom"].set_capstyle("butt")
+years, counts = zip(*data)
+# 最初の9羽は丸の下端が基線をまたぐ。基線の手前に丸全体を描く。
+ax.plot(years, counts, color=fs.GREEN, lw=3.6, marker="o", ms=8,
+        clip_on=False, zorder=3)
+ax.plot(years[-1], counts[-1], color=fs.GREEN, marker="o", ms=13, zorder=3)
+fig.text(.025, .97, labels[0], ha="left", va="top")
+ax.annotate(labels[2], data[-2], xytext=(6, 16), textcoords="offset points",
+            ha="right", va="bottom", fontsize=21)
+# 最終年の注記は400の目盛線の下に収め、背景で線を隠さない。
+ax.annotate(labels[1].replace("（", "\n（"), data[-1], xytext=(23, -39),
+            textcoords="offset points", ha="right", va="top", fontsize=20,
+            linespacing=1.15)
+job.finish(fig, ax, labels, path)
+"""山から海への川と、水辺・森林を往来できるつながり。"""
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from job03 import Diagram, fs
+
+d = Diagram('n14')
+L = d.labels
+G, B, P = fs.GREEN, fs.BLUE, fs.LIGHT_GREEN
+
+
+def tree(x, y, h, conifer=False):
+    """幹の根元を基準にした樹木。川岸と森林で樹冠を描き分ける。"""
+    d.box(x-.06*h,y-.46*h,.12*h,.46*h,G,r=.02)
+    if conifer:
+        shape = [(0,-1.0),(-.26,-.58),(-.15,-.58),(-.36,-.19),
+                 (.36,-.19),(.15,-.58),(.26,-.58)]
+    else:
+        shape = [(0,-.18),(-.54,-.18,-.28,-.99,0,-1),
+                 (.29,-1,.51,-.18,0,-.18)]
+    d.path(shape,G,origin=(x,y),scale=(h,h))
+
+
+def link(x, y1, y2):
+    # 留白の縁取りで、水面や樹冠と矢印の先を区別する。
+    d.poly([(x+dx,y) for dx,y in [(0,y1),(.56,y1+.67),(.205,y1+.67),
+            (.205,y2-.67),(.56,y2-.67),(0,y2),(-.56,y2-.67),
+            (-.205,y2-.67),(-.205,y1+.67),(-.56,y1+.67)]],G,fs.BG,2)
+
+
+# 水源の山と森林。
+d.path([(.15,5.83),(2.01,1.63),(2.14,1.37,2.33,1.63),
+        (3.14,3.31),(3.76,2.51),(3.94,2.31,4.12,2.55),(6.29,5.83)],P)
+d.poly([(1.31,3.06),(2.14,1.18),(3.09,3.05),(2.35,2.85),
+        (2.14,3.23),(1.93,2.88)],fs.WHITE)
+for x,y,h in [(4.19,3.76,1.76),(5.1,3.81,2.06),(6.05,3.84,1.73),
+              (6.93,3.9,1.55),(3.29,4.67,1.95),(2.33,5.56,1.63),
+              (1.34,5.66,1.27),(3.85,5.36,1.35),(6.55,4.93,1.84),
+              (7.5,4.48,1.33)]:
+    tree(x,y,h,True)
+
+# 水田の間を通る水路が本川まで続く。
+for j in range(2):
+    for i in range(3):
+        x,y = 15.23+2.63*i-j*.38,1.65+1.08*j
+        d.poly([(x,y),(x+2.47,y),(x+2.12,y+.94),(x-.35,y+.94)],P)
+d.line([(15.13,1.52),(14.28,3.83),(22.22,3.83),(23.1,1.52)],B,3)
+d.line([(22.22,3.83),(21.44,6.47)],B,3)
+d.line([(17.78,1.63),(17.01,3.83)],B,2.4)
+
+# 海と蛇行する本川。下流ほど川幅が広い。
+d.path([(30.89,2.38),(29.66,2.96,29.25,3.65,29.01,4.65),
+        (28.83,5.52,27.69,5.52,27.8,6.74),
+        (28.01,8.72,30.22,8.49,29.52,10.72),
+        (29.32,11.59,30.32,11.72,30.89,11.87)],B)
+d.path([(2.68,5.35),(7.87,5.7,7.18,7.24,13.29,5.83),
+        (20.77,4.11,19.26,6.85,25.95,5.68),(27.03,5.49,28.04,5.25,29.46,4.76),
+        (29.72,7.6),(27.73,6.78,26.35,7.12,25.03,7.3),
+        (19.64,8.08,19.59,5.53,13.47,6.85),
+        (6.94,8.25,7.37,6.29,2.68,5.79)],B)
+
+# ため池と遊水地。遊水地の水面は下流右岸に接続。
+d.path([(4.05,10.01),(4.48,9.03,5.69,9.42,6.62,9.07),
+        (8.24,8.51,10.65,9.76,9.38,10.4),
+        (7.89,11.12,3.41,10.97,4.05,10.01)],fs.TABLE_BLUE)
+d.path([(25.9,6.77),(27.18,8.73,25.27,8.99,24.43,8.85),
+        (21.18,8.22,16.73,9.36,18.84,10.39),
+        (20.27,11.08,25.63,11.24,27.03,9.65),
+        (28.19,8.38,26.89,7.39,26.99,6.76)],B)
+for x,y,h in [(19.06,10.15,.85),(19.6,10.44,.61),(20.16,10.52,.74),
+              (22.66,10.73,.58),(25.37,10.56,.76),(26.16,10.33,1.1),
+              (26.77,9.98,.74),(27.19,9.45,1.07)]:
+    d.grass(x,y,h)
+
+# 両岸に列をつくり、水路・引き出し線・矢印の部分を空ける。
+for i,(x,y) in enumerate([(6.45,5.86),(7.38,6.1),(8.32,6.16),(9.27,6.22),
+        (10.15,6.17),(11.99,5.88),(12.9,5.69),(13.78,5.5),(14.68,5.31),
+        (15.59,5.2),(18.58,5.25),(19.51,5.39),(20.45,5.59),
+        (22.92,5.89),(23.88,5.82),(24.84,5.69),(25.8,5.54),(26.78,5.33),
+        (3.72,7.42),(4.63,7.64),(5.52,7.95),(7.94,8.91),(8.91,8.92),
+        (9.9,8.87),(10.86,8.74),(11.79,8.59),(12.71,8.34),
+        (15.18,8.09),(16.12,8),(17.08,8.03),(18.02,8.18),(18.99,8.48)]):
+    tree(x,y,(1.14,1.29,1.06)[i%3])
+
+link(5.19,3.65,5.96)
+link(6.76,6.88,9.49)
+link(17.08,3.41,5.73)
+link(21.3,7.08,9.26)
+link(11.06,4.28,6.46)
+d.bird(20.94,3.39,2.18)
+d.bird(24.04,10.06,2.34,-1)
+d.leader([(11.01,3.13),(9.27,3.13),(9.27,5.46)])
+d.leader([(13.95,9.33),(13.95,6.23)])
+d.leader([(24.33,1.99),(24.33,2.39),(21.16,2.39)])
+d.text(5.32,.88,L[0],23,True)
+d.text(6.81,11.72,L[1],22,True)
+d.text(17.87,.83,L[2],22,True)
+d.text(22.82,11.76,L[3],22,True)
+d.text(10.93,2.42,L[4],22,True)
+d.text(13.95,10.05,L[5],23,True)
+d.text(26.51,1.33,L[6],21,True)
+d.finish()
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import job02 as job
+from job02 import fs
+
+fig, ax, data, labels, path = job.chart("n21")
+fig.subplots_adjust(left=.045, right=.955, bottom=.115, top=.86)
+ax.set(xlim=(-.55, 1.55), ylim=(0, 100), yticks=[])
+ax.set_xticks([0, 1], labels[:2])
+with fs.mpl.rc_context({"hatch.linewidth": 1.7}):
+    for i, (name, value, gap) in enumerate(data):
+        ax.bar(i, value, width=.77, color=fs.BLUE)
+        ax.bar(i, gap, bottom=value, width=.77, facecolor="none",
+               edgecolor=fs.RED, linewidth=0, hatch="///")
+        ax.text(i, value/2, labels[2+i], ha="center", va="center",
+                color=fs.WHITE, fontsize=24, weight="bold")
+        ax.text(i, value+gap/2, labels[4+i], ha="center", va="center", fontsize=20,
+                bbox=dict(facecolor=fs.WHITE, edgecolor="none", pad=3))
+ax.axhline(100, color=fs.GRAY, linewidth=2, linestyle=":", clip_on=False)
+ax.annotate(labels[6], (.5, 100), xytext=(0, 8), textcoords="offset points",
+            ha="center", va="bottom", fontsize=20)
+job.finish(fig, ax, labels, path)
+
+
+    ディレクトリ: C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\scripts\_fontcache
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        2026/12/24      8:56         122582 fontlist-v390.json                                                   
+
+
+
+
+Hash : 34AC11D37F43AF1CBEB3B7D865BC8C5ADCA4479441C96EA1E80AD1F0AFDBC86F
+
+
+
+0 2 タイトル 1 PLACEHOLDER (14) 0.0
+1 3 スライド番号プレースホルダー 2 PLACEHOLDER (14) 32.158341666666665
+2 4 テキスト プレースホルダー 3 PLACEHOLDER (14) 1.1112527777777779
+3 6 テキスト プレースホルダー 5 PLACEHOLDER (14) 25.414986111111112
+4 4106 Picture 10 PICTURE (13) 3.8919361111111113
+5 7 図 6 PICTURE (13) 17.265533333333334
+6 8 図 7 PICTURE (13) 2.604477777777778
+7 9 正方形/長方形 8 AUTO_SHAPE (1) 19.387808333333332
+8 11 正方形/長方形 10 AUTO_SHAPE (1) 25.022541666666665
+timing 1
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+from pptx import Presentation
+from pathlib import Path
+from io import BytesIO
+from PIL import Image
+sh=Presentation(next(Path().glob('261224_*.pptm'))).slides[11].shapes[6]
+print(sh._element.xml)
+im=Image.open(BytesIO(sh.image.blob))
+print(im.size,im.format,im.mode)
+im.save('build/job07_original.png')
+print(Path.cwd())
+for f in ['specs/k12.json','scripts/build_deck.py','scripts/check_specs.py']:
+ b=Path(f).read_bytes(); print(f,b.count(b'\\r\\n'), b.count(b'\\n'))
+'@ | python -I -B -X utf8 -
+Get-Content -Encoding utf8 scripts/figs/job02.py; Select-String -Path scripts/figs/job03.py -Pattern 'def text|def finish' -Context 0,34; Get-ChildItem scripts/__pycache__" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 3987ms:
+<p:pic xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <p:nvPicPr>
+    <p:cNvPr id="8" name="図 7">
+      <a:extLst>
+        <a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+          <a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{B79B54DD-8E83-4581-B646-C5546A197AD7}"/>
+        </a:ext>
+      </a:extLst>
+    </p:cNvPr>
+    <p:cNvPicPr>
+      <a:picLocks noChangeAspect="1"/>
+    </p:cNvPicPr>
+    <p:nvPr/>
+  </p:nvPicPr>
+  <p:blipFill>
+    <a:blip r:embed="rId5"/>
+    <a:stretch>
+      <a:fillRect/>
+    </a:stretch>
+  </p:blipFill>
+  <p:spPr>
+    <a:xfrm>
+      <a:off x="937612" y="1855731"/>
+      <a:ext cx="5166000" cy="4632047"/>
+    </a:xfrm>
+    <a:prstGeom prst="rect">
+      <a:avLst/>
+    </a:prstGeom>
+  </p:spPr>
+</p:pic>
+
+(387, 347) PNG RGBA
+C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+specs/k12.json 0 10
+scripts/build_deck.py 0 477
+scripts/check_specs.py 0 404
+"""6図の共通設定。単独で実行すると式2点を描き、8点の一覧を作る。"""
+import json
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import figstyle as fs
+
+
+def spec(key):
+    path = ROOT / "specs" / f"{key}.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def chart(key):
+    info = spec(key)["figure"]
+    fig, ax = fs.new_figure(14.3, 13.6)
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, pad=8)
+    ax.set_axisbelow(True)
+    return fig, ax, info["data"][1:], info["labels"], ROOT / info["file"]
+
+
+def grid(ax):
+    ax.grid(axis="y", color=fs.GRAY, alpha=.45, linewidth=.8)
+    ax.spines["bottom"].set_visible(True)
+    ax.spines["bottom"].set_color(fs.GRAY)
+
+
+def target(ax, value, label, *, vertical=False):
+    """2枚とも目標線の上に同じ太さ・書体で目標を書く。"""
+    style = dict(color=fs.PURPLE, linewidth=2.8, solid_capstyle="butt")
+    if vertical:
+        ax.axvline(value, **style)
+        xy = (value, 1)
+        coords = ("data", "axes fraction")
+    else:
+        ax.axhline(value, **style)
+        xy = (.5, value)
+        coords = ("axes fraction", "data")
+    ax.annotate(label, xy, xycoords=coords, xytext=(0, 7),
+                textcoords="offset points", ha="center", va="bottom",
+                color=fs.PURPLE, fontsize=21, weight="bold")
+
+
+def finish(fig, ax, labels, path):
+    """折り返しを許し、ラベルの過不足・切れ・文字同士の衝突を確認する。"""
+    fig.canvas.draw()
+    clean = lambda s: "".join(s.split())
+    items = list(fig.texts) + [t for t in ax.texts if t.get_text()]
+    ticks = ax.get_xticklabels() + ax.get_yticklabels()
+    actual = [clean(t.get_text()) for t in items]
+    actual.extend(clean(t.get_text()) for t in ticks if not t.get_text().isdigit())
+    assert sorted(actual) == sorted(map(clean, labels)), actual
+    boxes = []
+    for t in items + ticks:
+        box = t.get_window_extent()
+        assert t.get_fontsize() >= 18 and t.get_fontname() == fs.JP_FONT
+        assert fig.bbox.contains(*box.min) and fig.bbox.contains(*box.max), t
+        for other, rect in boxes:
+            assert not rect.overlaps(box), (other, t)
+        boxes.append((t, box))
+    fs.save(fig, path)
+    fs.plt.close(fig)
+
+
+def formula(key, pt):
+    import render_formula as renderer
+    from PIL import Image
+
+    info = spec(key)["formula"]
+    path = ROOT / info["file"]
+    # 既存の描画器の最大48ptを拡大して描く。画素数は実寸200dpiに保つ。
+    scale = pt / 48
+    original = renderer.DPI
+    try:
+        renderer.DPI = original * scale
+        renderer.render(info["tex"], path, 29.8 / scale, 4.2 / scale)
+    finally:
+        renderer.DPI = original
+    with Image.open(path) as source:
+        image = source.copy()
+    image.save(path, dpi=(original, original))
+
+
+def sheet():
+    from PIL import Image, ImageDraw, ImageFont
+
+    width, height = 600, 571
+    pad, caption = 24, 50
+    wide = width * 3 + pad * 2
+    short = round(wide * 4.2 / 29.8)
+    result = Image.new("RGB", (wide + 2*pad, 2*(height + short) + 4*caption + 5*pad), fs.WHITE)
+    draw = ImageDraw.Draw(result)
+    font = ImageFont.truetype(str(fs.FONT), 25)
+    for i, key in enumerate(("n01", "n02", "n03", "n09", "n13", "n21", "n22", "n23")):
+        if i < 6:
+            x, y = pad + i % 3 * (width + pad), pad + i // 3 * (height + caption + pad)
+            size = width, height
+        else:
+            x, y = pad, pad + 2*(height + caption + pad) + (i-6)*(short + caption + pad)
+            size = wide, short
+        path = ROOT / spec(key)["figure" if i < 6 else "formula"]["file"]
+        with Image.open(path) as im:
+            tile = Image.new("RGB", im.size, fs.BG)
+            tile.paste(im, mask=im.getchannel("A"))
+            result.paste(tile.resize(size, Image.Resampling.LANCZOS), (x, y))
+        draw.text((x + size[0]/2, y + size[1] + caption/2), path.name,
+                  anchor="mm", font=font, fill=fs.INK)
+    result.save(ROOT / "build" / "job02_sheet.png")
+
+
+if __name__ == "__main__":
+    formula("n22", 120)
+    formula("n23", 92)
+    sheet()
+
+> scripts\figs\job03.py:62:    def text(self, x, y, s, pt=22, bold=False, color=fs.INK, ha='center'):
+  scripts\figs\job03.py:63:        return self.ax.text(x, y, s, fontsize=pt, weight='bold' if bold else 'normal',
+  scripts\figs\job03.py:64:                            color=color, ha=ha, va='center', linespacing=1.22)
+  scripts\figs\job03.py:65:
+  scripts\figs\job03.py:66:    def emphasis(self, x, y, s, term, pt, highlight, center=False):
+  scripts\figs\job03.py:67:        """部分的に色・大きさを変え、文字幅を実測して同じベースラインに並べる。"""
+  scripts\figs\job03.py:68:        before, after = s.split(term)
+  scripts\figs\job03.py:69:        texts = [self.text(0, y, part, highlight if i==1 else pt, i==1,
+  scripts\figs\job03.py:70:                           fs.PURPLE if i==1 else fs.INK, 'left')
+  scripts\figs\job03.py:71:                 for i, part in enumerate((before, term, after))]
+  scripts\figs\job03.py:72:        widths = [t.get_window_extent(self.fig.canvas.get_renderer()).width*2.54/fs.DPI
+  scripts\figs\job03.py:73:                  for t in texts]
+  scripts\figs\job03.py:74:        if center:
+  scripts\figs\job03.py:75:            x -= sum(widths)/2
+  scripts\figs\job03.py:76:        for t, width in zip(texts, widths):
+  scripts\figs\job03.py:77:            t.set_va('baseline')
+  scripts\figs\job03.py:78:            t.set_position((x, y+.36*pt*2.54/72))
+  scripts\figs\job03.py:79:            x += width
+  scripts\figs\job03.py:80:
+  scripts\figs\job03.py:81:    def axis(self, y, color):
+  scripts\figs\job03.py:82:        self.poly([(.4,y-.12),(29.63,y-.12),(29.63,y-.49),(30.72,y),
+  scripts\figs\job03.py:83:                   (29.63,y+.49),(29.63,y+.12),(.4,y+.12)], color)
+  scripts\figs\job03.py:84:
+  scripts\figs\job03.py:85:    def year(self, x, y, label_y, label, color, ink, hollow=False):
+  scripts\figs\job03.py:86:        self.dot(x, y, .36, fs.WHITE if hollow else color, color if hollow else fs.BG, 2.6)
+  scripts\figs\job03.py:87:        self.text(x, label_y, label, 28, True, ink)
+  scripts\figs\job03.py:88:
+  scripts\figs\job03.py:89:    def grass(self, x, y, h):
+  scripts\figs\job03.py:90:        for dx, rise in [(-.65,.68),(-.28,1),(.16,.86),(.62,.72)]:
+  scripts\figs\job03.py:91:            self.path([(-.13,0),(dx*.52,-rise*.77,dx,-rise),
+  scripts\figs\job03.py:92:                       (dx*.45,-rise*.8,.14,0)], fs.GREEN, origin=(x,y), scale=(h,h))
+  scripts\figs\job03.py:93:
+  scripts\figs\job03.py:94:    def bird(self, x, y, h, direction=1, crown=False):
+  scripts\figs\job03.py:95:        """足元を基準に、細い脚、胴と尾、湾曲した首、頭、くちばしを描く。"""
+  scripts\figs\job03.py:96:        def shape(pts, color=fs.INK):
+> scripts\figs\job03.py:112:    def finish(self):
+  scripts\figs\job03.py:113:        """照合対象は実際に描く全テキスト。個別に描いた文字の不透明画素の外接矩形も検査。"""
+  scripts\figs\job03.py:114:        self.fig.canvas.draw()
+  scripts\figs\job03.py:115:        clean = lambda s: ''.join(s.split())
+  scripts\figs\job03.py:116:        wanted = ''.join(self.labels)
+  scripts\figs\job03.py:117:        if self.key == 'n18':
+  scripts\figs\job03.py:118:            wanted = wanted.replace('：', '')
+  scripts\figs\job03.py:119:        actual = ''.join(t.get_text() for t in self.ax.texts)
+  scripts\figs\job03.py:120:        assert clean(actual) == clean(wanted), actual
+  scripts\figs\job03.py:121:        w, h = self.fig.canvas.get_width_height()
+  scripts\figs\job03.py:122:        renderer = RendererAgg(w, h, fs.DPI)
+  scripts\figs\job03.py:123:        boxes = []
+  scripts\figs\job03.py:124:        for t in self.ax.texts:
+  scripts\figs\job03.py:125:            assert t.get_fontname() == fs.JP_FONT and t.get_fontsize() >= 18
+  scripts\figs\job03.py:126:            renderer.clear()
+  scripts\figs\job03.py:127:            t.draw(renderer)
+  scripts\figs\job03.py:128:            rect = Image.frombuffer('RGBA', (w,h), renderer.buffer_rgba(), 'raw', 'RGBA', 0
+, 1).getbbox()
+  scripts\figs\job03.py:129:            l, top, r, bottom = rect
+  scripts\figs\job03.py:130:            assert 0 < l < r < w and 0 < top < bottom < h, t
+  scripts\figs\job03.py:131:            for (a,b,c,d), other in boxes:
+  scripts\figs\job03.py:132:                assert r<=a or c<=l or bottom<=b or d<=top, (other,t)
+  scripts\figs\job03.py:133:            boxes.append((rect,t))
+  scripts\figs\job03.py:134:        out = fs.save(self.fig, ROOT / self.info['file'])
+  scripts\figs\job03.py:135:        print(out.name, w, h, min(t.get_fontsize() for t in self.ax.texts))
+  scripts\figs\job03.py:136:        fs.plt.close(self.fig)
+  scripts\figs\job03.py:137:
+  scripts\figs\job03.py:138:
+  scripts\figs\job03.py:139:def sheet():
+  scripts\figs\job03.py:140:    width, pad, caption = 1116, 24, 48
+  scripts\figs\job03.py:141:    height = 450
+  scripts\figs\job03.py:142:    result = Image.new('RGB', (2*width+3*pad, 3*(height+caption)+4*pad), fs.WHITE)
+  scripts\figs\job03.py:143:    draw = ImageDraw.Draw(result)
+  scripts\figs\job03.py:144:    font = ImageFont.truetype(str(fs.FONT), 24)
+  scripts\figs\job03.py:145:    for i, group in enumerate([('n04',), ('n06','n08'), ('n11',), ('n14',), ('n16',), ('n18
+',)]):
+  scripts\figs\job03.py:146:        x, y = pad+(i%2)*(width+pad), pad+(i//2)*(height+caption+pad)
+
+LastWriteTime : 2026/12/24 9:05:43
+Length        : 39869
+Name          : build_deck.cpython-311.pyc
+
+
+LastWriteTime : 2026/12/24 9:07:24
+Length        : 37347
+Name          : check_specs.cpython-311.pyc
+
+
+
+
+codex
+元の12枚目で、左の「図 7」は先頭を0とした `shape: 6`、図形IDは8でした。図3点はすでに仕様の `labels` を読み込む仕組みなので、再描画して、長くなった文字が図形や枠に重ならないか確認します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+from PIL import Image
+from collections import Counter
+im=Image.open('build/job07_original.png')
+for y in range(317,347):
+ row=list(im.crop((0,y,387,y+1)).getdata())
+ ink=[x for x,p in enumerate(row) if min(p[:3])<225]
+ print(y,(min(ink),max(ink)) if ink else '',Counter(row).most_common(2),min(row))
+print(Counter(p for p in im.crop((0,320,387,339)).getdata() if min(p[:3])<203).most_common(15))
+from pptx.shapes.picture import Picture
+from pptx.shapes.placeholder import PlaceholderPicture
+print(PlaceholderPicture.__mro__)
+from pptx.parts.slide import SlidePart
+import inspect
+print(inspect.getsource(SlidePart.get_or_add_image_part))
+'@ | python -I -B -X utf8 -
+Get-ChildItem scripts/figs/n09*,scripts/figs/n14*,scripts/figs/n21* | Select-Object Name; Get-ChildItem scripts/figs/job07*" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 2883ms:
+<stdin>:5: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+<stdin>:8: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+317 (44, 343) [((255, 255, 255, 255), 56), ((255, 255, 247, 255), 18)] (15, 6, 0, 255)
+318  [((255, 255, 247, 255), 238), ((255, 255, 255, 255), 97)] (255, 255, 240, 255)
+319  [((255, 255, 247, 255), 222), ((255, 255, 255, 255), 100)] (255, 255, 240, 255)
+320  [((255, 255, 247, 255), 258), ((255, 255, 255, 255), 87)] (255, 255, 240, 255)
+321  [((255, 255, 247, 255), 230), ((255, 255, 255, 255), 103)] (255, 255, 240, 255)
+322 (113, 285) [((255, 255, 247, 255), 194), ((255, 255, 255, 255), 80)] (153, 181, 211, 255)
+323 (113, 285) [((255, 255, 247, 255), 164), ((255, 255, 255, 255), 74)] (153, 153, 153, 255)
+324 (113, 285) [((255, 255, 247, 255), 154), ((255, 255, 255, 255), 70)] (153, 153, 153, 255)
+325 (113, 289) [((255, 255, 247, 255), 148), ((255, 255, 255, 255), 70)] (153, 153, 153, 255)
+326 (113, 286) [((255, 255, 247, 255), 155), ((255, 255, 255, 255), 66)] (153, 153, 161, 255)
+327 (107, 286) [((255, 255, 247, 255), 143), ((255, 255, 255, 255), 62)] (153, 153, 153, 255)
+328 (113, 287) [((255, 255, 247, 255), 151), ((255, 255, 255, 255), 69)] (153, 153, 153, 255)
+329 (113, 287) [((255, 255, 247, 255), 172), ((255, 255, 255, 255), 76)] (153, 153, 153, 255)
+330 (113, 288) [((255, 255, 247, 255), 175), ((255, 255, 255, 255), 63)] (153, 153, 153, 255)
+331 (113, 289) [((255, 255, 247, 255), 161), ((255, 255, 240, 255), 66)] (153, 153, 153, 255)
+332 (113, 288) [((255, 255, 247, 255), 156), ((255, 255, 240, 255), 72)] (153, 155, 165, 255)
+333 (113, 285) [((255, 255, 247, 255), 134), ((255, 255, 240, 255), 85)] (153, 153, 153, 255)
+334 (113, 285) [((255, 255, 247, 255), 157), ((255, 255, 240, 255), 83)] (153, 158, 159, 255)
+335 (114, 285) [((255, 255, 247, 255), 162), ((255, 255, 240, 255), 114)] (212, 226, 235, 255)
+336  [((255, 255, 247, 255), 196), ((255, 255, 255, 255), 110)] (255, 255, 240, 255)
+337  [((255, 255, 247, 255), 206), ((255, 255, 255, 255), 109)] (255, 255, 240, 255)
+338  [((255, 255, 247, 255), 238), ((255, 255, 255, 255), 97)] (255, 255, 240, 255)
+339  [((255, 255, 247, 255), 222), ((255, 255, 255, 255), 100)] (255, 255, 240, 255)
+340  [((255, 255, 255, 255), 387)] (255, 255, 255, 255)
+341  [((255, 255, 255, 255), 387)] (255, 255, 255, 255)
+342  [((255, 255, 255, 255), 387)] (255, 255, 255, 255)
+343  [((255, 255, 255, 255), 387)] (255, 255, 255, 255)
+344  [((255, 255, 255, 255), 387)] (255, 255, 255, 255)
+345  [((255, 255, 255, 255), 387)] (255, 255, 255, 255)
+346  [((255, 255, 255, 255), 387)] (255, 255, 255, 255)
+[((153, 153, 153, 255), 46), ((159, 161, 159, 255), 44), ((196, 166, 153, 255), 29), ((183, 184, 180, 255), 27), ((255, 234, 192, 255), 18), ((153, 181, 211, 255), 18), ((183, 184, 183, 255), 18), ((159, 161, 158, 255), 17), ((215, 181, 153, 255), 15), ((235, 197, 165, 255), 15), ((255, 234, 196, 255), 13), ((179, 215, 247, 255), 13), ((183, 184, 178, 255), 11), ((179, 215, 240, 255), 10), ((166, 197, 235, 255), 9)]
+(<class 'pptx.shapes.placeholder.PlaceholderPicture'>, <class 'pptx.shapes.placeholder._InheritsDimensions'>, <class 'pptx.shapes.picture.Picture'>, <class 'pptx.shapes.picture._BasePicture'>, <class 'pptx.shapes.base.BaseShape'>, <class 'object'>)
+    def get_or_add_image_part(self, image_file: str | IO[bytes]):
+        """Return `(image_part, rId)` pair corresponding to `image_file`.
+
+        The returned |ImagePart| object contains the image in `image_file` and is
+        related to this slide with the key `rId`. If either the image part or
+        relationship already exists, they are reused, otherwise they are newly created.
+        """
+        image_part = self._package.get_or_add_image_part(image_file)
+        rId = self.relate_to(image_part, RT.IMAGE)
+        return image_part, rId
+
+
+Name                   
+----                   
+n09_toki_population.py 
+n14_river_network.py   
+n21_wetland_recovery.py
+
+
+
+apply patch
+patch: completed
+C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\scripts\build_deck.py
+C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\scripts\check_specs.py
+C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\scripts\figs\n09_toki_population.py
+C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\scripts\figs\n14_river_network.py
+C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\scripts\figs\n21_wetland_recovery.py
+C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション\specs\k12.json
+diff --git a/RegionEnvPlan/10th_ミティゲーション/scripts/build_deck.py b/RegionEnvPlan/10th_ミティゲーション/scripts/build_deck.py
+index 42ab068aa23af15eb2cf90b1773232967590a302..656c7165d1f72f90f6901f21523dac214589d761
+--- a/RegionEnvPlan/10th_ミティゲーション/scripts/build_deck.py
++++ b/RegionEnvPlan/10th_ミティゲーション/scripts/build_deck.py
+@@ -12,9 +12,11 @@
+ from pptx.enum.text import MSO_AUTO_SIZE, PP_ALIGN
+ from pptx.oxml.ns import qn
+ from pptx.oxml.xmlchemy import OxmlElement
++from pptx.shapes.picture import Picture
+ from pptx.util import Cm, Pt
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
++sys.dont_write_bytecode = True
+ from check_specs import (ROOT, MARK, Checker, arguments, count, groups, lead_end,
+                          lines, slot, table_size)
+ 
+@@ -169,6 +171,15 @@
+         rich(sh.text_frame.paragraphs[0], "図："+file, BLUE, pt=20, color="777777", fonts=True)
+ 
+ 
++def replace_image(sh, file):
++    """検査済みの写真の参照だけを変更する。共有されている元画像は上書きしない。"""
++    path = ROOT / file
++    if not isinstance(sh, Picture) or not sh._element.blip_rId or not path.is_file():
++        return  # 非 strict で警告のみの場合は元の図形を残す。
++    _, rid = sh.part.get_or_add_image_part(str(path))
++    sh._element.xpath("./p:blipFill/a:blip")[0].set(qn("r:embed"), rid)
++
++
+ def source(slide, t, accent):
+     try:
+         sh = slide.placeholders[15]
+@@ -252,6 +263,8 @@
+         elif name=="replace_text":
+             if not replace(sh, op["find"], op["to"]):
+                 raise ValueError(f"{s['id']} ops[{i}].find 置換対象なし {op['find']}")
++        elif name=="replace_image":
++            replace_image(sh, op["file"])
+         elif name=="set_cell":
+             cell = sh.table.cell(op["row"],op["col"])
+             paragraphs(cell.text_frame, op["paragraphs"], YELLOW, inherit=True)
+diff --git a/RegionEnvPlan/10th_ミティゲーション/scripts/check_specs.py b/RegionEnvPlan/10th_ミティゲーション/scripts/check_specs.py
+index 3cc1357754801af9c1003e0df662eb76d7a119b1..10df535db4932b6292eead99d90e668ec10ba419
+--- a/RegionEnvPlan/10th_ミティゲーション/scripts/check_specs.py
++++ b/RegionEnvPlan/10th_ミティゲーション/scripts/check_specs.py
+@@ -10,6 +10,7 @@
+ from PIL import Image
+ from pptx import Presentation
+ from pptx.exc import PackageNotFoundError
++from pptx.shapes.picture import Picture
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ RULES = json.loads((ROOT / "scripts/check_rules.json").read_text(encoding="utf8"))
+@@ -17,6 +18,7 @@
+              lead_fig="lead figure", table="lead table", figure_full="figure",
+              formula="lead formula body", section="subtitle")
+ OPS = dict(set_paragraphs="shape paragraphs", replace_text="shape find to",
++           replace_image="shape file",
+            set_cell="shape row col paragraphs", add_textbox="box paragraphs",
+            add_picture="file box", delete_shape="shape", set_source="text")
+ MARK = re.compile(r"(\*\*|!!|__)(.+?)\1")
+@@ -159,7 +161,7 @@
+             return False
+         return True
+ 
+-    def picture(self, field, file, box):
++    def picture(self, field, file, box=None):
+         if not isinstance(file, str) or not file.strip():
+             self.issue(field, "図", "ファイル名", file)
+             return
+@@ -169,8 +171,11 @@
+             return
+         try:
+             with Image.open(path) as im:
+-                delta = abs(im.width/im.height * box[3]/box[2] - 1)
++                w, h = im.size
+                 im.verify()
++            if box is None:
++                return w, h
++            delta = abs(w/h * box[3]/box[2] - 1)
+             if delta >= .15 - 1e-9:
+                 self.issue(field, "縦横比の差", "15%未満", f"{delta:.1%}", True)
+         except (OSError, ValueError, SyntaxError) as e:
+@@ -296,6 +301,18 @@
+                 self.issue(f+"shape", "図形なし", f"0〜{len(slide.shapes)-1}（削除済みを除く）", idx)
+                 continue
+             sh = slide.shapes[idx]
++            if name=="replace_image":
++                size = self.picture(f+"file", op["file"])
++                if not isinstance(sh, Picture) or not sh._element.blip_rId:
++                    self.issue(f+"shape", "図形の種類", "埋め込み画像", idx, not self.strict)
++                elif size:
++                    w, h = size
++                    ow, oh = sh.image.size
++                    # 整数で比較して、ちょうど1%の差は許す。
++                    diff = abs(w*oh - ow*h)
++                    if 100*diff > ow*h:
++                        self.issue(f+"file", "元画像との縦横比の差", "1%以下",
++                                   f"{diff/(ow*h):.3%}", not self.strict)
+             if name=="delete_shape":
+                 removed.add(idx)
+             if name in ("delete_shape", "set_paragraphs") and not sh.has_text_frame:
+diff --git a/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n09_toki_population.py b/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n09_toki_population.py
+index c97913fcc0455f304b2d49fa86a4112dfb1888b1..586fc234ae958e560d99a538f900e2da522134a3
+--- a/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n09_toki_population.py
++++ b/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n09_toki_population.py
+@@ -22,11 +22,12 @@
+ ax.plot(years, counts, color=fs.GREEN, lw=3.6, marker="o", ms=8,
+         clip_on=False, zorder=3)
+ ax.plot(years[-1], counts[-1], color=fs.GREEN, marker="o", ms=13, zorder=3)
+-fig.text(.025, .97, labels[0], ha="left", va="top")
+-ax.annotate(labels[2], data[-2], xytext=(6, 16), textcoords="offset points",
++axis_label, last_label, peak_label = labels
++fig.text(.025, .97, axis_label, ha="left", va="top")
++ax.annotate(peak_label, data[-2], xytext=(6, 16), textcoords="offset points",
+             ha="right", va="bottom", fontsize=21)
+ # 最終年の注記は400の目盛線の下に収め、背景で線を隠さない。
+-ax.annotate(labels[1].replace("（", "\n（"), data[-1], xytext=(23, -39),
++ax.annotate(last_label.replace("（", "\n（"), data[-1], xytext=(23, -39),
+             textcoords="offset points", ha="right", va="top", fontsize=20,
+             linespacing=1.15)
+ job.finish(fig, ax, labels, path)
+diff --git a/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n14_river_network.py b/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n14_river_network.py
+index 2ae0733d13310cd02fc0c388e4dd8f63788a0cd0..e0af6e89376cf3fe85468fcd23f6da42f53fbee3
+--- a/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n14_river_network.py
++++ b/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n14_river_network.py
+@@ -100,5 +100,6 @@
+ d.text(22.82,11.76,L[3],22,True)
+ d.text(10.93,2.42,L[4],22,True)
+ d.text(13.95,10.05,L[5],23,True)
+-d.text(26.51,1.33,L[6],21,True)
++# 長くなった説明の左端を水田の上に収める。
++d.text(26.51,1.03,L[6],21,True)
+ d.finish()
+diff --git a/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n21_wetland_recovery.py b/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n21_wetland_recovery.py
+index 42e09ef04c0547466cb93edaf12c9ee5d2d346cd..5a125c2bd797edd5679919fda241a1f2d6242460
+--- a/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n21_wetland_recovery.py
++++ b/RegionEnvPlan/10th_ミティゲーション/scripts/figs/n21_wetland_recovery.py
+@@ -20,6 +20,7 @@
+         ax.text(i, value+gap/2, labels[4+i], ha="center", va="center", fontsize=20,
+                 bbox=dict(facecolor=fs.WHITE, edgecolor="none", pad=3))
+ ax.axhline(100, color=fs.GRAY, linewidth=2, linestyle=":", clip_on=False)
+-ax.annotate(labels[6], (.5, 100), xytext=(0, 8), textcoords="offset points",
++reference_label = labels[6]
++ax.annotate(reference_label, (.5, 100), xytext=(0, 8), textcoords="offset points",
+             ha="center", va="bottom", fontsize=20)
+ job.finish(fig, ax, labels, path)
+diff --git a/RegionEnvPlan/10th_ミティゲーション/specs/k12.json b/RegionEnvPlan/10th_ミティゲーション/specs/k12.json
+index 361a1ad63f16a275e8a9f4f1eeed1c9fbea1cc33..6edcd3d7fdf3199c835382611fde2563d23319e1
+--- a/RegionEnvPlan/10th_ミティゲーション/specs/k12.json
++++ b/RegionEnvPlan/10th_ミティゲーション/specs/k12.json
+@@ -2,7 +2,9 @@
+   "id": "k12",
+   "src": 12,
+   "title": null,
+-  "ops": [],
++  "ops": [
++    {"op": "replace_image", "shape": 6, "file": "figures/k12_forest_left_fixed.png"}
++  ],
+   "notes_append": null,
+   "notes_replace": "では、日本の森は熱帯のように減っているのでしょうか。日本の国土約3,780万haのうち、森林は2,502万ha（2022年3月末）で、約3分の2を占めます（1haは100m×100m）。森林率68.3%はOECD（経済協力開発機構）の加盟国で3位です（FRA 2025＝世界森林資源評価。1位フィンランド74.2%、2位スウェーデン68.6%。FAOのデータから計算して確認）。68.3%はFAOの定義（陸地面積に対する割合、2025年）で、国内統計の約66%とは分母と年が違います。いまの課題は面積の減少より手入れや利用の不足で、写真の「放棄」はこのことです。左の写真の説明は、引用元の誤記（『十分に管理の行き届いた森林』）を直してあります。人工林の約6割が51年生以上になる一方、林業従事者は4.4万人（2020年）です。木材自給率は44.2%（2025年、新しい計算方法）です。オーストリアでは、森林資源の成熟と活用が日本より一足早く進んでいるとされます（未確認）。\n出典：https://www.rinya.maff.go.jp/j/kikaku/hakusyo/r7hakusyo_h/all/chap1_1_1.html\nhttps://www.rinya.maff.go.jp/j/press/kikaku/attach/pdf/261127-3.pdf\nhttps://bulks-faostat.fao.org/production/Inputs_LandUse_E_All_Data_(Normalized).zip",
+   "change_log": "ノートを書き換え：OECDの森林率の順位を2位から3位に直し、森林面積・人工林の齢級・林業従事者・木材自給率を最新の値にした（R07）。検証（2026-12-24）：順位の確認方法、森林率の分母と年の違い、左の写真の説明の訂正をノートに直した。",
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; python -I scripts/figs/n09_toki_population.py
+python -I scripts/figs/n14_river_network.py
+python -I scripts/figs/n21_wetland_recovery.py' in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+codex
+画像差し替えは、対象の写真が参照する画像だけを切り替える方式にしました。元の説明は高さ14画素ほどで、文字色は `#999999`、帯で最も多い地色は `#FFFFF7` でした。この色を使い、元の文字とその縁を含む範囲だけ塗り直します。
+ succeeded in 12348ms:
+n14_river_network.png 2440 984 21.0
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+from PIL import Image,ImageFont
+im=Image.open(\"build/job07_original.png\")
+for y in range(319,339):
+ xs=[x for x in range(387) if min(im.getpixel((x,y))[:2])<255 or im.getpixel((x,y))[2]<240]
+ print(y, (min(xs),max(xs)) if xs else '')
+for size in (14,15,16):
+ font=ImageFont.truetype(\"C:/Windows/Fonts/meiryo.ttc\",size)
+ print(size,font.getbbox(\"管理が行き届いていない森林\"))
+from pptx.oxml.shapes.picture import CT_Picture
+print(hasattr(CT_Picture,'blip_rId'))
+from pathlib import Path
+for f in ['specs/k12.json','scripts/build_deck.py','scripts/check_specs.py']:
+ b=Path(f).read_bytes(); print(f,b.count(b'\\r\\n'), b.count(b'\\n'))
+'@ | python -I -B -X utf8 -
+" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 2763ms:
+319 
+320 
+321 
+322 (113, 286)
+323 (113, 286)
+324 (113, 286)
+325 (113, 289)
+326 (113, 286)
+327 (107, 286)
+328 (113, 287)
+329 (113, 288)
+330 (113, 288)
+331 (113, 289)
+332 (113, 289)
+333 (113, 286)
+334 (113, 286)
+335 (113, 286)
+336 
+337 
+338 
+14 (0, 3, 182, 17)
+15 (0, 3, 195, 18)
+16 (0, 3, 208, 18)
+True
+specs/k12.json 0 12
+scripts/build_deck.py 0 490
+scripts/check_specs.py 0 421
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+from pathlib import Path
+Path(\"scripts/figs/job07.py\").write_text('''\"\"\"引数なしで写真を修正。組み立て後に --check で照合と比較表の作成。\"\"\"
+from collections import Counter
+from copy import deepcopy
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import sys
+
+from lxml import etree
+from PIL import Image, ImageChops, ImageDraw, ImageFont
+from pptx import Presentation
+from pptx.oxml.ns import qn
+
+ROOT = Path(__file__).resolve().parents[2]
+FONT = \"C:/Windows/Fonts/meiryo.ttc\"
+FIXED = ROOT / \"figures/k12_forest_left_fixed.png\"
+BAND = (100, 320, 294, 338)  # 右端・下端を含まない。元の文字は x=107〜289、y=322〜335。
+
+
+def original():
+    slide = Presentation(ROOT / \"261224_ミティゲーション.pptm\").slides[11]
+    sh = slide.shapes[6]
+    assert sh.name == \"図 7\" and sh.shape_id == 8
+    im = Image.open(BytesIO(sh.image.blob))
+    assert im.size == (387, 347) and im.mode == \"RGBA\"
+    return slide, im
+
+
+def caption(im):
+    out = im.copy()
+    colors = Counter(im.crop(BAND).get_flattened_data())
+    bg = colors.most_common(1)[0][0]
+    ink = min(colors)
+    assert bg[:3] == (255, 255, 247) and ink[:3] == (153, 153, 153)
+    out.paste(bg, BAND)
+    font = ImageFont.truetype(FONT, 14)
+    label = \"管理が行き届いていない森林\"
+    l, t, r, b = font.getbbox(label)
+    x, y = (im.width-l-r)//2, (BAND[1]+BAND[3]-t-b)//2
+    ImageDraw.Draw(out).text((x, y), label, font=font, fill=ink)
+    return out
+
+
+def check(src, im):
+    dst = Presentation(ROOT / \"261224_ミティゲーション_改1.pptm\").slides[12]
+    a, b = src.shapes[6], dst.shapes[6]
+    assert [s.shape_id for s in src.shapes] == [s.shape_id for s in dst.shapes]
+    pic = deepcopy(b._element)
+    pic.xpath(\"./p:blipFill/a:blip\")[0].set(qn(\"r:embed\"), a._element.blip_rId)
+    assert etree.tostring(a._element) == etree.tostring(pic)
+    timings = [etree.tostring(s._element.xpath(\"./p:timing\")[0]) for s in (src, dst)]
+    assert timings[0] == timings[1]
+    digest = sha256(b.image.blob).hexdigest()
+    assert digest == sha256(FIXED.read_bytes()).hexdigest() "'!= sha256(a.image.blob).hexdigest()
+    print("図形ID", a.shape_id, b.shape_id, "画像参照以外の図形XML・順序・timing一致", digest)
+    new = Image.open(FIXED)
+    assert im.size == new.size and im.mode == new.mode
+    diff = ImageChops.difference(im, new)
+    print("画素差の範囲（右・下を除く）", diff.getbbox(alpha_only=False))
+    diff.paste((0, 0, 0, 0), BAND)
+    assert diff.getbbox(alpha_only=False) is None
+    assert new.tobytes() == caption(im).tobytes()
+    pairs = [("k12", im, new)]
+    for name in ("n09_toki_population.png", "n14_river_network.png", "n21_wetland_recovery.png"):
+        old = Image.open(ROOT / "build/before_job07" / name)
+        after = Image.open(ROOT / "figures" / name)
+        rect = ImageChops.difference(old, after).getbbox(alpha_only=False)
+        assert rect and rect[3] < old.height*.18, rect
+        print(name, old.size, rect)
+        pairs.append((name[:3], old, after))
+    sheet(pairs)
+
+
+def sheet(pairs):
+    sizes = [(774, 694), (790, 751), (1220, 492), (790, 751)]
+    canvas = Image.new("RGB", (2520, 96+sum(h+60 for w,h in sizes)), "white")
+    draw = ImageDraw.Draw(canvas)
+    font = ImageFont.truetype(FONT, 32)
+    for center, title in zip((640, 1880), ("修正前", "修正後")):
+        draw.text((center, 44), title, font=font, anchor="mm", fill="#292929")
+    y = 96
+    for (key, old, new), (w, h) in zip(pairs, sizes):
+        draw.text((1260, y+18), key, font=font, anchor="mm", fill="#533594")
+        for center, img in zip((640, 1880), (old, new)):
+            tile = Image.new("RGB", img.size, "#F2F2F2")
+            tile.paste(img, mask=img.getchannel("A"))
+            canvas.paste(tile.resize((w, h), Image.Resampling.LANCZOS), (center-w//2, y+44))
+        y += h+60
+    canvas.save(ROOT / "build/job07_sheet.png")
+
+
+if __name__ == "__main__":
+    slide, photo = original()
+    if sys.argv[1:] == ["--check"]:
+        check(slide, photo)
+    elif not sys.argv[1:]:
+        caption(photo).save(FIXED)
+    else:
+        sys.exit("引数なしで写真修正、--check で組み立て後の検証")
+'"''',encoding='utf8', newline='\\n')
+'@ | python -I -B -X utf8 -
+python -I scripts/figs/job07.py
+if ("'$LASTEXITCODE -eq 0) {python -I scripts/check_specs.py --strict}
+if ($LASTEXITCODE -eq 0) {python -I scripts/build_deck.py --strict}
+if ($LASTEXITCODE -eq 0) {python -I scripts/figs/job07.py --check}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ exited 1 in 7049ms:
+ERROR n05 notes 字数（基準 120〜500／実際 543.5）
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; Get-Content -Encoding UTF8 specs/n05.json; Get-ChildItem specs/n05.json | Format-List LastWriteTime; Get-ChildItem specs/*.json | Sort-Object LastWriteTime -Descending | Select-Object -First 8 Name,LastWriteTime; Get-Content -Encoding UTF8 notes/03_仕様の書式.md | Select-String '"'ノート|500'; python -I scripts/check_specs.py --strict" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ exited 1 in 4831ms:
+{
+  "id": "n05",
+  "type": "lead_bullets",
+  "title": "オーストラリア",
+  "source": "CER 2026・2025年法律68号",
+  "lead": [
+    {
+      "t": "自然回復の市場と開発規制の2本立て"
+    }
+  ],
+  "body": [
+    {
+      "t": "**自然修復市場**：自然を回復する事業者に証書",
+      "lv": 0,
+      "pt": 28
+    },
+    {
+      "t": "第1号の登録は438 haの再植林（2025年）",
+      "lv": 1,
+      "pt": 24
+    },
+    {
+      "t": "登録は4件に（2026年10月）、放牧を再開予定の土地も",
+      "lv": 1,
+      "pt": 24
+    },
+    {
+      "t": "**環境法（EPBC法）の改正**：開発の規制を強化",
+      "lv": 0,
+      "pt": 28
+    },
+    {
+      "t": "影響を避けて減らし、残る重大な影響は代償",
+      "lv": 1,
+      "pt": 24
+    },
+    {
+      "t": "代償は**ネットゲイン（純増）**が条件に（2026年12月〜）",
+      "lv": 1,
+      "pt": 24
+    }
+  ],
+  "figure": null,
+  "table": null,
+  "callout": null,
+  "formula": null,
+  "notes": "EUの外の農業大国オーストラリアは、市場と規制の2本立てです。自然修復市場は2025年に動き出し、在来の森などの自然を回復する事業者に証書を出して、民間のお金を呼びます。植林の後に放牧を再開する予定の事業もあり、農業と両立させる例です。規制の側では環境法（EPBC法）が改正され、2026年12月に全面施行されて、代償に純増が求められます（12月1日以後に付託の事業から。法令登録簿で確認）。2026年10月30日には、証書をオフセットに充てられる手法も始まりました。自然戦略も2024年に改定され、陸と海の30%保全が目標です。土壌炭素は登録980件（取消を除く）、発行ありは54件です（CER登録簿、2026年12月）。\n出典：https://cer.gov.au/news-and-media/news/2026/october/third-project-registered-under-nature-repair-market\nhttps://www.nortonrosefulbright.com/en-au/insights/publications/2026/12/epbc-act-reforms-the-final-tranche-of-the-reforms-is-now-in-force\nhttps://cer.gov.au/schemes/nature-repair-market-scheme\nhttps://www.legislation.gov.au/C2025A00068/asmade/2025-12-01/text\nhttps://www.legislation.gov.au/C2004A00485/2026-12-01/2026-12-01/text\nhttps://cer.gov.au/markets/reports-and-data/accu-project-and-contract-register",
+  "in_q": "EU の外の農業大国は、どんなやり方をとっているのか。",
+  "out_q": "EU の中心のドイツでは、農地にどんなビオトープをつくったのか。",
+  "refs": [
+    "R19",
+    "R50"
+  ],
+  "change_log": "検証（2026-12-24）：証書を受け取る人を事業者に直し、純増の条件の施行年月、出典の法律、2つ目の手法を足す形に直した。"
+}
+
+
+LastWriteTime : 2026/12/24 10:08:42
+
+
+
+
+ERROR n05 notes 字数（基準 120〜500／実際 543.5）
+Name     LastWriteTime      
+----     -------------      
+k12.json 2026/12/24 10:09:24
+n22.json 2026/12/24 10:08:49
+n05.json 2026/12/24 10:08:42
+n06.json 2026/12/24 10:07:38
+k30.json 2026/12/24 10:07:38
+k16.json 2026/12/24 10:07:38
+k05.json 2026/12/24 10:07:38
+n17.json 2026/12/24 10:05:36
+                            
+                            
+                            
+
+
+
+codex
+`--strict` が、作業中に更新された対象外の `specs/n05.json` のノート字数（543.5字、上限500字）で止まっています。こちらでは指定どおり n05 と字数検査を維持し、画像の確認を続けます。別作業で n05 を調整中でしたら、その反映後に再検査します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+from PIL import Image, ImageChops
+from pathlib import Path
+for f in Path('build/before_job07').glob(\"*.png\"):
+ old=Image.open(f)
+ im=Image.open(Path('figures')/f.name)
+ print(f,im.size,ImageChops.difference(old,im).getbbox(alpha_only=False))
+ if 'n14' in f.name:
+  im.crop((1570,0,2440,220)).save('build/job07_n14_label.png')
+
+'@ | python -I -B -X utf8 -
+Get-Date; Get-ChildItem -File specs/*.json | Sort-Object LastWriteTime -Descending | Select-Object -First 5 Name, LastWriteTime; Get-Content -Encoding utf8 notes/03_仕様の書式.md | Select-String -Pattern 'notes|ノート|500' | ForEach-Object {"'$_.Line}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 2832ms:
+build\before_job07\n09_toki_population.png (1125, 1070) (29, 28, 744, 75)
+build\before_job07\n14_river_network.png (2440, 984) (1739, 47, 2434, 125)
+build\before_job07\n21_wetland_recovery.png (1125, 1070) (352, 69, 777, 121)
+
+2026年12月24日 10:11:21
+
+Name          : k12.json
+LastWriteTime : 2026/12/24 10:09:24
+
+
+Name          : n22.json
+LastWriteTime : 2026/12/24 10:08:49
+
+
+Name          : n05.json
+LastWriteTime : 2026/12/24 10:08:42
+
+
+Name          : n06.json
+LastWriteTime : 2026/12/24 10:07:38
+
+
+Name          : k30.json
+LastWriteTime : 2026/12/24 10:07:38
+
+  "notes": "話す順に 4〜8 文。最初の文は前の枚からのつなぎ。\n出典：https://…",
+| notes | 120〜500 字 |
+  "notes_append": "【2026 年 12 月の更新】…\n出典：https://…",
+  "notes_replace": null,
+- `shape` は、`notes/改0_見た目の抽出.md` のその枚の `shape#N` の番号。
+- `notes_append`：去年のノートの後ろに足す。`notes_replace` は全部を書き換える（「テスト：」の行があるノートには使わない）。
+- 何も直さない枚は仕様ファイルを作らない。ノートだけ足す仕様（`ops` が空）は作ってよい。
+- 新しい枚に notes・in_q・out_q・refs がある。
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+import sys
+sys.path.insert(0,\"scripts/figs\")
+import job07 as j
+from PIL import Image, ImageChops
+s,im=j.original()
+new=Image.open(j.FIXED)
+diff=ImageChops.difference(im,new)
+print(diff.getbbox(alpha_only=False))
+diff.paste((0,0,0,0),j.BAND)
+assert diff.getbbox(alpha_only=False) is None
+j.sheet([(\"k12\",im,new)]+[(f.name[:3],Image.open(f), Image.open(j.ROOT/'figures'/f.name)) for f in sorted((j.ROOT/'build/before_job07').glob(\"*.png\"))])
+Image.open('build/job07_sheet.png').resize((1512,1814)).save('build/job07_preview.png')
+
+'@ | python -I -B -X utf8 -
+" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 6350ms:
+(100, 320, 294, 338)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; Get-ChildItem specs/*.json | Sort-Object LastWriteTime -Descending | Select-Object -First 5 Name,LastWriteTime; python -I scripts/check_specs.py --strict; Get-ChildItem -LiteralPath build | Select-Object -Last 20 Name' in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 4986ms:
+
+ERROR n05 notes 字数（基準 120〜500／実際 543.5）
+Name         LastWriteTime      
+----         -------------      
+k12.json     2026/12/24 10:09:24
+n22.json     2026/12/24 10:08:49
+n05.json     2026/12/24 10:08:42
+n06.json     2026/12/24 10:07:38
+k30.json     2026/12/24 10:07:38
+before_job05                    
+before_job07                    
+job04_work                      
+build_rep...                    
+draft1.pptm                     
+fallback.png                    
+job02_she...                    
+job03_she...                    
+job05_she...                    
+job07_n14...                    
+job07_ori...                    
+job07_pre...                    
+job07_she...                    
+node.png                        
+roundtrip...                    
+sample.pptm                     
+
+
+
+codex
+指定の2つの --strict コマンドを通すには、対象外の n05 の字数超過を解消する必要があります。n05 はどう扱いますか？
+- n05 は別作業で直す。こちらでは変更しない
+- 今回に限り n05 のノート本文の短縮を許可する（出典は維持）
+- n05 は変更せず、検証用の組み立て結果だけで報告する
+codex
+比較画像で4組を確認しました。n14は長くなった説明が水鳥のくちばしに近づくため、その文字だけを3 mm上げました。ほかの図は位置を維持し、3点とも画素差が対象ラベルの範囲に収まっています。続いて、差し替えを拒否すべき入力と、縦横比の差がちょうど1%の境界を試します。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+import sys
+sys.path.insert(0,'scripts')
+import build_deck as bd
+from check_specs import Checker
+from pptx import Presentation
+from pathlib import Path
+from PIL import Image
+from io import BytesIO
+p=Presentation(next(Path().glob('261224_*ン.pptm')))
+s=p.slides[11]
+def test(slide,errors=1,**kw):
+ op=dict(op='replace_image',shape=6,file='figures/k12_forest_left_fixed.png')
+ op.update(kw)
+ c=Checker(True)
+ c.id='test'
+ c.edit(dict(src=12,ops=[op]),slide,12)
+ assert c.errors==errors,(op,c.errors)
+test(s,0)
+test(s,shape=0)
+test(s,shape='6')
+test(s,shape=True)
+test(s,shape=999)
+test(s,file='figures/missing_job07.png')
+test(s,file='specs/k12.json')
+test(s,file='figures/n09_toki_population.png')
+test(s,op='unknown')
+buf=BytesIO()
+Image.new('RGB',(100,100)).save(buf,format='PNG')
+for i in range(2): s.shapes.add_picture(buf,0,0)
+for w in (98,99,101,102):
+ path=Path('build/job07_boundary.png')
+ Image.new('RGB',(w,100)).save(path)
+ test(s,int(abs(w-100)>1),shape=len(s.shapes)-1,file=str(path))
+a,b=s.shapes[-2],s.shapes[-1]
+assert a.image.blob==b.image.blob
+b.crop_left=.2
+bd.replace_image(b,str(path))
+assert b.crop_left==.2 and a.image.blob==buf.getvalue() and b.image.blob==path.read_bytes()
+print('境界値、異常系、共有画像・切り抜きテスト OK')
+'@ | python -I -B -X utf8 -
+python -I scripts/build_deck.py --strict" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ exited 1 in 5464ms:
+ERROR test ops[0].shape 図形の種類（基準 埋め込み画像／実際 0）
+ERROR test ops[0].shape 図形なし（基準 0〜8（削除済みを除く）／実際 6）
+ERROR test ops[0].shape 図形なし（基準 0〜8（削除済みを除く）／実際 True）
+ERROR test ops[0].shape 図形なし（基準 0〜8（削除済みを除く）／実際 999）
+ERROR test ops[0].file 図なし（基準 実在／実際 figures/missing_job07.png）
+ERROR test ops[0].file 画像（基準 読める画像／実際 cannot identify image file 'C:\\Users\\USER\\Documents\\Workplace\\MISC\\Lecture\\RegionEnvPlan\\10th_ミティゲーション\\specs\\k12.json'）
+ERROR test ops[0].file 元画像との縦横比の差（基準 1%以下／実際 5.727%）
+ERROR test ops[0].op 操作（基準 set_paragraphs/replace_text/replace_image/set_cell/add_textbox/add_picture/delete_shape/set_source／実際 unknown）
+ERROR test ops[0].file 元画像との縦横比の差（基準 1%以下／実際 2.000%）
+ERROR test ops[0].file 元画像との縦横比の差（基準 1%以下／実際 2.000%）
+境界値、異常系、共有画像・切り抜きテスト OK
+ERROR n05 notes 字数（基準 120〜500／実際 543.5）
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; Get-Date; Get-ChildItem specs/*.json | Sort-Object LastWriteTime -Descending | Select-Object -First 5 Name,LastWriteTime; Get-Content -Encoding utf8 scripts/build_deck.py | Select-String '"'def replace_image' -Context 0,9; Get-Content -Encoding utf8 scripts/check_specs.py | Select-String 'replace_image\":' -Context 0,12" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 2205ms:
+
+2026年12月24日 10:12:45
+
+Name          : k12.json
+LastWriteTime : 2026/12/24 10:09:24
+
+
+Name          : n22.json
+LastWriteTime : 2026/12/24 10:08:49
+
+
+Name          : n05.json
+LastWriteTime : 2026/12/24 10:08:42
+
+
+Name          : n06.json
+LastWriteTime : 2026/12/24 10:07:38
+
+
+Name          : k30.json
+LastWriteTime : 2026/12/24 10:07:38
+
+
+IgnoreCase : True
+LineNumber : 174
+Line       : def replace_image(sh, file):
+Filename   : InputStream
+Path       : InputStream
+Pattern    : def replace_image
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 304
+Line       :             if name=="replace_image":
+Filename   : InputStream
+Path       : InputStream
+Pattern    : replace_image":
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+Matches    : {0}
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+from pathlib import Path
+p=Path(\"scripts/check_specs.py\")
+s=p.read_text(encoding=\"utf8\").replace(\"def picture(self, field, file, box=None):\",\"def picture(self, field, file, box):\")
+s=s.replace(\"\"\"                w, h = im.size
+                im.verify()
+            if box is None:
+                return w, h
+            delta = abs(w/h * box[3]/box[2] - 1)\"\"\",\"\"\"                delta = abs(im.width/im.height * box[3]/box[2] - 1)
+                im.verify()\"\"\")
+s=s.replace(\"def groups(shape):\",'''def replacement_path(sh, file):
+    \"\"\"検査と組み立てで同じ条件を使い、配置枠や切り抜き前後の比は比較しない。\"\"\"
+    if not isinstance(sh, Picture) or not sh._element.blip_rId:
+        raise ValueError(\"対象の図形が埋め込み画像ではありません\")
+    if not isinstance(file, str) or not file.strip():
+        raise ValueError(\"画像ファイル名が必要です\")
+    path = ROOT / file
+    if not path.is_file():
+        raise ValueError(f\"図なし {file}\")
+    with Image.open(path) as im:
+        w, h = im.size
+        im.verify()
+    ow, oh = sh.image.size
+    # 元画像に対する縦横比の差。整数で比較してちょうど1%の差は許す。
+    diff = abs(w*oh - ow*h)
+    if 100*diff > ow*h:
+        raise ValueError(f\"元画像との縦横比の差が1%超（{diff/(ow*h):.3%}） {file}\")
+    return path
+
+
+def groups(shape):''')
+start=s.index('                size = self.picture(f+\"file\"')
+end=s.index('            if name==\"delete_shape\":',start)
+s=s[:start]+'''                try:
+                    replacement_path(sh, op[\"file\"])
+                except (OSError, ValueError, SyntaxError) as e:
+                    self.issue(f+\"file\", f\"shape#{idx} の画像差し替え\", \"読める画像・縦横比の差1%以下\",
+                               e, not self.strict)
+'''+s[end:]
+p.write_text(s,encoding=\"utf8\",newline=\"\\n\")
+p=Path('scripts/build_deck.py')
+s=p.read_text(encoding=\"utf8\").replace('from pptx.shapes.picture import Picture\\n','').replace('lines, slot, table_size)','lines, replacement_path, slot, table_size)')
+start=s.index('def replace_image(')
+end=s.index('    _, rid = sh.part',start)
+s=s[:start]+'''def replace_image(sh, file, strict):
+    \"\"\"写真の参照だけを変更する。共有されている元画像は上書きしない。\"\"\"
+    try:
+        path = replacement_path(sh, file)
+    except (OSError, ValueError, SyntaxError):
+        if strict:
+            raise
+        return  # 検査時に警告した写真はそのまま残す。
+'''+s[end:]
+s=s.replace('replace_image(sh, op[\"file\"])','replace_image(sh, op[\"file\"], strict)')
+p.write_text(s,encoding='utf8',newline='\\n')
+'@ | python -I -B -X utf8 -
+python -I scripts/check_specs.py --strict" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ exited 1 in 4870ms:
+ERROR n05 notes 字数（基準 120〜500／実際 543.5）
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+import sys,json
+sys.path[:0]=[\"scripts\",\"scripts/figs\"]
+import build_deck as bd, job07 as j
+from check_specs import Checker
+from pptx import Presentation
+from pathlib import Path
+from PIL import Image
+from io import BytesIO
+p=Presentation(next(Path().glob('261224_*ン.pptm')))
+s=p.slides[11]
+def test(s,errors=1,**kw):
+ op=dict(op='replace_image',shape=6,file='figures/k12_forest_left_fixed.png')
+ op.update(kw)
+ c=Checker(True)
+ c.id='test'
+ c.edit(dict(src=12,ops=[op]),s,12)
+ assert c.errors==errors,(op,c.errors)
+ if errors and type(op['shape'])==int and op['op']=='replace_image' and op['shape']<len(s.shapes):
+  try: bd.edit(s,dict(ops=[op]),True)
+  except (OSError,ValueError):pass
+  else: raise AssertionError(op)
+test(s,0)
+test(s,shape=0)
+test(s,shape='6')
+test(s,shape=True)
+test(s,shape=999)
+test(s,file='figures/missing_job07.png')
+test(s,file='specs/k12.json')
+test(s,file='figures/n09_toki_population.png')
+test(s,op='unknown')
+buf=BytesIO()
+Image.new('RGB',(100,100)).save(buf,format='PNG')
+for i in range(2): s.shapes.add_picture(buf,0,0)
+for w in (98,102,99,101):
+ path=Path('build/job07_boundary.png')
+ Image.new('RGB',(w,100)).save(path)
+ test(s,int(abs(w-100)>1),shape=len(s.shapes)-1,file=str(path))
+a,b=s.shapes[-2],s.shapes[-1]
+assert a.image.blob==b.image.blob
+b.crop_left=.2
+bd.replace_image(b,str(path),True)
+assert b.crop_left==.2 and a.image.blob==buf.getvalue() and b.image.blob==path.read_bytes()
+print('境界値、異常系、共有画像・切り抜きテスト OK')
+specs=Path(\"specs\")
+deck=json.loads((specs/\"deck.json\").read_text(encoding=\"utf8\"))
+prs=Presentation(deck[\"base\"])
+jobs=[]
+for item in deck['slides']:
+ f=specs/(item[\"id\"]+\".json\")
+ jobs.append((item,json.loads(f.read_text(encoding=\"utf8\")) if f.is_file() else None))
+bd.assemble(prs,jobs,True)
+out=Path(\"build/job07_test.pptm\")
+prs.save(out)
+dst=Presentation(out)
+assert len(dst.slides)==85
+print(\"検証用\",out,len(dst.slides))
+from lxml import etree
+src,im=j.original()
+d=dst.slides[12]
+a,b=src.shapes[6],d.shapes[6]
+assert a.shape_id==b.shape_id==8 and b.image.blob==j.FIXED.read_bytes()
+assert etree.tostring(src._element.xpath('./p:timing')[0])==etree.tostring(d._element.xpath('./p:timing')[0])
+print('timing, ID, image OK')
+
+'@ | python -I -B -X utf8 -
+python -I scripts/check_specs.py --strict" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ exited 1 in 20998ms:
+ERROR test ops[0].file shape#0 の画像差し替え（基準 読める画像・縦横比の差1%以下／実際 対象の図形が埋め込み画像ではありません）
+ERROR test ops[0].shape 図形なし（基準 0〜8（削除済みを除く）／実際 6）
+ERROR test ops[0].shape 図形なし（基準 0〜8（削除済みを除く）／実際 True）
+ERROR test ops[0].shape 図形なし（基準 0〜8（削除済みを除く）／実際 999）
+ERROR test ops[0].file shape#6 の画像差し替え（基準 読める画像・縦横比の差1%以下／実際 図なし figures/missing_job07.png）
+ERROR test ops[0].file shape#6 の画像差し替え（基準 読める画像・縦横比の差1%以下／実際 cannot identify image file 'C:\\Users\\USER\\Documents\\Workplace\\MISC\\Lecture\\RegionEnvPlan\\10th_ミティゲーション\\specs\\k12.json'）
+ERROR test ops[0].file shape#6 の画像差し替え（基準 読める画像・縦横比の差1%以下／実際 元画像との縦横比の差が1%超（5.727%） figures/n09_toki_population.png）
+ERROR test ops[0].op 操作（基準 set_paragraphs/replace_text/replace_image/set_cell/add_textbox/add_picture/delete_shape/set_source／実際 unknown）
+ERROR test ops[0].file shape#10 の画像差し替え（基準 読める画像・縦横比の差1%以下／実際 元画像との縦横比の差が1%超（2.000%） build\job07_boundary.png）
+ERROR test ops[0].file shape#10 の画像差し替え（基準 読める画像・縦横比の差1%以下／実際 元画像との縦横比の差が1%超（2.000%） build\job07_boundary.png）
+境界値、異常系、共有画像・切り抜きテスト OK
+検証用 build\job07_test.pptm 85
+timing, ID, image OK
+ERROR n05 notes 字数（基準 120〜500／実際 543.5）
+
+codex
+異常入力の検査は想定どおりで、縦横比の差は±1%を許容し、±2%を拒否しました。別の写真と元画像を共有する場合も、対象だけが変わり、切り抜きは維持されました。正式ビルドは引き続きn05で止まるため、全仕様をそのまま使った検証用の85枚で、13枚目のID・アニメーション・画像の一致を確認しました。
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; Get-Date; Get-ChildItem -LiteralPath build -Filter "job07*" | Select-Object Name,Length; Get-ChildItem -LiteralPath specs -Filter "*.json" | Sort-Object LastWriteTime -Descending | Select-Object -First 6 Name,LastWriteTime | Format-Table; Get-ChildItem -LiteralPath . -File -Filter "*.pptm" | Select-Object Name,Length,LastWriteTime | Format-Table; Get-FileHash -LiteralPath '"'261224_ミティゲーション.pptm' | Format-List Hash; Get-Content -Encoding utf8 scripts/build_deck.py -TotalCount 24; Get-Content -Encoding utf8 scripts/check_specs.py | Select-String 'def replacement_path' -Context 0,21 | ForEach-Object {"'$_.ToString()}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 3331ms:
+
+2026年12月24日 10:14:19
+
+Name   : job07_boundary.png
+Length : 109
+
+
+Name   : job07_n14_label.png
+Length : 21827
+
+
+Name   : job07_original.png
+Length : 174342
+
+
+Name   : job07_preview.png
+Length : 576526
+
+
+Name   : job07_sheet.png
+Length : 1204696
+
+
+Name   : job07_test.pptm
+Length : 29370836
+
+
+
+
+Name     LastWriteTime      
+----     -------------      
+k12.json 2026/12/24 10:09:24
+n22.json 2026/12/24 10:08:49
+n05.json 2026/12/24 10:08:42
+n06.json 2026/12/24 10:07:38
+k30.json 2026/12/24 10:07:38
+k16.json 2026/12/24 10:07:38
+
+
+
+Name                      Length LastWriteTime     
+----                      ------ -------------     
+261224_ミティゲーション.pptm    27038836 2026/12/24 8:35:16
+261224_ミティゲーション_改1.pptm 29184290 2026/12/24 9:39:34
+
+
+
+
+Hash : 34AC11D37F43AF1CBEB3B7D865BC8C5ADCA4479441C96EA1E80AD1F0AFDBC86F
+
+
+
+"""元の pptm の部品を保持し、仕様の順に講義を組み立てる。"""
+from copy import deepcopy
+import math
+from pathlib import Path
+import sys
+from uuid import uuid4
+from zipfile import ZipFile
+
+from PIL import Image
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.text import MSO_AUTO_SIZE, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.oxml.xmlchemy import OxmlElement
+from pptx.util import Cm, Pt
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
+from check_specs import (ROOT, MARK, Checker, arguments, count, groups, lead_end,
+                         lines, replacement_path, slot, table_size)
+
+BLUE, PURPLE, RED, YELLOW = "339CDE", "533594", "EA5548", "FFF9A8"
+BASIC, LARGE, SECTION = "1_basic", "3_basic", "セクション見出し"
+
+> def replacement_path(sh, file):
+      """検査と組み立てで同じ条件を使い、配置枠や切り抜き前後の比は比較しない。"""
+      if not isinstance(sh, Picture) or not sh._element.blip_rId:
+          raise ValueError("対象の図形が埋め込み画像ではありません")
+      if not isinstance(file, str) or not file.strip():
+          raise ValueError("画像ファイル名が必要です")
+      path = ROOT / file
+      if not path.is_file():
+          raise ValueError(f"図なし {file}")
+      with Image.open(path) as im:
+          w, h = im.size
+          im.verify()
+      ow, oh = sh.image.size
+      # 元画像に対する縦横比の差。整数で比較してちょうど1%の差は許す。
+      diff = abs(w*oh - ow*h)
+      if 100*diff > ow*h:
+          raise ValueError(f"元画像との縦横比の差が1%超（{diff/(ow*h):.3%}） {file}")
+      return path
+  
+  
+  def groups(shape):
+      """改行やフィールドをまたがない、連続した run の列。"""
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+from pathlib import Path
+p=Path('scripts/figs/job07.py')
+s=p.read_text(encoding='utf8').replace('def check(src, im):\\n    dst = Presentation(ROOT / \"261224_ミティゲーション_改1.pptm\").slides[12]', '''def check(src, im, path=ROOT / \"261224_ミティゲーション_改1.pptm\"):
+    prs = Presentation(path)
+    assert len(prs.slides) == 85
+    dst = prs.slides[12]''').replace('if sys.argv[1:] == [\"--check\"]:\\n        check(slide, photo)','if sys.argv[1:2] == [\"--check\"] and len(sys.argv) <= 3:\\n        check(slide, photo, *sys.argv[2:])')
+p.write_text(s,encoding='utf8',newline='\\n')
+from zipfile import ZipFile
+with ZipFile('build/job07_test.pptm') as z, ZipFile('261224_ミティゲーション.pptm') as orig:
+ assert z.read('ppt/vbaProject.bin')==orig.read('ppt/vbaProject.bin')
+ assert z.testzip() is None
+ print('zip, vba OK')
+'@ | python -I -B -X utf8 -
+python -I scripts/figs/job07.py --check build/job07_test.pptm" in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 5950ms:
+zip, vba OK
+�}�`ID 8 8 �摜�Q�ƈȊO�̐}�`XML�E�����Etiming��v 7e9c5745f5f336179cb7acf705e1092ad473ccce13680229b718a47b40c553ac
+��f���͈̔́i�E�E���������j (100, 320, 294, 338)
+n09_toki_population.png (1125, 1070) (29, 28, 744, 75)
+n14_river_network.png (2440, 984) (1739, 47, 2434, 125)
+n21_wetland_recovery.png (1125, 1070) (352, 69, 777, 121)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $env:PYTHONIOENCODING="utf-8"; $OutputEncoding=[Console]::OutputEncoding; @'"'
+from pathlib import Path
+p=Path(\"scripts/figs/job07.py\")
+s=p.read_text(encoding=\"utf8\").replace('    slide, photo = original()', '    sys.stdout.reconfigure(encoding=\"utf8\")\\n    slide, photo = original()')
+p.write_text(s,encoding=\"utf8\",newline=\"\\n\")
+'@ | python -I -B -X utf8 -
+python -I scripts/check_specs.py --strict
+python -I scripts/build_deck.py --strict
+if ("'$LASTEXITCODE -eq 0) {python -I scripts/figs/job07.py --check} else {python -I scripts/figs/job07.py --check build/job07_test.pptm}' in C:\Users\USER\Documents\Workplace\MISC\Lecture\RegionEnvPlan\10th_ミティゲーション
+ succeeded in 9154ms:
+ERROR n05 notes 字数（基準 120〜500／実際 543.5）
+ERROR n05 notes 字数（基準 120〜500／実際 543.5）
+図形ID 8 8 画像参照以外の図形XML・順序・timing一致 7e9c5745f5f336179cb7acf705e1092ad473ccce13680229b718a47b40c553ac
+画素差の範囲（右・下を除く） (100, 320, 294, 338)
+n09_toki_population.png (1125, 1070) (29, 28, 744, 75)
+n14_river_network.png (2440, 984) (1739, 47, 2434, 125)
+n21_wetland_recovery.png (1125, 1070) (352, 69, 777, 121)
+
+codex
+A〜Cの修正と画像の比較確認を完了しました。**Dの正式ビルドは、変更対象外の `specs/n05.json` のノート字数超過で停止しています。** 検証用の85枚は作成し、画像差し替えを確認しました。
+
+## A. 画像差し替え op
+
+`replace_image` を実装しました。
+
+- `shape` は既存のopと同じ0始まりの整数。
+- `--strict` では、写真以外の図形、画像の欠落・読み込み失敗、元画像との縦横比の差が1%を超える場合にエラー。
+- 画像の参照先だけを変更し、図形の属性とアニメーションを保持。
+- 未知のopを拒否する検査も維持。
+
+変更した関数は `build_deck.py` の `replace_image()`、`edit()` と、`check_specs.py` の `replacement_path()`、`Checker.edit()` です。
+
+## B. k12の写真
+
+[修正後の写真](figures/k12_forest_left_fixed.png)
+
+| 項目 | 結果 |
+|---|---|
+| 対象 | shape番号6、図形ID 8「図 7」 |
+| 画素数 | 387 × 347 px（変更なし） |
+| 修正範囲 | x＝100〜293、y＝320〜337 |
+| 説明 | 管理が行き届いていない森林 |
+| 書体・色 | メイリオ14px、文字色 `#999999`、地色 `#FFFFF7` |
+| 範囲外の画素差 | **0画素**（RGBA全成分で照合） |
+
+`k12.json` は `ops` に1件追加しただけです。
+
+## C. 図3点
+
+| 図 | 修正後のラベル |
+|---|---|
+| [n09](figures/n09_toki_population.png) | 野生下のトキの推定個体数（羽） |
+| [n14](figures/n14_river_network.png) | 大型の水鳥を指標にする例 |
+| [n21](figures/n21_wetland_recovery.png) | 自然の湿地＝100 |
+
+n14のみ、重なりを避けるため対象ラベルを3mm上げました。3点とも指定ラベル以外の描画内容を維持しています。
+
+## D. 検証結果
+
+| 検査 | 結果 |
+|---|---|
+| 1. `check_specs.py --strict` | ❌ n05のノートが543.5字（上限500字） |
+| 2. `build_deck.py --strict` | ❌ 同じ理由で停止。既存の改1は未更新 |
+| 3. 13枚目の画像差し替え | ✅ [検証用85枚](build/job07_test.pptm)で図形ID、`p:timing`、画像のSHA-256が一致 |
+| 4. 修正前後の目視比較 | ✅ 文字の重なり・切れ・修正漏れなし |
+
+**[修正前後の比較画像（4組）](build/job07_sheet.png)**
+
+元のpptmは作業前後のハッシュが一致しています。禁止範囲のファイルや字数制限には手を加えていません。正式ビルドには、n05の字数超過の解消が必要です。
+tokens used
+71,194

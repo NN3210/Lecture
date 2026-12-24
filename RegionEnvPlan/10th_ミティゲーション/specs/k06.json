@@ -2,10 +2,17 @@
  "id": "k06",
  "src": 6,
  "title": "森林の回復に血眼になる欧米諸国",
- "ops": [],
+ "ops": [
+  {
+   "op": "replace_text",
+   "shape": 5,
+   "find": "https://gendai.ismedia.jp/articles/-/49252",
+   "to": "https://gendai.media/articles/-/49252"
+  }
+ ],
  "notes_append": null,
- "notes_replace": "なぜここが「黒い森」と呼ばれているかというと、生えているのが主にドイツトウヒという常緑針葉樹で、一年中、黒く見えるかららしい（この説は不確か）。\n「赤ずきんちゃん」や「ヘンゼルとグレーテル」を思い出す。ドイツのメルヒェンは森を舞台にしたものが多い。\nドイツではオークの巨木が有名（樹齢1000年）\n\n【2026年12月の更新】「持続可能」の考え方は、1713年の木材不足を背景にした林学書に源流があります（二次情報）。ドイツのトウヒ林は乾燥やキクイムシで、2012〜2022年に面積が約17%減りました（未確認）。世界の森林の純減は年412万ha（2015〜2025年、FRA 2025）で、鈍っても続いています。\n出典：https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en https://fao.org/4/i3364e/i3364e01.pdf",
- "change_log": "題の「西欧諸国」を「欧米諸国」に変更（後半がアメリカの話のため）。「持続可能」の語の由来、黒い森の名の説、トウヒ林の減少、世界の森林の純減（R02）をノートに追記。 去年のノートのうち、米国についての誤った文（「20世紀以前の世界の森林破壊の圧倒的大部分が米国」）を消すため、ノートは書き換えにした（R03）。",
+ "notes_replace": "ここが「黒い森」と呼ばれるのは、ローマ人が silva nigra（黒い森）と呼んだことに由来するとされる。\n「赤ずきんちゃん」や「ヘンゼルとグレーテル」を思い出す。ドイツのメルヒェンは森を舞台にしたものが多い。\nドイツではオークの巨木が有名（樹齢1000年ともいわれる。正確な樹齢は不明）\n\n【2026年12月の更新】「持続可能」の考え方は、木材不足を背景に1713年に出た林学書に源流があります（FAO の林業誌による）。ドイツのトウヒ林は暴風・乾燥とキクイムシで、2012〜2022年に面積が約17%減りました。世界の森林の純減は年412万ha（2015〜2025年、FRA 2025）で、鈍っても続いています。\n出典：https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en https://fao.org/4/i3364e/i3364e01.pdf https://www.schwarzwald-tourismus.info/erleben/familienferien/name-des-schwarzwalds https://www.wald-mv.de/static/Wald-mv/Dateien/Forstaemter/Stavenhagen/Ivenacker%20Eichen_Flyer.pdf https://www.bundeswaldinventur.de/vierte-bundeswaldinventur-2022/lebensraum-wald",
+ "change_log": "題の「西欧諸国」を「欧米諸国」に変更（後半がアメリカの話のため）。「持続可能」の語の由来、黒い森の名の説、トウヒ林の減少、世界の森林の純減（R02）をノートに追記。 去年のノートのうち、米国についての誤った文（「20世紀以前の世界の森林破壊の圧倒的大部分が米国」）を消すため、ノートは書き換えにした（R03）。 検証（2026-12-24）：面の参考 URL、黒い森の名の由来、オークの樹齢、「持続可能」の出典の書き方、トウヒ林減少の原因と確度を直した。",
  "refs": [
   "R02"
  ]
